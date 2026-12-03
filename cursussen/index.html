@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <title>Cursussen, Enes Demir</title>
+  <meta name="description" content="Gratis interactieve cursussen van Enes Demir over GIS, remote sensing en geo-informatie." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../notities/notes.css" />
+  <link rel="stylesheet" href="../assets/geo/geo-motion.css" />
+  <style>
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin: 0 0 96px; }
+    .course { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .course img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .course .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course .tag { font-size: 0.85rem; font-weight: 600; color: var(--polder); }
+    .course h2 { font-size: 1.4rem; font-weight: 750; }
+    .course h2 a { color: var(--ink); text-decoration: none; }
+    .course h2 a::after { content: ""; position: absolute; inset: 0; }
+    .course p { margin: 0; color: var(--ink-soft); }
+    .course ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+    .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
+    .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
+    .course:hover h2 a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Diensten</a></li>
+        <li><a href="../index.html#ervaring">Ervaring</a></li>
+        <li><a href="../notities/index.html">Notities</a></li>
+        <li><a href="index.html" aria-current="page">Cursussen</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Cursussen</h1>
+      <p>Gratis cursussen om het vak zelf te leren, met kaarten en visualisaties die je zelf bedient. Je voortgang wordt alleen in je eigen browser bewaard.</p>
+    </header>
+    <div class="courses">
+      <article class="course">
+        <img src="gis-remote-sensing/thumb.png" alt="Startscherm van de cursus GIS en Remote Sensing met gestapelde kaartlagen" width="1200" height="630" loading="lazy" />
+        <div class="body">
+          <span class="tag">14 modules · voor starters en gevorderden</span>
+          <h2><a href="gis-remote-sensing/index.html">GIS & Remote Sensing</a></h2>
+          <p>Van datatypen en projecties tot terreinanalyse, interpolatie, satellietbeelden, classificatie en GNSS. Elke module heeft een live visualisatie, een quiz, een kort filmpje en bronnen om verder te lezen.</p>
+          <ul><li>Interactief</li><li>Quizzen</li><li>Uitlegvideo</li><li>Bronnen</li></ul>
+          <span class="more" aria-hidden="true">Start de cursus</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>

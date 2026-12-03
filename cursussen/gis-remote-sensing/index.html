@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursus GIS & Remote Sensing | Enes Demir</title>
+<meta name="description" content="Gratis interactieve cursus GIS en remote sensing in 14 modules: datatypen, projecties, overlays, terreinanalyse, interpolatie, satellietbeelden, classificatie en GNSS. Met live visualisaties, quizzen en uitlegvideo.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Cursus GIS & Remote Sensing">
+<meta property="og:image" content="https://medemir.github.io/cursussen/gis-remote-sensing/thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --bg:#f6f7f4;--paper:#ffffff;--ink:#14213d;--mute:#46506a;--line:#cdd4d6;
+ --water:#2f6f4e;--waterbg:#14213d;--contour:#7a4a2a;
+ --acc:#c0392b;--ok:#2f7d4f;--bad:#a93226}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:750;font-stretch:112%;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px;margin:0 0 8px}
+a{color:var(--water)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--waterbg);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px)}
+.top .brand{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:20px;font-weight:600;white-space:nowrap;background:none;border:0;color:#fff;padding:8px 0;min-height:44px}
+.top .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;max-width:260px;margin-left:auto}
+.top .bar i{display:block;height:100%;background:#e0685a;width:0;transition:width .4s}
+.top .pct{font-size:14px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px max(3vw,12px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:19;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.nav a b{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;color:var(--water)}
+.nav a.on{background:var(--water);color:var(--paper);border-color:var(--water)}.nav a.on b{color:var(--paper)}
+.nav a.done::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.lead{max-width:70ch;color:var(--mute);font-size:18px;margin:12px 0 0}
+.kicker{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:18px;color:var(--acc);margin:0 0 6px}
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:36px}
+.hero .fig{min-height:360px;border-radius:14px;overflow:hidden;background:var(--waterbg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--water)}
+.card .n{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:30px;color:var(--water);line-height:1}
+.card h3{font-size:22px;margin:0}.card p{margin:0;color:var(--mute);font-size:15px}
+.card .st{margin-top:auto;font-size:13px;color:var(--mute)}.card .st.ok{color:var(--ok)}
+/* module */
+.mhead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;margin-bottom:18px}
+.mhead>div{flex:1 1 420px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 14px;min-height:44px}
+.tabs button.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fig{position:relative;min-height:440px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ctl{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.ctl label{display:flex;flex-direction:column;gap:4px}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}.ctl label output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--water)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 11px;min-height:40px;font-size:14px}
+.seg button.on{background:var(--water);color:var(--paper);border-color:var(--water)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.readout{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+.readout b{color:var(--water)}.readout .big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:30px;color:var(--acc);line-height:1.1}
+.readout table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.readout td{padding:2px 4px;border-bottom:1px solid var(--line)}.readout td:last-child{text-align:right}
+.hint{font-size:13.5px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);margin-top:30px}
+.prose p,.prose li{max-width:70ch}.prose ol,.prose ul{padding-left:1.2em}.prose li{margin:4px 0}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre}
+dl.terms{margin:0;display:grid;gap:10px}
+dl.terms div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+dl.terms dt{font-weight:600;color:var(--water)}dl.terms dd{margin:2px 0 0;font-size:15px}
+.quiz{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.q{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.q p{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{font-size:15px;color:var(--mute);margin:8px 0 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--paper);color:var(--ink);min-height:44px}
+.pager a b{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:20px;color:var(--water)}
+.src{font-size:13.5px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+
+/* starters */
+.mode{display:flex;background:rgba(255,255,255,.14);border-radius:22px;padding:3px}
+.mode button{border:0;background:none;color:#fff;border-radius:18px;padding:6px 12px;min-height:36px;font-size:14px}
+.mode button.on{background:#fff;color:var(--water);font-weight:600}
+.xp{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:18px;background:#e0685a;color:#ffffff;border-radius:14px;padding:2px 10px;white-space:nowrap}
+.guide{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0 4px}
+.guide svg{width:96px;height:96px}
+.bubble{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bubble div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.bubble b{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:19px;color:var(--water);margin-bottom:2px}
+.bubble p{margin:0;font-size:17px}
+.try{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:2px dashed var(--acc);border-radius:14px;padding:12px 16px;margin:16px 0 12px;background:color-mix(in srgb,var(--acc) 6%,var(--paper))}
+.try p{margin:0;flex:1 1 320px}.try p b{color:var(--acc)}
+.try .btn.okd{background:var(--ok);border-color:var(--ok);color:#fff}
+.vbtn{display:inline-flex;align-items:center;gap:8px}
+.vbtn::before{content:"";border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+details.deep{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--paper)}
+details.deep summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;color:var(--water)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,22,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{width:min(1100px,100%);background:#000;border-radius:14px;overflow:hidden;position:relative}
+.modal video{display:block;width:100%;height:auto;max-height:80vh}
+.modal .x{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:22px;min-height:44px;min-width:44px;background:#fff;color:#111;font-weight:600}
+.route{position:relative;background:var(--waterbg);border-radius:16px;overflow:hidden;margin:0 0 30px;min-height:360px}
+.route svg{display:block;width:100%;height:auto}
+.route a text{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.badges span{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px}
+.badges span.got{border-color:var(--ok);color:var(--ok);font-weight:600}
+.top .sh{display:none}@media(max-width:700px){.top .lg{display:none}.top .sh{display:inline}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:61;font-weight:600}
+@media(max-width:700px){.xp{display:none}.guide{grid-template-columns:minmax(0,1fr)}.guide svg{width:56px;height:56px}.top{gap:8px}.top .brand{font-size:16px}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:340px}.top .bar,.top .pct{display:none}.top .brand{font-size:18px}.nav{top:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){
+body{padding-bottom:84px}
+.nav,#mode{display:none!important}
+.top .xp{display:inline!important}
+#bbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px 14px;background:var(--paper);border-top:1px solid var(--line)}
+#bbar a{flex:1;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:600;min-height:48px}
+#bbar a.go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fig>canvas{touch-action:pan-y}
+.stage{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--line)}
+.stage .fig{min-height:min(105vw,560px)}
+.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:230px}
+.route{max-width:460px;margin-inline:auto}
+#allmods,.grid{display:none}
+.seg button,.btn{min-height:44px;font-size:15px}
+.cols{grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(30px,8vw,44px)}
+}
+/* site chrome */
+.site-nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 max(4vw,16px)}
+.site-nav img{height:52px;width:auto;display:block}
+.site-nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;font-size:.95rem}
+.site-nav ul a{color:var(--mute);text-decoration:none}.site-nav ul a:hover,.site-nav ul a[aria-current]{color:var(--ink)}
+@media(max-width:720px){.site-nav ul li:not(:last-child){display:none}.site-nav img{height:44px}}
+.site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var(--mute)}
+.site-foot .in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-foot ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}.site-foot a{color:var(--water)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.res li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.res a{font-weight:600;text-decoration:none}.res a:hover{text-decoration:underline}.res span{display:block;color:var(--mute);font-size:14px}
+.bronnen{margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
+.bronnen .cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.top .brand{font-stretch:112%}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Hoofdmenu"><div class="in">
+<a href="../../index.html"><img src="../../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56"></a>
+<ul><li><a href="../../index.html#diensten">Diensten</a></li><li><a href="../../index.html#ervaring">Ervaring</a></li><li><a href="../../index.html#artikelen">Artikelen</a></li><li><a href="../index.html" aria-current="page">Cursussen</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<header class="top"><button class="brand" id="home"><span class="lg">Cursus GIS & Remote Sensing</span><span class="sh">GIS-cursus</span></button><div class="mode" id="mode" role="group" aria-label="Niveau"><button type="button" data-m="s">Starter</button><button type="button" data-m="g">Gevorderd</button></div><span class="xp" id="xp">0 XP</span><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 van 14 modules</span></header>
+<nav class="nav" id="nav" aria-label="Modules"></nav>
+<main id="main"><p>Cursus wordt geladen…</p></main>
+<footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
+<script>{
+const MODS=[
+{id:"intro",t:"Wat is GIS & datatypen",s:"Ruimtelijke data, attributen en metadata; vector of raster.",
+lead:"Een GIS verzamelt, beheert, analyseert en toont gegevens die aan een plek gekoppeld zijn. Alles begint bij de keuze hoe je de werkelijkheid opslaat: als vectoren (punten, lijnen, polygonen) of als raster (een matrix van cellen).",
+tabs:[{n:"Vector ↔ raster",v:"vecras"},{n:"Meetschalen",v:"scales"}],
+prose:`<h3>Wat doet een GIS?</h3><ol><li><b>Data verzamelen, opslaan en verspreiden</b> – datasets van 10–100 MB, satellietbeelden tot gigabytes (bv. USGS National Map, EarthExplorer).</li><li><b>Relaties tussen lagen verkennen</b> – hoe hangt bevolkingsdichtheid samen met waterkwaliteit?</li><li><b>Criteria matchen</b> – een kampeerplek op publieke grond, met flauwe helling, doorlatende bodem, schaduw en binnen 50 m van een rivier.</li><li><b>Scenario's testen</b> – ligt een verplaatste stortplaats verder van drinkwaterputten?</li><li><b>Data leveren aan modellen</b> – overstromings-, erosie- of rookverspreidingsmodellen.</li><li><b>Visualiseren</b> – kaarten voor begrip en inspraak.</li><li><b>Processen modelleren</b> – voorwaarts (oorzaak → gevolg) en invers (gevolg → oorzaak).</li></ol>
+<h3>Drie soorten data</h3><ul><li><b>Ruimtelijk</b>: vector (punten, (poly)lijnen, polygonen – ook meerdelig zoals Hawaï), raster/grid, beelden (moeten <i>gegeorefereerd</i> worden), TIN's en terreindatasets uit lidar.</li><li><b>Attribuut</b>: niet-ruimtelijke eigenschappen in een tabel gekoppeld aan objecten, bv. ouderdom en lithologie per gesteente-eenheid.</li><li><b>Metadata</b>: schaal, nauwkeurigheid, projectie en datum, bron, bewerkingen, verkrijgbaarheid (bv. FGDC-standaard). Het meest verwaarloosde type!</li></ul>
+<h3>Vuistregel</h3><p>Vector voor <b>discrete</b> data, raster voor <b>continue</b> data. Vector: precieze grenzen, weinig opslag, handig voor GPS-invoer, maar overlays worden snel complex. Raster: makkelijk rekenen en stapelen, maar 8–32 bytes per cel × rijen × kolommen en grovere grenzen (compressie: run-length encoding, quadtrees).</p>
+<h3>Topologie vs. geometrie</h3><p>Topologie beschrijft verbindingen: welke lijnen sluiten, wat binnen en buiten een polygoon ligt. Geometrie is de exacte vorm en positie. Een <i>snapping tolerance</i> laat knooppunten automatisch op elkaar aansluiten zodat polygonen echt sluiten.</p>`,
+terms:[["Vector","Objecten als x,y-coördinaten: punt, lijn (knopen + segmenten), polygoon (gesloten lijn)."],["Raster","Matrix van cellen met elk één waarde (continu of categorisch)."],["Georefereren","Een beeld in een coördinatenstelsel plaatsen (rectificeren)."],["Topologie","Ruimtelijke relaties: aansluiting, binnen/buiten, buren."],["Metadata","Data over de data: schaal, nauwkeurigheid, projectie, herkomst, bewerkingen."]],
+quiz:[["Welke data passen volgens de vuistregel het best in een raster?",["Perceelgrenzen","Continue data zoals hoogte","Adrespunten","Wegen"],1,"Raster voor continue data, vector voor discrete objecten."],
+["Aspect (expositie) van een helling is welk type meetschaal?",["Nominaal","Ordinaal","Cyclisch","Ratio"],2,"Aspect loopt rond: 359° ligt naast 0°."],
+["Wat gebeurt er als een digitaliseerfout lijnen niet laat aansluiten?",["De geometrie verandert niet","De polygoon sluit niet en binnen/buiten gaat verloren","Het bestand wordt een raster","De projectie verschuift"],1,"Daarom bestaat de snapping tolerance."],
+["Welk datatype wordt het vaakst verwaarloosd?",["Attribuutdata","Rasterdata","Metadata","Vectordata"],2,"Metadata is essentieel voor iedereen die later je data gebruikt."]]},
+
+{id:"proj",t:"Projecties & datums",s:"Van bolle aarde naar platte kaart: vervorming, ellipsoïden, UTM.",
+lead:"Elke kaartprojectie vervormt vorm, oppervlakte, afstand of richting. Welke vervorming acceptabel is hangt af van doel, schaal en de omvang van je gebied.",
+tabs:[{n:"Projecties & Tissot",v:"proj"},{n:"UTM-zones",v:"utm"}],
+prose:`<h3>Vier soorten projecties (naar wat behouden blijft)</h3><ul><li><b>Gelijkvlakkig (equal area)</b>: oppervlakte klopt overal; vormen en hoeken vervormen. Een munt dekt overal hetzelfde oppervlak.</li><li><b>Conform</b>: lokale hoeken en vormen blijven; meridianen en parallellen snijden haaks; oppervlakten worden groter/kleiner (Mercator).</li><li><b>Equidistant</b>: afstanden kloppen vanaf één punt of langs meridianen.</li><li><b>Azimutaal / richting</b>: richtingen kloppen; loxodromen (vaste koers) zijn recht.</li></ul><p>De Tissot-cirkels in de animatie zijn overal op aarde even groot. Zie hoe ze per projectie uitrekken of opzwellen.</p>
+<h3>Geoïde, ellipsoïde en datum</h3><p>De aarde is een afgeplatte sferoïde (pool-as ca. 1/300 korter). Het werkelijke oppervlak wijkt ±100 m af. De <b>geoïde</b> is "zeeniveau" volgens de zwaartekracht. Een <b>ellipsoïde</b> is de wiskundige benadering (bv. Clarke 1866: equatoriale straal 6.378.206,4 m, polaire 6.356.583,8 m). Een <b>datum</b> legt de ellipsoïde én het nulpunt vast. NAD27 (Clarke 1866, vast in Meade's Ranch, Kansas) en NAD83 (aardgecentreerd) liggen tientallen meters uit elkaar: oorsprong, aslengtes, meetnetfouten en plaattektoniek verschillen.</p>
+<h3>UTM</h3><p>De wereld in zones van 6° lengte met elk een centrale meridiaan; nummering vanaf 180° W oostwaarts. Lexington (VA) ligt in zone 17 (centrale meridiaan 81° W). Coördinaten in meters lezen als Cartesische x,y. <b>Let op:</b> een andere weergaveprojectie verandert de brondata niet – er wordt "on the fly" geprojecteerd.</p>`,
+terms:[["Projectie","Wiskundige omzetting van het boloppervlak naar een plat vlak."],["Geoïde","Zwaartekrachts-zeeniveau van de hele aarde."],["Ellipsoïde","Afgeplatte bol met lange en korte as als referentievorm."],["Datum","Ellipsoïde + vastgelegde nulpunten; bv. NAD27, NAD83, WGS84."],["UTM-zone","Strook van 6° lengte met een eigen transversale Mercator."]],
+quiz:[["Welke projectie behoudt oppervlakte?",["Mercator","Gelijkvlakkige (equal area)","Equidistant","Geen enkele"],1,"Mollweide is bijvoorbeeld equal area."],
+["Hoe breed is een UTM-zone?",["3°","6°","10°","15°"],1,"60 zones × 6° = 360°."],
+["Waarom vallen NAD27- en NAD83-data niet op elkaar?",["Andere ellipsoïde en oorsprong","Andere kleuren","Raster vs vector","Andere schaal"],0,"Clarke 1866 op het oppervlak vs. GRS80 in het aardmiddelpunt."],
+["Je verandert de projectie van je kaartweergave. Wat gebeurt er met de brondata?",["Wordt overschreven","Blijft ongewijzigd","Wordt gerasterd","Verliest metadata"],1,"De weergave wordt on the fly geprojecteerd."]]},
+
+{id:"overlay",t:"Overlays & queries",s:"Booleaanse logica, combineren, herclassificeren en zonale queries.",
+lead:"Bij een overlay interpreteer je meerdere lagen tegelijk. Met Booleaanse operatoren, optellen, vermenigvuldigen en herclassificeren maak je van ruwe lagen bruikbare informatie.",
+tabs:[{n:"Booleaanse overlay",v:"bool"},{n:"Herclassificeren",v:"reclass"}],
+prose:`<h3>Booleaanse operatoren</h3><ul><li><b>AND</b>: aan beide voorwaarden voldaan.</li><li><b>OR</b>: aan één of beide.</li><li><b>NOT</b>: de eerste, maar niet de tweede.</li><li><b>XOR</b>: één van beide, niet allebei.</li></ul><p>Beschikbaar als expressies in de Raster Calculator of als losse tools.</p>
+<h3>Soorten combinaties</h3><ol><li><b>Binaire lagen</b> (0 = laag, 1 = hoog risico): vermenigvuldigen geeft alleen 1×1 = hoog; optellen geeft 0 / 1 / 2 = laag / matig / hoog.</li><li><b>Meerdere categorieën</b> (hoog/matig/laag) optellen of vermenigvuldigen tot risicoklassen.</li><li><b>Asymmetrische weging</b>: met de tool <i>Combine</i> wijs je zelf per combinatie een klasse toe.</li><li><b>Indexlagen</b>: optellen en vermenigvuldigen geven een andere verdeling van hoge en lage uitkomsten.</li><li><b>Laagweging</b>: belangrijke lagen tellen zwaarder (Raster Calculator, Weighted Sum, Weighted Overlay).</li></ol>
+<h3>Herclassificeren ("slice")</h3><p>Vereenvoudigt een raster tot bruikbare klassen. Kies het aantal klassen en de verdeelmethode: <b>gelijke intervallen</b> (even brede klassen) of <b>kwantielen / equal area</b> (evenveel cellen per klasse). De keuze bepaalt het resultaat sterk. Bewaar het schema als tabel voor je metadata.</p>
+<h3>Overlay-queries (invers modelleren)</h3><p>Welke eigenschappen horen bij een gevolg? <b>Zone</b> = alle cellen met dezelfde waarde; <b>regio</b> = aaneengesloten cellen. Met <i>Zonal Statistics</i>, <i>Zonal Histogram</i> of <i>Tabulate Area</i> vind je bv. op welke hoogte en helling kikkers versus herten voorkomen.</p>`,
+terms:[["Overlay","Analyse van meerdere lagen tegelijk op dezelfde locatie."],["Raster Calculator","Kaartalgebra: rekenen met rastercellen via expressies."],["Herclassificeren","Waarden indelen in nieuwe klassen (slice)."],["Zone / regio","Zone: zelfde waarde; regio: aaneengesloten groep cellen."],["Gewogen overlay","Lagen met verschillend gewicht combineren."]],
+quiz:[["Twee binaire lagen worden vermenigvuldigd. Wanneer is de uitkomst 1?",["Als één laag 1 is","Alleen als beide 1 zijn","Altijd","Als beide 0 zijn"],1,"Vermenigvuldigen werkt als AND."],
+["Welke operator geeft 'één van beide, maar niet allebei'?",["AND","OR","NOT","XOR"],3,"Exclusive or."],
+["Bij kwantiel-herclassificatie bevat elke klasse…",["even brede waardenbereiken","ongeveer evenveel cellen","alleen gehele getallen","precies 5 waarden"],1,"Equal area / quantile = gelijke aantallen."],
+["Overlay-querying is een vorm van…",["voorspellend modelleren","invers (hindcast) modelleren","projecteren","interpoleren"],1,"Je zoekt oorzaken bij bekende gevolgen."]]},
+
+{id:"terrain",t:"Digitale terreinanalyse",s:"DEM's, helling, expositie, hillshade, profielen en zichtvelden.",
+lead:"Uit een raster met hoogtes (DEM) bereken je hellingshoek, expositie, kromming, schaduwreliëf en zichtbaarheid. Het hart is een 3×3 'rollend venster' dat over het grid schuift.",
+tabs:[{n:"DEM-afgeleiden",v:"dem"},{n:"3×3 hellingsformule",v:"slope"},{n:"Profiel & zichtveld",v:"view"}],
+prose:`<h3>Bronnen en vormen</h3><ul><li><b>DEM</b>: grid met hoogtepunten (bv. SRTM, eerst 3″ nu 1″ ≈ 30 m; 3DEP in de VS). Ontstaan via stereomodellen, veldmetingen, gedigitaliseerde contouren (geeft artefacten) of satellietmetingen.</li><li><b>TIN</b>: driehoeken met constante helling en expositie; minder punten, breuklijnen voor ruggen en rivieren.</li><li><b>Contouren (DLG)</b> en <b>puntwolken</b> uit lidar.</li></ul>
+<h3>Helling (ArcGIS-algoritme)</h3><p>Het 3×3-venster met cellen a t/m i (rij 1: a b c, rij 2: d e f, rij 3: g h i):</p><div class="formula">dz/dx = ((c + 2f + i) − (a + 2d + g)) / (8 × celgrootte)
+dz/dy = ((g + 2h + i) − (a + 2b + c)) / (8 × celgrootte)
+helling = arctan( √(dz/dx² + dz/dy²) ) × 57,29578</div><p>De middelste rij en kolom tellen dubbel. Eenvoudigere methoden: richting-hellingen, steilste buurcel, min-max of kleinste-kwadratenvlak.</p>
+<h3>Meer afgeleiden</h3><ul><li><b>Kromming</b>: de tweede afgeleide van hoogte (helling van de helling). <i>Profiel</i>-kromming langs de helling, <i>planform</i>-kromming dwars erop.</li><li><b>Expositie (aspect)</b>: kompasrichting van de loodlijn op het hellingvlak – belangrijk voor zonne-energie, bodem en vegetatie.</li><li><b>Hillshade</b>: belichting vanuit een gekozen azimut (standaard 315°, NW). Wisselen van lichtrichting onthult lineamenten zoals breukzones.</li><li><b>Profiel & zichtveld (viewshed)</b>: hoogtes langs een lijn; wat is zichtbaar vanaf een punt (360° rondom). Kostbaar voor veel punten.</li></ul>`,
+terms:[["DEM","Digitaal hoogtemodel: raster met hoogtewaarden."],["TIN","Netwerk van driehoeken met elk een vaste helling en expositie."],["Helling","Steilheid; rise/run of graden, uit dz/dx en dz/dy."],["Expositie","Kompasrichting waarin een helling 'kijkt' (cyclisch)."],["Viewshed","Alle cellen zichtbaar vanaf een waarnemer."]],
+quiz:[["Welke cel weegt het zwaarst in de ArcGIS-hellingsformule?",["Hoekcellen a,c,g,i","Randcellen b,d,f,h (factor 2)","Middencel e","Alle gelijk"],1,"Rij- en kolomburen krijgen gewicht 2; e zelf doet niet mee."],
+["Wat is de helling van de hellingkaart?",["Expositie","De tweede afgeleide (kromming)","Hillshade","Reliëf"],1,"Kromming beschrijft dat beter."],
+["Waarom maak je hillshades vanuit verschillende azimuts?",["Om opslag te besparen","Om lineamenten met andere oriëntaties zichtbaar te maken","Om de DEM te corrigeren","Om de projectie te wijzigen"],1,"Lineament-analyse."],
+["Een voordeel van een TIN boven een grid is…",["Altijd hogere resolutie","Minder punten waar het terrein uniform is","Makkelijker rasterrekenen","Geen interpolatie nodig"],1,"Punten concentreren waar het terrein varieert."]]},
+
+{id:"model",t:"Modelleren & algoritmen",s:"Een analyse als stroomschema: het kikkerhabitatmodel.",
+lead:"Voordat je gaat klikken, teken je je analyse als visueel algoritme: ruwe lagen → afgeleide lagen → criteria → combinatie → resultaat. Volg de data door het kikkermodel.",
+tabs:[{n:"Kikkerhabitat-algoritme",v:"flow"}],
+prose:`<h3>De opdracht</h3><p>Geschikt kikkerhabitat moet:</p><ul><li>binnen <b>50 m van een rivier</b> liggen,</li><li>op <b>zure bodem</b> liggen,</li><li><b>regelmatig overstromen</b>,</li><li>grenzen aan <b>dennenbos</b> (voor het afzetten van eitjes).</li></ul><p>Beschikbare ruwe lagen: <b>hoogte</b>, <b>bodem</b> en <b>bostype</b>. Er is geen rivier- of overstromingslaag: die moet je <i>afleiden</i>, bv. rivieren via afvoerrichting en accumulatie uit de DEM, en overstroming als laagte binnen een paar meter boven het rivierpeil.</p>
+<h3>Werkwijze</h3><ol><li>Schrijf per criterium welke laag je nodig hebt en of die bestaat.</li><li>Leid ontbrekende lagen af (rivieren, overstromingszone).</li><li>Maak van elk criterium een binaire laag (0/1) met buffer, herclassificatie of buurtanalyse.</li><li>Combineer met AND (of vermenigvuldigen).</li><li>Controleer en documenteer elke stap in je metadata.</li></ol>`,
+terms:[["Visueel algoritme","Stroomschema van invoer, bewerkingen en uitvoer."],["Afgeleide laag","Laag die je berekent uit ruwe data (bv. rivieren uit DEM)."],["Criterium","Voorwaarde die als binaire laag wordt uitgedrukt."]],
+quiz:[["Welke laag moet je afleiden omdat hij niet als ruwe data bestaat?",["Bodem","Bostype","Rivieren","Hoogte"],2,"Uit de DEM via stroomrichting/accumulatie."],
+["Hoe combineer je vier binaire criteria tot 'voldoet aan alle'?",["OR","AND / vermenigvuldigen","XOR","Gemiddelde"],1,"Alleen cellen met overal 1 blijven over."],
+["'Grenst aan dennenbos' maak je het eenvoudigst met…",["een buffer of buurtfilter rond dennenbos","een projectie","een PCA","een hillshade"],0,"Nabijheid = buffer of focale operatie."]]},
+
+{id:"loc",t:"Afstand, nabijheid & dichtheid",s:"Buffers, afstandsoppervlakken, Thiessen, kostenpaden en dichtheid.",
+lead:"Na 'wat valt samen?' komt 'hoe ver is het?'. Afstand kan recht, langs een grid of via weerstand (frictie) gemeten worden.",
+tabs:[{n:"Buffer & afstand",v:"buffer"},{n:"Thiessen / allocatie",v:"thiessen"},{n:"Kostenafstand",v:"cost"},{n:"Dichtheid",v:"density"}],
+prose:`<h3>Buffers en afstandskaarten</h3><p>Een <b>buffer</b> is het gebied binnen een afstand (of meerdere ringen) rond een punt, lijn of vlak, bv. 250 m rond beken. Een <b>Euclidische afstandskaart</b> geeft elke cel zijn afstand tot het dichtstbijzijnde object (bv. loodneerslag naast wegen). Daaruit kun je elke gewenste buffer selecteren.</p>
+<h3>Rubberen linialen</h3><p>Bufferbreedte hoeft niet vast te zijn: grotere rivieren krijgen bredere oeverbuffers; Virginia gebruikt 100–400 ft afhankelijk van de helling; of per landgebruik 400/200/100.</p>
+<h3>Thiessen-polygonen / allocatie</h3><p>Elke plek wordt toegewezen aan het dichtstbijzijnde meetpunt. Gebiedsneerslag = Σ(oppervlak × neerslag van de meter) / totaal oppervlak.</p>
+<h3>Frictie en goedkoopste route</h3><ol><li>Frictielaag: kosten per cel (bv. stedelijk 20, landbouw 5, bos 1).</li><li>Kostenoppervlak: geaccumuleerde kosten vanaf de bron (Cost Distance / Distance Accumulation).</li><li>Richtingsgrid (backlink).</li><li>Goedkoopste pad terugtraceren.</li></ol>
+<h3>Dichtheid</h3><p><b>Point Density</b> telt punten (of sommeert een veld, bv. inwoners) binnen een zoekstraal: elk punt telt gelijk. <b>Kernel Density</b> weegt nabije punten zwaarder met een klokvormige functie. De zoekstraal bepaalt het resultaat sterk – test grotere en kleinere stralen.</p>`,
+terms:[["Buffer","Zone binnen een bepaalde afstand van een object."],["Euclidische afstand","Rechte-lijnafstand ('hemelsbreed')."],["Thiessen-polygoon","Gebied dat dichter bij één punt ligt dan bij alle andere."],["Frictie","Weerstand/kosten om door een cel te bewegen."],["Kernel density","Dichtheid met afnemend gewicht naar de rand van de zoekstraal."]],
+quiz:[["Wat beschrijft een 'rubberen liniaal'?",["Een buffer met vaste breedte","Een buffer waarvan de breedte varieert met een eigenschap","Een kaartschaal","Een projectiefout"],1,"Bijvoorbeeld bredere buffers bij steilere hellingen."],
+["Bij een kostenoppervlak volgt de goedkoopste route…",["altijd een rechte lijn","de laagste geaccumuleerde kosten","de hoogste helling","de buffergrens"],1,"Beweging gaat waar de weerstand het laagst is."],
+["Wat is het verschil tussen point en kernel density?",["Geen","Kernel weegt nabije punten zwaarder","Point gebruikt geen zoekstraal","Kernel werkt alleen met lijnen"],1,"Point density telt uniform."],
+["Hoe bereken je gemiddelde neerslag met Thiessen-polygonen?",["Gemiddelde van alle meters","Σ(oppervlak × neerslag) / totaal oppervlak","Maximum van alle meters","Neerslag × aantal meters"],1,"Oppervlakte-gewogen gemiddelde."]]},
+
+{id:"neigh",t:"Buurtanalyse & interpolatie",s:"Focale filters, patches opschonen en oppervlakken uit punten.",
+lead:"Een buurtoperatie berekent elke cel uit de waarden eromheen. Hetzelfde idee – een venster dat schuift – zit achter filters, het opschonen van patches en interpolatie.",
+tabs:[{n:"Focaal filter",v:"focal"},{n:"Groeien & krimpen",v:"grow"},{n:"Interpolatie (IDW)",v:"idw"}],
+prose:`<h3>Focale statistiek ("kernels", "filters")</h3><ul><li><b>Min, max, bereik</b>: bereik = reliëf (max − min).</li><li><b>Gemiddelde, mediaan, som, standaardafwijking</b>.</li><li><b>Majority</b> (modusfilter), <b>minority</b>, <b>variety</b> (aantal verschillende waarden).</li></ul><p>Voor categorische data gebruik je majority en variety in plaats van gemiddelde en bereik. Voor topografie is 3×3 vaak te klein: gebruik 5, 7, 9 of groter. Eigen (onregelmatige of gewogen) kernels definieer je in een tekstbestand. Block statistics maakt een grovere versie.</p>
+<h3>Patches vereenvoudigen</h3><p>Classificatie levert vaak losse snippers en grillige randen. <b>Groeien → krimpen</b> vult inhammen; <b>krimpen → groeien</b> verwijdert schiereilanden en eilandjes (Expand, Shrink, BoundaryClean). <i>RegionGroup</i> geeft elke aaneengesloten groep een eigen nummer.</p>
+<h3>Interpolatie</h3><p>Schat waarden tussen meetpunten. Kies op basis van puntverdeling, of het oppervlak exact door de punten moet, gewenste gladheid en complexiteit.</p><ul><li><b>IDW</b>: gewogen gemiddelde, gewicht = 1/afstand<sup>p</sup>. Hogere macht p → lokaler.</li><li><b>Spline</b>: minimale kromming, als een buigzame strip.</li><li><b>Natural neighbor</b>: oppervlakte-gewogen via Voronoi-polygonen.</li><li><b>Trendoppervlak</b>: polynoom via kleinste kwadraten (orde 1 = vlak).</li><li><b>Kriging</b>: weging via een variogram (ruimtelijke autocorrelatie, range, sill).</li></ul>`,
+terms:[["Focaal filter","Bewerking op een cel met behulp van een buurvenster."],["Majority-filter","Kiest de meest voorkomende waarde; verwijdert snippers."],["IDW","Inverse distance weighting: dichtbij telt zwaarder."],["Kriging","Geostatistische interpolatie via een variogram."],["RegionGroup","Nummert aaneengesloten celgroepen als unieke patches."]],
+quiz:[["Welk filter geeft het lokale reliëf?",["Mean","Range","Majority","Variety"],1,"Max − min binnen het venster."],
+["Welke volgorde verwijdert kleine schiereilanden?",["Groeien dan krimpen","Krimpen dan groeien","Alleen groeien","Majority dan range"],1,"Shrink-then-grow erodeert uitsteeksels."],
+["Wat gebeurt er bij IDW als je de macht p verhoogt?",["Oppervlak wordt gladder","Dichtstbijzijnde punten domineren meer","Alle punten tellen gelijk","Er ontstaat een trendvlak"],1,"Gewicht valt sneller af met afstand."],
+["Voor een landgebruikskaart (categorisch) gebruik je in plaats van 'mean'…",["Std. dev.","Majority","Sum","Range"],1,"Een gemiddelde van categorieën is betekenisloos."]]},
+
+{id:"shape",t:"Vorm- en patroonanalyse",s:"Lengte, sinuositeit, compactheid, clustering en fragmentatie.",
+lead:"De vorm van objecten verraadt processen: een kronkelende rivier, langgerekte duinen, versnipperd bos. Meet het en vergelijk.",
+tabs:[{n:"Sinuositeit",v:"sinu"},{n:"Compactheid",v:"compact"},{n:"Clustering",v:"cluster"}],
+prose:`<h3>Lijnen</h3><ul><li><b>Lengte</b>: rechtstreeks (begin–eind) of langs de hele lijn.</li><li><b>Oriëntatie</b>: Linear Directional Mean, of een histogram van lijnrichtingen (Add Geometry Attributes).</li><li><b>Sinuositeit</b> = padlengte / rechte afstand (≥ 1). Let op: het Python-voorbeeld in de cursus berekent het omgekeerde (d/length).</li></ul>
+<h3>Patches en polygonen</h3><ul><li><b>Grootte en grootteverdeling</b>.</li><li><b>Vorm</b>: oppervlak vs. cirkel met dezelfde grootste diameter.</li><li><b>Compactheid</b>: omtrek vs. omtrek van een cirkel met hetzelfde oppervlak.</li><li><b>Assen en oriëntatie</b> (duinen, Carolina bays).</li><li><b>Fragmentatie</b>: aantal regio's / aantal cellen.</li></ul><p>Software: Fragstats, Patch Analyst.</p>
+<h3>Puntverdelingen</h3><p>Is een patroon <b>geclusterd, willekeurig of regelmatig</b>? Hulpmiddelen: <i>Average Nearest Neighbor</i> (ratio &lt; 1 geclusterd, ≈ 1 willekeurig, &gt; 1 regelmatig), <i>Spatial Autocorrelation</i>, <i>Directional Distribution</i> (standaardellips) en <i>Find Point Clusters</i> (HDBSCAN, bv. minimaal 20 punten) – oefening met satellietbranddata in Afrika.</p>`,
+terms:[["Sinuositeit","Padlengte gedeeld door rechte afstand."],["Compactheid","Hoe dicht een vorm bij een cirkel ligt (omtrek t.o.v. oppervlak)."],["Nearest neighbor-ratio","Gemeten / verwachte gemiddelde buurafstand."],["Fragmentatie","Mate waarin patches opgebroken zijn."]],
+quiz:[["Een rechte rivier heeft sinuositeit…",["0","1","2","oneindig"],1,"Padlengte = rechte afstand."],
+["Welke vorm is het meest compact?",["Lang rechthoek","Cirkel","Ster","Lijn"],1,"Een cirkel heeft de kleinste omtrek per oppervlak."],
+["Nearest neighbor-ratio van 0,4 duidt op…",["Regelmatig patroon","Willekeurig patroon","Geclusterd patroon","Fout in de data"],2,"Buren liggen dichterbij dan bij toeval."]]},
+
+{id:"fuzzy",t:"Fuzzy logic & Bayes",s:"Vage grenzen, lidmaatschapsfuncties en voorwaardelijke kans.",
+lead:"Ben je ín het bos of niet? Echte grenzen zijn zelden scherp. Fuzzy logic geeft een lidmaatschap van 0 tot 1; Bayes laat data bepalen hoe sterk een factor de kans verhoogt.",
+tabs:[{n:"Fuzzy lidmaatschap",v:"fuzzy"},{n:"Bayes: slakken",v:"bayes"}],
+prose:`<h3>Scherp vs. vaag</h3><p>Een <b>scherpe (Booleaanse)</b> grens zegt in of uit. Een <b>vage</b> grens laat het lidmaatschap geleidelijk veranderen, vaak afhankelijk van schaal en tijd.</p><ul><li><b>Expert-gebaseerd</b>: je kiest zelf de overgang – lineair (FuzzyLinear, min/max) of klokvormig (FuzzyGaussian, FuzzyNear rond een middenwaarde met een 'spread').</li><li><b>Fuzzy overlay</b> combineert meerdere 0–1-criteria (bv. 'flauwe helling', 'dicht bij wegen', 'dicht bij stad').</li><li><b>Data-gebaseerd</b>: laat waarnemingen de overgang bepalen – zoals met Bayes.</li></ul>
+<h3>Bayes stap voor stap (Bonham-Carter, 1994)</h3><div class="formula">Prior:      P(S)   = N(S)/N(T) = 30/4380 = 0,0068
+Buffer:     P(S|B) = 18/481             = 0,037
+Bayes:      P(S|B) = P(S) × P(B|S)/P(B)
+                   = 0,0068 × 0,6 / 0,11 = 0,037
+Factor:     P(B|S)/P(B) ≈ 5,5</div><p>In de 45 m-buffer is de kans op slakken ruim 5 keer zo groot. Een NE-expositie geeft factor ≈ 3,3; samen ≈ 5,5 × 3,3 ≈ 18. <b>Voorwaarde:</b> dit vermenigvuldigen mag alleen als de factoren <b>onafhankelijk</b> zijn. Zo ontstaat een data-gedreven fuzzy buffer: kans als functie van afstand tot de beek.</p>`,
+terms:[["Lidmaatschapsfunctie","Zet een waarde om naar 0–1 'mate van lidmaatschap'."],["Prior","Kans zonder extra informatie: N(S)/N(T)."],["Posterior","Bijgewerkte kans na bewijs: prior × factor."],["Voorwaardelijke kans","P(S|B): kans op S gegeven B."],["Onafhankelijkheid","Voorwaarde om factoren te mogen vermenigvuldigen."]],
+quiz:[["30 slakkencellen op 4380 cellen geeft een prior van ongeveer…",["0,0068","0,037","0,6","5,5"],0,"30/4380."],
+["18 van de 30 slakken liggen in de buffer van 481 cellen. P(B|S) is…",["18/481","0,6","481/4380","30/4380"],1,"18/30 = 0,6."],
+["Wanneer mag je meerdere Bayes-factoren vermenigvuldigen?",["Altijd","Als ze onafhankelijk zijn","Als ze groter dan 1 zijn","Alleen bij rasters"],1,"Anders tel je hetzelfde signaal dubbel."],
+["FuzzyNear met middenwaarde 0 op een afstandslaag geeft…",["1 ver van de beek","1 dicht bij de beek, aflopend met afstand","Altijd 0,5","Een binaire buffer"],1,"Lidmaatschap 'dichtbij' daalt met afstand."]]},
+
+{id:"rs",t:"Remote sensing: data",s:"EM-spectrum, spectrale signaturen, sensoren, Landsat en lidar.",
+lead:"Satellieten meten zonlicht dat door het aardoppervlak wordt teruggekaatst of uitgezonden. Elk materiaal heeft een eigen 'vingerafdruk' over de golflengtes.",
+tabs:[{n:"Spectrale signaturen",v:"spec"},{n:"Lidar-returns",v:"lidar"},{n:"Pushbroom vs whiskbroom",v:"scan"}],
+prose:`<h3>Interacties met energie</h3><ul><li><b>Transmissie/refractie</b>, <b>absorptie</b>, <b>reflectie</b> (reflectantie = gereflecteerd / invallend), <b>verstrooiing</b> (Rayleigh en Mie – oorzaak van nevel en blauwe lucht), <b>emissie</b> (warmte, langere golflengte).</li><li>De atmosfeer laat alleen bepaalde 'vensters' door.</li></ul>
+<h3>Sensoren</h3><ul><li><b>Passief</b> (meest gebruikt): meet gereflecteerd zonlicht of emissie, zichtbaar en infrarood.</li><li><b>Actief</b>: zendt zelf – radar (werkt door wolken, ideaal voor overstroming in regenwoud), lidar, InSAR voor bodembeweging.</li><li><b>Pushbroom</b> (rij detectoren, Landsat 8 / SPOT) vs. <b>whiskbroom</b> (draaiende spiegel, Landsat TM/ETM+).</li><li><b>Panchromatisch</b> (één brede band), <b>multispectraal</b>, <b>hyperspectraal</b> (tientallen tot honderden banden).</li><li>Schaal en resolutie zijn omgekeerd evenredig: 1–10 km pixels voor weer en oceanen, 30 m tot &lt;1 m voor landgebruik.</li></ul>
+<h3>Landsat</h3><p>Sinds begin jaren '70; TM had 7 banden (3 zichtbaar, 1 thermisch, 3 IR). Landsat 7 kreeg een panchromatische band van 15 m; in 2003 faalde de scan line corrector (strepen). Landsat 8 (2013, OLI/TIRS) heeft een coastal-band en een cirrusband. Data per PATH/ROW/datum via EarthExplorer.</p>
+<h3>Lidar</h3><p>Zoals radar maar met kortere golflengtes. Eén puls geeft meerdere returns: eerste = kruin, laatste ≈ maaiveld. Filter tot een kale-aarde-DEM – breuken en sinkholes worden zichtbaar.</p>`,
+terms:[["Reflectantie","Verhouding gereflecteerde tot invallende energie."],["Spectrale signatuur","Reflectiepatroon van een materiaal over golflengtes."],["Actieve sensor","Zendt zelf straling uit (radar, lidar)."],["Multispectraal","Enkele brede banden; hyperspectraal: zeer veel smalle."],["Meervoudige return","Meerdere echo's van één lidarpuls."]],
+quiz:[["Je wilt het hele jaar overstromingen in het Amazonegebied karteren. Welke sensor?",["Zichtbaar licht","Radar","Thermisch","Panchromatisch"],1,"Radar kijkt door wolken heen."],
+["Waarom is vegetatie zo helder in het nabij-infrarood?",["Chlorofyl absorbeert NIR","Celstructuur van bladeren reflecteert NIR sterk","Water reflecteert NIR","Door nevel"],1,"Rood wordt geabsorbeerd, NIR sterk gereflecteerd."],
+["Welke lidar-return gebruik je voor een kale-aarde-DEM?",["Eerste","Laatste","Gemiddelde","Geen"],1,"De laatste return bereikt vaker de grond."],
+["Wat ging er in 2003 mis met Landsat 7?",["Lancering mislukt","Scan line corrector faalde","Thermische band viel uit","Baan veranderde"],1,"Sindsdien gestreepte beelden."]]},
+
+{id:"img",t:"Beeldbewerking",s:"Contraststretch, nevelcorrectie, bandratio's, PCA en georeferentie.",
+lead:"Ruwe satellietwaarden zijn flets, nevelig en sterk afhankelijk van belichting. Met een paar bewerkingen maak je verschillen zichtbaar.",
+tabs:[{n:"Contraststretch",v:"stretch"},{n:"Ratio & nevel",v:"ratio"},{n:"PCA",v:"pca"},{n:"Resampling",v:"resamp"}],
+prose:`<h3>Contrast</h3><p>Een <b>percent clip</b> (bv. 99%: laagste en hoogste 0,5% weg) rekt de rest lineair uit over 0–255 (1 byte). Bandcombinaties in RGB (bv. 432 false colour, 754 IR) maken geologie, bodem en vegetatie zichtbaar; met 8 banden zijn er 8×7×6 = 336 combinaties.</p>
+<h3>Nevelcorrectie (dark-pixel subtraction)</h3><p>Rayleigh-verstrooiing verschuift vooral korte golflengtes naar hogere waarden (tot 70% van het signaal in TM-band 1). Schat de nevel uit de donkerste schaduwen en trek die af – vóór ratio's en PCA.</p>
+<h3>Bandratio's</h3><p>Een ratio hangt af van het materiaal, de totale helderheid vooral van de belichting. Na nevelaftrek geeft kalksteen in zon én schaduw ratio 1,0 en red bed 2,0 (Sabins). Bekende ratio's: NDVI = (NIR − rood)/(NIR + rood); NBR voor brandernst; SWIR-ratio's voor ijzeroxiden en kleien. Let op: ratio's verbergen helderheidsverschillen.</p>
+<h3>Decorrelatie & PCA</h3><p>Banden zijn sterk gecorreleerd ("helder is overal helder"). Decorrelatie via HSI: saturatie uitrekken. <b>PCA</b> draait de assen naar de richting van maximale variantie: in het Landsat 8-voorbeeld verklaren PC1 + PC2 samen ≈ 98,4%. Hogere PC's bevatten subtiele verschillen (en ruis).</p>
+<h3>Georeferentie</h3><p>Registratie (beeld op beeld), georeferentie (grondcontrolepunten), orthorectificatie (plus DEM). Kies de laagste polynoomorde met een RMSE rond 1 pixel. Resamplen: <b>nearest neighbour</b> (behoudt waarden), <b>bilineair</b> (4 cellen, gladder), <b>cubic</b> (16 cellen). Rectificeer bij voorkeur ná classificatie.</p>`,
+terms:[["Percent clip","Histogramstretch die de extremen afsnijdt."],["Dark-pixel subtraction","Neveloffset aftrekken o.b.v. donkerste pixels."],["Bandratio","Deling van twee banden; onderdrukt belichtingseffect."],["PCA","Rotatie naar ongecorreleerde componenten met afnemende variantie."],["RMSE","Totale fout van de controlepunten bij georeferentie."]],
+quiz:[["Waarom trek je nevel af vóór je een ratio berekent?",["Sneller rekenen","Anders geven zon- en schaduwkant van hetzelfde gesteente verschillende ratio's","Om kleuren te verbeteren","Het is niet nodig"],1,"Zie het Sabins-voorbeeld: 0,7 vs 0,5 → 1,0 vs 1,0."],
+["Hoeveel variantie verklaren PC1 + PC2 in het Landsat 8-voorbeeld?",["≈ 50%","≈ 86%","≈ 98%","100%"],2,"86,1% + 12,3%."],
+["Welke resampling behoudt de originele celwaarden?",["Bilineair","Cubic convolution","Nearest neighbour","Kriging"],2,"De andere middelen waarden uit."],
+["NDVI gebruikt welke banden?",["Blauw en groen","Rood en nabij-infrarood","SWIR1 en SWIR2","Thermisch"],1,"(NIR − rood)/(NIR + rood)."]]},
+
+{id:"class",t:"Beeldclassificatie",s:"Van pixels naar klassen: drempels, clustering en getrainde classificatie.",
+lead:"Classificatie groepeert pixels op hun spectrale karakter. Klassen overlappen altijd een beetje – ratio's, PC's en extra lagen helpen ze te scheiden.",
+tabs:[{n:"Feature space",v:"classify"}],
+prose:`<h3>Principes</h3><p>Zand reflecteert in een band meer dan bomen, maar de verdelingen <b>overlappen</b> – deels door belichting (zonnige boomhellingen, beschaduwd zand). Meer criteria (twee ratio's, PC's) maken scheiding makkelijker; volledig verdwijnt overlap nooit.</p>
+<h3>Simpele discriminant</h3><p>Een drempel op één laag, bv. PC3 &gt; ~11.000 selecteert de helderste cellen (water, kale grond, stad). Daarna met andere lagen verder splitsen.</p>
+<h3>Ongesuperviseerd (clustering)</h3><p>De computer groepeert pixels op Euclidische afstand in spectrale ruimte (ISOCLASS / k-means), tot extra splitsen de variatie niet beter verklaart: maximale variatie tússen clusters, minimale bínnen clusters – vergelijkbaar met ANOVA. Bij sterk reliëf domineren schaduwen; gebruik dan PC's 2–7 of ratio's.</p>
+<h3>Gesuperviseerd</h3><ol><li>Kies homogene, spectraal verschillende trainingsgebieden.</li><li>Bepaal het aantal klassen ("lumper of splitter").</li><li>Maak signaturen (statistiek per band).</li><li>Wijs pixels toe met: <b>parallelepipedum</b> (dozen, laat onzekere gebieden over), <b>minimale afstand</b> tot klassegemiddelde, <b>maximum likelihood</b> (hoogste kans, rekening houdend met spreiding) of <b>fuzzy</b> (lidmaatschapskansen).</li></ol><p>Ook hoogte, helling en reliëf kunnen als extra laag meedoen. Toepassingen: bosversnippering, verlies van wetlands (veranderingsdetectie), mineralen, radar in bewolkte tropen.</p>`,
+terms:[["Feature space","Grafiek met banden als assen; elke pixel is een punt."],["Trainingsgebied","Bekende voorbeeldpixels per klasse."],["Signatuur","Statistische samenvatting van een trainingsklasse."],["Maximum likelihood","Wijst toe aan klasse met de hoogste waarschijnlijkheid."],["ISOCLASS","Ongesuperviseerde iteratieve clustering in ArcGIS Pro."]],
+quiz:[["Welke methode heeft geen trainingsgebieden nodig?",["Maximum likelihood","Minimale afstand","ISOCLASS / k-means","Parallelepipedum"],2,"Ongesuperviseerd."],
+["Wat is een nadeel van de parallelepipedum-methode?",["Te traag","Laat pixels buiten de dozen ongeclassificeerd en dozen overlappen","Vereist een DEM","Werkt alleen met één band"],1,"Daarom geeft maximum likelihood vaak een schoner resultaat."],
+["Een goede clustering heeft…",["grote variatie binnen clusters","grote variatie tussen en kleine binnen clusters","evenveel pixels per cluster","altijd 10 klassen"],1,"Zoals bij ANOVA."]]},
+
+{id:"gps",t:"GPS / GNSS",s:"Satellieten, afstandsmeting, foutbronnen en correcties.",
+lead:"Een ontvanger meet de looptijd van signalen van meerdere satellieten. Drie afstanden geven een positie, de vierde corrigeert de klok van de ontvanger.",
+tabs:[{n:"Positiebepaling",v:"gnss"},{n:"Differentiële GPS",v:"dgps"}],
+prose:`<h3>Het systeem</h3><ul><li>NAVSTAR (VS): ca. 31 satellieten in meerdere baanvlakken, omlooptijd 12 uur (komen elke dag ~4 min eerder op).</li><li>Altijd minstens 4 satellieten boven 15° hoogte; 4 atoomklokken per satelliet.</li><li>Andere GNSS: GLONASS (Rusland), Galileo (EU), BeiDou (China).</li></ul>
+<h3>Positie</h3><p>Elke satelliet zendt een pseudo-willekeurige code (C/A, herhaalt na 1023 bits ≈ 1 ms); de ontvanger vergelijkt met een eigen kopie om de looptijd te vinden. Een satelliet recht boven je is ca. 0,07 s weg (≈ 20.200 km). Drie bollen snijden in één punt; de vierde satelliet lost de klokfout van de ontvanger op.</p>
+<h3>Foutbronnen</h3><ul><li>Efemeride- en klokfouten, ionosferische vertraging (50–200 km hoogte), multipath (weerkaatsing), ruis, blokkering.</li><li><b>PDOP</b>: slechte geometrie (satellieten dicht bij elkaar) vergroot de fout.</li></ul>
+<h3>Correcties</h3><ul><li><b>DGPS</b>: een basisstation op een bekende plek meet de fout en corrigeert de rover – realtime (WAAS, kustwacht) of achteraf. Kwaliteit neemt af met afstand tot de basis.</li><li><b>Code-phase</b> vs. <b>carrier-phase</b> (L1 = 1575,42 MHz; 15–30 min signaal; 1 m tot 1 cm).</li><li><b>RTK</b>: carrier-phase realtime via radio, centimeters terwijl je beweegt.</li></ul><p>Toepassingen: plaattektoniek (UNAVCO-snelheden, IJsland 2008), precisielandbouw (&lt;10 cm), vliegtuiglandingen via WAAS.</p>`,
+terms:[["Trilateratie","Positie uit afstanden tot bekende punten."],["C/A-code","Grove pseudo-willekeurige code voor looptijdmeting."],["PDOP","Verlies aan precisie door satellietgeometrie."],["DGPS","Correctie met een basisstation op een bekende positie."],["RTK","Realtime carrier-phase correctie op centimeterniveau."]],
+quiz:[["Waarom heb je minstens 4 satellieten nodig?",["3 voor x,y,z en 1 voor de klokfout van de ontvanger","Voor de kleur","Vanwege de aardrotatie","Omdat er 4 banen zijn"],0,"De ontvanger heeft geen atoomklok."],
+["Wanneer is de PDOP slecht?",["Satellieten verspreid over de hemel","Satellieten dicht bij elkaar","Bij helder weer","Bij RTK"],1,"Cirkels snijden dan onder kleine hoeken."],
+["Wat doet een DGPS-basisstation?",["Zendt eigen satellietsignalen","Meet de fout op een bekende plek en geeft een correctie","Verhoogt de baan","Vervangt de ontvanger"],1,"Rover en basis zien dezelfde fouten."],
+["Welke techniek haalt centimeters in beweging?",["Code-phase","RTK","Ongecorrigeerd","WAAS"],1,"Real-Time Kinematic."]]},
+
+{id:"map",t:"Kaartopmaak & presentatie",s:"Kaartelementen, kleurkeuze en posters die werken.",
+lead:"Een analyse is pas af als een ander hem in één oogopslag begrijpt. Stuur de lezer van idee en data, via methode, naar resultaat.",
+tabs:[{n:"Kaartlay-out",v:"layout"}],
+prose:`<h3>Posters met GIS-data</h3><ul><li>Laat de lezer stromen: idee/data → methode → resultaten (lay-out, pijlen, kleuren).</li><li>Weinig tekst; data, methode en resultaten zijn het grootst.</li><li>Grafieken met korte bijschriften en gelabelde assen; tabellen alleen als het moet.</li><li>Geen volledig geoprocessingmodel: toon een vereenvoudigd schema.</li><li>Altijd: duidelijke locatiekaart, informatieve titel, auteurs, bronvermelding en dankwoord.</li></ul>
+<h3>Kaartelementen</h3><ul><li><b>Schaalstok en legenda</b> met logische eenheden en heldere indeling.</li><li><b>Kleur naar datatype</b>: doorlopende kleurverloop voor ordinale/ratio-data, onderscheidende kleuren voor categorieën (uitzondering: geordende categorieën zoals een index).</li><li>Houd rekening met <b>kleurenblindheid</b> – ColorBrewer helpt.</li><li>Overlappende elementen printen slecht; zet het kaartframe naar achteren.</li></ul>`,
+terms:[["Legenda","Uitleg van symbolen en kleuren."],["Schaalstok","Grafische afstandsmaat in logische eenheden."],["Sequentiële kleuren","Kleurverloop voor geordende/continue data."],["Kwalitatieve kleuren","Onderscheidende kleuren voor categorieën."]],
+quiz:[["Welk kleurschema past bij bevolkingsdichtheid?",["Willekeurige kleuren","Doorlopend (sequentieel) verloop","Regenboog","Eén kleur"],1,"Ratio-data → geordende kleuren."],
+["Wat hoort er volgens de cursus niet groot op een poster?",["Resultaten","Methode","Het volledige geoprocessingmodel","Locatiekaart"],2,"Toon een vereenvoudigd schema."],
+["Welk hulpmiddel helpt bij kleurenblind-vriendelijke kaarten?",["ColorBrewer","Raster Calculator","Kriging","RTK"],0,"colorbrewer2.org"]]}
+];
+/* Beginnersinhoud + videoscript per module.
+   act: {seg:"knoptekst"} | {slider:i,v:waarde} | {check:i,v:true/false} | {btn:"knoptekst"} | {ptr:[fx,fy,"down"|"move"|"drag"|"up"]} (fx,fy = fractie van canvas) */
+const STARTER={
+intro:{tab:0,simpel:"Een GIS is een slimme kaart die ook kan rekenen. Je bewaart dingen als vormen (punten, lijnen, vlakken) of als een raster van vakjes.",
+ vergelijk:"Vector is als tekenen met een pen: scherpe lijnen. Raster is als een kralenplank of pixels in een foto: elk vakje één kleur.",
+ probeer:"Zet de weergave op 'Raster' en schuif de celgrootte helemaal naar links. Zie je hoe het meer blokkerig wordt?",
+ video:[[0,"Een GIS is een kaart die kan rekenen. Alles begint met de vraag: hoe bewaar je de wereld?",{seg:"Vector"}],[5,"Als vector: punten (putten), lijnen (rivier) en vlakken (meer). Scherp en zuinig.",null],[10,"Of als raster: een raster van vakjes, elk met één waarde.",{seg:"Raster"}],[14.5,"Grote vakjes = grof en weinig opslag. Kleine vakjes = precies, maar veel meer data.",{slider:0,v:10}],[18,"",{slider:0,v:50}]]},
+proj:{tab:0,simpel:"De aarde is rond, een kaart is plat. Platmaken lukt nooit zonder iets te vervormen: vorm, oppervlakte, afstand of richting.",
+ vergelijk:"Probeer een sinaasappelschil plat op tafel te leggen: hij scheurt of rekt altijd ergens uit.",
+ probeer:"Klik op 'Mercator' en daarna op 'Mollweide'. Let op de rode cirkels aan de bovenkant: welke wordt groter?",
+ video:[[0,"De aarde is rond, een kaart is plat. Elke projectie moet dus ergens vervormen.",{seg:"Orthografisch"}],[5,"De rode cirkels zijn op de aarde allemaal even groot. Kijk wat er gebeurt als we de bol platdrukken…",{seg:"Plate carrée"}],[10,"Mercator houdt vormen goed, maar maakt landen bij de polen véél te groot.",{seg:"Mercator"}],[15,"Mollweide houdt juist de oppervlakte eerlijk – ten koste van de vormen.",{seg:"Mollweide"}]]},
+overlay:{tab:0,simpel:"Je legt kaarten op elkaar en stelt een vraag: waar is het steil ÉN zanderig? Het antwoord is een nieuwe kaart.",
+ vergelijk:"Net als doorzichtige vellen op een overheadprojector: waar beide gekleurd zijn, krijg je je antwoord.",
+ probeer:"Probeer AND en daarna OR. Bij welke krijg je de meeste blauwe vakjes, en waarom?",
+ video:[[0,"Overlay: lagen op elkaar leggen. Laag A = steile helling, laag B = zandige bodem.",{seg:"AND"}],[5,"AND: alleen waar beide waar zijn. Het strengste antwoord.",null],[9.5,"OR: waar één van beide waar is. Veel meer vakjes.",{seg:"OR"}],[14,"A + B: tel op en je krijgt laag, matig en hoog risico.",{seg:"A + B"}]]},
+terrain:{tab:0,simpel:"Een hoogtekaart (DEM) is een raster met in elk vakje een hoogte. Daaruit rekent de computer uit hoe steil het is en waar de zon schijnt.",
+ vergelijk:"Alsof je met je hand over een landschap-maquette strijkt en voelt waar het steil omhoog gaat.",
+ probeer:"Kies 'Hillshade' en zet 'Laat de zon rondgaan' aan. Welke ruggen springen eruit als het licht draait?",
+ video:[[0,"Een hoogtekaart: elk vakje kent zijn hoogte. Groen is laag, bruin en wit is hoog.",{seg:"Hoogte"}],[5,"Uit de buren van elk vakje rekenen we de helling uit: rood is steil.",{seg:"Helling"}],[10,"Hillshade: we laten een virtuele zon schijnen. Nu zie je het reliëf.",{seg:"Hillshade"}],[13,"",{check:0,v:true}],[15.5,"En met hoogtelijnen erbij krijg je een echte topografische kaart.",{seg:"Contouren"}]]},
+model:{tab:0,simpel:"Voordat je gaat rekenen, teken je een stappenplan: welke kaarten heb je, wat moet je eruit halen, en hoe combineer je het?",
+ vergelijk:"Net als een recept: ingrediënten (ruwe kaarten), bereiden (afleiden), en samen in de pan (combineren).",
+ probeer:"Klik vier keer op 'Volgende stap' en volg hoe drie ruwe kaarten één habitatkaart worden.",
+ video:[[0,"Een analyse als recept: waar kunnen kikkers leven? Begin met drie ruwe kaarten.",{btn:"Volgende stap"}],[4,"",{check:0,v:false}],[4.1,"Stap 2: leid af wat je nodig hebt – rivieren, zure bodem en dennenbos.",{btn:"Volgende stap"}],[9,"Stap 3: maak van elke eis een ja/nee-kaart.",{btn:"Volgende stap"}],[14,"Stap 4: combineer met AND. Alleen de roze vakjes voldoen overal aan.",{btn:"Volgende stap"}]]},
+loc:{tab:2,simpel:"Hoe ver is iets weg? Soms hemelsbreed, soms langs de makkelijkste weg – door bos lopen gaat sneller dan door de stad.",
+ vergelijk:"Een navigatie-app kiest ook niet de rechte lijn, maar de snelste route.",
+ probeer:"Klik ergens rechtsonder op de kaart als doel. Kies daarna 'Uniform 1': hoe verandert de roze route?",
+ video:[[0,"Afstand is niet altijd hemelsbreed. Elk landgebruik heeft een 'weerstand': stad 20, landbouw 5, bos 1.",null],[5.5,"Vanaf de bron verspreidt een golf zich: snel door bos, traag door de stad.",{btn:"Golf opnieuw afspelen"}],[11,"Roze = de goedkoopste route naar het doel. Niet recht, maar slim.",{ptr:[.75,.85,"down"]}],[16,"Zonder weerstandsverschil wordt de golf weer een gewone cirkel.",{seg:"Uniform 1"}]]},
+neigh:{tab:0,simpel:"Elk vakje kijkt naar zijn buren en rekent iets uit: het hoogste, laagste of gemiddelde in de buurt.",
+ vergelijk:"Zoals je de temperatuur in je straat schat door je buren te vragen en het gemiddelde te nemen.",
+ probeer:"Kies 'Bereik' en zet het venster op 5×5. Waar wordt de uitvoer donker? Dat zijn de steilste plekken.",
+ video:[[0,"Buurtanalyse: een venster van 3×3 vakjes schuift over de kaart.",{slider:0,v:14}],[5,"Voor elk vakje kijken we naar de buren. Hier: het bereik, hoogste min laagste.",{seg:"Bereik"}],[10,"Met het gemiddelde maak je de kaart gladder – handig tegen ruis.",{seg:"Gemiddelde"}],[15,"Bij landgebruik tel je in plaats daarvan wat het meest voorkomt: de majority.",{seg:"Categorisch (landgebruik)"}],[15.1,"",{seg:"Majority"}]]},
+shape:{tab:2,simpel:"Liggen punten in groepjes, willekeurig verspreid of netjes op een rij? Vormen en patronen verraden wat er gebeurt.",
+ vergelijk:"Mensen op een plein: bij een straatartiest staan ze in een kluitje, wachtenden bij de bushalte staan netjes verspreid.",
+ probeer:"Wissel tussen 'Geclusterd' en 'Regelmatig'. Kijk naar het getal R: onder 1 of boven 1?",
+ video:[[0,"Patronen herkennen: zijn punten geclusterd, willekeurig of regelmatig?",{seg:"Geclusterd"}],[5,"Geclusterd: buren liggen dicht bij elkaar. De ratio R is kleiner dan 1.",null],[9.5,"Willekeurig: R ligt rond de 1.",{seg:"Willekeurig"}],[13,"Regelmatig: R groter dan 1. De ellips toont of er een richting in zit.",{seg:"Regelmatig"}],[16.5,"",{seg:"Gericht (trend)"}]]},
+fuzzy:{tab:1,simpel:"Niet alles is ja of nee. Fuzzy logic zegt 'een beetje', en Bayes rekent uit hoeveel kansrijker een plek wordt door wat je weet.",
+ vergelijk:"Is 18 °C warm? Een beetje. En als je weet dat het juli is, wordt 'warm' ineens een stuk waarschijnlijker.",
+ probeer:"Loop de vier stappen door en sleep daarna de buffergrootte. Waar is de factor (×) het grootst?",
+ video:[[0,"Bayes met slakken: 30 slakken in 4380 vakjes. Zonder kennis is de kans per vakje 0,68%.",{seg:"1 Prior"}],[5,"Nu weten we: slakken houden van beken. In de buffer van 45 m zitten er 18.",{seg:"2 Buffer"}],[10,"Dus in de buffer is de kans ruim 5× zo groot. Dat is de Bayes-factor.",{seg:"3 Bayes-factor"}],[15,"Voeg een tweede factor toe – noordoost-hellingen – en de kans stijgt nog verder.",{seg:"4 + expositie NE"}]]},
+rs:{tab:0,simpel:"Satellieten meten licht, ook kleuren die wij niet zien. Elk materiaal kaatst licht op zijn eigen manier terug: een vingerafdruk.",
+ vergelijk:"Planten zijn voor ons groen, maar in infrarood stralen ze fel – alsof ze daar oplichten.",
+ probeer:"Zet 'Loofbos (winter)' aan naast 'Vegetatie (zomer)'. Wat gebeurt er in het nabij-infrarood?",
+ video:[[0,"Satellieten zien meer dan wij: van zichtbaar licht tot infrarood.",{ptr:[.15,.5,"move"]}],[5,"Planten zijn zwak in rood, maar heel fel in nabij-infrarood.",{ptr:[.24,.5,"move"]}],[10,"Water is overal donker; kale grond wordt geleidelijk helderder.",{ptr:[.6,.5,"move"]}],[15,"Uit rood en infrarood rekenen we de NDVI: hoe groen is het hier?",{ptr:[.3,.5,"move"]}]]},
+img:{tab:1,simpel:"Satellietbeelden zijn vaak flets en nevelig. Met wat rekenwerk maak je verschillen zichtbaar die er echt toe doen.",
+ vergelijk:"Net als een filter op je foto: contrast omhoog, waas eraf.",
+ probeer:"Wissel tussen 'Ruwe DN' en 'Na dark-pixel subtraction'. Wat gebeurt er met de ratio's onderaan?",
+ video:[[0,"Twee gesteenten, elk deels in de zon en deels in de schaduw.",null],[5,"Met nevel geven dezelfde gesteenten verschillende waarden. Verwarrend!",null],[10,"Trek de nevel af…",{seg:"Na dark-pixel subtraction"}],[14,"…en de verhouding van twee banden herkent het gesteente, wat de belichting ook is.",null]]},
+class:{tab:0,simpel:"De computer sorteert pixels in groepen – water, bos, gras, stad – op basis van hun kleuren in verschillende banden.",
+ vergelijk:"Zoals je een bak Lego sorteert op kleur en vorm, zonder dat iemand je zegt welke stapels er moeten komen.",
+ probeer:"Kijk hoe k-means een paar stappen zet. Kies daarna 'Maximum likelihood' en bekijk het percentage juist.",
+ video:[[0,"Classificatie: elke stip is een pixel, uitgezet naar rood en infrarood.",{btn:"Nieuwe startpunten (k-means)"}],[5,"K-means zoekt zelf groepen: centra schuiven tot de groepen stabiel zijn.",null],[11,"Met trainingsdata weet de computer wat water, bos en gras is…",{seg:"Minimale afstand"}],[15,"…en maximum likelihood houdt ook rekening met de spreiding per klasse.",{seg:"Maximum likelihood"}]]},
+gps:{tab:0,simpel:"Je GPS meet hoe lang signalen van satellieten onderweg zijn. Met drie afstanden weet je waar je bent; de vierde corrigeert je klok.",
+ vergelijk:"Als je weet hoe ver je van drie dorpen af bent, is er maar één plek waar je kunt staan.",
+ probeer:"Zet 'Gebruik 4e satelliet' uit en weer aan. Wat gebeurt er met de roze puntenwolk?",
+ video:[[0,"GPS: elke satelliet zendt een tijdsignaal. Uit de looptijd volgt de afstand – een cirkel.",{check:0,v:false}],[5,"Waar de cirkels elkaar snijden, sta jij.",null],[9,"Maar je telefoon heeft geen atoomklok: alle afstanden zitten er evenveel naast.",{check:0,v:true}],[13.5,"Een vierde satelliet lost die klokfout op. Spreiding van de satellieten bepaalt de nauwkeurigheid.",{seg:"Dicht bij elkaar (hoge PDOP)"}]]},
+map:{tab:0,simpel:"Een goede kaart vertelt in één oogopslag wat je gevonden hebt. Titel, legenda, schaal en de juiste kleuren maken het verschil.",
+ vergelijk:"Een kaart zonder legenda is als een grafiek zonder getallen op de assen.",
+ probeer:"Zet het kleurschema op 'Willekeurig (fout)'. Waarom past dat niet bij bevolkingsdichtheid?",
+ video:[[0,"Tot slot: presenteer je werk. Een kaart zonder legenda en schaal zegt weinig.",{check:1,v:false}],[1,"",{check:2,v:false}],[4,"Met legenda, schaalstok en titel snapt iedereen het direct.",{check:1,v:true}],[5,"",{check:2,v:true}],[9,"Kies kleuren die bij je data passen. Regenboog? Lastig te lezen.",{seg:"Regenboog"}],[14,"Een licht-naar-donker verloop werkt voor dichtheden, en is ook leesbaar voor kleurenblinden.",{seg:"Sequentieel"}]]}
+};
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const fmt=(v,d=1)=>Number(v).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise2(seed){const r=rng(seed),P=new Float32Array(256*256);for(let i=0;i<P.length;i++)P[i]=r();
+ const g=(x,y)=>P[((y&255)<<8)|(x&255)],s=t=>t*t*(3-2*t);
+ const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=s(x-xi),yf=s(y-yi);return lerp(lerp(g(xi,yi),g(xi+1,yi),xf),lerp(g(xi,yi+1),g(xi+1,yi+1),xf),yf)};
+ return(x,y,o=4)=>{let v=0,a=1,f=1,t=0;for(let i=0;i<o;i++){v+=a*n(x*f,y*f);t+=a;a*=.5;f*=2}return v/t}}
+function makeDEM(n,seed=7,sc=4){const N=noise2(seed),d=new Float32Array(n*n);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n;let h=N(u*sc,v*sc,5);h=h*h*1.6+.25*u;d[y*n+x]=200+h*900}return d}
+const ramp=(stops,t)=>{t=clamp(t,0,1);const i=Math.min(stops.length-2,Math.floor(t*(stops.length-1))),f=t*(stops.length-1)-i,a=stops[i],b=stops[i+1];return[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)]};
+const HYP=[[46,110,86],[120,160,90],[214,200,130],[176,124,80],[240,236,230]];
+const SEQ=[[247,251,255],[158,202,225],[66,146,198],[8,69,148]];
+const HEAT=[[255,255,204],[254,178,76],[240,59,32],[128,0,38]];
+const rgb=a=>`rgb(${a[0]|0},${a[1]|0},${a[2]|0})`;
+function hsl2rgb(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]}
+function slopeAspect(d,n,cs){const S=new Float32Array(n*n),A=new Float32Array(n*n),at=(x,y)=>d[clamp(y,0,n-1)*n+clamp(x,0,n-1)];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=at(x-1,y-1),b=at(x,y-1),c=at(x+1,y-1),dd=at(x-1,y),f=at(x+1,y),g=at(x-1,y+1),h=at(x,y+1),i=at(x+1,y+1);
+  const dx=((c+2*f+i)-(a+2*dd+g))/(8*cs),dy=((g+2*h+i)-(a+2*b+c))/(8*cs);
+  S[y*n+x]=Math.atan(Math.hypot(dx,dy))*57.29578;let asp=Math.atan2(dy,-dx)*57.29578;asp=asp<0?90-asp:asp>90?450-asp:90-asp;A[y*n+x]=asp%360}
+ return{S,A}}
+function hillshade(d,n,cs,az=315,alt=45){const r=Math.PI/180,zen=(90-alt)*r,azr=((360-az+90)%360)*r,out=new Float32Array(n*n),at=(x,y)=>d[clamp(y,0,n-1)*n+clamp(x,0,n-1)];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=at(x-1,y-1),b=at(x,y-1),c=at(x+1,y-1),dd=at(x-1,y),f=at(x+1,y),g=at(x-1,y+1),h=at(x,y+1),i=at(x+1,y+1);
+  const dx=((c+2*f+i)-(a+2*dd+g))/(8*cs),dy=((g+2*h+i)-(a+2*b+c))/(8*cs),sl=Math.atan(Math.hypot(dx,dy));let as=Math.atan2(dy,-dx);if(as<0)as+=2*Math.PI;
+  out[y*n+x]=Math.max(0,Math.cos(zen)*Math.cos(sl)+Math.sin(zen)*Math.sin(sl)*Math.cos(azr-as))}return out}
+function gridImage(n,fn){const c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),im=x.createImageData(n,n);
+ for(let i=0;i<n*n;i++){const v=fn(i);im.data[i*4]=v[0];im.data[i*4+1]=v[1];im.data[i*4+2]=v[2];im.data[i*4+3]=v[3]??255}x.putImageData(im,0,0);return c}
+function blit(ctx,img,x,y,w,h,smooth=false){ctx.imageSmoothingEnabled=smooth;ctx.drawImage(img,x,y,w,h);ctx.imageSmoothingEnabled=true}
+const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
+function colors(){const o={};for(const k of["paper","bg","ink","mute","line","water","contour","acc","ok","bad"]){probe.style.color=`var(--${k})`;o[k]=getComputedStyle(probe).color}return o}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- viz host ---------- */
+function makeHost(stage){
+ const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
+ const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
+  resize(){const r=fig.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;h.W=r.width;h.H=r.height;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);h.onResize&&h.onResize();if(h.W>40&&h.H>40)h.draw&&h.draw(0)},
+  loop(fn){const t0=performance.now();let last=t0;const f=t=>{if(!h.alive)return;if(h.W>40&&h.H>40)fn(Math.max(0,(t-t0)/1000),clamp((t-last)/1000,0,.05));last=t;requestAnimationFrame(f)};requestAnimationFrame(f)},
+  clear(){ctx.clearRect(0,0,h.W,h.H)},
+  el(html){const d=document.createElement("div");d.innerHTML=html;ctl.appendChild(d);return d},
+  slider(label,min,max,step,val,fn,f=v=>v){const w=document.createElement("label");w.innerHTML=`<span>${label}<output>${f(val)}</output></span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;const i=$("input",w),o=$("output",w);i.oninput=()=>{o.textContent=f(+i.value);fn(+i.value)};ctl.appendChild(w);return i},
+  seg(label,opts,idx,fn){const w=document.createElement("div");w.innerHTML=(label?`<div class="hint" style="margin-bottom:4px">${label}</div>`:"")+`<div class="seg">${opts.map((o,i)=>`<button type="button" class="${i===idx?"on":""}">${o}</button>`).join("")}</div>`;
+   const bs=[...w.querySelectorAll("button")];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(i)});ctl.appendChild(w);return w},
+  btn(t,fn,pri){const b=document.createElement("button");b.type="button";b.className="btn"+(pri?" pri":"");b.textContent=t;b.onclick=fn;ctl.appendChild(b);return b},
+  check(t,val,fn){const w=document.createElement("label");w.style.flexDirection="row";w.style.alignItems="center";w.innerHTML=`<input type="checkbox" ${val?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"> ${t}`;$("input",w).onchange=e=>fn(e.target.checked);ctl.appendChild(w);return w},
+  readout(){const d=document.createElement("div");d.className="readout";ctl.appendChild(d);return d},
+  hint(t){const d=document.createElement("p");d.className="hint";d.style.margin=0;d.innerHTML=t;ctl.appendChild(d);return d},
+  text(t,x,y,o={}){ctx.font=`${o.w||500} ${o.s||13}px Archivo,system-ui,sans-serif`;ctx.fillStyle=o.c||h.C.ink;ctx.textAlign=o.a||"left";ctx.textBaseline=o.b||"middle";if(o.bg){const m=ctx.measureText(t).width,p=4,xx=o.a==="center"?x-m/2:o.a==="right"?x-m:x;ctx.save();ctx.fillStyle=o.bg;ctx.fillRect(xx-p,y-(o.s||13)/2-p,m+2*p,(o.s||13)+2*p);ctx.restore();ctx.fillStyle=o.c||h.C.ink}ctx.fillText(t,x,y)}
+ };
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);h.ptr&&h.ptr(...pos(e),"down")});
+ cv.addEventListener("pointermove",e=>{h.ptr&&h.ptr(...pos(e),e.buttons?"drag":"move")});
+ cv.addEventListener("pointerup",e=>{h.ptr&&h.ptr(...pos(e),"up")});
+ cv.addEventListener("pointerleave",e=>{h.ptr&&h.ptr(-1,-1,"leave")});
+ const ro=new ResizeObserver(()=>h.resize());ro.observe(fig);h.ro=ro;
+ return h}
+const V={};
+/* ===== Module 1 ===== */
+V.vecras=h=>{
+ const lake=[[.55,.18],[.75,.2],[.86,.34],[.8,.5],[.62,.52],[.5,.4]],river=[[.02,.86],[.2,.78],[.35,.82],[.5,.68],[.58,.52]],wells=[[.2,.3],[.32,.55],[.15,.6],[.78,.75],[.62,.88]];
+ let mode=2,n=24,anim=1,t0=0;
+ const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+ const segD=(px,py,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)};
+ const N=noise2(3);
+ const ro=h.readout();
+ h.seg("Weergave",["Vector","Raster","Beide"],2,i=>{mode=i;if(i){anim=0;t0=performance.now()}});
+ h.slider("Celgrootte (cellen per zijde)",6,60,1,n,v=>{n=v;anim=0;t0=performance.now()});
+ h.hint("Kleinere cellen = preciezere grenzen, maar kwadratisch meer opslag. Vector bewaart alleen de hoekpunten.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const s=Math.min(W-24,H-24),ox=(W-s)/2,oy=(H-s)/2,cs=s/n;
+  ctx.fillStyle=C.bg;ctx.fillRect(ox,oy,s,s);
+  if(mode){const shown=Math.floor(anim*n*n);let k=0;
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++,k++){if(k>shown)break;const u=(x+.5)/n,v=(y+.5)/n;let col;
+    if(inPoly(u,v,lake))col="#3b82b8";else{let dm=9;for(let i=1;i<river.length;i++)dm=Math.min(dm,segD(u,v,river[i-1],river[i]));
+     col=dm<Math.max(.012,.5/n)?"#5aa7d6":rgb(ramp(HYP,.15+N(u*3,v*3)*.55))}
+    if(wells.some(w=>Math.floor(w[0]*n)===x&&Math.floor(w[1]*n)===y))col="#c0392b";
+    ctx.fillStyle=col;ctx.fillRect(ox+x*cs,oy+y*cs,Math.ceil(cs),Math.ceil(cs))}
+   if(cs>7){ctx.strokeStyle="rgba(0,0,0,.12)";ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=n;i++){ctx.moveTo(ox+i*cs,oy);ctx.lineTo(ox+i*cs,oy+s);ctx.moveTo(ox,oy+i*cs);ctx.lineTo(ox+s,oy+i*cs)}ctx.stroke()}}
+  if(mode!==1){const P=p=>[ox+p[0]*s,oy+p[1]*s];ctx.globalAlpha=mode===2?.95:1;
+   ctx.beginPath();lake.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...P(p)));ctx.closePath();ctx.fillStyle=mode===2?"transparent":"rgba(59,130,184,.35)";ctx.fill();ctx.strokeStyle=C.water;ctx.lineWidth=2.5;ctx.stroke();
+   ctx.beginPath();river.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...P(p)));ctx.lineWidth=3;ctx.stroke();
+   ctx.fillStyle=C.ink;[...lake,...river].forEach(p=>{ctx.beginPath();ctx.arc(...P(p),3.2,0,7);ctx.fill()});
+   wells.forEach(p=>{ctx.beginPath();ctx.arc(...P(p),6,0,7);ctx.fillStyle=C.acc;ctx.fill();ctx.strokeStyle=C.paper;ctx.lineWidth=2;ctx.stroke()});ctx.globalAlpha=1;
+   h.text("meer (polygoon)",ox+lake[2][0]*s+8,oy+lake[2][1]*s,{bg:C.paper,s:12});h.text("rivier (polylijn)",ox+river[1][0]*s,oy+river[1][1]*s-18,{bg:C.paper,s:12});h.text("putten (punten)",ox+wells[0][0]*s+10,oy+wells[0][1]*s-14,{bg:C.paper,s:12})}
+  const vb=(lake.length+river.length+wells.length)*16;
+  ro.innerHTML=`<table><tr><td>Rastercellen</td><td>${(n*n).toLocaleString("nl-NL")}</td></tr><tr><td>Opslag raster (4 B/cel)</td><td>${(n*n*4/1024).toFixed(1)} kB</td></tr><tr><td>Vector-hoekpunten</td><td>${lake.length+river.length+wells.length}</td></tr><tr><td>Opslag vector (16 B/punt)</td><td>${(vb/1024).toFixed(2)} kB</td></tr></table>`};
+ h.loop(()=>{if(anim<1){anim=RM?1:Math.min(1,(performance.now()-t0)/900);h.draw()}});
+};
+V.scales=h=>{
+ const L=[["Nominaal","Categorieën zonder volgorde: 1 = basalt, 2 = graniet."],["Ordinaal","Geordende klassen: laag – middel – hoog; geen exacte maat."],["Interval","Continu zonder echt nulpunt: temperatuur in °C."],["Ratio","Continu met echt nulpunt: hellingshoek, neerslag."],["Cyclisch","Continu maar rondlopend: expositie, 359° ligt naast 0°."]];
+ let sel=4;const ro=h.readout();
+ h.seg("Meetschaal",L.map(l=>l[0]),4,i=>{sel=i});
+ h.hint("De meetschaal bepaalt welke bewerkingen zinvol zijn: een gemiddelde van rotstypen bestaat niet, en het 'gemiddelde' van 350° en 10° is 0°, niet 180°.");
+ h.loop(t=>{const{ctx,W,H,C}=h;h.clear();const rh=H/5;
+  L.forEach((l,i)=>{const y=i*rh,on=i===sel;ctx.fillStyle=on?C.bg:"transparent";ctx.fillRect(0,y,W,rh);
+   h.text(l[0],16,y+rh/2,{s:on?20:16,w:600,c:on?C.acc:C.ink});const x0=Math.min(160,W*.3),w=W-x0-20,cy=y+rh/2;
+   if(i===0){const cl=["#c0392b","#3b82b8","#9a6a3c","#2f7d4f","#8e6bbf"];cl.forEach((c,k)=>{const x=x0+k*w/5+w/10+Math.sin(t*2+k)*4*on;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,cy,rh*.22,0,7);ctx.fill()})}
+   if(i===1){["laag","middel","hoog"].forEach((s,k)=>{ctx.fillStyle=rgb(ramp(HEAT,k/2));const bw=w/3-8,bx=x0+k*w/3;ctx.fillRect(bx,cy-rh*.22,bw,rh*.44);h.text(s,bx+bw/2,cy,{a:"center",c:"#222",w:600})})}
+   if(i===2){const g=ctx.createLinearGradient(x0,0,x0+w,0);g.addColorStop(0,"#3b82b8");g.addColorStop(1,"#d9534f");ctx.fillStyle=g;ctx.fillRect(x0,cy-6,w,12);const v=Math.sin(t)*.5+.5;ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(x0+v*w,cy,9,0,7);ctx.fill();h.text(`${fmt(-10+v*40,0)} °C`,x0+v*w,cy-20,{a:"center",s:12})}
+   if(i===3){const a=(Math.sin(t*.8)*.5+.5)*45,L2=Math.min(w*.6,rh*1.6);ctx.strokeStyle=C.contour;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x0,cy+rh*.3);ctx.lineTo(x0+L2,cy+rh*.3);ctx.lineTo(x0+L2,cy+rh*.3-Math.tan(a*Math.PI/180)*L2*.5);ctx.closePath();ctx.stroke();h.text(`helling ${fmt(a,0)}° (0 = echt nulpunt)`,x0+L2+14,cy,{s:13})}
+   if(i===4){const r=rh*.36,cx=x0+r+10,ang=(t*60)%360;ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+    for(let k=0;k<36;k++){const a=k*10*Math.PI/180-Math.PI/2;ctx.strokeStyle=rgb(hsl2rgb(k*10,.7,.5));ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*.8,cy+Math.sin(a)*r*.8);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke()}
+    const a=ang*Math.PI/180-Math.PI/2;ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9);ctx.stroke();h.text(`${Math.floor(ang)}°`,cx+r+16,cy,{s:16,w:600});h.text("N",cx,cy-r-8,{a:"center",s:11,c:C.mute})}
+   ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y+rh);ctx.lineTo(W,y+rh);ctx.stroke()});
+  ro.innerHTML=`<b>${L[sel][0]}</b><br>${L[sel][1]}`});
+};
+/* ===== Module 2 ===== */
+V.proj=h=>{
+ const R=Math.PI/180,names=["Plate carrée","Mercator","Lambert (gelijkvlakkig)","Mollweide","Orthografisch (globe)"],
+ info=["Equidistant langs meridianen; vormen en oppervlakten vervormd richting polen.","Conform: hoeken kloppen, oppervlak bij 60° breedte ×4, polen oneindig.","Gelijkvlakkig cilindrisch: elke Tissot-cirkel even groot, maar platgedrukt.","Gelijkvlakkig, ellipsvormig: oppervlak klopt, vormen schuin aan de rand.","Perspectief vanuit de ruimte: alleen een halve bol zichtbaar."];
+ const mw=lat=>{let th=lat;for(let i=0;i<12;i++){const f=2*th+Math.sin(2*th)-Math.PI*Math.sin(lat);th-=f/(2+2*Math.cos(2*th));if(Math.abs(f)<1e-7)break}return th};
+ let cur=1,prev=1,tt=1,rot=0;
+ const P=(k,lon,lat)=>{const l=lon*R,p=lat*R;switch(k){case 0:return[l/Math.PI,-p/Math.PI];case 1:{const q=clamp(p,-1.4,1.4);return[l/Math.PI,-Math.log(Math.tan(Math.PI/4+q/2))/Math.PI]}
+  case 2:return[l/Math.PI,-Math.sin(p)/Math.PI*1.4];case 3:{const th=mw(p);return[l/Math.PI*Math.cos(th),-Math.sin(th)*.5]}
+  case 4:{const l2=l+rot,c=Math.cos(p)*Math.cos(l2);return[Math.cos(p)*Math.sin(l2)*.5,-Math.sin(p)*.5,c<0]}}};
+ const ro=h.readout();
+ h.seg("Projectie",names,1,i=>{prev=cur;cur=i;tt=0});
+ h.hint("De rode cirkels (Tissot-indicatrices) zijn op de bol allemaal even groot. Hun vervorming laat zien wat de projectie opoffert.");
+ const tissot=(lon0,lat0,r=7)=>{const a=[];for(let k=0;k<=36;k++){const b=k*10*R,la=Math.asin(Math.sin(lat0*R)*Math.cos(r*R)+Math.cos(lat0*R)*Math.sin(r*R)*Math.cos(b)),lo=lon0*R+Math.atan2(Math.sin(b)*Math.sin(r*R)*Math.cos(lat0*R),Math.cos(r*R)-Math.sin(lat0*R)*Math.sin(la));a.push([lo/R,la/R])}return a};
+ const T=[];for(let la=-60;la<=60;la+=30)for(let lo=-150;lo<=150;lo+=60)T.push(tissot(lo,la));
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();if(tt<1)tt=RM?1:Math.min(1,tt+dt*1.4);if(cur===4||prev===4)rot+=dt*.25;
+  const e=ease(tt),sc=Math.min(W*.46,H*.9*.5),cx=W/2,cy=H/2;
+  const Q=(lon,lat)=>{const a=P(prev,lon,lat),b=P(cur,lon,lat);if((prev===4&&a[2])||(cur===4&&b[2]))return null;return[cx+lerp(a[0],b[0],e)*sc,cy+lerp(a[1],b[1],e)*sc]};
+  const line=pts=>{ctx.beginPath();let on=false;for(const p of pts){const q=Q(...p);if(!q){on=false;continue}ctx[on?"lineTo":"moveTo"](...q);on=true}ctx.stroke()};
+  if(cur===4){ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(cx,cy,.5*sc*e+(1-e)*.5*sc,0,7);ctx.fill()}
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;
+  for(let lo=-180;lo<=180;lo+=15){const a=[];for(let la=-85;la<=85;la+=2.5)a.push([lo,la]);line(a)}
+  for(let la=-75;la<=75;la+=15){const a=[];for(let lo=-180;lo<=180;lo+=3)a.push([lo,la]);ctx.strokeStyle=la===0?C.water:C.line;line(a)}
+  ctx.strokeStyle=C.acc;ctx.fillStyle="rgba(200,23,93,.22)";ctx.lineWidth=1.5;
+  T.forEach(c=>{const q=c.map(p=>Q(...p));if(q.some(x=>!x))return;ctx.beginPath();q.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.closePath();ctx.fill();ctx.stroke()});
+  ro.innerHTML=`<b>${names[cur]}</b><br>${info[cur]}`});
+};
+V.utm=h=>{
+ let sel=[4.9,52.37,"Amsterdam"],hov=null;const ro=h.readout();
+ const places=[[4.9,52.37,"Amsterdam"],[-79.44,37.78,"Lexington (VA)"],[151.2,-33.87,"Sydney"],[-58.4,-34.6,"Buenos Aires"]];
+ h.seg("Plaats",places.map(p=>p[2]),0,i=>sel=places[i]);
+ h.hint("Klik ergens op de kaart om de UTM-zone van dat punt te bepalen.");
+ const box=()=>{const w=Math.min(h.W-20,(h.H-20)*2);return[(h.W-w)/2,(h.H-w/2)/2,w,w/2]};
+ h.ptr=(x,y,ty)=>{const[ox,oy,w,hh]=box(),lon=(x-ox)/w*360-180,lat=90-(y-oy)/hh*180;const ok=lon>=-180&&lon<=180&&lat>=-90&&lat<=90;hov=ok&&ty!=="leave"?[lon,lat]:null;if(ty==="down"&&ok)sel=[lon,lat,"gekozen punt"]};
+ h.loop(t=>{const{ctx,C}=h;h.clear();const[ox,oy,w,hh]=box(),z=Math.floor((sel[0]+180)/6)+1,X=lo=>ox+(lo+180)/360*w,Y=la=>oy+(90-la)/180*hh;
+  for(let i=0;i<60;i++){ctx.fillStyle=i%2?C.bg:C.paper;ctx.fillRect(ox+i*w/60,oy,w/60+.5,hh);if(w>500&&i%3===0)h.text(String(i+1),ox+(i+.5)*w/60,oy+hh+10,{a:"center",s:10,c:C.mute})}
+  const zx=ox+(z-1)*w/60,pulse=.25+.15*Math.sin(t*4);ctx.fillStyle=`rgba(200,23,93,${pulse})`;ctx.fillRect(zx,oy,w/60,hh);
+  ctx.strokeStyle=C.acc;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(-183+6*z),oy);ctx.lineTo(X(-183+6*z),oy+hh);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,w,hh);ctx.strokeStyle=C.water;ctx.beginPath();ctx.moveTo(ox,Y(0));ctx.lineTo(ox+w,Y(0));ctx.stroke();
+  places.forEach(p=>{ctx.fillStyle=C.mute;ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),3,0,7);ctx.fill()});
+  ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(X(sel[0]),Y(sel[1]),7,0,7);ctx.fill();h.text(sel[2],X(sel[0])+10,Y(sel[1])-12,{bg:C.paper,s:12,w:600});
+  if(hov){const hz=Math.floor((hov[0]+180)/6)+1;h.text(`zone ${hz}`,X(hov[0]),Y(hov[1])-14,{a:"center",bg:C.paper,s:12})}
+  ro.innerHTML=`<div class="big">Zone ${z}${sel[1]>=0?"N":"S"}</div>${esc(sel[2])}: ${fmt(sel[0],2)}°, ${fmt(sel[1],2)}°<br>Zonegrenzen ${-180+6*(z-1)}° tot ${-180+6*z}°<br>Centrale meridiaan <b>${-183+6*z}°</b>`});
+};
+/* ===== Module 3 ===== */
+V.bool=h=>{
+ const n=16,NA=noise2(11),NB=noise2(29),A=[],B=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){A.push(NA(x/5,y/5,3)>.5?1:0);B.push(NB(x/4+9,y/4,3)>.52?1:0)}
+ const ops=["AND","OR","NOT (A en niet B)","XOR","A × B","A + B"],f=[(a,b)=>a&b,(a,b)=>a|b,(a,b)=>a&!b?1:0,(a,b)=>a^b,(a,b)=>a*b,(a,b)=>a+b];
+ let op=0,prog=0;const ro=h.readout();
+ h.seg("Bewerking",ops,0,i=>{op=i;prog=0});
+ h.hint("A = 'steile helling' (1), B = 'zandige bodem' (1). De uitvoer wordt cel voor cel berekend.");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();prog=RM?n*n:Math.min(n*n,prog+dt*140);
+  const small=Math.min((W-40)*.28,(H-60)/2),big=Math.min(W-small-60,H-40),cs=small/n,cb=big/n,sx=16,bx=sx+small+28,by=(H-big)/2;
+  const col=v=>v===2?C.acc:v===1?C.water:C.bg;
+  [[A,"Laag A",by],[B,"Laag B",by+small+30]].forEach(([L,lab,yy])=>{for(let i=0;i<n*n;i++){ctx.fillStyle=L[i]?C.water:C.bg;ctx.fillRect(sx+(i%n)*cs,yy+((i/n)|0)*cs,cs+.5,cs+.5)}ctx.strokeStyle=C.line;ctx.strokeRect(sx,yy,small,small);h.text(lab,sx,yy-10,{s:13,w:600})});
+  const cnt=[0,0,0];for(let i=0;i<n*n;i++){const v=f[op](A[i],B[i]);cnt[v]++;if(i<prog){ctx.fillStyle=op===5?(v===2?C.acc:v===1?"rgba(200,23,93,.45)":C.bg):col(v);ctx.fillRect(bx+(i%n)*cb,by+((i/n)|0)*cb,cb+.5,cb+.5)}}
+  ctx.strokeStyle="rgba(0,0,0,.08)";ctx.beginPath();for(let i=0;i<=n;i++){ctx.moveTo(bx+i*cb,by);ctx.lineTo(bx+i*cb,by+big);ctx.moveTo(bx,by+i*cb);ctx.lineTo(bx+big,by+i*cb)}ctx.stroke();ctx.strokeStyle=C.line;ctx.strokeRect(bx,by,big,big);
+  if(prog<n*n){const i=Math.floor(prog);ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.strokeRect(bx+(i%n)*cb,by+((i/n)|0)*cb,cb,cb);ctx.lineWidth=1}
+  h.text("Uitvoer: "+ops[op],bx,by-10,{s:13,w:600});
+  ro.innerHTML=`<table><tr><td>A</td><td>B</td><td>${esc(ops[op].split(" ")[0])}</td></tr>${[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td><td><b>${f[op](a,b)}</b></td></tr>`).join("")}</table><p style="margin:6px 0 0">${op===5?`laag ${cnt[0]} · matig ${cnt[1]} · hoog ${cnt[2]} cellen`:`${cnt[1]+cnt[2]} van ${n*n} cellen voldoen`}</p>`});
+};
+V.reclass=h=>{
+ const n=90,d=makeDEM(n,5,3),vals=[...d].sort((a,b)=>a-b),mn=vals[0],mx=vals[vals.length-1];
+ let k=5,m=0,br=[],tgt=[];const ro=h.readout();
+ const calc=()=>{tgt=[];for(let i=1;i<k;i++)tgt.push(m===0?mn+(mx-mn)*i/k:vals[Math.floor(vals.length*i/k)]);if(br.length!==tgt.length)br=tgt.slice()};
+ h.slider("Aantal klassen",2,9,1,k,v=>{k=v;calc()});
+ h.seg("Verdeelmethode",["Gelijke intervallen","Kwantiel (equal area)"],0,i=>{m=i;calc()});
+ h.hint("Kijk hoe de klassengrenzen in het histogram verschuiven en hoe de kaart verandert.");
+ calc();
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();br=br.map((b,i)=>RM?tgt[i]:lerp(b,tgt[i],Math.min(1,dt*6)));
+  const cls=v=>{let c=0;while(c<br.length&&v>br[c])c++;return c},s=Math.min(H-30,W*.5),ox=12,oy=(H-s)/2,cs=s/n;
+  const cnt=new Array(k).fill(0);for(let i=0;i<n*n;i++){const c=cls(d[i]);cnt[c]++;ctx.fillStyle=rgb(ramp(HYP,k>1?c/(k-1):0));ctx.fillRect(ox+(i%n)*cs,oy+((i/n)|0)*cs,cs+.6,cs+.6)}
+  const hx=ox+s+24,hw=W-hx-14,hy=40,hh=H-90,bins=40,hist=new Array(bins).fill(0);d.forEach(v=>hist[Math.min(bins-1,Math.floor((v-mn)/(mx-mn)*bins))]++);const hm=Math.max(...hist);
+  hist.forEach((c,i)=>{const v=mn+(i+.5)/bins*(mx-mn);ctx.fillStyle=rgb(ramp(HYP,k>1?cls(v)/(k-1):0));const bh=c/hm*hh;ctx.fillRect(hx+i*hw/bins,hy+hh-bh,hw/bins-1,bh)});
+  ctx.strokeStyle=C.acc;ctx.lineWidth=2;br.forEach(b=>{const x=hx+(b-mn)/(mx-mn)*hw;ctx.beginPath();ctx.moveTo(x,hy-6);ctx.lineTo(x,hy+hh);ctx.stroke()});ctx.lineWidth=1;
+  h.text(`${fmt(mn,0)} m`,hx,hy+hh+16,{s:12,c:C.mute});h.text(`${fmt(mx,0)} m`,hx+hw,hy+hh+16,{a:"right",s:12,c:C.mute});h.text("Histogram van hoogtes",hx,hy-18,{s:13,w:600});
+  ro.innerHTML=`<table>${cnt.map((c,i)=>`<tr><td><span style="display:inline-block;width:12px;height:12px;background:${rgb(ramp(HYP,k>1?i/(k-1):0))};margin-right:6px"></span>Klasse ${i+1}</td><td>${c} cellen</td></tr>`).join("")}</table>`});
+};
+/* ===== Module 4 ===== */
+V.dem=h=>{
+ const n=128,cs=30,d=makeDEM(n,7,4),{S,A}=slopeAspect(d,n,cs);let mn=Infinity,mx=-Infinity;d.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v)});
+ let mode=0,az=315,alt=45,ci=50,spin=false,img=null,hov=null;const ro=h.readout();
+ const curv=new Float32Array(n*n);for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;curv[i]=-(d[i-1]+d[i+1]+d[i-n]+d[i+n]-4*d[i])/(cs*cs)*100}
+ const build=()=>{const hs=hillshade(d,n,cs,az,alt);
+  img=gridImage(n,i=>{switch(mode){case 0:return ramp(HYP,(d[i]-mn)/(mx-mn));case 1:return ramp(HEAT,S[i]/45);case 2:return S[i]<2?[200,200,200]:hsl2rgb(A[i],.75,.55);
+   case 3:{const v=hs[i]*255;return[v,v,v]}case 4:{const v=hs[i]*200+40,c=ramp(HYP,(d[i]-mn)/(mx-mn));return[c[0]*v/255,c[1]*v/255,c[2]*v/255]}
+   case 5:{const c=clamp(curv[i]*4,-1,1);return c>0?[255-c*200,255-c*120,255-c*40]:[255,255+c*120,255+c*200]}}})};
+ const modes=["Hoogte","Helling","Expositie","Hillshade","Contouren","Kromming"];
+ h.seg("Afgeleide",modes,0,i=>{mode=i;build()});
+ h.slider("Zonne-azimut",0,359,1,az,v=>{az=v;build()},v=>v+"°");
+ h.slider("Zonnehoogte",5,85,1,alt,v=>{alt=v;build()},v=>v+"°");
+ h.slider("Contourinterval",20,150,10,ci,v=>{ci=v},v=>v+" m");
+ h.check("Laat de zon rondgaan (lineamenten)",false,v=>spin=v);
+ build();
+ h.ptr=(x,y,t)=>{const s=Math.min(h.W,h.H)-20,ox=(h.W-s)/2,oy=(h.H-s)/2,cx=Math.floor((x-ox)/s*n),cy=Math.floor((y-oy)/s*n);hov=t!=="leave"&&cx>=0&&cy>=0&&cx<n&&cy<n?cy*n+cx:null};
+ const dirs=["N","NO","O","ZO","Z","ZW","W","NW"];
+ h.loop((t,dt)=>{if(spin){az=(az+dt*40)%360;if(mode===3||mode===4)build()}
+  const{ctx,W,H,C}=h;h.clear();const s=Math.min(W,H)-20,ox=(W-s)/2,oy=(H-s)/2;blit(ctx,img,ox,oy,s,s,true);
+  if(mode===4){ctx.strokeStyle="rgba(90,50,20,.75)";ctx.lineWidth=1;const c=s/n;ctx.beginPath();
+   for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const a=d[y*n+x],b=d[y*n+x+1],e=d[(y+1)*n+x];const la=Math.floor(a/ci);if(Math.floor(b/ci)!==la){ctx.moveTo(ox+(x+1)*c,oy+y*c);ctx.lineTo(ox+(x+1)*c,oy+(y+1)*c)}if(Math.floor(e/ci)!==la){ctx.moveTo(ox+x*c,oy+(y+1)*c);ctx.lineTo(ox+(x+1)*c,oy+(y+1)*c)}}ctx.stroke()}
+  if(mode===3||mode===4){const r=(az-90)*Math.PI/180,R2=s/2+2;ctx.fillStyle="#f5b800";ctx.beginPath();ctx.arc(W/2+Math.cos(r)*R2*.92,H/2+Math.sin(r)*R2*.92,9,0,7);ctx.fill()}
+  const i=hov;ro.innerHTML=i==null?`Beweeg over de kaart om celwaarden te lezen.<br><b>${modes[mode]}</b>: ${["kleuren naar hoogte","0° vlak → 45°+ steil","kleur = kompasrichting","belichting vanuit "+Math.round(az)+"°","hillshade + hoogtelijnen","bol (blauw) vs hol (rood)"][mode]}`
+   :`<table><tr><td>Hoogte</td><td>${fmt(d[i],0)} m</td></tr><tr><td>Helling</td><td>${fmt(S[i],1)}°</td></tr><tr><td>Expositie</td><td>${fmt(A[i],0)}° (${dirs[Math.round(A[i]/45)%8]})</td></tr><tr><td>Celgrootte</td><td>${cs} m</td></tr></table>`});
+};
+V.slope=h=>{
+ const n=12,cs=20,d=makeDEM(n*6,4,4);const g=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)g.push(Math.round(d[(y*6)*(n*6)+x*6]/10));
+ let pos=n+1,auto=true,acc=0;const out=new Array(n*n).fill(null);const ro=h.readout();
+ h.btn("Pauze / verder",()=>auto=!auto);h.slider("Celgrootte",5,50,5,cs,v=>{csz=v;out.fill(null)},v=>v+" m");let csz=cs;
+ h.hint("Het 3×3-venster schuift over het grid. Klik op een cel om het venster daar te zetten.");
+ h.ptr=(x,y,t)=>{if(t!=="down")return;const L=lay(),cx=Math.floor((x-L.ox)/L.c),cy=Math.floor((y-L.oy)/L.c);if(cx>0&&cy>0&&cx<n-1&&cy<n-1){pos=cy*n+cx;auto=false}};
+ const lay=()=>{const s=Math.min(h.H-40,h.W*.55),c=s/n;return{s,c,ox:14,oy:(h.H-s)/2}};
+ h.loop((t,dt)=>{if(auto){acc+=dt;if(acc>(RM?0:.35)){acc=0;do{pos=(pos+1)%(n*n)}while(pos%n===0||pos%n===n-1||pos<n||pos>=n*(n-1))}}
+  const{ctx,W,H,C}=h;h.clear();const L=lay(),x0=pos%n,y0=(pos/n)|0,mn=Math.min(...g),mx=Math.max(...g);
+  const w=[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>g[(y0+dy)*n+x0+dx])),[a,b,c,dd,e,f,gg,hh,ii]=w;
+  const dx=((c+2*f+ii)-(a+2*dd+gg))*10/(8*csz),dy=((gg+2*hh+ii)-(a+2*b+c))*10/(8*csz),rr=Math.hypot(dx,dy),deg=Math.atan(rr)*57.29578;out[pos]=deg;
+  for(let i=0;i<n*n;i++){const X=L.ox+(i%n)*L.c,Y=L.oy+((i/n)|0)*L.c;ctx.fillStyle=out[i]!=null?rgb(ramp(HEAT,out[i]/40)):rgb(ramp(HYP,(g[i]-mn)/(mx-mn)));ctx.fillRect(X,Y,L.c-1,L.c-1);if(L.c>26)h.text(String(g[i]*10),X+L.c/2,Y+L.c/2,{a:"center",s:10,c:"#222"})}
+  ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.strokeRect(L.ox+(x0-1)*L.c,L.oy+(y0-1)*L.c,L.c*3,L.c*3);ctx.lineWidth=1;
+  const kx=L.ox+L.s+30,kw=Math.min(W-kx-14,240),kc=kw/3,ky=Math.max(20,H/2-kc*1.5-40);
+  if(kw>90){"abcdefghi".split("").forEach((l,k)=>{const X=kx+(k%3)*kc,Y=ky+((k/3)|0)*kc,wt=[1,2,1,2,0,2,1,2,1][k];ctx.fillStyle=k===4?C.bg:`rgba(200,23,93,${wt*.12})`;ctx.fillRect(X,Y,kc-3,kc-3);
+   h.text(l,X+6,Y+12,{s:12,c:C.mute});h.text(String(w[k]*10),X+kc/2,Y+kc/2+4,{a:"center",s:Math.min(20,kc/3.2),w:600});if(wt)h.text("×"+wt,X+kc-8,Y+kc-12,{a:"right",s:11,c:C.acc})});
+   h.text("3×3-venster (hoogte in m)",kx,ky-14,{s:13,w:600})}
+  ro.innerHTML=`<div>dz/dx = ((c+2f+i) − (a+2d+g)) / (8·${csz})<br>= <b>${fmt(dx,3)}</b></div><div>dz/dy = ((g+2h+i) − (a+2b+c)) / (8·${csz})<br>= <b>${fmt(dy,3)}</b></div><div>rise/run = √(dx²+dy²) = <b>${fmt(rr,3)}</b></div><div class="big">${fmt(deg,1)}°</div>helling = arctan(rise/run) × 57,29578`});
+};
+V.view=h=>{
+ const n=110,cs=30,d=makeDEM(n,13,3.4),hs=hillshade(d,n,cs);let mn=Infinity,mx=-Infinity;d.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v)});
+ const base=gridImage(n,i=>{const c=ramp(HYP,(d[i]-mn)/(mx-mn)),v=hs[i]*.7+.3;return[c[0]*v,c[1]*v,c[2]*v]});
+ let obs=[Math.floor(n*.4),Math.floor(n*.55)],tgt=[n-10,15],oh=10,vis=null,sweep=0;const ro=h.readout();
+ const comp=()=>{vis=new Uint8Array(n*n);const[ox,oy]=obs,z0=d[oy*n+ox]+oh;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const L=Math.hypot(x-ox,y-oy);if(L<1){vis[y*n+x]=1;continue}const st=Math.ceil(L*1.5),zt=d[y*n+x];let ok=1;
+  for(let s=1;s<st;s++){const f=s/st,px=ox+(x-ox)*f,py=oy+(y-oy)*f,z=d[Math.round(py)*n+Math.round(px)];if(z>z0+(zt-z0)*f){ok=0;break}}vis[y*n+x]=ok}sweep=0};
+ h.slider("Waarnemershoogte",2,60,1,oh,v=>{oh=v;comp()},v=>v+" m");
+ h.hint("Klik = waarnemer verplaatsen. Sleep (of beweeg met ingedrukte knop) = profiellijn naar dat punt.");
+ const lay=()=>{const ph=Math.max(90,h.H*.28),s=Math.min(h.W-20,h.H-ph-30);return{s,ox:(h.W-s)/2,oy:10,ph}};
+ h.ptr=(x,y,t)=>{const L=lay(),cx=Math.floor((x-L.ox)/L.s*n),cy=Math.floor((y-L.oy)/L.s*n);if(cx<0||cy<0||cx>=n||cy>=n)return;if(t==="down"){obs=[cx,cy];comp()}else if(t==="drag")tgt=[cx,cy]};
+ comp();
+ h.loop((t,dt)=>{sweep=RM?7:Math.min(7,sweep+dt*2.5);const{ctx,W,H,C}=h;h.clear();const L=lay(),c=L.s/n;blit(ctx,base,L.ox,L.oy,L.s,L.s,true);
+  let nv=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=(Math.atan2(y-obs[1],x-obs[0])+Math.PI)/(2*Math.PI)*6.3;if(vis[y*n+x])nv++;if(a>sweep)continue;if(!vis[y*n+x]){ctx.fillStyle="rgba(20,20,40,.55)";ctx.fillRect(L.ox+x*c,L.oy+y*c,c+.5,c+.5)}}
+  const P=p=>[L.ox+(p[0]+.5)*c,L.oy+(p[1]+.5)*c];ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...P(obs));ctx.lineTo(...P(tgt));ctx.stroke();
+  ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(...P(obs),7,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.stroke();
+  const py=L.oy+L.s+14,pw=L.s,ph=L.ph,N=120,prof=[];for(let k=0;k<=N;k++){const f=k/N,x=obs[0]+(tgt[0]-obs[0])*f,y=obs[1]+(tgt[1]-obs[1])*f;prof.push(d[Math.round(y)*n+Math.round(x)])}
+  const pm=Math.min(...prof)-20,pM=Math.max(...prof,prof[0]+oh)+20,PY=v=>py+ph-(v-pm)/(pM-pm)*ph;ctx.fillStyle=C.bg;ctx.fillRect(L.ox,py,pw,ph);
+  ctx.beginPath();ctx.moveTo(L.ox,py+ph);prof.forEach((v,k)=>ctx.lineTo(L.ox+k/N*pw,PY(v)));ctx.lineTo(L.ox+pw,py+ph);ctx.fillStyle="rgba(154,106,60,.45)";ctx.fill();
+  const z0=prof[0]+oh;let maxs=-Infinity;ctx.lineWidth=3;for(let k=1;k<=N;k++){const sl=(prof[k]-z0)/k,v=sl>=maxs;if(sl>maxs)maxs=sl;ctx.strokeStyle=v?"#2f7d4f":"rgba(0,0,0,.25)";ctx.beginPath();ctx.moveTo(L.ox+(k-1)/N*pw,PY(prof[k-1]));ctx.lineTo(L.ox+k/N*pw,PY(prof[k]));ctx.stroke()}ctx.lineWidth=1;
+  ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(L.ox,PY(z0),5,0,7);ctx.fill();h.text("Profiel (groen = zichtbaar)",L.ox+6,py+12,{s:12,w:600});
+  const len=Math.hypot(tgt[0]-obs[0],tgt[1]-obs[1])*cs;
+  ro.innerHTML=`<table><tr><td>Zichtbare cellen</td><td>${(nv/(n*n)*100).toFixed(0)}%</td></tr><tr><td>Waarnemer</td><td>${fmt(d[obs[1]*n+obs[0]],0)} + ${oh} m</td></tr><tr><td>Profiellengte</td><td>${fmt(len/1000,2)} km</td></tr></table>`});
+};
+/* ===== Module 5: stroomschema ===== */
+V.flow=h=>{
+ const n=40,d=makeDEM(n,21,2.5),NS=noise2(5),NF=noise2(8);let mn=Math.min(...d),mx=Math.max(...d);
+ const L={};L.elev=d.map(v=>(v-mn)/(mx-mn));
+ const riv=new Uint8Array(n*n);for(let y=0;y<n;y++){let best=0;for(let x=1;x<n;x++)if(d[y*n+x]<d[y*n+best])best=x;riv[y*n+best]=1;if(y)for(let x=Math.min(best,L._p??best);x<=Math.max(best,L._p??best);x++)riv[y*n+x]=1;L._p=best}
+ const dist=new Float32Array(n*n).fill(99);for(let i=0;i<n*n;i++)if(riv[i])for(let j=0;j<n*n;j++){const dd=Math.hypot(i%n-j%n,((i/n)|0)-((j/n)|0));if(dd<dist[j])dist[j]=dd}
+ const soil=[],pine=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){soil.push(NS(x/8,y/8,2)>.5?1:0);pine.push(NF(x/7+3,y/7,2)>.55?1:0)}
+ const near=new Uint8Array(n*n);for(let i=0;i<n*n;i++){let ok=0;for(let dy=-2;dy<=2&&!ok;dy++)for(let dx=-2;dx<=2;dx++){const x=i%n+dx,y=((i/n)|0)+dy;if(x>=0&&y>=0&&x<n&&y<n&&pine[y*n+x]){ok=1;break}}near[i]=ok}
+ const buf=dist.map(v=>v<=2.5?1:0),flood=[...d].map((v,i)=>dist[i]<6&&(v-mn)/(mx-mn)<.35?1:0);
+ const hab=buf.map((v,i)=>v&soil[i]&flood[i]&near[i]);
+ const cat=(a,c)=>i=>a[i]?c:[235,235,228];
+ const N=[["Hoogte (ruw)",0,0,i=>ramp(HYP,L.elev[i])],["Bodem (ruw)",0,1,i=>soil[i]?[190,140,70]:[150,170,110]],["Bostype (ruw)",0,2,i=>pine[i]?[40,100,60]:[140,180,110]],
+  ["Rivieren (afgeleid)",1,0,cat(riv,[40,110,180])],["Zure bodem",1,1,cat(soil,[190,140,70])],["Dennenbos",1,2,cat(pine,[40,100,60])],
+  ["Buffer 50 m",2,0,cat(buf,[90,160,210])],["Overstroomt",2,1,cat(flood,[60,120,200])],["Grenst aan den",2,2,cat(near,[60,140,80])],["AND → habitat",3,1,cat(hab,[200,23,93])]];
+ const E=[[0,3],[1,4],[2,5],[3,6],[0,7],[3,7],[5,8],[6,9],[7,9],[4,9],[8,9]];
+ const txt=["Start: drie ruwe lagen – hoogte, bodem en bostype. Rivier- en overstromingslagen ontbreken nog.","Afleiden: rivieren volgen de laagste lijn in de DEM; zure bodem en dennenbos selecteer je uit de attributen (herclassificeren).","Criteria: buffer van 50 m rond rivieren, overstroming = laaggelegen dicht bij de rivier, nabijheid tot dennenbos via een buurtfilter.","Combineren: AND van de vier binaire lagen. Alleen roze cellen voldoen aan álle eisen."];
+ const imgs=N.map(nd=>gridImage(n,nd[3]));let step=3,auto=true,acc=0;const ro=h.readout();
+ h.btn("Volgende stap",()=>{auto=false;step=(step+1)%4},true);h.check("Automatisch afspelen",true,v=>auto=v);
+ h.loop((t,dt)=>{if(auto){acc+=dt;if(acc>3.2){acc=0;step=(step+1)%4}}
+  const{ctx,W,H,C}=h;h.clear();const cw=W/4,rh=H/3,box=Math.min(cw*.62,rh*.62),pos=k=>{const[,c,r]=N[k];return[c*cw+cw/2,r*rh+rh/2]};
+  E.forEach(([a,b])=>{const[x1,y1]=pos(a),[x2,y2]=pos(b),col=N[b][1];const on=col<=step;ctx.strokeStyle=on?C.water:C.line;ctx.lineWidth=on?2:1;ctx.beginPath();ctx.moveTo(x1+box/2,y1);ctx.bezierCurveTo((x1+x2)/2,y1,(x1+x2)/2,y2,x2-box/2,y2);ctx.stroke();
+   if(on&&col===step&&!RM){for(let p=0;p<3;p++){const f=((t*.6+p/3)%1),bx=(1-f)**3*(x1+box/2)+3*(1-f)**2*f*((x1+x2)/2)+3*(1-f)*f*f*((x1+x2)/2)+f**3*(x2-box/2),by=(1-f)**3*y1+3*(1-f)**2*f*y1+3*(1-f)*f*f*y2+f**3*y2;ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(bx,by,3.5,0,7);ctx.fill()}}});
+  N.forEach((nd,k)=>{const[x,y]=pos(k),on=nd[1]<=step;ctx.globalAlpha=on?1:.25;blit(ctx,imgs[k],x-box/2,y-box/2,box,box);ctx.strokeStyle=nd[1]===step?C.acc:C.line;ctx.lineWidth=nd[1]===step?3:1;ctx.strokeRect(x-box/2,y-box/2,box,box);
+   h.text(nd[0],x,y+box/2+11,{a:"center",s:Math.min(13,cw/11),w:600});ctx.globalAlpha=1});
+  ["Ruwe data","Afgeleid","Criteria (0/1)","Resultaat"].forEach((s,i)=>h.text(s,i*cw+cw/2,12,{a:"center",s:12,c:i===step?C.acc:C.mute,w:600}));
+  ro.innerHTML=`<b>Stap ${step+1} van 4</b><br>${txt[step]}<br><span class="hint">${hab.reduce((a,b)=>a+b,0)} van ${n*n} cellen geschikt</span>`});
+};
+/* ===== Module 6 ===== */
+const STREAM=[[.05,.15],[.25,.3],[.4,.28],[.55,.5],[.7,.55],[.95,.85]];
+function distField(n,pl){const f=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x+.5)/n,v=(y+.5)/n;let m=9;for(let i=1;i<pl.length;i++){const a=pl[i-1],b=pl[i],dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((u-a[0])*dx+(v-a[1])*dy)/(dx*dx+dy*dy),0,1);m=Math.min(m,Math.hypot(u-a[0]-t*dx,v-a[1]-t*dy))}f[y*n+x]=m}return f}
+V.buffer=h=>{
+ const n=110,ext=2000,df=distField(n,STREAM);let mode=0,dist=250,ring=150,shown=0;const ro=h.readout();
+ h.seg("Bewerking",["Enkele buffer","Meerdere ringen","Afstandsoppervlak"],0,i=>{mode=i;shown=0});
+ h.slider("Bufferafstand",50,600,10,dist,v=>dist=v,v=>v+" m");h.slider("Ringbreedte",50,300,10,ring,v=>ring=v,v=>v+" m");
+ h.hint("Het studiegebied is 2 × 2 km. De beek is een vectorlijn; de afstand wordt per cel berekend (Euclidean Distance).");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();shown=RM?1:Math.min(1,shown+dt*.8);const s=Math.min(W,H)-24,ox=(W-s)/2,oy=(H-s)/2,c=s/n,lim=ext*(mode===2?1.42:1)*ease(shown);let inb=0;
+  for(let i=0;i<n*n;i++){const m=df[i]*ext;let col=null;
+   if(mode===0&&m<=Math.min(dist,lim)){col="rgba(14,77,110,.45)";inb++}
+   if(mode===1&&m<=lim){const k=Math.floor(m/ring);if(k<4)col=`rgba(14,77,110,${.6-k*.14})`}
+   if(mode===2&&m<=lim)col=rgb(ramp(SEQ,1-m/1400));
+   ctx.fillStyle=col||h.C.bg;ctx.fillRect(ox+(i%n)*c,oy+((i/n)|0)*c,c+.5,c+.5)}
+  if(mode===2){ctx.strokeStyle="rgba(0,0,0,.3)";ctx.beginPath();for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const a=Math.floor(df[y*n+x]*ext/200);if(a!==Math.floor(df[y*n+x+1]*ext/200)){ctx.moveTo(ox+(x+1)*c,oy+y*c);ctx.lineTo(ox+(x+1)*c,oy+(y+1)*c)}if(a!==Math.floor(df[(y+1)*n+x]*ext/200)){ctx.moveTo(ox+x*c,oy+(y+1)*c);ctx.lineTo(ox+(x+1)*c,oy+(y+1)*c)}}ctx.stroke()}
+  ctx.strokeStyle=C.water;ctx.lineWidth=3.5;ctx.beginPath();STREAM.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](ox+p[0]*s,oy+p[1]*s));ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,s,s);
+  const bar=s*500/ext;ctx.fillStyle=C.ink;ctx.fillRect(ox+10,oy+s-16,bar,4);h.text("500 m",ox+10+bar/2,oy+s-26,{a:"center",s:11,bg:C.paper});
+  ro.innerHTML=mode===0?`<div class="big">${fmt(inb*(ext/n)**2/1e4,1)} ha</div>binnen ${dist} m van de beek (${(inb/(n*n)*100).toFixed(0)}% van het gebied)`:mode===1?`Ringen van ${ring} m: ${ring}, ${2*ring}, ${3*ring}, ${4*ring} m`:`Elke cel kent zijn afstand tot de beek. Lijnen om de 200 m. Max ≈ ${fmt(Math.max(...df)*ext,0)} m.`});
+};
+V.thiessen=h=>{
+ const r=rng(4),G=[];for(let i=0;i<8;i++)G.push([.1+r()*.8,.1+r()*.8,Math.round(20+r()*60)]);
+ let grow=0,drag=-1;const ro=h.readout(),n=90;
+ h.btn("Opnieuw laten groeien",()=>grow=0,true);h.hint("Sleep een regenmeter. Elke cel hoort bij de dichtstbijzijnde meter (Euclidean Allocation).");
+ const lay=()=>{const s=Math.min(h.W,h.H)-24;return{s,ox:(h.W-s)/2,oy:(h.H-s)/2}};
+ h.ptr=(x,y,t)=>{const L=lay(),u=(x-L.ox)/L.s,v=(y-L.oy)/L.s;if(t==="down")drag=G.findIndex(g=>Math.hypot(g[0]-u,g[1]-v)<.05);if(t==="drag"&&drag>=0){G[drag][0]=clamp(u,0,1);G[drag][1]=clamp(v,0,1);grow=2}if(t==="up")drag=-1};
+ h.loop((t,dt)=>{grow=RM?2:Math.min(2,grow+dt*.5);const{ctx,C}=h;h.clear();const L=lay(),c=L.s/n,area=new Array(G.length).fill(0);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x+.5)/n,v=(y+.5)/n;let b=0,bd=9;G.forEach((g,k)=>{const d=Math.hypot(g[0]-u,g[1]-v);if(d<bd){bd=d;b=k}});area[b]++;
+   ctx.fillStyle=bd<grow*.45?rgb(ramp(SEQ,G[b][2]/90)):C.bg;ctx.fillRect(L.ox+x*c,L.oy+y*c,c+.5,c+.5)}
+  G.forEach((g,k)=>{const X=L.ox+g[0]*L.s,Y=L.oy+g[1]*L.s;ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(X,Y,7,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();h.text(g[2]+" mm",X+10,Y-10,{s:12,w:600,bg:C.paper})});
+  const tot=area.reduce((a,b)=>a+b,0),wm=area.reduce((a,b,k)=>a+b*G[k][2],0)/tot,mm=G.reduce((a,g)=>a+g[2],0)/G.length;
+  ro.innerHTML=`<table><tr><td>Oppervlakte-gewogen</td><td><b>${fmt(wm,1)} mm</b></td></tr><tr><td>Gewoon gemiddelde</td><td>${fmt(mm,1)} mm</td></tr></table><span class="hint">Σ(oppervlak × neerslag) / totaal oppervlak</span>`});
+};
+V.cost=h=>{
+ const n=60,NL=noise2(17);let preset=0;const lu=[];for(let i=0;i<n*n;i++){const v=NL((i%n)/12,((i/n)|0)/12,3);lu.push(v<.42?2:v<.6?1:0)}
+ const FR=[[20,5,1],[1,1,1],[1,5,20]],names=["Stedelijk","Landbouw","Bos"],LC=[[170,170,175],[230,210,120],[70,130,80]];
+ let src=[3,Math.floor(n/2)],dst=[n-4,8],cost=null,prev=null,maxc=1,wave=0;const ro=h.readout();
+ const run=()=>{const fr=lu.map(c=>FR[preset][c]);cost=new Float64Array(n*n).fill(Infinity);prev=new Int32Array(n*n).fill(-1);const s=src[1]*n+src[0];cost[s]=0;
+  const Q=[[0,s]],push=(c,i)=>{Q.push([c,i]);let k=Q.length-1;while(k>0){const p=(k-1)>>1;if(Q[p][0]<=Q[k][0])break;[Q[p],Q[k]]=[Q[k],Q[p]];k=p}},pop=()=>{const top=Q[0],l=Q.pop();if(Q.length){Q[0]=l;let k=0;for(;;){let a=2*k+1,b=a+1,m=k;if(a<Q.length&&Q[a][0]<Q[m][0])m=a;if(b<Q.length&&Q[b][0]<Q[m][0])m=b;if(m===k)break;[Q[m],Q[k]]=[Q[k],Q[m]];k=m}}return top};
+  while(Q.length){const[c,i]=pop();if(c>cost[i])continue;const x=i%n,y=(i/n)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=n||Y>=n)continue;const j=Y*n+X,nc=c+(fr[i]+fr[j])/2*(dx&&dy?1.4142:1);if(nc<cost[j]){cost[j]=nc;prev[j]=i;push(nc,j)}}}
+  maxc=Math.max(...cost);wave=0};
+ h.seg("Frictie (stedelijk / landbouw / bos)",["20 / 5 / 1","Uniform 1","1 / 5 / 20"],0,i=>{preset=i;run()});
+ h.btn("Golf opnieuw afspelen",()=>wave=0);h.hint("Klik = bestemming kiezen; dubbelklik = nieuwe bron. De roze lijn is de goedkoopste route terug naar de bron.");
+ const lay=()=>{const s=Math.min(h.W,h.H)-24;return{s,ox:(h.W-s)/2,oy:(h.H-s)/2}};
+ h.ptr=(x,y,t)=>{if(t!=="down")return;const L=lay(),cx=Math.floor((x-L.ox)/L.s*n),cy=Math.floor((y-L.oy)/L.s*n);if(cx<0||cy<0||cx>=n||cy>=n)return;dst=[cx,cy]};
+ h.cv.addEventListener("dblclick",e=>{const r=h.cv.getBoundingClientRect(),L=lay();const cx=Math.floor((e.clientX-r.left-L.ox)/L.s*n),cy=Math.floor((e.clientY-r.top-L.oy)/L.s*n);if(cx>=0&&cy>=0&&cx<n&&cy<n){src=[cx,cy];run()}});
+ run();
+ h.loop((t,dt)=>{wave=RM?1:Math.min(1,wave+dt*.35);const{ctx,C}=h;h.clear();const L=lay(),c=L.s/n,lim=maxc*wave;
+  for(let i=0;i<n*n;i++){const X=L.ox+(i%n)*c,Y=L.oy+((i/n)|0)*c,lc=LC[lu[i]];ctx.fillStyle=rgb(lc);ctx.fillRect(X,Y,c+.5,c+.5);if(cost[i]<=lim){ctx.fillStyle=`rgba(14,77,110,${.75-cost[i]/maxc*.7})`;ctx.fillRect(X,Y,c+.5,c+.5)}}
+  if(wave>=1){let i=dst[1]*n+dst[0];ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(L.ox+(dst[0]+.5)*c,L.oy+(dst[1]+.5)*c);while(prev[i]>=0){i=prev[i];ctx.lineTo(L.ox+(i%n+.5)*c,L.oy+(((i/n)|0)+.5)*c)}ctx.stroke();ctx.lineWidth=1}
+  [[src,"bron"],[dst,"doel"]].forEach(([p,l])=>{const X=L.ox+(p[0]+.5)*c,Y=L.oy+(p[1]+.5)*c;ctx.fillStyle=l==="bron"?C.water:C.acc;ctx.beginPath();ctx.arc(X,Y,7,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();h.text(l,X+10,Y,{s:12,bg:C.paper,w:600})});
+  ro.innerHTML=`<table>${names.map((nm,k)=>`<tr><td><span style="display:inline-block;width:12px;height:12px;background:${rgb(LC[k])};margin-right:6px"></span>${nm}</td><td>frictie ${FR[preset][k]}</td></tr>`).join("")}</table><p style="margin:6px 0 0">Geaccumuleerde kosten naar doel: <b>${fmt(cost[dst[1]*n+dst[0]],0)}</b><br>Rechte afstand: ${fmt(Math.hypot(dst[0]-src[0],dst[1]-src[1]),0)} cellen</p>`});
+};
+V.density=h=>{
+ const r=rng(9),P=[];[[.3,.35,.07,60],[.7,.6,.1,50],[.55,.2,.04,25]].forEach(([x,y,s,k])=>{for(let i=0;i<k;i++)P.push([clamp(x+gauss(r)*s,0,1),clamp(y+gauss(r)*s,0,1)])});for(let i=0;i<30;i++)P.push([r(),r()]);
+ const n=70;let rad=.08,kern=false,img=null,hov=null,maxv=1;const ro=h.readout();
+ const build=()=>{const g=new Float32Array(n*n);for(let i=0;i<n*n;i++){const u=(i%n+.5)/n,v=(((i/n)|0)+.5)/n;let s=0;for(const p of P){const d=Math.hypot(p[0]-u,p[1]-v);if(d<rad)s+=kern?3/(Math.PI*rad*rad)*(1-(d/rad)**2)**2*Math.PI*rad*rad:1}g[i]=s}maxv=Math.max(...g);img=gridImage(n,i=>ramp(HEAT,g[i]/maxv))};
+ h.slider("Zoekstraal",.02,.25,.01,rad,v=>{rad=v;build()},v=>fmt(v*1000,0)+" m");
+ h.seg("Methode",["Point density","Kernel density"],0,i=>{kern=!!i;build()});
+ h.hint("Beweeg over de kaart: de cirkel toont het zoekgebied. Bij kernel density tellen punten in het midden zwaarder (klokvorm). Gebied 1 × 1 km.");
+ h.ptr=(x,y,t)=>{const s=Math.min(h.W,h.H)-24,ox=(h.W-s)/2,oy=(h.H-s)/2;hov=t==="leave"?null:[(x-ox)/s,(y-oy)/s]};
+ build();
+ h.loop(t=>{const{ctx,W,H,C}=h;h.clear();const s=Math.min(W,H)-24,ox=(W-s)/2,oy=(H-s)/2;blit(ctx,img,ox,oy,s,s,true);
+  ctx.fillStyle=C.ink;P.forEach(p=>{ctx.beginPath();ctx.arc(ox+p[0]*s,oy+p[1]*s,2.2,0,7);ctx.fill()});
+  const q=hov||[.5+Math.cos(t*.5)*.3,.5+Math.sin(t*.7)*.3];const cnt=P.filter(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<rad).length;
+  ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.arc(ox+q[0]*s,oy+q[1]*s,rad*s,0,7);ctx.stroke();
+  if(kern){ctx.beginPath();for(let k=-20;k<=20;k++){const f=k/20,w=(1-f*f)**2;ctx.lineTo(ox+q[0]*s+f*rad*s,oy+q[1]*s-w*rad*s*.6)}ctx.stroke()}ctx.lineWidth=1;
+  h.text(`${cnt} punten`,ox+q[0]*s,oy+q[1]*s-rad*s-12,{a:"center",bg:C.paper,s:12,w:600});
+  ro.innerHTML=`<div class="big">${fmt(cnt/(Math.PI*(rad)**2),0)}</div>punten per km² onder de cursor<br><span class="hint">${P.length} punten totaal (bv. aardbevingen)</span>`});
+};
+/* ===== Module 7 ===== */
+V.focal=h=>{
+ const n=10,r=rng(12),D=makeDEM(60,9,3),cont=[],cat=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){cont.push(Math.round((D[y*6*60+x*6]-200)/100));cat.push(Math.floor(r()*1.0+(x+y>n?1:0)+(r()<.25?1:0))%3)}
+ const ST=["Min","Max","Gemiddelde","Bereik","Std.afw.","Majority","Variety"];let st=3,k=3,data=0,pos=0,acc=0,speed=4;let out=new Array(n*n).fill(null);const ro=h.readout();
+ const calc=w=>{const s=[...w].sort((a,b)=>a-b),m=w.reduce((a,b)=>a+b,0)/w.length,fr={};w.forEach(v=>fr[v]=(fr[v]||0)+1);const mx=Math.max(...Object.values(fr)),mj=Object.keys(fr).filter(q=>fr[q]===mx);
+  return[s[0],s[s.length-1],m,s[s.length-1]-s[0],Math.sqrt(w.reduce((a,b)=>a+(b-m)**2,0)/w.length),mj.length>1?"–":+mj[0],Object.keys(fr).length][st]};
+ const reset=()=>{out=new Array(n*n).fill(null);pos=0};
+ h.seg("Statistiek",ST,3,i=>{st=i;reset()});h.seg("Venster",["3×3","5×5"],0,i=>{k=i?5:3;reset()});h.seg("Data",["Continu (hoogte ×100 m)","Categorisch (landgebruik)"],0,i=>{data=i;reset()});
+ h.slider("Snelheid",1,20,1,speed,v=>speed=v,v=>v+" cel/s");
+ h.loop((t,dt)=>{acc+=dt*speed;while(acc>1&&pos<n*n){acc-=1;pos++}if(RM)pos=n*n;if(pos>=n*n&&acc>2.5){reset()}
+  const{ctx,W,H,C}=h;h.clear();const G=data?cat:cont,gap=24,s=Math.min((W-gap-24)/2,H-50),c=s/n,ox1=12,ox2=12+s+gap,oy=(H-s)/2+8,half=(k-1)/2;
+  const cur=Math.min(pos,n*n-1),cx=cur%n,cy=(cur/n)|0;let win=[];
+  for(let y=-half;y<=half;y++)for(let x=-half;x<=half;x++){const X=cx+x,Y=cy+y;if(X>=0&&Y>=0&&X<n&&Y<n)win.push(G[Y*n+X])}
+  for(let i=0;i<=cur&&i<n*n;i++)if(out[i]==null){const xx=i%n,yy=(i/n)|0,w=[];for(let y=-half;y<=half;y++)for(let x=-half;x<=half;x++){const X=xx+x,Y=yy+y;if(X>=0&&Y>=0&&X<n&&Y<n)w.push(G[Y*n+X])}out[i]=calc(w)}
+  const catC=[[230,210,120],[70,130,80],[90,140,200]];
+  for(let i=0;i<n*n;i++){const X=i%n,Y=(i/n)|0;ctx.fillStyle=data?rgb(catC[G[i]]):rgb(ramp(HYP,G[i]/9));ctx.fillRect(ox1+X*c,oy+Y*c,c-1,c-1);if(c>18)h.text(String(G[i]),ox1+X*c+c/2,oy+Y*c+c/2,{a:"center",s:11,c:"#222"});
+   if(i<=cur){const v=out[i];ctx.fillStyle=v==="–"?C.bg:(st>=5&&data&&st===5)?rgb(catC[v]):rgb(ramp(HEAT,typeof v==="number"?v/(st===6?3:st===4?3:9):0));ctx.fillRect(ox2+X*c,oy+Y*c,c-1,c-1);if(c>18)h.text(typeof v==="number"?(Number.isInteger(v)?String(v):fmt(v,1)):"–",ox2+X*c+c/2,oy+Y*c+c/2,{a:"center",s:10,c:"#222"})}}
+  ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.strokeRect(ox1+(cx-half)*c,oy+(cy-half)*c,c*k,c*k);ctx.strokeRect(ox2+cx*c,oy+cy*c,c,c);ctx.lineWidth=1;
+  h.text("Invoer",ox1,oy-14,{s:13,w:600});h.text("Uitvoer: "+ST[st],ox2,oy-14,{s:13,w:600});
+  ro.innerHTML=`Venster rond cel (${cx},${cy}):<br><b>${win.join(", ")}</b><div class="big">${ST[st]} = ${(v=>typeof v==="number"?fmt(v,Number.isInteger(v)?0:2):v)(calc(win))}</div>${data&&(st===2||st===3)?'<span style="color:var(--bad)">Let op: gemiddelde/bereik van categorieën is betekenisloos – gebruik Majority of Variety.</span>':""}${st===5?'<span class="hint">"–" = geen meerderheid → NoData</span>':""}`});
+};
+V.grow=h=>{
+ const n=44,N=noise2(31),r=rng(2);let G=new Uint8Array(n*n),last=new Uint8Array(n*n),fl=0,showReg=false;const ro=h.readout();
+ const init=()=>{for(let i=0;i<n*n;i++)G[i]=N((i%n)/7,((i/n)|0)/7,3)+(r()-.5)*.25>.55?1:0;last=G.slice();fl=0};
+ const op=g=>{const o=new Uint8Array(n*n);for(let i=0;i<n*n;i++){const x=i%n,y=(i/n)|0;let any=0,all=1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;const v=X<0||Y<0||X>=n||Y>=n?G[i]:G[Y*n+X];any|=v;all&=v}o[i]=g?any:all}last=G;G=o;fl=1};
+ const queue=[];h.btn("Groei 1 cel (Expand)",()=>op(1));h.btn("Krimp 1 cel (Shrink)",()=>op(0));h.btn("Groei → krimp (vult inhammen)",()=>queue.push(1,0),true);h.btn("Krimp → groei (verwijdert snippers)",()=>queue.push(0,1),true);h.btn("Nieuwe kaart",init);h.check("Kleur per patch (RegionGroup)",false,v=>showReg=v);
+ init();let qa=0;
+ const regions=()=>{const L=new Int32Array(n*n).fill(-1);let c=0;for(let i=0;i<n*n;i++)if(G[i]&&L[i]<0){const st=[i];L[i]=c;while(st.length){const j=st.pop(),x=j%n,y=(j/n)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const X=x+dx,Y=y+dy,k=Y*n+X;if(X>=0&&Y>=0&&X<n&&Y<n&&G[k]&&L[k]<0){L[k]=c;st.push(k)}})}c++}return[L,c]};
+ h.loop((t,dt)=>{qa+=dt;if(queue.length&&qa>.7){qa=0;op(queue.shift())}fl=Math.max(0,fl-dt*1.2);const{ctx,W,H,C}=h;h.clear();const s=Math.min(W,H)-24,ox=(W-s)/2,oy=(H-s)/2,c=s/n,[L,cnt]=regions();
+  for(let i=0;i<n*n;i++){const X=ox+(i%n)*c,Y=oy+((i/n)|0)*c;let col=G[i]?(showReg?rgb(hsl2rgb((L[i]*67)%360,.55,.5)):"#2e6b45"):C.bg;ctx.fillStyle=col;ctx.fillRect(X,Y,c-.5,c-.5);
+   if(fl>0&&G[i]!==last[i]){ctx.fillStyle=G[i]?`rgba(255,200,0,${fl})`:`rgba(200,23,93,${fl})`;ctx.fillRect(X,Y,c-.5,c-.5)}}
+  const area=G.reduce((a,b)=>a+b,0);ro.innerHTML=`<table><tr><td>Patches</td><td><b>${cnt}</b></td></tr><tr><td>Cellen 'bos'</td><td>${area}</td></tr></table><span class="hint">Geel = net gegroeid, roze = net weggehaald.</span>`});
+};
+V.idw=h=>{
+ const r=rng(6),P=[];for(let i=0;i<12;i++)P.push([.08+r()*.84,.08+r()*.84,Math.round(5+r()*25)]);
+ let pw=2,m=0,drag=-1,img=null;const n=80,ro=h.readout();
+ const est=(u,v)=>{if(m===0){let a=0,b=0;for(const p of P){const d=Math.hypot(p[0]-u,p[1]-v);if(d<1e-6)return p[2];const w=1/d**pw;a+=w*p[2];b+=w}return a/b}
+  if(m===1){let bd=9,val=0;for(const p of P){const d=Math.hypot(p[0]-u,p[1]-v);if(d<bd){bd=d;val=p[2]}}return val}
+  return tr[0]+tr[1]*u+tr[2]*v};
+ let tr=[0,0,0];const fit=()=>{let S=[[0,0,0],[0,0,0],[0,0,0]],B=[0,0,0];P.forEach(p=>{const x=[1,p[0],p[1]];for(let i=0;i<3;i++){B[i]+=x[i]*p[2];for(let j=0;j<3;j++)S[i][j]+=x[i]*x[j]}});
+  const M=S.map((row,i)=>[...row,B[i]]);for(let i=0;i<3;i++){let p=i;for(let k=i+1;k<3;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;[M[i],M[p]]=[M[p],M[i]];for(let k=0;k<3;k++)if(k!==i){const f=M[k][i]/M[i][i];for(let j=i;j<4;j++)M[k][j]-=f*M[i][j]}}tr=M.map((row,i)=>row[3]/row[i])};
+ const build=()=>{fit();img=gridImage(n,i=>ramp(SEQ,(est((i%n+.5)/n,(((i/n)|0)+.5)/n)-5)/25))};
+ h.seg("Methode",["IDW","Dichtstbijzijnde (Thiessen)","Trendvlak (1e orde)"],0,i=>{m=i;build()});
+ h.slider("IDW-macht p",.5,5,.5,pw,v=>{pw=v;build()});
+ h.hint("Sleep de meetpunten (bv. nitraat in grondwater, mg/l). Hoge p = 'bullseyes' rond punten; lage p = gladder.");
+ const lay=()=>{const s=Math.min(h.W,h.H)-24;return{s,ox:(h.W-s)/2,oy:(h.H-s)/2}};
+ h.ptr=(x,y,t)=>{const L=lay(),u=(x-L.ox)/L.s,v=(y-L.oy)/L.s;if(t==="down")drag=P.findIndex(p=>Math.hypot(p[0]-u,p[1]-v)<.05);if(t==="drag"&&drag>=0){P[drag][0]=clamp(u,0,1);P[drag][1]=clamp(v,0,1);build()}if(t==="up")drag=-1};
+ build();
+ h.loop(t=>{const{ctx,C}=h;h.clear();const L=lay();blit(ctx,img,L.ox,L.oy,L.s,L.s,m!==1);
+  P.forEach(p=>{const X=L.ox+p[0]*L.s,Y=L.oy+p[1]*L.s;ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(X,Y,6,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();h.text(String(p[2]),X+9,Y-9,{s:12,w:600,bg:C.paper})});
+  ro.innerHTML=m===0?`ẑ = Σ(wᵢ·zᵢ)/Σwᵢ, met wᵢ = 1/dᵢ<sup>${pw}</sup>`:m===1?"Elke cel krijgt de waarde van het dichtstbijzijnde punt: trapjes bij Thiessen-grenzen.":`z = ${fmt(tr[0],1)} + ${fmt(tr[1],1)}·x + ${fmt(tr[2],1)}·y<br><span class="hint">Kleinste-kwadraten vlak: gaat niet door de punten.</span>`});
+};
+/* ===== Module 8 ===== */
+V.sinu=h=>{
+ let amp=.12,wl=4,prog=0;const ro=h.readout();
+ h.slider("Meanderamplitude",0,.3,.01,amp,v=>{amp=v;prog=0},v=>fmt(v*100,0));h.slider("Aantal bochten",1,8,1,wl,v=>{wl=v;prog=0});
+ h.hint("Sinuositeit = padlengte / rechte afstand. Rechte geulen ≈ 1,0; sterk meanderende rivieren > 1,5.");
+ const path=()=>{const p=[];for(let k=0;k<=400;k++){const f=k/400;p.push([.06+f*.88,.5+Math.sin(f*Math.PI*2*wl)*amp*Math.sin(f*Math.PI)*1.2+Math.sin(f*Math.PI*2*wl*2.1+1)*amp*.15])}return p};
+ h.loop((t,dt)=>{prog=RM?1:Math.min(1,prog+dt*.35);const{ctx,W,H,C}=h;h.clear();const p=path(),s=Math.min(W-30,H*1.6),ox=(W-s)/2,oy=H/2-s/2,Pp=q=>[ox+q[0]*s,oy+q[1]*s];
+  ctx.strokeStyle="rgba(90,167,214,.35)";ctx.lineWidth=16;ctx.lineCap="round";ctx.beginPath();p.forEach((q,i)=>ctx[i?"lineTo":"moveTo"](...Pp(q)));ctx.stroke();
+  const k=Math.floor(prog*400);ctx.strokeStyle=C.water;ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<=k;i++)ctx[i?"lineTo":"moveTo"](...Pp(p[i]));ctx.stroke();
+  ctx.setLineDash([6,6]);ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...Pp(p[0]));ctx.lineTo(...Pp(p[400]));ctx.stroke();ctx.setLineDash([]);ctx.lineCap="butt";
+  ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(...Pp(p[k]),7,0,7);ctx.fill();
+  let L=0,Lk=0;for(let i=1;i<=400;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])*s;L+=d;if(i<=k)Lk=L}const D=Math.hypot(p[400][0]-p[0][0],p[400][1]-p[0][1])*s;
+  ro.innerHTML=`<table><tr><td>Afgelegd pad</td><td>${fmt(Lk/s*10,2)} km</td></tr><tr><td>Padlengte</td><td>${fmt(L/s*10,2)} km</td></tr><tr><td>Rechte afstand</td><td>${fmt(D/s*10,2)} km</td></tr></table><div class="big">S = ${fmt(L/D,2)}</div>`});
+};
+V.compact=h=>{
+ let m=0,tgt=0,shape=0;const ro=h.readout();
+ h.seg("Vorm",["Cirkel","Ellips","Ster","Grillig bos"],0,i=>tgt=i);h.hint("Compactheid = omtrek van een cirkel met hetzelfde oppervlak ÷ werkelijke omtrek (1 = cirkel).");
+ const N=noise2(44),rad=(k,a)=>k===0?1:k===1?1/Math.sqrt((Math.cos(a)/1.8)**2+(Math.sin(a)/.55)**2):k===2?.6+.4*Math.cos(5*a):.7+.55*(N(Math.cos(a)*1.5+3,Math.sin(a)*1.5+3,4)-.5)*2+.12*Math.sin(9*a);
+ h.loop((t,dt)=>{m=RM?tgt:m+(tgt-m)*Math.min(1,dt*3);shape=m;const{ctx,W,H,C}=h;h.clear();const R=Math.min(W,H)*.34,cx=W/2,cy=H/2,k0=Math.floor(shape),k1=Math.min(3,k0+1),f=shape-k0;
+  const pts=[];for(let i=0;i<360;i++){const a=i*Math.PI/180,r=lerp(rad(k0,a),rad(k1,a),f)*(1+.02*Math.sin(t*2+i*.1)*!RM);pts.push([cx+Math.cos(a)*r*R,cy+Math.sin(a)*r*R])}
+  let A=0,P=0;for(let i=0;i<360;i++){const a=pts[i],b=pts[(i+1)%360];A+=a[0]*b[1]-b[0]*a[1];P+=Math.hypot(b[0]-a[0],b[1]-a[1])}A=Math.abs(A)/2;const Rc=Math.sqrt(A/Math.PI),cmp=2*Math.PI*Rc/P;
+  ctx.setLineDash([5,5]);ctx.strokeStyle=C.mute;ctx.beginPath();ctx.arc(cx,cy,Rc,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();pts.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.closePath();ctx.fillStyle="rgba(47,125,79,.35)";ctx.fill();ctx.strokeStyle="#2f7d4f";ctx.lineWidth=3;ctx.stroke();ctx.lineWidth=1;
+  h.text("stippellijn = cirkel met gelijk oppervlak",cx,cy+R*1.3+6,{a:"center",s:12,c:C.mute});
+  ro.innerHTML=`<table><tr><td>Oppervlak</td><td>${fmt(A/R/R,2)} eenh²</td></tr><tr><td>Omtrek</td><td>${fmt(P/R,2)} eenh</td></tr><tr><td>Omtrek gelijke cirkel</td><td>${fmt(2*Math.PI*Rc/R,2)}</td></tr></table><div class="big">${fmt(cmp,2)}</div>compactheid`});
+};
+V.cluster=h=>{
+ let mode=0,pts=[],tgt=[],an=0;const ro=h.readout(),N=90;
+ const gen=()=>{const r=rng(Math.floor(Math.random()*1e6));tgt=[];if(mode===0)for(let i=0;i<N;i++){const c=[[.3,.3],[.7,.4],[.45,.75]][i%3];tgt.push([clamp(c[0]+gauss(r)*.06,.02,.98),clamp(c[1]+gauss(r)*.06,.02,.98)])}
+  if(mode===1)for(let i=0;i<N;i++)tgt.push([.02+r()*.96,.02+r()*.96]);
+  if(mode===2){const g=Math.ceil(Math.sqrt(N));for(let i=0;i<N;i++)tgt.push([(i%g+.5)/g+gauss(r)*.008,(Math.floor(i/g)+.5)/g+gauss(r)*.008])}
+  if(mode===3)for(let i=0;i<N;i++){const s=gauss(r)*.25,q=gauss(r)*.05;tgt.push([clamp(.5+s*.8+q*.6,.02,.98),clamp(.5-s*.6+q*.8,.02,.98)])}
+  if(!pts.length)pts=tgt.map(p=>p.slice());an=0};
+ h.seg("Patroon",["Geclusterd","Willekeurig","Regelmatig","Gericht (trend)"],0,i=>{mode=i;gen()});h.btn("Nieuwe steekproef",gen);
+ h.hint("Lijnen = afstand tot dichtstbijzijnde buur. De ellips is de standaardafwijkingsellips (Directional Distribution).");
+ gen();
+ h.loop((t,dt)=>{an=Math.min(1,an+dt*1.2);pts.forEach((p,i)=>{p[0]=lerp(p[0],tgt[i][0],RM?1:Math.min(1,dt*5));p[1]=lerp(p[1],tgt[i][1],RM?1:Math.min(1,dt*5))});
+  const{ctx,W,H,C}=h;h.clear();const s=Math.min(W,H)-24,ox=(W-s)/2,oy=(H-s)/2;ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,s,s);let sum=0;
+  pts.forEach((p,i)=>{let bd=9,bj=0;pts.forEach((q,j)=>{if(i!==j){const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<bd){bd=d;bj=j}}});sum+=bd;ctx.strokeStyle="rgba(200,23,93,.5)";ctx.beginPath();ctx.moveTo(ox+p[0]*s,oy+p[1]*s);const q=pts[bj];ctx.lineTo(ox+lerp(p[0],q[0],an)*s,oy+lerp(p[1],q[1],an)*s);ctx.stroke()});
+  ctx.fillStyle=C.water;pts.forEach(p=>{ctx.beginPath();ctx.arc(ox+p[0]*s,oy+p[1]*s,3.5,0,7);ctx.fill()});
+  const mx=pts.reduce((a,p)=>a+p[0],0)/N,my=pts.reduce((a,p)=>a+p[1],0)/N;let sxx=0,syy=0,sxy=0;pts.forEach(p=>{sxx+=(p[0]-mx)**2;syy+=(p[1]-my)**2;sxy+=(p[0]-mx)*(p[1]-my)});sxx/=N;syy/=N;sxy/=N;
+  const tr=sxx+syy,det=sxx*syy-sxy*sxy,l1=tr/2+Math.sqrt(tr*tr/4-det),l2=tr/2-Math.sqrt(Math.max(0,tr*tr/4-det)),ang=.5*Math.atan2(2*sxy,sxx-syy);
+  ctx.strokeStyle=C.acc;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(ox+mx*s,oy+my*s,Math.sqrt(l1)*s,Math.sqrt(Math.max(l2,0))*s,ang,0,7);ctx.stroke();ctx.lineWidth=1;
+  const obs=sum/N,exp=.5/Math.sqrt(N),R=obs/exp;
+  ro.innerHTML=`<table><tr><td>Gem. buurafstand</td><td>${fmt(obs*1000,0)} m</td></tr><tr><td>Verwacht (toeval)</td><td>${fmt(exp*1000,0)} m</td></tr></table><div class="big">R = ${fmt(R,2)}</div>${R<.8?"geclusterd":R>1.25?"regelmatig verspreid":"≈ willekeurig"}`});
+};
+/* ===== Module 9 ===== */
+V.fuzzy=h=>{
+ const n=100,ext=600,df=distField(n,STREAM);let m=1,a=45,b=150,spr=60,hov=null;const ro=h.readout();
+ const mu=d=>m===0?(d<=a?1:0):m===1?(d<=a?1:d>=b?0:(b-d)/(b-a)):Math.exp(-(d*d)/(2*spr*spr));
+ let img;const build=()=>{img=gridImage(n,i=>{const v=mu(df[i]*ext);return[lerp(245,14,v),lerp(245,77,v),lerp(240,110,v)]})};
+ h.seg("Lidmaatschapsfunctie",["Scherp (Boolean)","Lineair","Gaussiaans (FuzzyNear)"],1,i=>{m=i;build()});
+ h.slider("Volledig lid tot / drempel",0,200,5,a,v=>{a=v;if(b<=a)b=a+5;build()},v=>v+" m");h.slider("Lidmaatschap 0 vanaf (lineair)",10,400,5,b,v=>{b=Math.max(v,a+5);build()},v=>v+" m");h.slider("Spread (Gaussiaans)",10,200,5,spr,v=>{spr=v;build()},v=>v+" m");
+ h.hint("'Ligt deze cel in de oeverzone?' Een scherpe buffer zegt ja/nee, een vage grens geeft een mate van 0 tot 1.");
+ build();
+ h.ptr=(x,y,t)=>{const s=Math.min(h.W*.55,h.H-24),oy=(h.H-s)/2,cx=Math.floor((x-12)/s*n),cy=Math.floor((y-oy)/s*n);hov=t!=="leave"&&cx>=0&&cy>=0&&cx<n&&cy<n?df[cy*n+cx]*ext:null};
+ h.loop(t=>{const{ctx,W,H,C}=h;h.clear();const s=Math.min(W*.55,H-24),oy=(H-s)/2;blit(ctx,img,12,oy,s,s,true);
+  ctx.strokeStyle=C.water;ctx.lineWidth=3;ctx.beginPath();STREAM.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](12+p[0]*s,oy+p[1]*s));ctx.stroke();ctx.lineWidth=1;
+  const gx=12+s+40,gw=W-gx-16,gy=40,gh=H-110;if(gw>80){ctx.strokeStyle=C.line;ctx.strokeRect(gx,gy,gw,gh);
+   ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.beginPath();for(let k=0;k<=200;k++){const d=k/200*400;ctx[k?"lineTo":"moveTo"](gx+k/200*gw,gy+gh-mu(d)*gh)}ctx.stroke();ctx.lineWidth=1;
+   const d=hov??(Math.sin(t*.7)*.5+.5)*400;ctx.fillStyle=C.water;ctx.beginPath();ctx.arc(gx+d/400*gw,gy+gh-mu(d)*gh,7,0,7);ctx.fill();
+   h.text("μ = 1",gx-6,gy,{a:"right",s:11,c:C.mute});h.text("0",gx-6,gy+gh,{a:"right",s:11,c:C.mute});h.text("0 m",gx,gy+gh+14,{s:11,c:C.mute});h.text("400 m",gx+gw,gy+gh+14,{a:"right",s:11,c:C.mute});h.text("afstand tot de beek →",gx+gw/2,gy+gh+30,{a:"center",s:12})}
+  const d=hov;ro.innerHTML=d==null?"Beweeg over de kaart.":`Afstand <b>${fmt(d,0)} m</b><div class="big">μ = ${fmt(mu(d),2)}</div>`});
+};
+V.bayes=h=>{
+ const cw=73,ch=60,T=cw*ch,str=[[0,.2],[.3,.35],[.55,.3],[.75,.6],[1,.7]],df=(()=>{const f=new Float32Array(T);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const u=x/cw,v=y/ch*ch/cw;let m=9;for(let i=1;i<str.length;i++){const a=[str[i-1][0],str[i-1][1]*ch/cw],b=[str[i][0],str[i][1]*ch/cw],dx=b[0]-a[0],dy=b[1]-a[1],tt=clamp(((u-a[0])*dx+(v-a[1])*dy)/(dx*dx+dy*dy),0,1);m=Math.min(m,Math.hypot(u-a[0]-tt*dx,v-a[1]-tt*dy))}f[y*cw+x]=m}return f})();
+ const order=[...Array(T).keys()].sort((a,b)=>df[a]-df[b]),rank=new Int32Array(T);order.forEach((c,i)=>rank[c]=i);
+ const r=rng(30),snail=[];const pick=(lo,hi)=>{for(;;){const c=order[lo+Math.floor(r()*(hi-lo))];if(!snail.includes(c))return c}};
+ for(let i=0;i<18;i++)snail.push(pick(0,481));for(let i=0;i<8;i++)snail.push(pick(481,1400));for(let i=0;i<4;i++)snail.push(pick(1400,T));
+ const NE=new Uint8Array(T);const N2=noise2(77);for(let i=0;i<T;i++)NE[i]=N2((i%cw)/9,((i/cw)|0)/9,2)>.55?1:0;
+ let step=0,buf=481,useAsp=false,anim=0;const ro=h.readout();
+ h.seg("Stap",["1 Prior","2 Buffer","3 Bayes-factor","4 + expositie NE"],0,i=>{step=i;useAsp=i===3;anim=0});
+ h.slider("Buffergrootte (cellen)",100,2500,1,buf,v=>{buf=v},v=>v+(v===481?" (= 45 m)":""));
+ h.hint("Studiegebied = 73 × 60 = 4380 cellen, 30 slakken (cursusvoorbeeld). Verschuif de buffer om te zien waar de factor het grootst is. Verdeling buiten de 45 m-buffer is gesimuleerd.");
+ h.loop((t,dt)=>{anim=RM?1:Math.min(1,anim+dt*1.2);const{ctx,W,H,C}=h;h.clear();const cs=Math.min((W-24)/cw,(H*.62)/ch),ox=(W-cw*cs)/2,oy=10;
+  const inB=c=>rank[c]<buf,nS=snail.filter(inB).length,nSA=snail.filter(c=>inB(c)&&NE[c]).length,nBA=order.slice(0,buf).filter(c=>NE[c]).length;
+  for(let i=0;i<T;i++){const X=ox+(i%cw)*cs,Y=oy+((i/cw)|0)*cs;let col=C.bg;if(step>=1&&inB(i)&&rank[i]<buf*anim+(step>1?buf:0))col="rgba(14,77,110,.4)";if(useAsp&&NE[i])col=inB(i)?"rgba(200,23,93,.35)":"rgba(200,23,93,.12)";ctx.fillStyle=col;ctx.fillRect(X,Y,cs-.4,cs-.4)}
+  ctx.strokeStyle=C.water;ctx.lineWidth=3;ctx.beginPath();str.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](ox+p[0]*cw*cs,oy+p[1]*ch*cs));ctx.stroke();ctx.lineWidth=1;
+  snail.forEach((c,k)=>{const sc=step===0?Math.min(1,anim*30/(k+1)):1,X=ox+(c%cw+.5)*cs,Y=oy+(((c/cw)|0)+.5)*cs;ctx.fillStyle=inB(c)&&step>=1?C.acc:"#6b4f2a";ctx.beginPath();ctx.arc(X,Y,Math.max(2.5,cs*.75)*sc,0,7);ctx.fill()});
+  const prior=30/T,PB=buf/T,PBS=nS/30,post=nS/buf,fac=PBS/PB;
+  const by=oy+ch*cs+14,bw=W-24;if(H-by>60){const pts=[];let best=[0,0];for(let b=60;b<=3000;b+=20){const ns=snail.filter(c=>rank[c]<b).length,f=(ns/30)/(b/T);pts.push([b,f]);if(f>best[1]&&b>200)best=[b,f]}
+   const gh=H-by-26,fm=Math.max(...pts.map(p=>p[1]));ctx.strokeStyle=C.line;ctx.strokeRect(12,by,bw,gh);ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](12+p[0]/3000*bw,by+gh-p[1]/fm*gh));ctx.stroke();ctx.lineWidth=1;
+   ctx.strokeStyle=C.water;ctx.beginPath();ctx.moveTo(12+buf/3000*bw,by);ctx.lineTo(12+buf/3000*bw,by+gh);ctx.stroke();h.text("Bayes-factor P(B|S)/P(B) als functie van buffergrootte",18,by+12,{s:12,w:600})}
+  const rows=[[`Prior P(S) = 30/${T}`,fmt(prior,4)],[`P(S|B) = ${nS}/${buf}`,fmt(post,3)],[`P(B|S) = ${nS}/30`,fmt(PBS,2)],[`P(B) = ${buf}/${T}`,fmt(PB,3)]];
+  const fa=nSA&&nBA?((nSA/Math.max(1,nS))/(nBA/buf)):0;
+  ro.innerHTML=step===0?`<div class="big">P(S) = ${fmt(prior,4)}</div>30 slakkencellen / 4380 cellen. Zonder extra kennis is de kans per cel 0,68%.`
+   :`<table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table><div class="big">× ${fmt(fac,1)}</div>${step>=2?`Posterior = prior × P(B|S)/P(B) = ${fmt(prior,4)} × ${fmt(fac,2)} = <b>${fmt(prior*fac,3)}</b>`:"Kans op slak in de buffer"}${useAsp?`<p style="margin:6px 0 0">NE-expositie in deze simulatie: factor ≈ ${fmt(fa,1)} (cursus: 3,3). Gecombineerd ≈ <b>${fmt(fac*(fa||3.3),0)}×</b> – alleen geldig als buffer en expositie onafhankelijk zijn.</p>`:""}`});
+};
+/* ===== Module 10 ===== */
+V.spec=h=>{
+ const B=[["B1",.433,.453],["B2",.45,.515],["B3",.525,.6],["B4",.63,.68],["B5",.845,.885],["B6",1.56,1.66],["B7",2.1,2.3]];
+ const M={"Vegetatie (zomer)":[[.4,.04],[.45,.05],[.55,.12],[.65,.05],[.68,.04],[.72,.25],[.76,.48],[.9,.5],[1.1,.47],[1.4,.2],[1.6,.3],[1.9,.1],[2.2,.16],[2.5,.08]],
+  "Loofbos (winter)":[[.4,.06],[.55,.1],[.65,.12],[.72,.16],[.8,.24],[1.1,.28],[1.4,.2],[1.6,.3],[1.9,.15],[2.2,.24],[2.5,.15]],
+  "Kale bodem":[[.4,.1],[.5,.15],[.6,.2],[.7,.25],[.9,.3],[1.1,.34],[1.4,.33],[1.6,.38],[1.9,.33],[2.2,.36],[2.5,.32]],
+  "Water (helder)":[[.4,.08],[.5,.06],[.6,.03],[.7,.015],[.8,.005],[1,.002],[2.5,0]],
+  "Water (slibrijk)":[[.4,.1],[.5,.12],[.6,.12],[.7,.09],[.8,.05],[1,.01],[2.5,0]],
+  "Beton / dak":[[.4,.18],[.6,.22],[.9,.25],[1.4,.27],[1.6,.28],[2.2,.26],[2.5,.24]]};
+ const cols=["#2f9e44","#a8763e","#c68642","#1c6fb5","#5aa7c7","#7a7a85"],keys=Object.keys(M);let on=keys.map((k,i)=>i!==1&&i!==4),draw=0,hov=null;const ro=h.readout();
+ const val=(k,w)=>{const p=M[k];for(let i=1;i<p.length;i++)if(w<=p[i][0]){const f=(w-p[i-1][0])/(p[i][0]-p[i-1][0]);return lerp(p[i-1][1],p[i][1],f)}return p[p.length-1][1]};
+ const wrap=h.el(`<div class="hint" style="margin-bottom:4px">Materialen</div>`);keys.forEach((k,i)=>h.check(`<span style="color:${cols[i]}">■</span> ${k}`,on[i],v=>{on[i]=v;draw=0}));
+ h.hint("Schematische curves. Grijze kolommen = Landsat 8 OLI-banden 1–7. Beweeg over de grafiek voor waarden.");
+ const lay=()=>({x0:46,y0:20,w:h.W-62,hh:h.H-70});
+ h.ptr=(x,y,t)=>{const L=lay();hov=t==="leave"?null:clamp(.4+(x-L.x0)/L.w*2.1,.4,2.5)};
+ h.loop((t,dt)=>{draw=RM?1:Math.min(1,draw+dt*.7);const{ctx,C}=h;h.clear();const L=lay(),X=w=>L.x0+(w-.4)/2.1*L.w,Y=r=>L.y0+L.hh-r/.6*L.hh;
+  const vis=[[.4,"#7b4fd6"],[.47,"#2b6cb0"],[.53,"#2fbf4f"],[.58,"#f0d020"],[.62,"#f08a20"],[.7,"#e02f2f"]];const g=h.ctx.createLinearGradient(X(.4),0,X(.7),0);vis.forEach(([w,c])=>g.addColorStop((w-.4)/.3,c));ctx.fillStyle=g;ctx.fillRect(X(.4),L.y0+L.hh+4,X(.7)-X(.4),8);h.text("zichtbaar",X(.55),L.y0+L.hh+22,{a:"center",s:11,c:C.mute});h.text("nabij-IR",X(.95),L.y0+L.hh+22,{a:"center",s:11,c:C.mute});h.text("kortgolvig IR (SWIR)",X(1.9),L.y0+L.hh+22,{a:"center",s:11,c:C.mute});
+  B.forEach(b=>{ctx.fillStyle="rgba(120,120,130,.15)";ctx.fillRect(X(b[1]),L.y0,X(b[2])-X(b[1]),L.hh);h.text(b[0],(X(b[1])+X(b[2]))/2,L.y0+8,{a:"center",s:10,c:C.mute})});
+  ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(L.x0,L.y0);ctx.lineTo(L.x0,L.y0+L.hh);ctx.lineTo(L.x0+L.w,L.y0+L.hh);ctx.stroke();[0,.2,.4,.6].forEach(r=>h.text(r*100+"%",L.x0-6,Y(r),{a:"right",s:11,c:C.mute}));
+  [.5,1,1.5,2,2.5].forEach(w=>h.text(w+" µm",X(w),L.y0+L.hh+38,{a:"center",s:11,c:C.mute}));
+  keys.forEach((k,i)=>{if(!on[i])return;ctx.strokeStyle=cols[i];ctx.lineWidth=2.5;ctx.beginPath();for(let w=.4;w<=.4+2.1*draw;w+=.01)ctx.lineTo(X(w),Y(val(k,w)));ctx.stroke()});ctx.lineWidth=1;
+  if(hov){ctx.strokeStyle=C.acc;ctx.beginPath();ctx.moveTo(X(hov),L.y0);ctx.lineTo(X(hov),L.y0+L.hh);ctx.stroke()}
+  const nd=k=>{const r=val(k,.655),n=val(k,.865);return(n-r)/(n+r+1e-9)};
+  ro.innerHTML=(hov?`<b>${fmt(hov,2)} µm</b><table>${keys.filter((k,i)=>on[i]).map(k=>`<tr><td>${k}</td><td>${fmt(val(k,hov)*100,0)}%</td></tr>`).join("")}</table>`:"")+`<b>NDVI</b> = (B5 − B4)/(B5 + B4)<table>${keys.filter((k,i)=>on[i]).map(k=>`<tr><td>${k}</td><td>${fmt(nd(k),2)}</td></tr>`).join("")}</table>`});
+};
+V.lidar=h=>{
+ const N=noise2(19);let pts=[],x=0,last=false;const ro=h.readout();
+ const ground=u=>.78-.12*N(u*3,1,3)-.05*Math.sin(u*6);const trees=[[.18,.14,.09],[.3,.2,.11],[.42,.16,.08],[.7,.22,.1],[.82,.18,.09]],bld=[.53,.62,.18];
+ const surf=u=>{let s=[];trees.forEach(([c,hgt,r])=>{const d=Math.abs(u-c);if(d<r){const top=ground(c)-hgt-Math.sqrt(r*r-d*d)*.6;s.push(top,top+.05)}});if(u>bld[0]&&u<bld[1])s.push(ground(u)-bld[2]);return s.sort((a,b)=>a-b)};
+ h.check("Toon alleen laatste returns (kale aarde)",false,v=>last=v);h.btn("Opnieuw scannen",()=>{pts=[];x=0});
+ h.hint("Een puls kan gedeeltelijk door het bladerdak gaan: 1e return = kruin, laatste ≈ maaiveld. Daken geven één return.");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();if(x<1){const steps=RM?200:3;for(let s=0;s<steps&&x<1;s++){x+=.004;const u=x+(Math.random()-.5)*.01,sf=surf(u),rs=[];if(sf.length){rs.push(sf[0]);if(sf.length>1&&Math.random()<.6)rs.push(sf[1]+Math.random()*.03);if(!(u>bld[0]&&u<bld[1])&&Math.random()<.7)rs.push(ground(u))}else rs.push(ground(u));rs.forEach((y,k)=>pts.push([u,y,k,k===rs.length-1]))}}
+  const Xp=u=>12+u*(W-24),Yp=v=>v*H;
+  ctx.fillStyle=C.bg;ctx.beginPath();ctx.moveTo(Xp(0),H);for(let u=0;u<=1;u+=.01)ctx.lineTo(Xp(u),Yp(ground(u)));ctx.lineTo(Xp(1),H);ctx.fill();
+  ctx.globalAlpha=.25;trees.forEach(([c,hg,r])=>{ctx.fillStyle="#2f7d4f";ctx.beginPath();ctx.ellipse(Xp(c),Yp(ground(c)-hg-.02),r*(W-24),r*H*.6,0,0,7);ctx.fill();ctx.fillStyle="#7a5230";ctx.fillRect(Xp(c)-3,Yp(ground(c)-hg),6,hg*H)});ctx.fillStyle="#888";ctx.fillRect(Xp(bld[0]),Yp(ground(bld[0])-bld[2]),Xp(bld[1])-Xp(bld[0]),bld[2]*H);ctx.globalAlpha=1;
+  const px=Xp(Math.min(x,1));ctx.fillStyle=C.ink;ctx.beginPath();ctx.moveTo(px-22,26);ctx.lineTo(px+22,26);ctx.lineTo(px+6,20);ctx.lineTo(px-6,20);ctx.fill();ctx.fillRect(px-5,16,10,14);
+  if(x<1){ctx.strokeStyle="rgba(255,40,80,.7)";ctx.beginPath();ctx.moveTo(px,30);ctx.lineTo(px,Yp(ground(x)));ctx.stroke()}
+  const RC=["#c0392b","#f2a900","#1c6fb5"];pts.forEach(p=>{if(last&&!p[3])return;ctx.fillStyle=last?"#1c6fb5":RC[Math.min(2,p[2])];ctx.fillRect(Xp(p[0])-1.5,Yp(p[1])-1.5,3,3)});
+  if(last&&pts.length){ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();pts.filter(p=>p[3]).sort((a,b)=>a[0]-b[0]).forEach((p,i)=>ctx[i?"lineTo":"moveTo"](Xp(p[0]),Yp(p[1])));ctx.stroke();ctx.lineWidth=1}
+  const c=[0,0,0];pts.forEach(p=>c[Math.min(2,p[2])]++);ro.innerHTML=`<table><tr><td><span style="color:${RC[0]}">●</span> 1e return</td><td>${c[0]}</td></tr><tr><td><span style="color:${RC[1]}">●</span> 2e return</td><td>${c[1]}</td></tr><tr><td><span style="color:${RC[2]}">●</span> 3e return</td><td>${c[2]}</td></tr></table>${last?"Laatste returns → bij benadering het maaiveld (het gebouw moet nog weggefilterd worden).":""}`});
+};
+V.scan=h=>{
+ let mode=0,y=0,slc=false;const ro=h.readout(),n=48,N=noise2(66),img=gridImage(n,i=>ramp(HYP,N((i%n)/10,((i/n)|0)/10,3)));
+ const reset=()=>y=0;h.seg("Sensor",["Pushbroom (Landsat 8)","Whiskbroom (Landsat 7)"],0,i=>{mode=i;reset()});h.check("SLC-defect (Landsat 7 na 2003)",false,v=>{slc=v;reset()});
+ h.hint("Pushbroom: een rij detectoren neemt een hele beeldlijn tegelijk op. Whiskbroom: een draaiende spiegel veegt heen en weer over het spoor.");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();y=Math.min(1.05,y+dt*(RM?2:.08));if(y>=1.05)y=0;const s=Math.min(W-40,H-40),ox=(W-s)/2,oy=(H-s)/2,c=s/n;
+  ctx.globalAlpha=.18;blit(ctx,img,ox,oy,s,s);ctx.globalAlpha=1;const rows=Math.floor(y*n);
+  ctx.save();ctx.beginPath();if(mode===0)ctx.rect(ox,oy+s-rows*c,s,rows*c);else{for(let r=0;r<rows;r++){const yy=oy+s-(r+1)*c;if(slc&&(r%6)>2){const gap=Math.abs(((r%6)-3.5))/2.5;ctx.rect(ox+s*gap/2,yy,s*(1-gap),c)}else ctx.rect(ox,yy,s,c)}}ctx.clip();blit(ctx,img,ox,oy,s,s);ctx.restore();
+  const sy=oy+s-rows*c-24;ctx.fillStyle=C.ink;ctx.fillRect(W/2-16,sy-14,32,18);ctx.fillStyle=C.water;ctx.fillRect(W/2-44,sy-10,24,10);ctx.fillRect(W/2+20,sy-10,24,10);
+  if(mode===0){ctx.fillStyle="rgba(200,23,93,.35)";ctx.beginPath();ctx.moveTo(W/2,sy);ctx.lineTo(ox,sy+24);ctx.lineTo(ox+s,sy+24);ctx.fill();ctx.fillStyle=C.acc;ctx.fillRect(ox,sy+22,s,3)}
+  else{const sw=Math.sin(t*14)*.5+.5,px=ox+sw*s;ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2,sy);ctx.lineTo(px,sy+24);ctx.stroke();ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(px,sy+24,4,0,7);ctx.fill();ctx.lineWidth=1}
+  ro.innerHTML=mode===0?"<b>Pushbroom</b><br>Lineaire detectorrij, geen bewegende delen; langere integratietijd → betere signaal-ruisverhouding.":`<b>Whiskbroom</b><br>Draaiende spiegel scant zijwaarts. ${slc?"Zonder scan line corrector lopen de scanlijnen zigzag: wiggen zonder data aan de randen.":"Een scan line corrector houdt de lijnen evenwijdig."}`});
+};
+/* ===== Module 11 ===== */
+V.stretch=h=>{
+ const n=128,d=makeDEM(n,3,4),hs=hillshade(d,n,30,315,40),raw=new Uint8Array(n*n);const r=rng(5);
+ for(let i=0;i<n*n;i++)raw[i]=clamp(Math.round(62+hs[i]*48+gauss(r)*3+(i%97===0?120:0)),0,255);
+ let m=2,clip=2,cur=[0,255],tg=[0,255],img=null;const ro=h.readout();
+ const sorted=[...raw].sort((a,b)=>a-b),calc=()=>{tg=m===0?[0,255]:m===1?[sorted[0],sorted[sorted.length-1]]:[sorted[Math.floor(sorted.length*clip/200)],sorted[Math.ceil(sorted.length*(1-clip/200))-1]]};
+ h.seg("Stretch",["Geen (ruw)","Min–max lineair","Percent clip"],2,i=>{m=i;calc()});h.slider("Clip (totaal %)",0,10,.5,clip,v=>{clip=v;calc()},v=>v+"%");
+ h.hint("Enkele zeer heldere pixels (wolken, ijs) bederven een min–max-stretch. Een percent clip negeert de uitersten en spreidt de rest over 0–255.");calc();
+ h.loop((t,dt)=>{cur=cur.map((v,i)=>RM?tg[i]:lerp(v,tg[i],Math.min(1,dt*5)));const lo=cur[0],hi=Math.max(cur[1],lo+1);img=gridImage(n,i=>{const v=clamp((raw[i]-lo)/(hi-lo)*255,0,255);return[v*.95,v,v*.9]});
+  const{ctx,W,H,C}=h;h.clear();const s=Math.min(W*.5,H-24),oy=(H-s)/2;blit(ctx,img,12,oy,s,s);
+  const gx=12+s+24,gw=W-gx-14,gh=(H-80)/2;if(gw>80){const draw=(y0,f,lab)=>{const hist=new Array(64).fill(0);raw.forEach(v=>{const o=f(v);hist[Math.min(63,Math.floor(o/4))]++});const mx=Math.max(...hist);ctx.fillStyle=C.water;hist.forEach((c,i)=>{const bh=Math.min(1,c/mx)*gh;ctx.fillRect(gx+i*gw/64,y0+gh-bh,gw/64-.5,bh)});ctx.strokeStyle=C.line;ctx.strokeRect(gx,y0,gw,gh);h.text(lab,gx,y0-10,{s:12,w:600});h.text("0",gx,y0+gh+10,{s:10,c:C.mute});h.text("255",gx+gw,y0+gh+10,{a:"right",s:10,c:C.mute})};
+   draw(30,v=>v,"Histogram ruw");ctx.strokeStyle=C.acc;ctx.lineWidth=2;[lo,hi].forEach(v=>{const x=gx+v/255*gw;ctx.beginPath();ctx.moveTo(x,26);ctx.lineTo(x,30+gh);ctx.stroke()});ctx.lineWidth=1;
+   draw(30+gh+44,v=>clamp((v-lo)/(hi-lo)*255,0,255),"Histogram na stretch")}
+  ro.innerHTML=`Ingangsbereik <b>${Math.round(lo)}–${Math.round(hi)}</b> → 0–255<br><span class="hint">uitvoer = (DN − ${Math.round(lo)}) / ${Math.round(hi-lo)} × 255</span>`});
+};
+V.ratio=h=>{
+ const rows=[["Zon","Kalksteen",51,78],["Schaduw","Kalksteen",28,55],["Zon","Red bed",51,55],["Schaduw","Red bed",28,43]],hz=[5,32];
+ let sub=0,tsub=0;const ro=h.readout();h.seg("Nevel",["Ruwe DN (met nevel)","Na dark-pixel subtraction"],0,i=>tsub=i);
+ h.hint("TM band 3 (rood) en band 1 (blauw), naar Sabins (1978). Nevel voegt ±5 (band 3) en ±32 (band 1) toe: band 1 is veel gevoeliger voor Rayleigh-verstrooiing.");
+ h.loop((t,dt)=>{sub=RM?tsub:lerp(sub,tsub,Math.min(1,dt*4));const{ctx,W,H,C}=h;h.clear();
+  const sh=H*.34;ctx.fillStyle="#f5c542";ctx.beginPath();ctx.arc(W*.12,30,14,0,7);ctx.fill();
+  ctx.fillStyle="#d9c7a8";ctx.beginPath();ctx.moveTo(W*.05,sh);ctx.lineTo(W*.27,40);ctx.lineTo(W*.27,sh);ctx.fill();ctx.fillStyle="#8a7c66";ctx.beginPath();ctx.moveTo(W*.27,40);ctx.lineTo(W*.49,sh);ctx.lineTo(W*.27,sh);ctx.fill();
+  ctx.fillStyle="#c4674a";ctx.beginPath();ctx.moveTo(W*.51,sh);ctx.lineTo(W*.73,40);ctx.lineTo(W*.73,sh);ctx.fill();ctx.fillStyle="#7a3f2e";ctx.beginPath();ctx.moveTo(W*.73,40);ctx.lineTo(W*.95,sh);ctx.lineTo(W*.73,sh);ctx.fill();
+  h.text("kalksteen",W*.27,sh+14,{a:"center",s:12,w:600});h.text("red bed",W*.73,sh+14,{a:"center",s:12,w:600});
+  const by=sh+40,bh=H-by-46,gw=W/4;rows.forEach((r,k)=>{const b3=r[2]-hz[0]*sub,b1=r[3]-hz[1]*sub,x=k*gw+gw*.2,bw=gw*.25,sc=bh/80;
+   ctx.fillStyle="#d9534f";ctx.fillRect(x,by+bh-b3*sc,bw,b3*sc);ctx.fillStyle="#2b6cb0";ctx.fillRect(x+bw+4,by+bh-b1*sc,bw,b1*sc);
+   h.text(String(Math.round(b3)),x+bw/2,by+bh-b3*sc-9,{a:"center",s:11});h.text(String(Math.round(b1)),x+bw*1.5+4,by+bh-b1*sc-9,{a:"center",s:11});
+   h.text(`${r[0]} · ${r[1]}`,k*gw+gw/2,by+bh+14,{a:"center",s:11,c:C.mute});h.text(`3/1 = ${fmt(b3/b1,1)}`,k*gw+gw/2,by+bh+32,{a:"center",s:14,w:600,c:C.acc})});
+  ro.innerHTML=`<span style="color:#d9534f">■</span> band 3 (rood) <span style="color:#2b6cb0">■</span> band 1 (blauw)<br>${tsub?"Zon en schaduw geven nu dezelfde ratio: kalksteen <b>1,0</b>, red bed <b>2,0</b>. De ratio meet het gesteente, niet de belichting.":"Met nevel lopen de ratio's door elkaar (0,5–0,9): kalksteen in zon ≈ red bed in schaduw."}`});
+};
+V.pca=h=>{
+ let rho=.9,rot=0,tr=0,P=[];const ro=h.readout();
+ const gen=()=>{const r=rng(8);P=[];for(let i=0;i<400;i++){const a=gauss(r),b=gauss(r);P.push([a,rho*a+Math.sqrt(1-rho*rho)*b])}};
+ h.slider("Correlatie tussen banden",0,.99,.01,rho,v=>{rho=v;gen()},v=>fmt(v,2));h.seg("Assen",["Band 4 / Band 5","Draai naar PC1 / PC2"],0,i=>tr=i);
+ h.hint("'Helder is helder in alle banden': punten liggen langs een diagonaal. PCA draait het assenstelsel zodat PC1 de meeste variantie vangt.");gen();
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();let mx=0,my=0;P.forEach(p=>{mx+=p[0];my+=p[1]});mx/=P.length;my/=P.length;let sxx=0,syy=0,sxy=0;P.forEach(p=>{sxx+=(p[0]-mx)**2;syy+=(p[1]-my)**2;sxy+=(p[0]-mx)*(p[1]-my)});
+  const ang=.5*Math.atan2(2*sxy,sxx-syy),T2=sxx+syy,D=sxx*syy-sxy*sxy,l1=T2/2+Math.sqrt(T2*T2/4-D),l2=T2-l1;rot=lerp(rot,tr?ang:0,RM?1:Math.min(1,dt*3));
+  const s=Math.min(W,H)/8,cx=W/2,cy=H/2;ctx.save();ctx.translate(cx,cy);
+  ctx.rotate(-rot);ctx.strokeStyle=C.line;for(let k=-6;k<=6;k++){ctx.beginPath();ctx.moveTo(k*s*.7,-H);ctx.lineTo(k*s*.7,H);ctx.moveTo(-W,k*s*.7);ctx.lineTo(W,k*s*.7);ctx.stroke()}ctx.rotate(rot);
+  ctx.fillStyle="rgba(14,77,110,.55)";P.forEach(p=>ctx.fillRect(p[0]*s-1.5,-p[1]*s-1.5,3,3));
+  ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-Math.cos(ang)*Math.sqrt(l1)*s*2.5,Math.sin(ang)*Math.sqrt(l1)*s*2.5);ctx.lineTo(Math.cos(ang)*Math.sqrt(l1)*s*2.5,-Math.sin(ang)*Math.sqrt(l1)*s*2.5);ctx.stroke();
+  ctx.strokeStyle="#f2a900";ctx.beginPath();ctx.moveTo(Math.sin(ang)*Math.sqrt(l2)*s*2.5,Math.cos(ang)*Math.sqrt(l2)*s*2.5);ctx.lineTo(-Math.sin(ang)*Math.sqrt(l2)*s*2.5,-Math.cos(ang)*Math.sqrt(l2)*s*2.5);ctx.stroke();ctx.lineWidth=1;ctx.restore();
+  const ax=rot>.05?["PC1","PC2"]:["Band 4","Band 5"];h.text(ax[0]+" →",W-16,cy+16,{a:"right",s:13,w:600,c:rot>.05?C.acc:C.ink});h.text("↑ "+ax[1],cx+8,18,{s:13,w:600,c:rot>.05?"#d08c00":C.ink});
+  ro.innerHTML=`<table><tr><td><span style="color:var(--acc)">━</span> PC1</td><td>${fmt(l1/T2*100,1)}%</td></tr><tr><td><span style="color:#f2a900">━</span> PC2</td><td>${fmt(l2/T2*100,1)}%</td></tr></table><span class="hint">Landsat 8-voorbeeld (8 banden): PC1 86,1%, PC2 12,3%, PC3 1,2% …</span>`});
+};
+V.resamp=h=>{
+ const n=10,src=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)src.push(Math.abs(x-y)<1?220:x+y>13?140:40);
+ let m=0,ang=12,sc=1.25;const ro=h.readout();
+ h.seg("Methode",["Nearest neighbour","Bilineair"],0,i=>m=i);h.slider("Rotatie",0,45,1,ang,v=>ang=v,v=>v+"°");h.slider("Schaal (uitvoer-cel)",.6,1.8,.05,sc,v=>sc=v,v=>fmt(v,2));
+ h.hint("Bij georeferentie krijgt het beeld een nieuw, gedraaid grid. Elke nieuwe cel haalt zijn waarde uit het oude grid.");
+ const sample=(x,y)=>{if(m===0){const X=Math.floor(x),Y=Math.floor(y);return X<0||Y<0||X>=n||Y>=n?null:src[Y*n+X]}const X=x-.5,Y=y-.5,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,g=(a,b)=>src[clamp(b,0,n-1)*n+clamp(a,0,n-1)];if(x<0||y<0||x>=n||y>=n)return null;return lerp(lerp(g(x0,y0),g(x0+1,y0),fx),lerp(g(x0,y0+1),g(x0+1,y0+1),fx),fy)};
+ h.loop(t=>{const{ctx,W,H,C}=h;h.clear();const s=Math.min((W-50)/2,H-50),c=s/n,ox1=14,ox2=ox1+s+24,oy=(H-s)/2+8;
+  for(let i=0;i<n*n;i++){const v=src[i];ctx.fillStyle=`rgb(${v},${v},${v*.9})`;ctx.fillRect(ox1+(i%n)*c,oy+((i/n)|0)*c,c-.5,c-.5)}
+  const a=ang*Math.PI/180,co=Math.cos(a),si=Math.sin(a),m2=Math.ceil(n/sc*1.4);ctx.strokeStyle=C.acc;ctx.save();ctx.beginPath();ctx.rect(ox2,oy,s,s);ctx.rect(ox1,oy,s,s);ctx.clip();
+  for(let j=-m2;j<m2;j++)for(let i=-m2;i<m2;i++){const u=(i+.5)*sc,v=(j+.5)*sc,x=n/2+u*co-v*si,y=n/2+u*si+v*co,val=sample(x,y);if(val==null)continue;
+   ctx.save();ctx.translate(ox2+s/2+(i+.5)*sc*c,oy+s/2+(j+.5)*sc*c);ctx.fillStyle=`rgb(${val},${val},${val*.9})`;ctx.fillRect(-sc*c/2,-sc*c/2,sc*c-.5,sc*c-.5);ctx.restore();
+   ctx.save();ctx.translate(ox1,oy);ctx.beginPath();ctx.moveTo((n/2+(u-sc/2)*co-(v-sc/2)*si)*c,(n/2+(u-sc/2)*si+(v-sc/2)*co)*c);ctx.lineTo((n/2+(u+sc/2)*co-(v-sc/2)*si)*c,(n/2+(u+sc/2)*si+(v-sc/2)*co)*c);ctx.lineTo((n/2+(u+sc/2)*co-(v+sc/2)*si)*c,(n/2+(u+sc/2)*si+(v+sc/2)*co)*c);ctx.lineTo((n/2+(u-sc/2)*co-(v+sc/2)*si)*c,(n/2+(u-sc/2)*si+(v+sc/2)*co)*c);ctx.closePath();ctx.globalAlpha=.35;ctx.stroke();ctx.restore()}
+  ctx.restore();ctx.strokeStyle=C.line;ctx.strokeRect(ox2,oy,s,s);h.text("Origineel + nieuw grid",ox1,oy-14,{s:13,w:600});h.text("Geresampled",ox2,oy-14,{s:13,w:600});
+  ro.innerHTML=m===0?"<b>Nearest neighbour</b>: neemt de dichtstbijzijnde oude cel. Originele waarden blijven (goed vóór classificatie), maar lijnen worden 'trappetjes'.":"<b>Bilineair</b>: gewogen gemiddelde van de 4 dichtstbijzijnde cellen. Gladder, maar extremen en scherpe randen vervagen."});
+};
+/* ===== Module 12 ===== */
+V.classify=h=>{
+ const CL=[["Water",[.12,.08],[.04,.03],"#1c6fb5"],["Bos",[.18,.55],[.05,.08],"#2f7d4f"],["Grasland",[.32,.7],[.06,.07],"#9bc53d"],["Kale grond/stad",[.55,.45],[.09,.08],"#c68642"]],r=rng(14),P=[];
+ CL.forEach((c,k)=>{for(let i=0;i<70;i++)P.push([clamp(c[1][0]+gauss(r)*c[2][0],0,1),clamp(c[1][1]+gauss(r)*c[2][1],0,1),k])});
+ let m=0,km=null,it=0,acc=0,img=null;const ro=h.readout(),G=90;
+ const stats=CL.map((c,k)=>{const q=P.filter(p=>p[2]===k),mx=q.reduce((a,p)=>a+p[0],0)/q.length,my=q.reduce((a,p)=>a+p[1],0)/q.length,sx=Math.sqrt(q.reduce((a,p)=>a+(p[0]-mx)**2,0)/q.length),sy=Math.sqrt(q.reduce((a,p)=>a+(p[1]-my)**2,0)/q.length);return{mx,my,sx,sy}});
+ const cls=(x,y)=>{if(m===1){let b=0,bd=9;stats.forEach((s,k)=>{const d=Math.hypot(x-s.mx,y-s.my);if(d<bd){bd=d;b=k}});return b}
+  if(m===2){for(let k=0;k<4;k++){const s=stats[k];if(Math.abs(x-s.mx)<2*s.sx&&Math.abs(y-s.my)<2*s.sy)return k}return-1}
+  if(m===3){let b=0,bl=-1e9;stats.forEach((s,k)=>{const l=-Math.log(s.sx*s.sy)-.5*(((x-s.mx)/s.sx)**2+((y-s.my)/s.sy)**2);if(l>bl){bl=l;b=k}});return bl<-12?-1:b}
+  if(km){let b=0,bd=9;km.forEach((c,k)=>{const d=Math.hypot(x-c[0],y-c[1]);if(d<bd){bd=d;b=k}});return b}return-1};
+ const build=()=>{img=gridImage(G,i=>{const k=cls((i%G+.5)/G,1-(((i/G)|0)+.5)/G);if(k<0)return[0,0,0,0];const col=m===0?["#7a7a85","#b07cc6","#e0a458","#5aa7c7"][k]:CL[k][3];return[parseInt(col.slice(1,3),16),parseInt(col.slice(3,5),16),parseInt(col.slice(5,7),16),90]})};
+ const kinit=()=>{const r2=rng(Math.floor(Math.random()*1e6));km=[0,1,2,3].map(()=>[r2(),r2()]);it=0;build()};
+ const step=()=>{const s=km.map(()=>[0,0,0]);P.forEach(p=>{let b=0,bd=9;km.forEach((c,k)=>{const d=Math.hypot(p[0]-c[0],p[1]-c[1]);if(d<bd){bd=d;b=k}});s[b][0]+=p[0];s[b][1]+=p[1];s[b][2]++});km=km.map((c,k)=>s[k][2]?[lerp(c[0],s[k][0]/s[k][2],1),lerp(c[1],s[k][1]/s[k][2],1)]:c);it++;build()};
+ h.seg("Methode",["K-means (ongesuperviseerd)","Minimale afstand","Parallelepipedum","Maximum likelihood"],0,i=>{m=i;if(i===0)kinit();else build()});
+ h.btn("Nieuwe startpunten (k-means)",()=>{if(m===0)kinit()});
+ h.hint("Elke stip is een pixel, uitgezet naar rood (band 4) en nabij-IR (band 5). Gekleurde stippen zijn trainingspixels met bekende klasse.");
+ kinit();
+ h.loop((t,dt)=>{if(m===0){acc+=dt;if(acc>.9&&it<12){acc=0;step()}}const{ctx,W,H,C}=h;h.clear();const s=Math.min(W-60,H-50),ox=(W-s)/2+16,oy=(H-s)/2-6,X=v=>ox+v*s,Y=v=>oy+(1-v)*s;
+  blit(ctx,img,ox,oy,s,s);ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,s,s);h.text("rood (band 4) →",ox+s,oy+s+16,{a:"right",s:12,c:C.mute});ctx.save();ctx.translate(ox-14,oy);ctx.rotate(-Math.PI/2);h.text("← NIR (band 5)",-s,0,{s:12,c:C.mute});ctx.restore();
+  if(m===2)stats.forEach((st,k)=>{ctx.strokeStyle=CL[k][3];ctx.lineWidth=2;ctx.strokeRect(X(st.mx-2*st.sx),Y(st.my+2*st.sy),4*st.sx*s,4*st.sy*s);ctx.lineWidth=1});
+  P.forEach(p=>{ctx.fillStyle=m===0?C.ink:CL[p[2]][3];ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),m===0?2.2:3,0,7);ctx.fill()});
+  if(m===0&&km)km.forEach(c=>{ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(c[0])-8,Y(c[1])-8);ctx.lineTo(X(c[0])+8,Y(c[1])+8);ctx.moveTo(X(c[0])+8,Y(c[1])-8);ctx.lineTo(X(c[0])-8,Y(c[1])+8);ctx.stroke();ctx.lineWidth=1});
+  if(m>0)stats.forEach((st,k)=>h.text(CL[k][0],X(st.mx),Y(st.my)-st.sy*s*2-8,{a:"center",s:12,w:600,bg:C.paper}));
+  let ok=0,un=0;if(m>0)P.forEach(p=>{const k=cls(p[0],p[1]);if(k<0)un++;else if(k===p[2])ok++});
+  ro.innerHTML=m===0?`<b>Iteratie ${it}</b><br>Kruisjes = clustercentra. Elke stap: pixels naar dichtstbijzijnd centrum, centrum naar gemiddelde van zijn pixels.`:`<table><tr><td>Juist geclassificeerd</td><td><b>${(ok/P.length*100).toFixed(0)}%</b></td></tr><tr><td>Ongeclassificeerd</td><td>${un} pixels</td></tr></table>${m===2?"Dozen = ±2σ per band; buiten alle dozen blijft leeg.":m===3?"Houdt rekening met de spreiding van elke klasse.":"Alleen het klassegemiddelde telt, niet de spreiding."}`});
+};
+/* ===== Module 13 ===== */
+V.gnss=h=>{
+ let geo=0,clk=true,four=true,noise=1,cloud=[],ph=0;const ro=h.readout();
+ const sats=()=>geo===0?[[.12,.18],[.5,.06],[.88,.2],[.3,.1]]:[[.42,.08],[.5,.05],[.58,.09],[.46,.12]];const rcv=[.5,.78],bias=.06;
+ h.seg("Satellietgeometrie",["Goed verspreid (lage PDOP)","Dicht bij elkaar (hoge PDOP)"],0,i=>{geo=i;cloud=[];ph=0});h.check("Klokfout ontvanger",clk,v=>{clk=v;ph=0});h.check("Gebruik 4e satelliet",four,v=>{four=v;cloud=[];ph=0});h.slider("Meetruis",0,3,.25,noise,v=>{noise=v;cloud=[]});
+ h.hint("Signalen reizen met lichtsnelheid. De ontvanger heeft geen atoomklok: een klokfout maakt álle afstanden even veel te lang (pseudo-afstanden).");
+ const solve=(S,R)=>{let x=.5,y=.5,b=0;for(let k=0;k<15;k++){const J=[],res=[];S.forEach((s,i)=>{const d=Math.hypot(x-s[0],y-s[1]);J.push([(x-s[0])/d,(y-s[1])/d,1]);res.push(R[i]-(d+b))});
+  const n=four?3:2,A=Array.from({length:n},()=>new Array(n+1).fill(0));J.forEach((j,i)=>{for(let a=0;a<n;a++){for(let c=0;c<n;c++)A[a][c]+=j[a]*j[c];A[a][n]+=j[a]*res[i]}});
+  for(let i=0;i<n;i++){let p=i;for(let q=i+1;q<n;q++)if(Math.abs(A[q][i])>Math.abs(A[p][i]))p=q;[A[i],A[p]]=[A[p],A[i]];if(Math.abs(A[i][i])<1e-12)return null;for(let q=0;q<n;q++)if(q!==i){const f=A[q][i]/A[i][i];for(let c=i;c<=n;c++)A[q][c]-=f*A[i][c]}}
+  x+=A[0][n]/A[0][0];y+=A[1][n]/A[1][1];if(four)b+=A[2][n]/A[2][2]}return[x,y]};
+ h.loop((t,dt)=>{ph=RM?2:Math.min(2,ph+dt*.8);const{ctx,W,H,C}=h;h.clear();const S=sats().slice(0,four?4:3),s=Math.min(W,H*1.15),ox=(W-s)/2,P=p=>[ox+p[0]*s,p[1]*s*.95+8];
+  ctx.fillStyle=C.bg;ctx.beginPath();ctx.ellipse(W/2,H+s*1.2,s*1.6,s*1.6*.95,0,0,7);ctx.fill();
+  const r=rng(Math.floor(t*3));const R=S.map(sv=>Math.hypot(sv[0]-rcv[0],sv[1]-rcv[1])+(clk?bias:0)+gauss(r)*.004*noise);
+  S.forEach((sv,i)=>{const rr=R[i]*Math.min(1,ph),[x,y]=P(sv);ctx.strokeStyle=["#c0392b","#1c6fb5","#2f7d4f","#f2a900"][i];ctx.lineWidth=2;ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(x,y,rr*s,0,7);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1;
+   ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(x-9,y-5,18,10);ctx.fillRect(x-20,y-3,8,6);ctx.fillRect(x+12,y-3,8,6)});
+  if(ph>=1){if(cloud.length<160){for(let k=0;k<4;k++){const RR=S.map(sv=>Math.hypot(sv[0]-rcv[0],sv[1]-rcv[1])+(clk?bias:0)+gauss(Math.random)*.004*noise);const sol=solve(S,RR);if(sol)cloud.push(sol)}}
+   ctx.fillStyle="rgba(200,23,93,.35)";cloud.forEach(p=>{const[x,y]=P(p);ctx.fillRect(x-1.5,y-1.5,3,3)})}
+  const[rx,ry]=P(rcv);ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(rx,ry,6,0,7);ctx.fill();h.text("ware positie",rx+10,ry+14,{s:12,bg:C.paper});
+  let spread=0;if(cloud.length>5){const mx=cloud.reduce((a,p)=>a+p[0],0)/cloud.length,my=cloud.reduce((a,p)=>a+p[1],0)/cloud.length;spread=Math.sqrt(cloud.reduce((a,p)=>a+(p[0]-mx)**2+(p[1]-my)**2,0)/cloud.length);var off=Math.hypot(mx-rcv[0],my-rcv[1])}
+  ro.innerHTML=`<table><tr><td>Satellieten</td><td>${S.length}</td></tr><tr><td>Spreiding oplossingen</td><td>${fmt(spread*20000,0)} m*</td></tr><tr><td>Systematische afwijking</td><td>${cloud.length>5?fmt(off*20000,0):"…"} m*</td></tr></table><span class="hint">* schematische schaal.</span> ${clk&&!four?"<br><b>Zonder 4e satelliet kan de klokfout niet worden opgelost: de positie zit er systematisch naast.</b>":""}${geo?"<br>Bij slechte geometrie snijden de cirkels onder kleine hoeken → grote PDOP.":""}`});
+};
+V.dgps=h=>{
+ let m=0,dist=10,tr=[],tc=[],x=0;const ro=h.readout(),N=noise2(52),N2=noise2(53);
+ h.seg("Correctie",["Ongecorrigeerd","DGPS (code)","RTK (carrier-phase)"],0,i=>{m=i;tr=[];tc=[]});h.slider("Afstand rover – basisstation",1,200,1,dist,v=>{dist=v;tr=[];tc=[]},v=>v+" km");
+ h.hint("Basisstation en rover zien bijna dezelfde fouten (klok, baan, ionosfeer). Het basisstation kent zijn echte positie en zendt de fout door. Hoe verder weg, hoe minder de fouten nog overeenkomen.");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();x+=dt*.05;if(x>1){x=0;tr=[];tc=[]}
+  const sc=Math.min(W,H)/24,e=[(N(t*.3,1,3)-.5)*9,(N2(t*.3,4,3)-.5)*9],dec=Math.min(1,dist/150),loc=[(N(t*.9+dist,9,2)-.5)*9*dec+(N(t*7,2)-.5)*1.2,(N2(t*.9+dist,3,2)-.5)*9*dec+(N2(t*7,5)-.5)*1.2];
+  const truth=[W*.12+x*W*.76,H*.55+Math.sin(x*6)*H*.15],res=m===0?e:m===1?loc:loc.map(v=>v*.04);const meas=[truth[0]+res[0]*sc,truth[1]+res[1]*sc];tr.push(truth);tc.push(meas);
+  const base=[W*.15,H*.18];ctx.fillStyle=C.water;ctx.beginPath();ctx.moveTo(base[0],base[1]-14);ctx.lineTo(base[0]-10,base[1]+8);ctx.lineTo(base[0]+10,base[1]+8);ctx.fill();h.text(`basisstation (${dist} km)`,base[0]+14,base[1],{s:12,bg:C.paper});
+  if(m){ctx.strokeStyle="rgba(14,77,110,.4)";ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(...base);ctx.lineTo(...truth);ctx.stroke();ctx.setLineDash([])}
+  ctx.strokeStyle=C.mute;ctx.lineWidth=2;ctx.beginPath();tr.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.stroke();ctx.strokeStyle=C.acc;ctx.beginPath();tc.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(...meas,6,0,7);ctx.fill();
+  const err=Math.hypot(...res);ctx.fillStyle=C.ink;ctx.fillRect(W-130,H-26,sc*5,4);h.text("5 m",W-130+sc*2.5,H-36,{a:"center",s:11});
+  ro.innerHTML=`<span style="color:var(--mute)">━</span> werkelijk pad <span style="color:var(--acc)">━</span> gemeten<div class="big">${err<1?fmt(err*100,0)+" cm":fmt(err,1)+" m"}</div>${["Ongecorrigeerd: meters afwijking door klok-, baan- en ionosfeerfouten.","DGPS: vaak beter dan 1 m; slechter naarmate het basisstation verder weg staat.","RTK: centimeters, ook in beweging (precisielandbouw, bouw)."][m]}`});
+};
+/* ===== Module 14 ===== */
+V.layout=h=>{
+ const E={title:true,legend:true,scale:true,north:true,loc:true,src:true};let sch=0,ap={};const ro=h.readout();
+ const lab={title:"Titel",legend:"Legenda",scale:"Schaalstok",north:"Noordpijl",loc:"Locatiekaart",src:"Bron & auteurs"};
+ Object.keys(E).forEach(k=>h.check(lab[k],true,v=>E[k]=v));
+ h.seg("Kleurschema voor bevolkingsdichtheid",["Sequentieel","Regenboog","Willekeurig (fout)","Grijswaarden"],0,i=>sch=i);
+ const r=rng(3),cells=[];for(let y=0;y<9;y++)for(let x=0;x<12;x++)cells.push([x,y,clamp(.5+.35*Math.sin(x*.6)+.25*Math.cos(y*.7)+(r()-.5)*.3,0,1),Math.floor(r()*5)]);
+ const col=v=>sch===0?rgb(ramp(SEQ,v)):sch===1?rgb(hsl2rgb(260-v*260,.8,.5)):sch===2?["#e41a1c","#377eb8","#4daf4a","#984ea3","#ff7f00"][Math.floor(v*4.99)]:`rgb(${230-v*190},${230-v*190},${230-v*190})`;
+ h.loop((t,dt)=>{Object.keys(E).forEach(k=>ap[k]=lerp(ap[k]??0,E[k]?1:0,RM?1:Math.min(1,dt*6)));const{ctx,W,H,C}=h;h.clear();const pw=Math.min(W-24,(H-24)*1.414),ph=pw/1.414,ox=(W-pw)/2,oy=(H-ph)/2;
+  ctx.fillStyle="#ffffff";ctx.fillRect(ox,oy,pw,ph);ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,pw,ph);
+  const mx=ox+pw*.04,my=oy+ph*.16,mw=pw*.66,mh=ph*.66,cw=mw/12,ch=mh/9;cells.forEach(([x,y,v])=>{ctx.fillStyle=col(v);ctx.fillRect(mx+x*cw,my+y*ch,cw-1,ch-1)});ctx.strokeStyle="#333";ctx.strokeRect(mx,my,mw,mh);
+  const a=k=>{ctx.globalAlpha=ap[k];return ap[k]>.02},ink="#14202a";
+  if(a("title")){h.text("Bevolkingsdichtheid Rockbridge County, 2020",ox+pw*.04,oy+ph*.08,{s:Math.max(13,pw*.03),w:600,c:ink})}
+  if(a("legend")){const lx=ox+pw*.74,ly=oy+ph*.42;h.text("Inwoners per km²",lx,ly-12,{s:Math.max(11,pw*.018),w:600,c:ink});for(let k=0;k<5;k++){ctx.fillStyle=col(k/4);ctx.fillRect(lx,ly+k*ph*.055,pw*.04,ph*.045);h.text(["< 10","10–25","25–50","50–100","> 100"][k],lx+pw*.05,ly+k*ph*.055+ph*.022,{s:Math.max(10,pw*.016),c:ink})}}
+  if(a("scale")){const sx=mx,sy=my+mh+ph*.05,sw=mw*.3;ctx.fillStyle=ink;for(let k=0;k<4;k++){ctx.fillStyle=k%2?"#fff":ink;ctx.fillRect(sx+k*sw/4,sy,sw/4,5)}ctx.strokeStyle=ink;ctx.strokeRect(sx,sy,sw,5);h.text("0",sx,sy+14,{s:10,c:ink,a:"center"});h.text("10 km",sx+sw,sy+14,{s:10,c:ink,a:"center"})}
+  if(a("north")){const nx=ox+pw*.88,ny=oy+ph*.12;ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(nx,ny-16);ctx.lineTo(nx-8,ny+10);ctx.lineTo(nx,ny+4);ctx.lineTo(nx+8,ny+10);ctx.fill();h.text("N",nx,ny-26,{a:"center",s:12,w:600,c:ink})}
+  if(a("loc")){const lx=ox+pw*.74,ly=oy+ph*.74,lw=pw*.2,lh=ph*.16;ctx.strokeStyle=ink;ctx.strokeRect(lx,ly,lw,lh);ctx.fillStyle="#d8dee2";ctx.beginPath();ctx.moveTo(lx+lw*.1,ly+lh*.6);ctx.lineTo(lx+lw*.5,ly+lh*.2);ctx.lineTo(lx+lw*.95,ly+lh*.3);ctx.lineTo(lx+lw*.8,ly+lh*.9);ctx.lineTo(lx+lw*.2,ly+lh*.85);ctx.fill();ctx.fillStyle="#c0392b";ctx.fillRect(lx+lw*.42,ly+lh*.5,6,6);h.text("Virginia",lx+4,ly+10,{s:10,c:ink})}
+  if(a("src")){h.text("Bron: US Census · Kaart: student, EEG 260",ox+pw*.04,oy+ph*.965,{s:Math.max(9,pw*.014),c:"#555"})}
+  ctx.globalAlpha=1;const miss=Object.keys(E).filter(k=>!E[k]).map(k=>lab[k]);
+  ro.innerHTML=(miss.length?`<b style="color:var(--bad)">Ontbreekt:</b> ${miss.join(", ")}`:`<b style="color:var(--ok)">Alle essentiële elementen aanwezig.</b>`)+`<br>${["Sequentieel: licht = weinig, donker = veel. Juist voor ratio-data.","Regenboog: geen natuurlijke volgorde en slecht voor kleurenblinden.","Willekeurige kleuren suggereren categorieën – fout voor een dichtheid.","Grijswaarden: geordend en printvriendelijk, minder levendig."][sch]}`});
+};
+/* ===== start: lagenstapel ===== */
+function hero(fig){const cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d"),n=40,d=makeDEM(n,7,3),mn=Math.min(...d),mx=Math.max(...d),hs=hillshade(d,n,30);
+ const L=[["Hoogte (DEM)",i=>ramp(HYP,(d[i]-mn)/(mx-mn))],["Hillshade",i=>{const v=hs[i]*255;return[v,v,v]}],["Landgebruik",i=>[[70,130,80],[230,210,120],[170,170,175],[90,140,200]][Math.min(3,Math.floor((d[i]-mn)/(mx-mn)*4))]],["Satellietbeeld",i=>{const v=hs[i];return[60+v*60,90+v*80,70+v*40]}]].map(([t,f])=>[t,gridImage(n,f)]);
+ let alive=true,W=0,H=0;const rs=()=>{const r=fig.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)};const ro=new ResizeObserver(rs);ro.observe(fig);rs();
+ const f=t=>{if(!alive||!fig.isConnected){ro.disconnect();return}ctx.clearRect(0,0,W,H);const s=Math.min(W*.3,H*.36),cx=W*.4;
+  L.forEach(([t2,img],k)=>{const off=RM?0:Math.sin(t/1000+k*.8)*6,y=H*.78-k*H*.17-off;ctx.save();ctx.translate(cx,y);ctx.transform(1,.5,-1,.5,0,0);ctx.globalAlpha=.94;ctx.drawImage(img,-s/2,-s/2,s,s);ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.5;ctx.strokeRect(-s/2,-s/2,s,s);ctx.restore();
+   ctx.font="500 13px Archivo,sans-serif";ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(t2,cx+s+12,y)});requestAnimationFrame(f)};requestAnimationFrame(f);return()=>alive=false}
+const RES={
+intro:[["QGIS-documentatie","Gratis open-source GIS: handleiding en trainingen","https://docs.qgis.org/latest/en/docs/"],["EEG 260 cursusnotities","De bron van deze cursus (Washington and Lee University)","https://geol260.academic.wlu.edu/course-notes/"]],
+proj:[["EPSG:28992 – RD New","Het Nederlandse Rijksdriehoeksstelsel, met parameters","https://epsg.io/28992"],["PDOK","Nederlandse kaartdiensten om mee te oefenen","https://www.pdok.nl/"]],
+overlay:[["QGIS-documentatie","Raster calculator en vectoroverlay","https://docs.qgis.org/latest/en/docs/"],["EEG 260 cursusnotities","Overlays en queries","https://geol260.academic.wlu.edu/course-notes/"]],
+terrain:[["How Slope works (Esri)","De hellingsformule uit deze module","https://doc.esri.com/en/arcgis-pro/3.7/tool-reference/spatial-analyst/how-slope-works.html"],["How Hillshade works (Esri)","Schaduwreliëf en lichtrichting","https://doc.esri.com/en/arcgis-pro/3.7/tool-reference/spatial-analyst/how-hillshade-works.html"],["AHN","Hoogtedata van heel Nederland, om zelf mee te rekenen","https://www.ahn.nl/"],["Digital terrain analyses (EEG 260)","Cursusnotities bij deze module","https://geol260.academic.wlu.edu/course-notes/digital-terrain-analyses"]],
+model:[["EEG 260 cursusnotities","Modelleren en algoritmen","https://geol260.academic.wlu.edu/course-notes/"]],
+loc:[["Euclidean distance (Esri)","Afstandsoppervlakken en allocatie","https://doc.esri.com/en/arcgis-pro/3.7/tool-reference/spatial-analyst/understanding-euclidean-distance-analysis.html"],["How Kernel Density works (Esri)","Dichtheid met een kernelfunctie","https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/how-kernel-density-works.html"]],
+neigh:[["How IDW works (Esri)","Interpolatie met inverse afstandsweging","https://doc.esri.com/en/arcgis-pro/3.7/tool-reference/spatial-analyst/how-idw-works.html"]],
+shape:[["How Average Nearest Neighbor works (Esri)","Geclusterd, willekeurig of regelmatig","https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-statistics/h-how-average-nearest-neighbor-distance-spatial-st.html"]],
+fuzzy:[["How Fuzzy Membership works (Esri)","Lidmaatschapsfuncties zoals in deze module","https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/how-fuzzy-membership-works.html"]],
+rs:[["Landsat Missions (USGS)","Alles over de Landsat-satellieten","https://www.usgs.gov/landsat-missions"],["EarthExplorer","Gratis Landsat-beelden downloaden","https://earthexplorer.usgs.gov/"],["Copernicus Browser","Sentinel-beelden bekijken en downloaden","https://browser.dataspace.copernicus.eu/"]],
+img:[["Landsat NDVI (USGS)","Uitleg van de vegetatie-index","https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index"]],
+class:[["Segmentation and classification (Esri)","Gesuperviseerd en ongesuperviseerd classificeren","https://doc.esri.com/en/arcgis-pro/latest/tool-reference/image-analyst/understanding-segmentation-and-classification.html"]],
+gps:[["GPS.gov","Officiële uitleg over het GPS-systeem","https://www.gps.gov/"]],
+map:[["ColorBrewer","Kleurschema's kiezen die goed leesbaar zijn","https://colorbrewer2.org/"]]};
+const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span>${d}</span></li>`).join("")}</ul>`;
+/* ---------- app ---------- */
+const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("gis-training")||"{}")}catch(e){}
+store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
+for(const k of Object.keys(store))if(MODS.some(m=>m.id===k)){store.ans[k]=store[k];delete store[k]}
+const save=()=>{try{localStorage.setItem("gis-training",JSON.stringify(store))}catch(e){}};
+const VID="uitlegvideo.mp4",VSTART=i=>9+i*22.5,VLEN=22.5;
+let host=null,stopHero=null;
+const starter=()=>store.mode==="s";
+function done(id){const q=store.ans[id];return q&&Object.keys(q).length>=MODS.find(m=>m.id===id).quiz.length}
+function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30}return x}
+const BADGES=[["Kaartlezer",1],["Lagenstapelaar",3],["Terreinkenner",5],["Afstandsmeter",7],["Patroonzoeker",9],["Satellietspotter",11],["GIS-held",14]];
+function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
+ document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("");const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
+/* gids: een klein satellietje (eigen ontwerp) */
+const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M8 38v24M14 38v24M20 38v24" stroke="#b9c2d6" stroke-width="1.5"/><rect x="74" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M80 38v24M86 38v24M92 38v24" stroke="#b9c2d6" stroke-width="1.5"/><path d="M26 50h8M66 50h8" stroke="#8aa" stroke-width="4"/><rect x="32" y="28" width="36" height="44" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M50 28V14" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="11" r="5" fill="#c0392b"/><circle cx="43" cy="47" r="4" fill="#10202b"/><circle cx="57" cy="47" r="4" fill="#10202b"/><circle cx="44.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="58.5" cy="45.5" r="1.3" fill="#fff"/>${mood==="blij"?'<path d="M42 57q8 8 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M43 58q7 4 14 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="38" cy="56" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="62" cy="56" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function confetti(){if(RM)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,r=rng(Date.now()%1e6),P=[];
+ for(let i=0;i<140;i++)P.push([W/2+(r()-.5)*200,H*.35,(r()-.5)*14,-r()*14-4,["#c0392b","#14213d","#f2a900","#2f7d4f","#3a9cc4"][i%5],r()*6]);let f=0;
+ const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.45;p[5]+=.2;x.save();x.translate(p[0],p[1]);x.rotate(p[5]);x.fillStyle=p[4];x.fillRect(-4,-2,8,4);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+function playVideo(i){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div class="box"><button class="x" type="button" aria-label="Sluiten">✕</button><video controls playsinline preload="metadata" src="${VID}${i==null?"":`#t=${VSTART(i)},${VSTART(i)+VLEN}`}"></video></div>`;
+ document.body.appendChild(d);const v=$("video",d),close=()=>{v.pause();d.remove()};$(".x",d).onclick=close;d.onclick=e=>{if(e.target===d)close()};addEventListener("keydown",function k(e){if(e.key==="Escape"){close();removeEventListener("keydown",k)}});
+ v.play().catch(()=>{});v.onerror=()=>{$(".box",d).insertAdjacentHTML("beforeend",'<p style="color:#fff;padding:14px;margin:0">De video kon niet laden. Probeer het later opnieuw.</p>')}}
+function routeV(){const next=MODS.findIndex(m=>!done(m.id)),pts=MODS.map((m,i)=>[i%2?250:90,50+i*86]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b+50} ${c} ${e-50} ${c} ${e}`}
+ return`<svg viewBox="0 0 400 ${60+MODS.length*86}" role="img" aria-label="Routekaart"><path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next,lx=i%2?x-36:x+36;return`<a href="#${m.id}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="26" fill="${ok?"#2f7d4f":nx?"#e0685a":"#fff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${lx}" y="${y+7}" text-anchor="${i%2?"end":"start"}" font-size="21" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
+const SHORT=["Data & GIS","Projecties","Overlays","Terrein","Modelleren","Afstand","Buurtanalyse","Vormen","Fuzzy & Bayes","Satellietdata","Beeldbewerking","Classificatie","GPS","Kaartopmaak"];
+function routeSVG(){if(MOB)return routeV();const pts=MODS.map((m,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?900-col*180:100+col*180;return[x,80+row*120]});
+ const next=MODS.findIndex(m=>!done(m.id));let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=a===c||b===e?` L${c} ${e}`:` C${a+(a<500?80:-80)} ${b} ${c+(a<500?80:-80)} ${e} ${c} ${e}`}
+ const N=noise2(5);let cont="";for(let k=0;k<7;k++){let p="";for(let x=0;x<=1000;x+=20){const y=30+k*58+N(x/180,k*.7,3)*50;p+=(x?"L":"M")+x+" "+y.toFixed(1)}cont+=`<path d="${p}" stroke="rgba(255,255,255,.09)" fill="none" stroke-width="2"/>`}
+ return`<svg viewBox="0 0 1000 400" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+ ${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next;return`<a href="#${m.id}" aria-label="Module ${i+1}: ${esc(m.t)}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="24" fill="${ok?"#2f7d4f":nx?"#e0685a":"#ffffff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${x}" y="${y+48}" text-anchor="middle" font-size="18" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
+function start(){teardown();nav(null);const nd=MODS.filter(m=>done(m.id)).length,nxt=MODS.find(m=>!done(m.id))||MODS[0],X=xp();
+ $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · 14 modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer GIS stap voor stap, met kaarten die je zelf bedient":"GIS & remote sensing, bewerking voor bewerking"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Sat, je gids, het idee in gewone taal uit. Daarna probeer je het zelf, kijk je een kort filmpje en verdien je punten met een mini-quiz.":"Elke module laat een GIS-functie live rekenen: buffers groeien, vensters schuiven over een DEM, satellieten trianguleren en klassen vormen zich in de feature space."}</p>
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a><button type="button" class="btn vbtn" id="allvid">Bekijk de uitlegvideo (5½ min)</button></p></div><div class="fig" id="herofig"></div></section>
+ <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van 14 modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
+ <h3>Badges</h3><div class="badges">${BADGES.map(([b,n])=>`<span class="${nd>=n?"got":""}">${nd>=n?"★ ":""}${b} <small>(${n} module${n>1?"s":""})</small></span>`).join("")}</div>
+ <h2 id="allmods" style="margin:34px 0 14px">Alle modules</h2><div class="grid">${MODS.map((m,i)=>`<a class="card" href="#${m.id}"><span class="n">${i+1}</span><h3>${esc(m.t)}</h3><p>${esc(starter()?STARTER[m.id].simpel:m.s)}</p><span class="st ${done(m.id)?"ok":""}">${done(m.id)?"✓ afgerond":m.quiz.length+" quizvragen · filmpje van 20 s"}</span></a>`).join("")}</div>
+ <section class="bronnen" id="bronnen"><h2>Bronnen en verder leren</h2><p class="hint" style="margin:6px 0 0">Deze cursus is gebaseerd op de cursusnotities <a href="https://geol260.academic.wlu.edu/course-notes/" target="_blank" rel="noopener">EEG 260 – GIS & Remote Sensing</a> van David Harbor (Washington and Lee University), vrij vertaald en bewerkt door Enes Demir. De visualisaties gebruiken gesimuleerde data, tenzij anders vermeld.</p>
+ <div class="cols2">${resList([["EEG 260 cursusnotities","De oorspronkelijke cursus, per onderwerp","https://geol260.academic.wlu.edu/course-notes/"],["QGIS-documentatie","Gratis GIS om alles zelf te oefenen","https://docs.qgis.org/latest/en/docs/"],["PDOK","Nederlandse kaartdiensten (BGT, BAG, luchtfoto's)","https://www.pdok.nl/"],["AHN","Hoogtekaart van Nederland, gemeten met lidar","https://www.ahn.nl/"]])}${resList([["EarthExplorer (USGS)","Landsat- en andere satellietbeelden","https://earthexplorer.usgs.gov/"],["Copernicus Browser","Sentinel-beelden van de EU","https://browser.dataspace.copernicus.eu/"],["EPSG:28992 – RD New","Het Nederlandse coördinatenstelsel","https://epsg.io/28992"],["ColorBrewer","Kleuren voor kaarten","https://colorbrewer2.org/"]])}</div>
+ <p class="hint" style="margin-top:14px">Boeken die in de cursus worden aangehaald: Bonham-Carter (1994), <i>Geographic Information Systems for Geoscientists</i>; Sabins, <i>Remote Sensing: Principles and Interpretation</i>.</p></section>`;
+ $("#allvid").onclick=()=>playVideo(null);stopHero=hero($("#herofig"));window.scrollTo(0,0)}
+function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();teardown();const m=MODS[i],S=STARTER[id];nav(id);
+ const prev=MODS[i-1],next=MODS[i+1],tab0=starter()?S.tab:0;
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}</div><button type="button" class="btn vbtn" id="vid">Filmpje (20 s)</button></div>
+ ${starter()?`<div class="guide">${SAT()}<div class="bubble"><div><b>In gewone taal</b><p>${esc(S.simpel)}</p></div><div><b>Vergelijk het met…</b><p>${esc(S.vergelijk)}</p></div></div></div>`:""}
+ ${m.tabs.length>1?`<div class="tabs" role="tablist">${m.tabs.map((t,k)=>`<button type="button" role="tab" data-k="${k}" class="${k===tab0?"on":""}">${t.n}</button>`).join("")}</div>`:'<div style="height:10px"></div>'}
+ ${starter()?`<div class="try"><p><b>Probeer dit:</b> ${esc(S.probeer)}${m.tabs.length>1?` <span class="hint">(tabblad "${esc(m.tabs[S.tab].n)}")</span>`:""}</p><button type="button" class="btn ${store.tried[id]?"okd":""}" id="tried">${store.tried[id]?"✓ Gelukt (+10 XP)":"Gelukt!"}</button></div>`:""}
+ <div class="stage" id="stage"><div class="fig"></div><div class="ctl"></div></div>
+ <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
+ <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
+ <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize()};
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
+ mount(tab0);$("#vid").onclick=()=>playVideo(i);
+ const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};
+ const ans=store.ans[id]||{},upd=()=>{const k=Object.keys(ans).length,ok=Object.entries(ans).filter(([q,a])=>m.quiz[q][2]===a).length;$("#qs").textContent=k?`${ok} van ${k} goed${k===m.quiz.length?" – module afgerond!":""}`:"Kies per vraag één antwoord; je krijgt direct uitleg. Elk goed antwoord = 20 XP."};
+ const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3]};
+ document.querySelectorAll(".q").forEach(qd=>{const k=+qd.dataset.q;if(ans[k]!=null)mark(qd,k,ans[k]);qd.querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,was=done(id);ans[k]=j;store.ans[id]=ans;save();mark(qd,k,j);upd();progress();nav(id);
+  if(j===m.quiz[k][2])toast("+20 XP");if(!was&&done(id)){confetti();const nd=MODS.filter(x=>done(x.id)).length,bd=BADGES.find(b=>b[1]===nd);setTimeout(()=>toast(bd?`Badge verdiend: ${bd[0]}!`:`Module ${i+1} afgerond! +30 XP`),400)}})});
+ upd();window.scrollTo(0,0)}
+function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
+ b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
+function route(){const id=location.hash.slice(1),i=MODS.findIndex(m=>m.id===id);if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+$("#home").onclick=()=>{location.hash="start";route()};
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
+addEventListener("hashchange",route);progress();route();
+}</script>
+<script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
