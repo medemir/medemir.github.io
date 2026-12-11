@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cursus GIS & Remote Sensing | Enes Demir</title>
-<meta name="description" content="Gratis interactieve cursus GIS en remote sensing in 14 modules: datatypen, projecties, overlays, terreinanalyse, interpolatie, satellietbeelden, classificatie en GNSS. Met live visualisaties, quizzen en bronnen.">
+<meta name="description" content="Gratis interactieve cursus GIS en remote sensing in 15 modules, met woordenlijst en voorbeelden uit Nederland en België: datatypen, projecties, overlays, terreinanalyse, interpolatie, satellietbeelden, classificatie en GNSS. Met live visualisaties, quizzen en bronnen.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Cursus GIS & Remote Sensing">
 <meta property="og:image" content="https://medemir.github.io/cursussen/linkedin-gis-cursus.png">
@@ -140,6 +140,70 @@ body{padding-bottom:84px}
 .cols{grid-template-columns:minmax(0,1fr)}
 h1{font-size:clamp(30px,8vw,44px)}
 }
+/* ---- upgrade: woordenlijst, uitleg, zoeken ---- */
+.gl{border-bottom:1.5px dotted color-mix(in srgb,var(--water) 70%,transparent);cursor:help;border-radius:2px;transition:background .12s}
+.gl:hover,.gl:focus-visible{background:color-mix(in srgb,var(--water) 12%,transparent);outline:none}
+code .gl,.gl code{border-bottom-style:dotted}
+#gpop{position:fixed;z-index:70;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,33,61,.18);font-size:14.5px;line-height:1.5}
+#gpop .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+#gpop .gh b{font-size:16px;font-stretch:112%;color:var(--water)}#gpop .gh span{font-size:12px;color:var(--mute);white-space:nowrap}
+#gpop p{margin:0 0 6px}#gpop .gx{color:var(--mute);font-size:13.5px}#gpop a{font-weight:600;font-size:13.5px}
+.meta .pchip{font-size:13px;border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));background:var(--paper);border-radius:20px;padding:3px 10px;color:var(--bad);text-decoration:none;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.meta span{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:3px 10px;color:var(--mute)}
+.doel{margin:14px 0 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--water);border-radius:10px;padding:10px 14px;max-width:820px}
+.doel b{font-size:14px;color:var(--water)}.doel ul{margin:4px 0 0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 18px}.doel li{font-size:15px}
+.insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.insight>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;border-top:4px solid var(--water)}
+.insight .i2{border-top-color:var(--bad)}.insight .i3{border-top-color:#b7791f}
+.insight b{display:block;font-stretch:112%;font-size:16px;margin-bottom:4px}.insight .i1 b{color:var(--water)}.insight .i2 b{color:var(--bad)}.insight .i3 b{color:#8a5a12}
+.insight p{margin:0;font-size:15px}
+.ud{margin:14px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.udh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.udh h3{margin:0;font-size:19px}
+.ud ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}.ud li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}.ud li:last-child{border-bottom:0}
+.ud li span{flex:1}.ud li.ok span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--ok)}.ud li.ok .btn{background:var(--ok);border-color:var(--ok);color:#fff}
+.srch{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;min-height:36px;font-size:14px}
+.srch kbd{font:inherit;font-size:11.5px;background:rgba(255,255,255,.18);border-radius:5px;padding:1px 5px}.srch:hover{background:rgba(255,255,255,.2)}
+#cmdk{position:fixed;inset:0;z-index:80;background:rgba(5,15,22,.55);display:flex;align-items:flex-start;justify-content:center;padding:10vh 14px 14px}
+#cmdk[hidden]{display:none}
+#cmdk .box{width:min(640px,100%);background:var(--paper);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+#cmdk input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:18px;outline:none;background:var(--paper)}
+#cmdk ul{list-style:none;margin:0;padding:6px;max-height:min(60vh,520px);overflow:auto}
+#cmdk li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:9px 12px;border-radius:9px;cursor:pointer}
+#cmdk li.on{background:color-mix(in srgb,var(--water) 12%,var(--paper))}
+#cmdk li .k{grid-row:span 2;font-size:11.5px;font-weight:600;color:var(--water);background:color-mix(in srgb,var(--water) 10%,transparent);border-radius:6px;padding:2px 7px;align-self:start;margin-top:2px;white-space:nowrap}
+#cmdk li .d{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cmdk li.none{display:block;color:var(--mute)}
+#cmdk .hint{margin:0;padding:8px 18px;border-top:1px solid var(--line)}
+.gtool{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;position:sticky;top:116px;z-index:5;background:var(--bg);padding:8px 0}
+.gtool input{font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);max-width:620px}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.az a{text-decoration:none;font-weight:600;min-width:32px;text-align:center;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+.gl-l{font-size:30px;margin:26px 0 10px;color:var(--water);scroll-margin-top:200px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;scroll-margin-top:200px}
+.gcard .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gcard h3{font-size:19px;margin:0}.gcard .gh span{font-size:12px;color:var(--mute);white-space:nowrap}
+.gcard p{margin:6px 0 0;font-size:15px}.gcard .gx{color:var(--mute);font-size:14px}
+.gcard .gm{display:flex;flex-wrap:wrap;gap:6px}.gcard .gm a{font-size:12.5px;text-decoration:none;background:color-mix(in srgb,var(--water) 10%,transparent);border-radius:20px;padding:2px 9px}
+.gcard.flash{animation:gfl 2.2s ease}@keyframes gfl{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}100%{box-shadow:none}}
+.startlinks{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.startlinks a{text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;color:var(--ink);display:flex;flex-direction:column;min-width:220px}
+.startlinks a b{font-stretch:112%;font-size:18px;color:var(--water)}.startlinks a span{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.insight{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.srch span,.srch kbd{display:none}.srch{padding:6px 9px;margin-left:auto}.gtool{position:static}.gcards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gcard.flash{animation:none;border-color:var(--acc)}}
+.prob{margin:14px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.prob .udh{align-items:center}.prob .udh .hint{flex:1;min-width:200px}.prob #pall{padding:6px 12px;font-size:14px}
+.pq{border-top:1px solid var(--line)}.pq:first-of-type{margin-top:8px}
+.pq summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 4px;cursor:pointer;border-radius:8px}
+.pq summary::-webkit-details-marker{display:none}.pq summary:hover{background:var(--bg)}
+.pq summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:var(--water);font-weight:600}.pq[open] summary::after{content:"−"}
+.pq .pn{flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);font-weight:700;display:grid;place-items:center;font-size:13.5px}
+.pq summary>span:nth-child(2){display:flex;flex-direction:column;gap:2px}.pq summary b{font-size:16.5px}.pq .ps{color:var(--mute);font-size:15px}
+.pq .pb{padding:0 4px 14px 42px;display:grid;gap:8px}.pq .pb p{margin:0;font-size:15.5px}
+.pq .pb b{display:block;font-size:13px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:2px}.pq .po{color:#8a5a12}.pq .pf{color:var(--ok)}
+@media(max-width:700px){.pq .pb{padding-left:4px}}
+.insight{grid-template-columns:repeat(2,minmax(0,1fr))}
+.insight .i4{border-top-color:#e07b00;background:linear-gradient(180deg,color-mix(in srgb,#e07b00 7%,var(--paper)),var(--paper) 60%)}.insight .i4 b{color:#a35400}
+.insight .i4 b::before{content:"";display:inline-block;width:18px;height:12px;margin-right:8px;vertical-align:-1px;border-radius:2px;background:linear-gradient(90deg,#000 0 33%,#f2c200 33% 66%,#e2231a 66%);box-shadow:-22px 0 0 0 transparent}
+.insight .i4 b::after{content:"";display:inline-block;width:18px;height:12px;margin-left:6px;vertical-align:-1px;border-radius:2px;background:linear-gradient(180deg,#ae1c28 0 33%,#fff 33% 66%,#21468b 66%);border:1px solid var(--line)}
+
 /* site chrome */
 .site-nav{background:var(--bg);border-bottom:1px solid var(--line)}
 .site-nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 max(4vw,16px)}
@@ -163,7 +227,7 @@ h1{font-size:clamp(30px,8vw,44px)}
 <a href="../../index.html"><img src="../../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56"></a>
 <ul><li><a href="../../index.html#diensten">Diensten</a></li><li><a href="../../index.html#ervaring">Ervaring</a></li><li><a href="../../index.html#artikelen">Artikelen</a></li><li><a href="../index.html" aria-current="page">Cursussen</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
 </div></nav>
-<header class="top"><button class="brand" id="home"><span class="lg">Cursus GIS & Remote Sensing</span><span class="sh">GIS-cursus</span></button><div class="mode" id="mode" role="group" aria-label="Niveau"><button type="button" data-m="s">Starter</button><button type="button" data-m="g">Gevorderd</button></div><span class="xp" id="xp">0 XP</span><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 van 14 modules</span></header>
+<header class="top"><button class="brand" id="home"><span class="lg">Cursus GIS & Remote Sensing</span><span class="sh">GIS-cursus</span></button><div class="mode" id="mode" role="group" aria-label="Niveau"><button type="button" data-m="s">Starter</button><button type="button" data-m="g">Gevorderd</button></div><span class="xp" id="xp">0 XP</span><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 van 15 modules</span></header>
 <nav class="nav" id="nav" aria-label="Modules"></nav>
 <main id="main"><p>Cursus wordt geladen…</p></main>
 <footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
@@ -1112,6 +1176,530 @@ class:[["Segmentation and classification (Esri)","Gesuperviseerd en ongesupervis
 gps:[["GPS.gov","Officiële uitleg over het GPS-systeem","https://www.gps.gov/"]],
 map:[["ColorBrewer","Kleurschema's kiezen die goed leesbaar zijn","https://colorbrewer2.org/"]]};
 const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span>${d}</span></li>`).join("")}</ul>`;
+/* ---------- woordenlijst: [term, categorie, uitleg in gewone taal, voorbeeld of tip, extra zoekvormen] ---------- */
+const GCAT=["Basis & data","Coördinaten","Analyse","Terrein & hoogte","Remote sensing","Modelleren & statistiek","GNSS & meten","Kaart & presentatie","Nederland & België"];
+const GLOS=[
+["GIS","Basis & data","Geografisch informatiesysteem: software en werkwijze om gegevens met een plek te verzamelen, beheren, analyseren en op een kaart te tonen.","QGIS en ArcGIS Pro zijn de bekendste GIS-programma's.",["geografisch informatiesysteem"]],
+["Vector","Basis & data","Manier om de wereld op te slaan als punten, lijnen en vlakken met exacte coördinaten.","Een adrespunt, een wegas en een perceelgrens zijn vectoren.",["vectordata","vectoren"]],
+["Raster","Basis & data","Manier om de wereld op te slaan als een grid van even grote cellen, elk met één waarde.","Een hoogtekaart van 0,5 × 0,5 m per cel.",["rasters","grid","rasterdata"]],
+["Cel","Basis & data","Eén vakje in een raster. Bij een beeld heet een cel meestal pixel.","Een cel van 30 m bij Landsat dekt 900 m².",["cellen","pixel","pixels"]],
+["Celgrootte","Basis & data","De afmeting van één rastercel in meters. Halveer je de celgrootte, dan krijg je vier keer zoveel cellen.","AHN-rasters zijn er met cellen van 0,5 m en 5 m.",["resolutie","ruimtelijke resolutie"]],
+["Attribuut","Basis & data","Een eigenschap van een object die in een tabel staat, zoals naam, bouwjaar of oppervlakte.","Een pand in de BAG heeft o.a. bouwjaar en status als attribuut.",["attributen","attribuuttabel","attribuutdata"]],
+["Metadata","Basis & data","Data over de data: wie maakte het, wanneer, in welk coördinatenstelsel, hoe nauwkeurig en met welke bewerkingen.","In het Nationaal Georegister staat de metadata van Nederlandse datasets.",["metagegevens"]],
+["Topologie","Basis & data","Regels over hoe objecten aan elkaar raken: sluiten lijnen aan, overlappen vlakken, zitten er gaten tussen?","Twee percelen mogen elkaar niet overlappen en er mag geen gat tussen zitten.",["topologisch","topologiefouten"]],
+["Geometrie","Basis & data","De vorm en ligging van een object: de coördinaten van zijn punten, lijnen of vlakken.","Een ongeldige geometrie is bijvoorbeeld een vlak dat zichzelf kruist.",["geometrieën"]],
+["Polygoon","Basis & data","Een vlak: een gesloten lijn waarvan begin- en eindpunt gelijk zijn.","Een gebouwcontour of een gemeentegrens.",["polygonen","vlakken"]],
+["Vertex","Basis & data","Een hoekpunt van een lijn of vlak. Tussen twee vertices loopt een recht lijnstuk.","Een rechthoekig pand heeft 4 vertices (5 als je het sluitpunt meetelt).",["vertices","knooppunt","knooppunten","hoekpunt","hoekpunten"]],
+["Snapping tolerance","Basis & data","De afstand waarbinnen een nieuw punt automatisch op een bestaand punt springt, zodat lijnen echt aansluiten.","Met 0,01 m snapping sluiten digitaliseerde vlakken netjes.",["snapping","snaptolerantie"]],
+["Georefereren","Basis & data","Een kaart of foto zonder coördinaten op de juiste plek in een coördinatenstelsel zetten, met behulp van herkenbare punten.","Een oude gescande kadasterkaart over de BGT leggen.",["georeferentie","gegeorefereerd","rectificeren"]],
+["Discrete data","Basis & data","Gegevens met duidelijke grenzen: iets is er wel of niet.","Gebouwen, wegen en percelen.",["discreet"]],
+["Continue data","Basis & data","Gegevens die geleidelijk overlopen, zonder harde grenzen.","Hoogte, temperatuur en neerslag.",["continu","continue"]],
+["Meetschaal","Basis & data","Het soort waarden: nominaal (namen), ordinaal (volgorde), interval/ratio (getallen) of cyclisch (rond). Bepaalt welke berekeningen zinvol zijn.","Je kunt geen gemiddelde nemen van bodemtypes.",["meetschalen"]],
+["Nominaal","Basis & data","Meetschaal met alleen namen of codes, zonder volgorde.","Landgebruik: bos, water, stad.",["nominale"]],
+["Ordinaal","Basis & data","Meetschaal met een volgorde, maar zonder gelijke stappen.","Risico laag, middel, hoog.",["ordinale"]],
+["Cyclisch","Basis & data","Meetschaal die rondloopt: na het maximum begin je weer bij nul.","Expositie: 359° ligt naast 1°.",["cyclische"]],
+["TIN","Terrein & hoogte","Triangulated Irregular Network: een terrein als netwerk van driehoeken tussen meetpunten.","Veel punten waar het terrein grillig is, weinig waar het vlak is.",["triangulated irregular network"]],
+["Puntwolk","Terrein & hoogte","Een enorme verzameling 3D-punten (x, y, z), meestal gemeten met lidar.","De AHN is een puntwolk van heel Nederland.",["puntwolken","point cloud"]],
+["WMS","Basis & data","Web Map Service: een webdienst die kant-en-klare kaartplaatjes levert.","De luchtfoto van PDOK als achtergrond in QGIS.",["web map service"]],
+["WFS","Basis & data","Web Feature Service: een webdienst die echte vectorobjecten met attributen levert.","BAG-panden ophalen voor één wijk.",["web feature service"]],
+["GeoPackage","Basis & data","Open bestandsformaat (één .gpkg-bestand) voor vector- en rasterdata. Moderne opvolger van de Shapefile.","Werkt in QGIS en ArcGIS zonder beperking van veldnamen.",["gpkg"]],
+["Shapefile","Basis & data","Oud maar veelgebruikt vectorformaat dat uit meerdere bestanden bestaat (.shp, .dbf, .shx, .prj).","Veldnamen zijn maximaal 10 tekens; het bestand maximaal 2 GB.",["shapefiles","shp"]],
+["GeoTIFF","Basis & data","Rasterformaat: een TIFF-beeld met coördinaten erin.","AHN-tegels en luchtfoto's worden vaak als GeoTIFF geleverd.",["geotiffs","tif","tiff"]],
+["Run-length encoding","Basis & data","Compressie voor rasters: in plaats van 'water, water, water' sla je '3 × water' op.","Werkt goed bij grote gelijke vlakken.",["rle"]],
+["Quadtree","Basis & data","Rasteropslag die vlakken steeds in vier deelt, alleen waar het nodig is.","Een groot meer kost dan één groot blok in plaats van duizenden cellen.",["quadtrees"]],
+["Projectie","Coördinaten","De wiskundige omzetting van het gebogen aardoppervlak naar een plat vlak. Elke projectie vervormt iets: vorm, oppervlakte, afstand of richting.","Mercator houdt hoeken goed, maar maakt Groenland veel te groot.",["kaartprojectie","projecties","projecteren","geprojecteerd"]],
+["Coördinatenstelsel","Coördinaten","De afspraak hoe getallen een plek beschrijven: in graden (geografisch) of in meters (geprojecteerd).","EPSG:4326 is in graden, EPSG:28992 (RD) in meters.",["coördinatenstelsels","coordinatenstelsel","coördinaatsysteem","CRS"]],
+["Datum","Coördinaten","In GIS: het geodetisch datum legt vast welke ellipsoïde je gebruikt en hoe die aan de aarde vastzit. Ander datum = andere coördinaten voor hetzelfde punt.","Amersfoort (RD), ETRS89 en WGS84 zijn verschillende datums.",["datums","geodetisch datum"]],
+["Datumtransformatie","Coördinaten","Omrekenen van het ene datum naar het andere. Iets anders dan projecteren: hier verschuift het referentiekader zelf.","Van ETRS89 naar Amersfoort/RD met RDNAPTRANS™.",["transformatie","datumtransformaties"]],
+["Geoïde","Coördinaten","Het 'zeeniveau' over de hele aarde zoals de zwaartekracht het bepaalt. Hobbelig, met verschillen tot ±100 m ten opzichte van de ellipsoïde.","GNSS meet hoogte boven de ellipsoïde; via de geoïde reken je om naar NAP.",["geoide"]],
+["Ellipsoïde","Coördinaten","Een afgeplatte bol: de wiskundige vorm die de aarde benadert.","RD gebruikt de Bessel 1841-ellipsoïde, GPS de WGS84-ellipsoïde.",["ellipsoïden","ellipsoide","sferoïde"]],
+["WGS84","Coördinaten","Wereldwijd coördinatenstelsel van GPS, in graden lengte en breedte.","Google Maps en je telefoon werken in WGS84 (EPSG:4326).",["wgs 84","epsg:4326"]],
+["ETRS89","Coördinaten","Europees coördinatenstelsel dat 'meebeweegt' met de Euraziatische plaat. Wijkt nu ruim een halve meter af van WGS84.","Basis voor RDNAPTRANS™ in Nederland en Lambert 2008 in België.",["etrs"]],
+["UTM","Coördinaten","Universal Transverse Mercator: de wereld in 60 zones van 6° breed, elk met eigen meters-coördinaten.","Nederland ligt grotendeels in zone 31, het oosten in zone 32.",["utm-zone","utm-zones"]],
+["Mercator","Coördinaten","Conforme cilinderprojectie: hoeken kloppen, maar oppervlakten groeien naar de polen toe.","Web Mercator (EPSG:3857) zit achter bijna elke webkaart.",["web mercator","epsg:3857"]],
+["Conform","Coördinaten","Een projectie die lokaal hoeken en vormen goed houdt.","RD en Lambert zijn conform: een rechthoekig pand blijft rechthoekig.",["conforme"]],
+["Equal area","Coördinaten","Gelijkvlakkige projectie: oppervlakten kloppen overal, vormen niet.","Goed voor kaarten die oppervlakten vergelijken, zoals bosverlies per land.",["gelijkvlakkig","gelijkvlakkige","oppervlaktegetrouw"]],
+["Equidistant","Coördinaten","Projectie waarin afstanden kloppen vanaf één punt of langs bepaalde lijnen.","Handig voor kaarten met afstanden vanaf een vliegveld.",[]],
+["Azimutale projectie","Coördinaten","Projectie op een plat vlak dat de aarde in één punt raakt. Richtingen vanaf dat punt kloppen.","De RD-projectie is een (scheve) stereografische, azimutale projectie.",["azimutaal","azimutale"]],
+["Stereografische projectie","Coördinaten","Conforme azimutale projectie: je projecteert vanuit het tegenoverliggende punt van de aarde op een raakvlak.","RD raakt de aarde rond Amersfoort.",["stereografisch","stereografische"]],
+["Kegelprojectie","Coördinaten","Projectie op een kegel die over de aarde valt en daarna wordt opengeknipt. Werkt goed voor landen die breder dan hoog zijn op middelbare breedte.","Lambert 72 en Lambert 2008 in België zijn kegelprojecties.",["lambert-kegelprojectie","conische projectie"]],
+["Standaardparallel","Coördinaten","Breedtegraad waar de kegel (of cilinder) de aarde snijdt. Op die lijn is de schaal precies goed.","Belgische Lambert: 49°50' en 51°10' noorderbreedte.",["standaardparallellen","standard parallel"]],
+["Centrale meridiaan","Coördinaten","De lengtegraad in het midden van een projectie, waar de vervorming het kleinst is.","UTM zone 31 heeft centrale meridiaan 3° oost.",["central meridian"]],
+["False easting","Coördinaten","Een vast getal dat bij alle x-coördinaten wordt opgeteld, zodat ze positief blijven.","RD telt 155.000 m op: Amersfoort krijgt x = 155.000.",["false northing","valse oorsprong"]],
+["EPSG-code","Coördinaten","Uniek nummer voor een coördinatenstelsel uit de EPSG-database. Met dat nummer weet elk programma precies wat je bedoelt.","28992 = RD New, 4326 = WGS84, 3812 = Belgian Lambert 2008.",["epsg","epsg-codes"]],
+["On the fly","Coördinaten","GIS-software projecteert lagen tijdens het tekenen, zodat ze op elkaar passen. De brondata verandert niet.","Een WGS84-laag ligt in QGIS keurig op een RD-kaart, maar de afstanden in de tabel blijven graden.",["on-the-fly"]],
+["Tissot-indicatrix","Coördinaten","Kleine cirkels die op de bol even groot zijn. Op de kaart laten ze zien hoe een projectie vervormt.","Bij Mercator worden de cirkels bij de polen enorm.",["tissot-cirkels","tissot"]],
+["Overlay","Analyse","Twee of meer lagen op dezelfde plek tegelijk analyseren.","Welke percelen liggen in een overstromingsgebied én op kleigrond?",["overlays","overlay-analyse"]],
+["Booleaanse operator","Analyse","Logische bewerking op ja/nee-lagen: AND (beide), OR (minstens één), NOT (de eerste, niet de tweede), XOR (één van beide, niet allebei).","Steil AND zand = erosiegevoelig.",["booleaanse","boolean","booleaans"]],
+["Kaartalgebra","Analyse","Rekenen met hele rasters alsof het getallen zijn, cel voor cel.","In de Raster Calculator: (helling > 15) * (bodem == 3).",["raster calculator","rasterrekenmachine","map algebra"]],
+["Herclassificeren","Analyse","Waarden in nieuwe klassen indelen, zodat een raster makkelijker te lezen of te combineren is.","Hoogte 0–5 m = 1, 5–10 m = 2, hoger = 3.",["herclassificatie","reclassify","slice","reclassificeren"]],
+["Kwantiel","Analyse","Klassenindeling waarbij elke klasse ongeveer evenveel cellen of objecten krijgt.","Handig voor kaarten met scheve verdelingen, zoals inkomen per buurt.",["kwantielen","quantile","equal area-klassen"]],
+["Gelijke intervallen","Analyse","Klassenindeling waarbij elke klasse even breed is.","Hoogte in stappen van 10 m.",["equal interval"]],
+["Zonale statistiek","Analyse","Statistiek van een raster per zone uit een andere laag.","Gemiddelde hoogte per gemeente of per perceel.",["zonal statistics","zonale statistieken"]],
+["Weighted overlay","Analyse","Lagen combineren waarbij de ene laag zwaarder telt dan de andere.","Geschiktheidskaart: helling 50%, afstand tot weg 30%, bodem 20%.",["gewogen overlay","weighted sum"]],
+["Buffer","Analyse","Het gebied binnen een bepaalde afstand rond een punt, lijn of vlak.","Een zone van 50 m rond een drinkwaterput.",["buffers","bufferen","bufferzone"]],
+["Euclidische afstand","Analyse","Afstand in een rechte lijn, 'hemelsbreed'.","Elke cel krijgt de afstand tot de dichtstbijzijnde beek.",["euclidean distance","euclidisch"]],
+["Thiessen-polygoon","Analyse","Het gebied dat dichter bij één punt ligt dan bij alle andere punten.","Elk huis toewijzen aan de dichtstbijzijnde brandweerpost.",["thiessen","voronoi","thiessen-polygonen","allocatie"]],
+["Frictie","Analyse","De 'weerstand' of kosten om door een cel te bewegen.","Bos = 1, akker = 5, stad = 20.",["frictielaag","weerstand"]],
+["Kostenoppervlak","Analyse","Raster met per cel de opgetelde kosten om vanaf een bron daar te komen.","Basis voor de goedkoopste route van een nieuwe leiding.",["cost distance","distance accumulation","kostenafstand"]],
+["Goedkoopste pad","Analyse","De route met de laagste totale kosten door een kostenoppervlak.","Een fietspad dat steile hellingen en natte grond ontwijkt.",["least-cost path","goedkoopste route"]],
+["Point density","Analyse","Dichtheid: tel het aantal punten binnen een zoekstraal, elk punt telt even zwaar.","Aantal meldingen per km².",["puntdichtheid"]],
+["Kernel density","Analyse","Dichtheid waarbij punten dicht bij het midden zwaarder tellen dan punten aan de rand (klokvorm).","Hittekaart van verkeersongevallen.",["kerneldichtheid","heatmap"]],
+["Zoekstraal","Analyse","De afstand waarbinnen een dichtheids- of interpolatietool punten meetelt.","Een grotere zoekstraal geeft een gladdere kaart.",["search radius","bandbreedte"]],
+["Focaal filter","Analyse","Bewerking die elke cel opnieuw berekent uit de cellen eromheen, met een schuivend venster.","Een 3×3-gemiddelde maakt een hoogtekaart gladder.",["focale statistiek","focal statistics","rollend venster","schuivend venster"]],
+["Majority-filter","Analyse","Focaal filter dat de meest voorkomende waarde in het venster kiest. Ruimt losse snippers op.","Na een classificatie verdwijnen losse pixels 'stad' midden in een akker.",["majority","modusfilter"]],
+["RegionGroup","Analyse","Geeft elke groep aaneengesloten cellen met dezelfde waarde een eigen nummer.","Zo tel je hoeveel losse bosjes er zijn.",["region group"]],
+["Interpolatie","Analyse","Waarden schatten tussen meetpunten, zodat je een doorlopend oppervlak krijgt.","Grondwaterstanden van 40 peilbuizen omzetten naar een kaart.",["interpoleren","geïnterpoleerd"]],
+["IDW","Analyse","Inverse Distance Weighting: interpolatie waarbij nabije meetpunten zwaarder tellen. Gewicht = 1 / afstandᵖ.","Met p = 2 krijg je de bekende 'rondjes' rond meetpunten.",["inverse distance weighting"]],
+["Spline","Analyse","Interpolatie die een zo glad mogelijk oppervlak door de punten legt, als een buigzame lat.","Goed voor geleidelijk veranderende verschijnselen.",["splines"]],
+["Kriging","Analyse","Geostatistische interpolatie die de gewichten afleidt uit hoe sterk punten op elkaar lijken op afstand (het variogram). Geeft ook een onzekerheidskaart.","Veel gebruikt voor bodem- en grondwaterkaarten.",[]],
+["Variogram","Analyse","Grafiek die laat zien hoe verschillend meetwaarden worden naarmate ze verder uit elkaar liggen.","Range = afstand waarna punten niet meer op elkaar lijken.",["semivariogram"]],
+["Natural neighbor","Analyse","Interpolatie die buren weegt naar de oppervlakte die ze delen in Voronoi-vlakken.","Geeft geen piekjes en blijft binnen de meetwaarden.",["natural neighbour"]],
+["Trendvlak","Analyse","Een vlak of glad oppervlak dat met kleinste kwadraten door alle punten wordt gelegd.","Laat de grote lijn zien, zoals 'het wordt hoger naar het oosten'.",["trend surface","trendoppervlak"]],
+["Kleinste kwadraten","Modelleren & statistiek","Rekenmethode die de lijn of het vlak kiest waarbij de som van de gekwadrateerde afwijkingen het kleinst is.","Ook gebruikt bij georefereren en in de landmeetkunde.",["least squares"]],
+["Sinuositeit","Analyse","Hoe kronkelig een lijn is: padlengte gedeeld door de rechte afstand.","Een gekanaliseerde beek ≈ 1,0; een meanderende rivier > 1,5.",["kronkeligheid"]],
+["Compactheid","Analyse","Hoe dicht een vorm bij een cirkel ligt.","Een cirkel scoort 1; een grillig bos veel lager.",[]],
+["Nearest neighbor-ratio","Analyse","Gemeten gemiddelde afstand tot de dichtstbijzijnde buur, gedeeld door wat je bij toeval verwacht. Kleiner dan 1 = geclusterd.","Ratio 0,4 voor zwerfvuilmeldingen: ze klonteren rond winkelcentra.",["average nearest neighbor","nearest neighbour"]],
+["Ruimtelijke autocorrelatie","Analyse","Het verschijnsel dat dingen die dicht bij elkaar liggen meer op elkaar lijken dan dingen ver weg.","Woningprijzen in een straat lijken op elkaar.",["spatial autocorrelation","autocorrelatie","moran's i"]],
+["Fragmentatie","Analyse","De mate waarin een gebied is opgebroken in kleine losse stukjes.","Natuur versnipperd door wegen.",["versnippering"]],
+["DEM","Terrein & hoogte","Digitaal hoogtemodel: een raster met in elke cel een hoogte.","Het AHN-maaiveldmodel is een DEM.",["hoogtemodel","dem's","digitaal hoogtemodel"]],
+["DTM","Terrein & hoogte","Digital Terrain Model: hoogte van het kale maaiveld, zonder gebouwen en bomen.","Nodig voor waterstromingen en overstromingsmodellen.",["maaiveldmodel"]],
+["DSM","Terrein & hoogte","Digital Surface Model: hoogte inclusief gebouwen en boomkruinen.","DSM − DTM = hoogte van gebouwen en bomen.",["oppervlaktemodel"]],
+["Helling","Terrein & hoogte","Hoe steil het terrein is, in graden of procenten. Berekend uit de hoogteverschillen met de buurcellen.","Op een dijk is de helling vaak 1:3 (≈ 18°).",["hellingshoek","slope"]],
+["Expositie","Terrein & hoogte","De kompasrichting waar een helling naar kijkt. Belangrijk voor zon, bodemvocht en begroeiing.","Een zuidhelling krijgt de meeste zon.",["aspect"]],
+["Kromming","Terrein & hoogte","Hoe bol of hol het terrein is: de 'helling van de helling'.","Holle plekken verzamelen water.",["curvature"]],
+["Hillshade","Terrein & hoogte","Schaduwreliëf: een DEM belicht vanuit een gekozen zonnestand, zodat het terrein er 3D uitziet.","Op de AHN-hillshade zie je oude stroomgeulen en grafheuvels.",["schaduwreliëf","schaduwrelief"]],
+["Azimut","Terrein & hoogte","Kompasrichting in graden, met de klok mee vanaf het noorden.","Standaard hillshade: licht uit 315° (noordwest).",["azimuth"]],
+["Viewshed","Terrein & hoogte","Alle cellen die je vanaf een bepaald punt kunt zien.","Is een nieuwe windturbine zichtbaar vanuit een dorp?",["zichtveld","zichtbaarheidsanalyse"]],
+["Hoogtelijn","Terrein & hoogte","Lijn die punten met dezelfde hoogte verbindt.","Op topografische kaarten om de 2,5 of 5 m.",["hoogtelijnen","contourlijn","contourlijnen","contouren"]],
+["Afvoerrichting","Terrein & hoogte","Per cel de richting waarin water naar beneden stroomt, naar de laagste buur.","Eerste stap om beken uit een DEM af te leiden.",["flow direction"]],
+["Accumulatie","Terrein & hoogte","Per cel het aantal cellen dat er via de afvoerrichting naartoe stroomt.","Hoge accumulatie = een (mogelijke) beek.",["flow accumulation"]],
+["SRTM","Terrein & hoogte","Wereldwijd hoogtemodel uit een radarmissie van de spaceshuttle (2000), met cellen van ongeveer 30 m.","Voor Nederland veel grover dan de AHN.",[]],
+["Lidar","Terrein & hoogte","Laserscanning: een laser meet afstanden met lichtpulsen. Zo ontstaat een puntwolk.","De AHN wordt vanuit vliegtuigen met lidar gemeten.",["laserscanning","laseraltimetrie"]],
+["Return","Terrein & hoogte","Een echo van een lidarpuls. Eén puls kan meerdere returns geven: kruin, takken, grond.","De laatste return valt vaak op het maaiveld.",["returns","meervoudige return"]],
+["Remote sensing","Remote sensing","Informatie verzamelen zonder iets aan te raken, meestal met satellieten, vliegtuigen of drones.","Oogstschade in kaart brengen met satellietbeelden.",["aardobservatie","teledetectie"]],
+["EM-spectrum","Remote sensing","Het hele bereik van elektromagnetische straling: van radiogolven via zichtbaar licht tot röntgen.","Satellieten meten vooral zichtbaar licht, infrarood en microgolven (radar).",["elektromagnetisch spectrum","golflengte","golflengtes"]],
+["Reflectantie","Remote sensing","Het deel van het opvallende licht dat een oppervlak terugkaatst.","Vers sneeuw ≈ 0,9; diep water ≈ 0,05.",["reflectie"]],
+["Spectrale signatuur","Remote sensing","Het reflectiepatroon van een materiaal over alle golflengtes: zijn 'vingerafdruk'.","Gras is donker in rood en heel helder in nabij-infrarood.",["spectrale signaturen","spectraal profiel"]],
+["Band","Remote sensing","Eén golflengtebereik dat een sensor apart meet.","Sentinel-2 heeft 13 banden.",["banden","spectrale band"]],
+["Nabij-infrarood","Remote sensing","Infrarood net buiten wat wij zien (ca. 0,7–1,3 µm). Gezonde planten kaatsen het sterk terug.","De basis van de NDVI.",["nir","nabij infrarood"]],
+["SWIR","Remote sensing","Kortgolvig infrarood (ca. 1,4–2,5 µm). Gevoelig voor vocht in planten en bodem.","Handig voor droogte en brandlittekens.",["kortgolvig infrarood"]],
+["Passieve sensor","Remote sensing","Sensor die alleen meet wat er van nature binnenkomt, zoals zonlicht of warmte.","Landsat en Sentinel-2 zijn passief.",["passief"]],
+["Actieve sensor","Remote sensing","Sensor die zelf een signaal uitzendt en de echo meet.","Radar en lidar werken ook 's nachts.",["actief"]],
+["Radar","Remote sensing","Actieve sensor met microgolven. Kijkt door wolken heen.","Sentinel-1 meet overstromingen ook bij zwaar bewolkt weer.",["sar","synthetic aperture radar"]],
+["InSAR","Remote sensing","Techniek die met twee radarbeelden hoogteveranderingen tot op millimeters meet.","Bodemdaling in Groningen en veenweidegebieden volgen.",["insar-metingen"]],
+["Pushbroom","Remote sensing","Sensor met een rij detectoren die een hele beeldlijn tegelijk opneemt, als een bezem die vooruit wordt geduwd.","Landsat 8 en Sentinel-2.",["pushbroom-sensor"]],
+["Whiskbroom","Remote sensing","Sensor met een draaiende spiegel die heen en weer over het spoor veegt.","Oudere Landsat-sensoren (TM, ETM+).",[]],
+["Panchromatisch","Remote sensing","Eén brede band over het zichtbare licht, vaak met een fijnere resolutie.","Landsat 8 heeft een panchromatische band van 15 m.",["panchromatische"]],
+["Multispectraal","Remote sensing","Enkele (3 tot 15) brede banden.","Sentinel-2 en Landsat.",["multispectrale"]],
+["Hyperspectraal","Remote sensing","Tientallen tot honderden smalle banden, voor fijne materiaalherkenning.","Mineralen of plantziektes herkennen.",["hyperspectrale"]],
+["Landsat","Remote sensing","Amerikaanse reeks aardobservatiesatellieten, sinds 1972. Gratis beelden van 30 m.","De langste reeks om veranderingen te volgen.",["landsat 8","landsat 9","landsat 7"]],
+["Sentinel-2","Remote sensing","Europese satellieten van het Copernicus-programma met 13 banden en pixels tot 10 m. Gratis.","Elke paar dagen een nieuw beeld van Nederland, als het niet bewolkt is.",["sentinel","copernicus"]],
+["Rayleigh-verstrooiing","Remote sensing","Verstrooiing van licht door luchtmoleculen. Treft vooral korte golflengtes (blauw): daarom is de lucht blauw en zijn beelden nevelig.","Band 1 (blauw) heeft de meeste nevel.",["rayleigh","mie-verstrooiing","verstrooiing"]],
+["Dark-pixel subtraction","Remote sensing","Eenvoudige nevelcorrectie: trek per band de waarde van de donkerste pixels af.","Diepe schaduw of helder water zou bijna 0 moeten zijn.",["nevelcorrectie","dark object subtraction"]],
+["DN","Remote sensing","Digital Number: de ruwe waarde die een sensor per pixel opslaat, vaak 0–255 of 0–65535.","Een DN is nog geen reflectantie.",["digital number","dn-waarde","dn-waarden"]],
+["Contraststretch","Remote sensing","De waarden van een beeld uitrekken over het hele kleurbereik, zodat je meer ziet.","Een flets satellietbeeld wordt helder en scherp.",["stretch","histogramstretch"]],
+["Percent clip","Remote sensing","Stretch die de donkerste en lichtste procenten negeert, zodat een paar wolken het beeld niet bederven.","99%-clip: onderste en bovenste 0,5% weg.",["percentage clip"]],
+["Bandratio","Remote sensing","De ene band delen door een andere. Belichtingsverschillen vallen weg, materiaalverschillen blijven.","Zon- en schaduwkant van dezelfde berg krijgen dezelfde ratio.",["bandratio's"]],
+["NDVI","Remote sensing","Vegetatie-index: (NIR − rood) / (NIR + rood). Van −1 tot 1; hoe hoger, hoe groener.","Grasland in mei ≈ 0,8; water < 0.",["vegetatie-index"]],
+["NBR","Remote sensing","Normalized Burn Ratio: index met NIR en SWIR om brandschade te meten.","Verschil vóór en ná een heidebrand.",["normalized burn ratio"]],
+["PCA","Remote sensing","Principale-componentenanalyse: draait de assen zodat de eerste component de meeste variatie vangt.","Bij Landsat zit vaak > 90% van de variatie in PC1 en PC2.",["principale componentenanalyse","hoofdcomponentenanalyse","principal component"]],
+["Decorrelatie","Remote sensing","Kleuren uit elkaar trekken als banden sterk op elkaar lijken.","Subtiele verschillen in gesteente worden zichtbaar.",["decorrelation stretch"]],
+["Valse kleuren","Remote sensing","Een beeld waarin onzichtbare banden (zoals NIR) als rood, groen of blauw worden getoond.","In 'NIR-rood-groen' is vegetatie felrood.",["false colour","false color","valse-kleurencomposiet"]],
+["Resampling","Remote sensing","Nieuwe celwaarden berekenen als een raster een ander grid krijgt.","Bij omprojecteren of een andere celgrootte.",["herbemonsteren"]],
+["Nearest neighbour","Remote sensing","Resampling die de waarde van de dichtstbijzijnde oude cel overneemt. Waarden blijven precies gelijk.","Verplicht voor categorische rasters zoals landgebruik.",["nearest neighbor","dichtstbijzijnde buur"]],
+["Bilineair","Remote sensing","Resampling die een gewogen gemiddelde van 4 oude cellen neemt. Gladder, maar maakt nieuwe waarden.","Goed voor hoogte en luchtfoto's.",["bilineaire","bilinear"]],
+["Cubic convolution","Remote sensing","Resampling met 16 buurcellen: nog gladder en scherper.","Vaak gebruikt voor beelden om te bekijken.",["cubic","kubisch"]],
+["Orthorectificatie","Remote sensing","Een luchtfoto of satellietbeeld corrigeren voor terreinhoogte en camerastand, zodat alles op de goede plek staat.","De PDOK-luchtfoto's zijn orthofoto's.",["orthofoto","orthofoto's","orthogerectificeerd"]],
+["Grondcontrolepunt","Remote sensing","Een punt dat je zowel in het beeld als in de werkelijkheid (of op een referentiekaart) herkent.","Een hoek van een gebouw of een kruising.",["grondcontrolepunten","gcp","paspunt","paspunten"]],
+["RMSE","Modelleren & statistiek","Root Mean Square Error: de gemiddelde fout van je controlepunten, met grote fouten extra zwaar.","Bij georefereren streef je naar een RMSE rond 1 pixel.",["rms-fout"]],
+["Classificatie","Remote sensing","Pixels in klassen indelen, zoals water, bos, akker en stad.","Een landgebruikskaart uit een satellietbeeld.",["beeldclassificatie","classificeren"]],
+["Gesuperviseerd","Remote sensing","Classificatie waarbij jij voorbeelden (trainingsgebieden) aanwijst.","Je tekent 10 vlakjes 'water', 10 'bos', enzovoort.",["supervised","gesuperviseerde"]],
+["Ongesuperviseerd","Remote sensing","Classificatie waarbij de computer zelf groepen vindt; jij geeft ze daarna een naam.","K-means met 8 clusters.",["unsupervised","ongesuperviseerde","clustering"]],
+["K-means","Remote sensing","Clustermethode die pixels steeds aan het dichtstbijzijnde clustermidden toewijst en de middens opnieuw berekent.","ISOCLASS in ArcGIS werkt op een vergelijkbare manier.",["isoclass","k-gemiddelden"]],
+["Trainingsgebied","Remote sensing","Een stukje beeld waarvan je zeker weet welke klasse het is.","Een bekend meer als voorbeeld voor 'water'.",["trainingsgebieden","trainingspixels","trainingsdata"]],
+["Feature space","Remote sensing","Grafiek met banden als assen; elke pixel is een punt. Klassen vormen wolken.","Rood tegen NIR: water linksonder, gras linksboven.",["kenmerkruimte"]],
+["Maximum likelihood","Remote sensing","Wijst een pixel toe aan de klasse waar hij volgens de statistiek het meest waarschijnlijk bij hoort, rekening houdend met de spreiding.","Werkt beter dan minimale afstand als klassen verschillend gespreid zijn.",["maximale waarschijnlijkheid"]],
+["Parallelepipedum","Remote sensing","Classificatie met 'dozen' rond elke klasse in de feature space.","Pixels buiten alle dozen blijven ongeclassificeerd.",["parallellepipedum","box classifier"]],
+["Veranderingsdetectie","Remote sensing","Twee beelden of kaarten van verschillende jaren vergelijken om te zien wat er veranderd is.","Nieuwbouw signaleren voor de BAG-bijhouding.",["change detection"]],
+["Visueel algoritme","Modelleren & statistiek","Je analyse als stroomschema tekenen: invoer, bewerkingen en uitvoer, voordat je gaat klikken.","Model Builder (ArcGIS) en de Grafische Modelbouwer (QGIS) maken zo'n schema uitvoerbaar.",["stroomschema","model builder","modelbouwer"]],
+["Afgeleide laag","Modelleren & statistiek","Een laag die je berekent uit andere lagen.","Helling is afgeleid van een DEM.",["afgeleide lagen","afgeleid"]],
+["Voorwaarts modelleren","Modelleren & statistiek","Van oorzaak naar gevolg: wat gebeurt er als…?","Waar stroomt het water heen als de dijk doorbreekt?",["voorspellend modelleren"]],
+["Invers modelleren","Modelleren & statistiek","Van gevolg naar oorzaak: welke eigenschappen horen bij wat we zien?","Op welke bodem en hoogte komt een plantensoort voor?",["hindcast"]],
+["Fuzzy logic","Modelleren & statistiek","Logica met geleidelijke overgangen: iets hoort er voor 0 tot 1 bij, niet alleen ja of nee.","Een cel op 60 m van de beek is 'een beetje' oeverzone.",["fuzzy","vage logica"]],
+["Lidmaatschapsfunctie","Modelleren & statistiek","Formule die een waarde omzet naar een mate van lidmaatschap tussen 0 en 1.","FuzzyLinear, FuzzyGaussian en FuzzyNear.",["fuzzy membership","lidmaatschap"]],
+["Bayes","Modelleren & statistiek","Rekenregel om een kans bij te werken met nieuw bewijs: posterior = prior × factor.","De kans op slakken stijgt in de buffer langs een beek.",["bayesiaans","stelling van bayes"]],
+["Prior","Modelleren & statistiek","De kans vóórdat je extra informatie gebruikt.","30 vondsten op 4380 cellen = 0,0068.",["a-priori"]],
+["Posterior","Modelleren & statistiek","De bijgewerkte kans ná het verwerken van bewijs.","Prior 0,0068 × factor 5,5 ≈ 0,037.",["a-posteriori"]],
+["Voorwaardelijke kans","Modelleren & statistiek","De kans op iets, gegeven dat iets anders waar is: P(A|B).","Kans op een slak, gegeven dat je in de buffer zit.",["conditionele kans"]],
+["GNSS","GNSS & meten","Global Navigation Satellite System: verzamelnaam voor satellietplaatsbepaling (GPS, Galileo, GLONASS, BeiDou).","Moderne ontvangers gebruiken alle systemen tegelijk.",["satellietplaatsbepaling"]],
+["GPS","GNSS & meten","Het Amerikaanse GNSS-systeem. Wordt in de volksmond voor alle satellietplaatsbepaling gebruikt.","Ongeveer 31 satellieten op ca. 20.200 km hoogte.",["navstar"]],
+["Galileo","GNSS & meten","Het Europese GNSS-systeem.","Samen met GPS meer satellieten in beeld, ook tussen hoge gebouwen.",[]],
+["Trilateratie","GNSS & meten","Een positie bepalen uit afstanden tot bekende punten.","Drie bollen rond drie satellieten snijden in één punt.",[]],
+["Pseudo-afstand","GNSS & meten","De gemeten afstand tot een satelliet, nog mét de klokfout van de ontvanger erin.","Daarom heb je een vierde satelliet nodig.",["pseudo-afstanden","pseudorange"]],
+["PDOP","GNSS & meten","Position Dilution of Precision: hoe de stand van de satellieten de nauwkeurigheid beïnvloedt. Lager is beter.","PDOP < 3 is goed; tussen hoge gebouwen loopt hij op.",["dop","dilution of precision"]],
+["Multipath","GNSS & meten","Een satellietsignaal dat eerst weerkaatst (tegen een gevel of wateroppervlak) en daardoor te laat aankomt.","Meten vlak naast een glazen kantoorgebouw.",["meerwegeffect"]],
+["Ionosfeer","GNSS & meten","Laag van de atmosfeer (ca. 50–1000 km hoogte) die GNSS-signalen vertraagt.","Met twee frequenties kan de ontvanger dit grotendeels wegrekenen.",["ionosferische vertraging"]],
+["DGPS","GNSS & meten","Differentiële GPS: een basisstation op een bekende plek meet de fout en stuurt een correctie naar de rover.","Nauwkeurigheid van meters naar decimeters.",["differentiële gps"]],
+["RTK","GNSS & meten","Real Time Kinematic: realtime correcties op basis van de draaggolf, tot op 1–2 centimeter.","De standaard voor landmeters, zoals bij het inmeten voor de BGT.",["real time kinematic","rtk-fix"]],
+["Basisstation","GNSS & meten","Vaste GNSS-ontvanger op een bekende positie die correcties uitzendt.","In Nederland een netwerk van vaste referentiestations.",["referentiestation","referentiestations"]],
+["Carrier-phase","GNSS & meten","Meten met de fase van de draaggolf (golflengte ca. 19 cm) in plaats van de code. Veel nauwkeuriger.","Basis van RTK.",["draaggolf","fasemeting"]],
+["Efemeride","GNSS & meten","De baangegevens van een satelliet: waar hij precies is.","Een fout in de efemeride geeft een fout in je positie.",["efemeriden","ephemeris"]],
+["Legenda","Kaart & presentatie","Uitleg van de symbolen en kleuren op een kaart.","Alleen wat op de kaart staat hoort in de legenda.",[]],
+["Schaalbalk","Kaart & presentatie","Lijn op de kaart die laat zien hoe lang een afstand in werkelijkheid is.","Beter dan '1:10.000' als de kaart op een scherm wordt gezoomd.",["schaalstok"]],
+["Choropletenkaart","Kaart & presentatie","Kaart waarin gebieden (zoals buurten) een kleur krijgen naar een waarde.","Gemiddeld inkomen per buurt.",["choropleet","choropleth"]],
+["Sequentieel kleurschema","Kaart & presentatie","Kleurreeks van licht naar donker voor waarden van laag naar hoog.","Lichtgeel naar donkerrood voor bevolkingsdichtheid.",["sequentieel","sequentiële"]],
+["Divergerend kleurschema","Kaart & presentatie","Twee kleuren die uit een neutraal midden uiteenlopen.","Blauw (daling) – wit – rood (stijging) voor bevolkingsgroei.",["divergerend","divergerende"]],
+["Kwalitatief kleurschema","Kaart & presentatie","Duidelijk verschillende kleuren zonder volgorde, voor categorieën.","Landgebruik: bos groen, water blauw, stad grijs.",["kwalitatief","categorisch kleurschema"]],
+["Visuele hiërarchie","Kaart & presentatie","De volgorde waarin het oog dingen op een kaart ziet: het belangrijkste valt het meest op.","Ondergrond licht en grijs, je eigen data in krachtige kleur.",["hiërarchie"]],
+["Rijksdriehoeksstelsel","Nederland & België","Het Nederlandse coördinatenstelsel (RD), in meters. Oorsprong verschoven zodat op land x tussen 0 en 280 km en y tussen 300 en 620 km ligt: x is dus altijd kleiner dan y.","Amersfoort (OLV-toren) heeft x = 155.000, y = 463.000.",["rd","rd new","rijksdriehoek","rijksdriehoekscoördinaten","rd-coördinaten","epsg:28992"]],
+["NAP","Nederland & België","Normaal Amsterdams Peil: de Nederlandse referentie voor hoogte.","Het laagste punt van Nederland ligt bij Nieuwerkerk aan den IJssel, ca. 6,7 m onder NAP.",["normaal amsterdams peil"]],
+["RDNAPTRANS","Nederland & België","De officiële procedure om ETRS89-coördinaten (van GNSS) om te rekenen naar RD en NAP, op millimeterniveau.","Nodig als je centimeters wilt; de simpele formules zitten er tot ca. 1 m naast.",["rdnaptrans2018","rdnaptrans™"]],
+["Bessel 1841","Nederland & België","De ellipsoïde onder het Rijksdriehoeksstelsel (datum Amersfoort).","Een andere ellipsoïde dan GPS: daarom liggen ruwe GPS-graden tot ca. 100 m naast RD-graden.",["bessel"]],
+["Lambert 72","Nederland & België","Het klassieke Belgische coördinatenstelsel (BD72, EPSG:31370): een Lambert-kegelprojectie in meters.","Brussel ligt rond x = 150.000, y = 170.000.",["lambert 1972","belgische lambert 72","epsg:31370","bd72"]],
+["Lambert 2008","Nederland & België","Het moderne Belgische stelsel op ETRS89 (EPSG:3812). Coördinaten zijn ongeveer 500 km groter dan in Lambert 72, zodat je ze niet kunt verwarren.","Brussel ligt rond x = 650.000, y = 670.000.",["belgian lambert 2008","epsg:3812"]],
+["TAW","Nederland & België","Tweede Algemene Waterpassing: de Belgische hoogtereferentie. Het nulpunt ligt ruim 2 m lager dan NAP.","Een dijk van 8 m TAW is dus ongeveer 5,7 m NAP.",["tweede algemene waterpassing"]],
+["PDOK","Nederland & België","Publieke Dienstverlening Op de Kaart: hier haal je Nederlandse overheidsgeodata op als kaartdienst of download.","BGT, BAG, luchtfoto's en AHN.",[]],
+["BGT","Nederland & België","Basisregistratie Grootschalige Topografie: gedetailleerde kaart van Nederland (schaal 1:500 tot 1:5000).","Elke stoep, sloot en boom staat erin.",["basisregistratie grootschalige topografie"]],
+["BAG","Nederland & België","Basisregistratie Adressen en Gebouwen: alle adressen en panden in Nederland.","Met bouwjaar, status en pandcontour.",["basisregistratie adressen en gebouwen"]],
+["AHN","Nederland & België","Actueel Hoogtebestand Nederland: landsdekkende hoogtedata gemeten met lidar.","Rasters van 0,5 m en een puntwolk met klassen (grond, gebouw, water).",["actueel hoogtebestand nederland","ahn4","ahn5"]],
+["BRO","Nederland & België","Basisregistratie Ondergrond: boringen, sonderingen, grondwater en bodemkaarten van Nederland.","Te raadplegen via BROloket en DINOloket.",["basisregistratie ondergrond"]],
+["Geopunt","Nederland & België","Het Vlaamse geoportaal met kaarten en downloads, zoals het GRB en het hoogtemodel DHMV.","De Vlaamse tegenhanger van PDOK.",["geopunt vlaanderen"]],
+["GRB","Nederland & België","Grootschalig Referentiebestand: de gedetailleerde basiskaart van Vlaanderen.","Vergelijkbaar met de Nederlandse BGT.",["grootschalig referentiebestand"]],
+["DHMV","Nederland & België","Digitaal Hoogtemodel Vlaanderen: hoogtedata uit lidar voor Vlaanderen.","De Vlaamse tegenhanger van de AHN.",["digitaal hoogtemodel vlaanderen"]]
+];
+
+/* ---------- extra uitleg per module (nl = voorbeeld uit Nederland of België) ---------- */
+const EXTRA={
+intro:{doel:["Vector en raster uit elkaar houden en kiezen","Ruimtelijke, attribuut- en metadata herkennen","De juiste meetschaal bij een bewerking kiezen"],
+ why:"Elke GIS-klus begint met de vraag hoe je de werkelijkheid opslaat. Kies je verkeerd, dan wordt elke stap daarna trager of onnauwkeuriger.",
+ fout:"Een gemiddelde berekenen van categorieën, zoals bodemtypes of landgebruikscodes. Codes zijn namen, geen getallen.",
+ praktijk:"Een gemeente bewaart lantaarnpalen als punten (vector) en de hittekaart van de stad als raster. Beide komen samen in één kaart.",
+ nl:"De BGT en de BAG zijn vectordata; de AHN-hoogtekaart is een raster van 0,5 × 0,5 m. Een AHN-tegel van 5 × 6,25 km heeft zo al 125 miljoen cellen.",
+ ud:["Zet de celgrootte zo groot dat de rivier in het raster verdwijnt.","Zoek de kleinste celgrootte waarbij het meer nog herkenbaar rond is.","Kies bij Meetschaal 'Cyclisch' en leg uit waarom het gemiddelde van 350° en 10° geen 180° is."]},
+proj:{doel:["Projectie, datum en ellipsoïde uit elkaar houden","Het verschil tussen graden en meters herkennen","RD en Lambert lezen en controleren"],
+ why:"Een verkeerd coördinatenstelsel is de bekendste reden dat data 'nergens' staat, of tientallen meters verschoven ligt.",
+ fout:"Alleen het label van een laag aanpassen ('Set CRS') terwijl je wilt omrekenen. Dan blijven de getallen gelijk en ligt de laag op de verkeerde plek.",
+ praktijk:"Een netbeheerder levert kabels in RD aan een webapp die WGS84 verwacht. Zonder omrekening weigert de webapp de getallen, of staan alle kabels ver buiten Nederland.",
+ nl:"In Nederland gebruik je RD (EPSG:28992) met hoogte in NAP; in België Lambert 72 (EPSG:31370) of Lambert 2008 (EPSG:3812) met hoogte in TAW. Bekijk het tabblad 'RD & Lambert' voor de animatie.",
+ ud:["Kies bij Projecties de Mercator en zoek waar de Tissot-cirkels het grootst worden.","Klik in het UTM-tabblad op Nederland. In welke zone(s) valt het?","Speel in 'RD & Lambert' de animatie af en controleer bij Groningen dat x kleiner is dan y."]},
+overlay:{doel:["De juiste Booleaanse operator kiezen","Binaire lagen optellen of vermenigvuldigen","Een klassenindeling bewust kiezen"],
+ why:"Bijna elke geschiktheids- of risicokaart is een overlay. Wie de logica snapt, kan elke vraag 'waar geldt A én B?' beantwoorden.",
+ fout:"Klassen kiezen zonder naar het histogram te kijken. Met gelijke intervallen kan bijna alles in één klasse vallen.",
+ praktijk:"Een waterschap zoekt plekken waar zowel de bodem zakt als de grondwaterstand hoog is, om daar eerst te gaan meten.",
+ nl:"Overlay van de BRO-bodemkaart (veen) met de AHN (laag gelegen) en de BGT (bebouwing) laat zien waar funderingen het meeste risico lopen.",
+ ud:["Vind de operator die precies de cellen geeft waar maar één van de twee voorwaarden geldt.","Zet 5 klassen en vergelijk gelijke intervallen met kwantielen. Welke kaart toont meer detail?","Zoek het aantal klassen waarbij de twee methodes bijna dezelfde grenzen geven."]},
+terrain:{doel:["Helling, expositie en hillshade uit een DEM afleiden","De 3×3-hellingsformule uitleggen","Een zichtveld (viewshed) maken en lezen"],
+ why:"Hoogte bepaalt waar water stroomt, waar de zon schijnt en wat je kunt zien. Terreinanalyse is de basis van water-, natuur- en bouwprojecten.",
+ fout:"Helling berekenen op een raster in graden (WGS84). Dan zijn x en y in graden en z in meters, en klopt de helling niet.",
+ praktijk:"Een projectontwikkelaar laat met een viewshed zien vanaf welke huizen een nieuwe windturbine te zien is.",
+ nl:"Op een hillshade van de AHN zie je in vlak Nederland ineens oude rivierlopen, terpen, grafheuvels en celtic fields. Archeologen gebruiken dit veel.",
+ ud:["Laat de zon rondgaan en zoek de zonnestand waarin de meeste ruggen opvallen.","Zet het 3×3-venster op de steilste plek die je kunt vinden.","Zet de waarnemer zo hoog dat bijna het hele gebied zichtbaar wordt."]},
+model:{doel:["Een analyse als stroomschema tekenen","Ontbrekende lagen afleiden","Criteria combineren tot één antwoord"],
+ why:"Wie eerst tekent en dan pas klikt, maakt minder fouten en kan de analyse later herhalen of uitleggen.",
+ fout:"Meteen tools gaan draaien zonder plan. Halverwege blijkt dan een laag te ontbreken of in het verkeerde stelsel te staan.",
+ praktijk:"Een adviesbureau bouwt het stroomschema in Model Builder of de QGIS-modelbouwer, zodat een collega het volgend jaar met nieuwe data opnieuw kan draaien.",
+ nl:"Een geschiktheidskaart voor zonneparken in een Nederlandse provincie: niet in Natura 2000, niet op de beste landbouwgrond, binnen 2 km van een onderstation. Elk criterium wordt een binaire laag.",
+ ud:["Speel het model stap voor stap af en noem bij elke stap de invoer en de uitvoer.","Welke laag in het model is níet als ruwe data beschikbaar?","Bedenk een vijfde criterium en schrijf op welke tool je ervoor nodig hebt."]},
+loc:{doel:["Buffers en afstandsoppervlakken maken","Een kostenoppervlak en goedkoopste route uitleggen","De zoekstraal van een dichtheidskaart bewust kiezen"],
+ why:"Afstand is de tweede grote vraag in GIS, na 'wat valt samen?'. Bijna elk beleid heeft afstandsregels.",
+ fout:"Bufferen in graden (WGS84). Een buffer van 100 wordt dan 100 graden in plaats van 100 meter. Eerst omrekenen naar RD of Lambert.",
+ praktijk:"Een gemeente bepaalt welke woningen binnen 500 m van een basisschool liggen, voor een rapport over verkeersveiligheid.",
+ nl:"Nederlandse regels met afstanden: geurcirkels rond veehouderijen, veiligheidsafstanden rond windturbines en beschermingszones rond drinkwaterwinningen.",
+ ud:["Maak met 'Meerdere ringen' drie zones en lees de afstand van de buitenste ring af.","Sleep de regenmeters zo dat elk vak ongeveer even groot is.","Kies frictie '1 / 5 / 20' en verklaar waarom de route nu door de stad gaat."]},
+neigh:{doel:["Een focaal filter kiezen bij het soort data","Snippers opruimen met groeien en krimpen","IDW-instellingen begrijpen en kiezen"],
+ why:"Ruwe rasters zijn ruizig en meetpunten zijn schaars. Met buurtanalyse en interpolatie maak je er een bruikbare kaart van.",
+ fout:"Een gemiddelde-filter gebruiken op een landgebruikskaart. Dan ontstaan klassen die niet bestaan, zoals 'half water, half bos'.",
+ praktijk:"Een provincie maakt een kaart van nitraat in het grondwater uit enkele tientallen meetputten, met IDW of kriging.",
+ nl:"Grondwaterstanden uit peilbuizen in de BRO worden geïnterpoleerd tot een grondwaterkaart. Het KNMI interpoleert neerslag uit honderden stations.",
+ ud:["Kies 'Majority' op de categorische kaart en kijk welke snippers verdwijnen.","Ruim met 'Krimp → groei' alle losse cellen op zonder de grote vlakken te verliezen.","Zet IDW-macht p op het maximum en beschrijf de 'bullseyes'."]},
+shape:{doel:["Sinuositeit en compactheid berekenen","Een puntpatroon herkennen als geclusterd, willekeurig of regelmatig","Uitleggen wat de nearest neighbor-ratio zegt"],
+ why:"Vormen en patronen verraden processen: een kronkelende beek, versnipperd bos, criminaliteit die klontert.",
+ fout:"Een clusteranalyse doen zonder te bedenken of de clusters gewoon de bevolking volgen. Meer meldingen waar meer mensen wonen is geen verrassing.",
+ praktijk:"Een natuurorganisatie volgt de sinuositeit van beken die opnieuw zijn ingericht. Rechtgetrokken beken krijgen weer bochten.",
+ nl:"In Nederland zijn veel beken in de vorige eeuw rechtgetrokken (sinuositeit ≈ 1,0). Bij beekherstel, zoals langs de Dommel en de Regge, gaat de sinuositeit weer omhoog.",
+ ud:["Zoek de instellingen waarbij de sinuositeit precies rond 1,5 ligt.","Zet de vormen op volgorde van compact naar grillig.","Wissel tussen de patronen en noteer bij elk de nearest neighbor-ratio."]},
+fuzzy:{doel:["Het verschil tussen scherpe en vage grenzen uitleggen","Een lidmaatschapsfunctie kiezen","Een Bayes-factor berekenen en gebruiken"],
+ why:"De echte wereld heeft zelden harde grenzen. Fuzzy logic en Bayes geven je kaarten met een mate van zekerheid in plaats van ja/nee.",
+ fout:"Bayes-factoren vermenigvuldigen die niet onafhankelijk zijn, zoals 'dicht bij de beek' en 'laag gelegen'. Dan tel je hetzelfde signaal dubbel.",
+ praktijk:"Een ecoloog maakt een kanskaart voor de das: niet 'wel of niet geschikt', maar een kans per cel.",
+ nl:"Een geschiktheidskaart voor de boomkikker in Twente: 'dicht bij een poel' is vaag, dus fuzzy. De factoren leid je af uit waarnemingen in de NDFF (Nationale Databank Flora en Fauna).",
+ ud:["Vergelijk 'Scherp' en 'Gaussiaans' bij dezelfde drempel. Waar verschillen ze het meest?","Doorloop de vier Bayes-stappen en noteer de factor bij stap 3.","Zoek de buffergrootte waarbij de Bayes-factor het hoogst is."]},
+rs:{doel:["Spectrale signaturen lezen","Actieve en passieve sensoren uit elkaar houden","Lidar-returns gebruiken voor een kale-aarde-model"],
+ why:"Satellieten en vliegtuigen meten elke week heel Nederland. Wie de data snapt, heeft een gratis meetnet.",
+ fout:"Een gewone kleurenfoto gebruiken om planten te beoordelen. De echte informatie zit in het nabij-infrarood, dat je niet ziet.",
+ praktijk:"Een waterschap ziet met Sentinel-2-beelden welke percelen in een droge zomer het eerst bruin kleuren.",
+ nl:"Sentinel-2 maakt elke paar dagen een beeld van Nederland (gratis via Copernicus); in de praktijk is het vaak bewolkt. Voor radar heb je Sentinel-1, die door de wolken kijkt. De AHN is lidar vanuit vliegtuigen.",
+ ud:["Beweeg over de spectrale grafiek en zoek de band waarin vegetatie en water het meest verschillen.","Zet 'alleen laatste returns' aan en vergelijk de bomen met de gebouwen.","Zet het SLC-defect aan en beschrijf wat er met het beeld gebeurt."]},
+img:{doel:["Een contraststretch kiezen","Nevel corrigeren vóór een ratio","PCA en resampling uitleggen"],
+ why:"Ruwe beelden zijn flets en nevelig. Met een paar bewerkingen maak je verschillen zichtbaar en meetbaar.",
+ fout:"Een landgebruikskaart bilineair resamplen. Dan ontstaan klassen 2,5 die niet bestaan. Gebruik nearest neighbour voor categorieën.",
+ praktijk:"Een agrarisch adviesbureau berekent elke week de NDVI per perceel en stuurt boeren een kaart met plekken die achterblijven.",
+ nl:"De luchtfoto's op PDOK zijn al georefereerd en orthogerectificeerd: ze passen direct op de BGT. Oude kadasterkaarten moet je zelf georefereren, met paspunten op gebouwhoeken.",
+ ud:["Vergelijk min–max met een percent clip. Bij welke clip zie je het meeste detail?","Zet de nevelcorrectie aan en kijk of zon- en schaduwkant nu dezelfde ratio krijgen.","Draai naar PC1/PC2 en leg uit waarom PC1 bijna alle variatie vangt."]},
+class:{doel:["Gesuperviseerd en ongesuperviseerd classificeren","Een classificatiemethode kiezen","Klassen in de feature space lezen"],
+ why:"Classificatie maakt van miljoenen pixels een kaart die je kunt tellen: hoeveel hectare bos, water, stad?",
+ fout:"Trainingsgebieden alleen op één beeld en één seizoen kiezen. Gras in juli lijkt dan op een akker in mei.",
+ praktijk:"Een provincie meet elk jaar hoeveel groen er verdwijnt door bouw en verharding, met een classificatie van luchtfoto's.",
+ nl:"Het LGN (Landelijk Grondgebruiksbestand Nederland) is een landsdekkende landgebruikskaart die met classificatie van satellietbeelden wordt gemaakt.",
+ ud:["Kies k-means en klik meerdere keren op 'Nieuwe startpunten'. Blijven de clusters gelijk?","Vergelijk minimale afstand met maximum likelihood. Waar verschillen ze?","Zoek met parallelepipedum de pixels die ongeclassificeerd blijven."]},
+gps:{doel:["Uitleggen waarom je vier satellieten nodig hebt","PDOP en foutbronnen herkennen","Het verschil tussen GPS, DGPS en RTK kennen"],
+ why:"Elke landmeting, veldapp en drone-vlucht leunt op GNSS. Wie de fouten kent, weet hoe ver hij zijn meting kan vertrouwen.",
+ fout:"Een telefoon-GPS (± 3–5 m) gebruiken voor werk dat centimeters vraagt, zoals het inmeten van kabels of de BGT.",
+ praktijk:"Een landmeter meet met RTK een nieuw fietspad in op 2 cm nauwkeurig, zodat het direct in de BGT kan.",
+ nl:"In Nederland gebruiken landmeters RTK-correcties van netwerken met vaste referentiestations. De GNSS-coördinaten (ETRS89) gaan daarna met RDNAPTRANS™ naar RD en NAP.",
+ ud:["Zet de satellieten dicht bij elkaar en kijk wat er met de fout gebeurt.","Zet de klokfout aan en los hem op met de vierde satelliet.","Zoek de afstand tot het basisstation waarbij RTK nog onder de 5 cm blijft."]},
+map:{doel:["Een kleurschema kiezen dat bij de data past","Een kaart met duidelijke hiërarchie opbouwen","Fouten in kaartopmaak herkennen"],
+ why:"De beste analyse is niets waard als niemand de kaart begrijpt. Een goede kaart beantwoordt één vraag in één oogopslag.",
+ fout:"Een regenboogpalet gebruiken voor oplopende waarden. Het oog ziet dan grenzen die er niet zijn, en kleurenblinden zien het niet.",
+ praktijk:"Een gemeente publiceert een kaart van hittestress per buurt voor bewoners: lichtgeel tot donkerrood, met een korte legenda.",
+ nl:"De Klimaateffectatlas en de Atlas Leefomgeving laten zien hoe Nederlandse overheden kaarten voor een breed publiek opmaken.",
+ ud:["Vergelijk 'Sequentieel' met 'Regenboog'. Welke grenzen verzint de regenboog?","Bekijk 'Grijswaarden' en leg uit wanneer dat toch handig is.","Leg uit waarom 'Willekeurig' voor deze data fout is."]},
+projecten:{doel:["Weten welke soorten projecten je met GIS doet","Een project opdelen in vraag, data, analyse en product","Zelf een werkstroom samenstellen voor een opdracht"],
+ why:"Kennis wordt pas vaardigheid als je hem toepast op een echt project.",
+ fout:"Meteen op heel Nederland rekenen. Begin met één wijk of één AHN-tegel en schaal pas op als het klopt.",
+ praktijk:"Bijna elk GIS-project volgt dezelfde vorm: vraag scherp, data verzamelen, in één stelsel zetten, analyseren, controleren en een kaart of rapport maken.",
+ nl:"Met open data van PDOK (BGT, BAG, AHN, luchtfoto's), de BRO, het CBS en Geopunt in Vlaanderen kun je bijna elk portfolioproject gratis doen.",
+ ud:["Los alle 6 bouwopdrachten op.","Los één opdracht op zonder de hint-knop te gebruiken.","Kies op de projectkaart een project voor je portfolio en schrijf de stappen op."]}
+};
+
+/* ---------- praktijkproblemen: [titel, wat je ziet, oorzaak, oplossing] ---------- */
+const PROB={
+intro:[
+["Veldnamen afgekapt","Na exporteren naar Shapefile heten 'bouwjaar_pand' en 'bouwjaar_perceel' allebei 'bouwjaar_p'.","Een Shapefile (.dbf) staat maar 10 tekens per veldnaam toe. Langere namen worden ingekort en kunnen botsen.","Exporteer naar GeoPackage. Moet het Shapefile zijn, geef de velden dan eerst zelf korte, unieke namen."],
+["Rasterbestand enorm","Een hoogtekaart van één gemeente is 4 GB.","Een te kleine celgrootte, of drijvende-kommagetallen (32-bit) waar gehele getallen volstaan. Elke halvering van de celgrootte geeft 4× zoveel cellen.","Kies een celgrootte die bij de vraag past en sla op als gecomprimeerde GeoTIFF (LZW of DEFLATE), of als Cloud Optimized GeoTIFF."],
+["Postcodes worden getallen","Na het openen van een CSV in Excel zijn BAG-id's als 0363010000123456 afgerond of beginnen ze niet meer met 0.","Excel ziet lange codes als getallen: voorloopnullen verdwijnen en na 15 cijfers wordt afgerond.","Laad de CSV direct in QGIS of ArcGIS, of importeer in Excel met de kolom als 'Tekst'. Sla codes altijd als tekst op."],
+["Gemiddelde van codes","De kaart 'gemiddeld landgebruik per wijk' toont waarde 3,4.","Landgebruikscodes zijn nominaal. Een gemiddelde van '2 = bos' en '5 = water' betekent niets.","Gebruik voor categorieën de meest voorkomende waarde (majority) of het aandeel per klasse (Tabulate Area)."]],
+proj:[
+["Laag ligt ver buiten Nederland","Je CSV met adressen verschijnt in Frankrijk, of helemaal niet op de kaart.","Het verkeerde stelsel is gekozen. Graden (5,38 / 52,15) die als RD-meters worden gelezen, belanden vlak bij de RD-oorsprong, ten zuiden van Parijs. RD-meters (155000, 463000) die als graden worden gelezen, zijn ongeldig.","Kijk naar de getallen: grote getallen in de honderdduizenden = RD, kleine getallen tussen 3 en 7 en tussen 50 en 54 = graden. Zet bij het inlezen het juiste stelsel."],
+["100 meter naast elkaar","Twee lagen van dezelfde straten liggen ongeveer 100 m uit elkaar.","De ene laag is in RD, de andere in 'graden op het Amersfoort-datum' (EPSG:4289) die als WGS84 is gelezen. Het verschil tussen de datums is tot ca. 100 m.","Controleer het datum. Gebruik EPSG:28992 voor RD, en laat QGIS of ArcGIS de transformatie doen (bij voorkeur met het RDNAPTRANS-grid)."],
+["Paar decimeter verschoven","Je RTK-meting ligt 20–40 cm naast de BGT, terwijl RTK op 2 cm nauwkeurig is.","De omrekening van ETRS89 naar RD ging zonder het correctiegrid. Met de simpele formule of een 7-parametertransformatie mis je decimeters.","Gebruik RDNAPTRANS™ (in QGIS en ArcGIS de transformatie met het rdtrans/NTv2-grid). Controleer altijd met een bekend punt."],
+["Oppervlakte veel te klein","Een perceel heeft volgens de tabel een oppervlakte van 0,00012.","De laag staat in graden (WGS84). Oppervlakte wordt dan in vierkante graden berekend.","Reken de laag om naar RD (Nederland) of Lambert (België) en bereken de oppervlakte opnieuw in m²."],
+["Belgische data 500 km verschoven","Een Vlaamse laag komt honderden kilometers buiten België terecht.","De data is in Lambert 72, maar het bestand zegt Lambert 2008 (of andersom). Die stelsels verschillen ongeveer 500 km.","Kijk naar de getallen: Brussel ≈ 150.000 / 170.000 is Lambert 72 (EPSG:31370); ≈ 650.000 / 670.000 is Lambert 2008 (EPSG:3812)."],
+["Hoogte klopt niet met de kaart","GNSS-hoogtes liggen ruim 40 m hoger dan de AHN.","GNSS meet hoogte boven de ellipsoïde. NAP volgt de geoïde, en in Nederland ligt de geoïde ruim 40 m boven de ellipsoïde.","Reken om naar NAP met RDNAPTRANS™ (inclusief het geoïdemodel). In België reken je om naar TAW."]],
+overlay:[
+["Overlay geeft niets","De AND-overlay van twee lagen is helemaal leeg.","De lagen overlappen niet: ze staan in verschillende stelsels, of de celgroottes en de uitlijning verschillen.","Zet alle lagen eerst in hetzelfde stelsel met dezelfde celgrootte en uitlijning (snap raster). Controleer op een kaart dat ze over elkaar liggen."],
+["Rand van de kaart verdwijnt","Na de Raster Calculator mist de uitkomst een strook langs de rand.","De rasters hebben een verschillende omvang (extent). Standaard rekent de tool alleen waar alle lagen data hebben.","Zet de verwerkingsomvang op de juiste laag, of vul NoData eerst met een waarde (Con/IsNull)."],
+["Bijna alles in één klasse","Na herclassificeren met gelijke intervallen is 95% van de kaart één kleur.","Een paar uitschieters rekken het bereik op, zodat bijna alle waarden in de laagste klasse vallen.","Bekijk het histogram en kies kwantielen of natuurlijke grenzen (Jenks), of zet de uitschieters apart."],
+["NoData wordt 0","Na een overlay staan gebieden zonder meting ineens op 0.","NoData is geen 0. Sommige tools of formules zetten NoData om naar 0 en rekenen daarmee verder.","Houd NoData apart (IsNull), en zet het pas in de laatste stap om als dat echt nodig is."]],
+terrain:[
+["Helling overal 89°","De hellingkaart is bijna overal maximaal steil.","De DEM staat in graden (x en y) terwijl z in meters is. Eén graad is ruim 60 km, maar de formule ziet het als 1 m.","Reken de DEM eerst om naar RD of Lambert (meters), of gebruik een z-factor."],
+["Strepen en terrassen","De hillshade toont rare trappen en strepen.","De DEM is opgeslagen als gehele getallen (bijvoorbeeld hele meters) of is gemaakt uit hoogtelijnen. In vlak land worden de trapjes heel zichtbaar.","Gebruik een DEM in drijvende-kommagetallen met centimeters, zoals de AHN, of maak het terrein eerst glad."],
+["Water stroomt nergens heen","Bij afvoerrichting en accumulatie ontstaan duizenden losse stukjes.","Kleine putjes (sinks) in de DEM vangen het water. In vlak Nederland zijn er heel veel, en bruggen en duikers blokkeren beken.","Vul de putjes (Fill), en 'brand' beken en duikers in de DEM (stream burning). In poldergebied werk je vaak met peilvakken in plaats van met stroming."],
+["Gebouwen in het hoogtemodel","Een overstromingsmodel laat water om huizen heen stromen terwijl je kale grond wilt.","Je gebruikt een DSM (met gebouwen en bomen) in plaats van een DTM (maaiveld).","Kies het maaiveldmodel (AHN 'DTM'), of bewust de DSM als gebouwen het water echt tegenhouden."]],
+model:[
+["Model werkt niet bij een collega","Je model loopt bij jou, maar bij een collega faalt het meteen.","Het model gebruikt vaste paden zoals C:\\Users\\jij\\data, of tijdelijke lagen die alleen bij jou bestaan.","Gebruik relatieve paden of parameters, en sla tussenresultaten op in een vaste projectmap."],
+["Resultaat verandert per run","Twee keer hetzelfde model draaien geeft verschillende uitkomsten.","Een stap gebruikt willekeur (zoals k-means of een steekproef) zonder vaste seed, of leest data die tussendoor is gewijzigd.","Zet een vaste seed en leg in de metadata vast welke versie van de data je gebruikte."],
+["Eén criterium valt weg","De eindkaart negeert de bodemeis volledig.","De bodemlaag is als 1/2/3 gecodeerd in plaats van 0/1, of heeft NoData waar AND dan alles op NoData zet.","Maak van elk criterium een echte binaire laag (0/1) en controleer elke stap afzonderlijk op een kaart."]],
+loc:[
+["Buffer van 100 graden","Een buffer van 100 rond een school bedekt heel Europa.","De laag staat in graden. 100 betekent dan 100 graden.","Reken om naar RD of Lambert, of gebruik een geodetische buffer."],
+["Buffers overlappen dubbel","De oppervlakte van alle buffers samen is groter dan het studiegebied.","Overlappende buffers tellen dubbel.","Gebruik 'dissolve' (samenvoegen) bij het bufferen voordat je oppervlakten optelt."],
+["Route door de rivier","De goedkoopste route steekt dwars door een brede rivier.","De rivier heeft in de frictielaag een normale waarde, of NoData wordt als 'gratis' gezien.","Geef barrières een heel hoge frictie of zet ze op NoData, en controleer hoe de tool NoData behandelt."],
+["Hittekaart volgt alleen de bevolking","De kerneldichtheid van meldingen lijkt precies op een bevolkingskaart.","Meer mensen geven meer meldingen. De dichtheid zegt dan weinig over de oorzaak.","Deel door het aantal inwoners (meldingen per 1000 inwoners per buurt, bijvoorbeeld met CBS-data)."]],
+neigh:[
+["Rare rand na een filter","De rand van het raster krijgt vreemde waarden na een 9×9-filter.","Bij de rand valt een deel van het venster buiten het raster. De tool rekent dan met minder cellen of met NoData.","Knip het resultaat bij, of verwerk een groter gebied dan je nodig hebt en knip daarna."],
+["Interpolatie buiten het meetgebied","De grondwaterkaart toont zekere waarden ver buiten de peilbuizen.","Interpolatie gaat door tot de rand van het raster, ook waar geen meetpunten in de buurt zijn.","Knip af op een gebied rond de meetpunten (bijvoorbeeld een buffer) en toon de onzekerheid, zoals de kriging-variantie."],
+["Bullseyes rond meetpunten","Rond elke meetput zit een rond eilandje.","IDW met een hoge macht p: dichtbij telt bijna alles, verderop bijna niets.","Verlaag p, gebruik meer punten per schatting, of kies kriging of spline."],
+["Klassen die niet bestaan","Na een filter op een landgebruikskaart staan er waarden als 3,7.","Een gemiddelde-filter werkt op getallen, niet op categorieën.","Gebruik majority (of minority/variety) voor categorische rasters."]],
+shape:[
+["Sinuositeit onder de 1","Een beek heeft sinuositeit 0,7.","Begin- en eindpunt zijn verwisseld met de lengte, of de formule rekent rechte afstand ÷ lengte (het omgekeerde).","Sinuositeit = lengte langs de lijn ÷ rechte afstand. Die is altijd 1 of groter."],
+["Clusters die niets zeggen","Elke analyse vindt 'hotspots' in de grote steden.","Het patroon volgt de bevolking of de wegen. Dat is geen ruimtelijk effect van het verschijnsel zelf.","Normaliseer (per inwoner, per km weg) of vergelijk met een verwachte verdeling."],
+["Ratio hangt af van het gebied","De nearest neighbor-ratio verandert als je het studiegebied groter maakt.","De verwachte afstand hangt af van de oppervlakte van het studiegebied.","Kies een studiegebied dat bij de vraag past en vermeld het altijd bij de uitkomst."]],
+fuzzy:[
+["Alles krijgt een hoge kans","De gecombineerde kanskaart is bijna overal rood.","Factoren die van elkaar afhangen worden vermenigvuldigd, zoals 'dicht bij de beek' en 'laag gelegen'.","Controleer of de factoren onafhankelijk zijn; combineer anders eerst tot één factor."],
+["Fuzzy kaart zonder variatie","Na de fuzzy overlay is de kaart bijna overal 0 of 1.","De lidmaatschapsfunctie is te steil, of het bereik (min/max, spread) past niet bij de data.","Kies de grenzen op basis van het histogram of op kennis van het verschijnsel, en test met een paar bekende plekken."],
+["Te weinig waarnemingen","De Bayes-factor wisselt sterk bij een iets andere buffer.","Met weinig waarnemingen (bijvoorbeeld 30) is elke factor onzeker.","Gebruik meer waarnemingen, bredere klassen, of geef de onzekerheid aan."]],
+rs:[
+["Satellietbeeld vol wolken","Van de zomer zijn bijna geen bruikbare Sentinel-2-beelden van jouw gebied.","Nederland en België zijn vaak bewolkt.","Gebruik een wolkenmasker en combineer meerdere beelden (een mediaan per maand), of gebruik radar (Sentinel-1)."],
+["Kleuren kloppen niet","Bomen zijn rood en water is zwart.","Je kijkt naar een valse-kleurencomposiet (NIR als rood). Dat is geen fout.","Controleer welke banden aan rood, groen en blauw hangen. Kies 4-3-2 voor 'echte' kleuren bij Sentinel-2."],
+["Gebouwhoogte uit lidar te laag","De hoogte van panden komt lager uit dan verwacht.","Je hebt alle returns gemiddeld, inclusief grondpunten rond het pand, of de verkeerde klasse gekozen.","Filter op klasse gebouw (in de AHN-puntenwolk) en gebruik een mediaan binnen de pandcontour uit de BAG."],
+["Beelden van twee jaren verschillen overal","Bij het vergelijken van twee jaren lijkt alles veranderd.","De beelden zijn op andere dagen, met andere zonnestand en nevel, of in een ander seizoen gemaakt.","Gebruik reflectantie (Level-2A) in plaats van ruwe DN, en vergelijk beelden uit hetzelfde seizoen."]],
+img:[
+["Stretch verpest door wolken","Het beeld is heel donker, op een paar witte wolken na.","Een min–max-stretch gebruikt de extreem heldere wolken als maximum.","Gebruik een percent clip (bijvoorbeeld 2%), of masker de wolken eerst."],
+["Kaart past niet na georefereren","Na het georefereren van een oude kaart klopt het midden, maar de randen liggen tientallen meters fout.","Te weinig of slecht verdeelde paspunten, of een te hoge polynoomorde die de randen verbuigt.","Verdeel paspunten over het hele beeld, ook langs de randen, en kies de laagste orde met een acceptabele RMSE."],
+["Landgebruik met halve klassen","Na omprojecteren heeft de landgebruikskaart waarden als 2,5.","Er is bilineair of cubic geresampled.","Gebruik nearest neighbour voor categorische rasters."],
+["NDVI boven de 1","Sommige pixels hebben een NDVI van 3.","De banden zijn als gehele getallen gedeeld (integer-deling) of NoData/0 geeft deling door nul.","Reken in drijvende-kommagetallen en sluit NoData en nul uit."]],
+class:[
+["Schaduw wordt water","Bij een classificatie worden schaduwen van gebouwen als water ingedeeld.","Schaduw en water zijn allebei donker in bijna alle banden.","Voeg extra informatie toe: NDWI, hoogte (AHN), of een regel dat water niet naast hoge gebouwen ligt."],
+["Kaart vol snippers","De landgebruikskaart zit vol losse pixels.","Pixelclassificatie kijkt niet naar de buren.","Gebruik daarna een majority-filter, of classificeer segmenten (objectgericht) in plaats van losse pixels."],
+["Hoge nauwkeurigheid, slechte kaart","De nauwkeurigheid is 95%, maar de kaart ziet er slecht uit.","Je hebt gecontroleerd op dezelfde pixels als waarop je hebt getraind, of één grote klasse (zoals akker) domineert.","Houd controlepunten apart van trainingsgebieden en kijk naar de nauwkeurigheid per klasse (de confusiematrix)."]],
+gps:[
+["Meting springt rond","Tussen hoge gebouwen springt de positie meters heen en weer.","Multipath (weerkaatsing tegen gevels) en weinig zichtbare satellieten (hoge PDOP).","Meet op een open plek, wacht op een goede PDOP, of gebruik een totaalstation voor dat stukje."],
+["Geen RTK-fix","De ontvanger blijft op 'float' staan.","Te weinig satellieten, slechte verbinding met de correctiedienst, of veel bomen boven je.","Controleer de internetverbinding en de mountpoint-instelling, verplaats de ontvanger naar een open plek en wacht tot de fix er is."],
+["Hoogte 40 m te hoog","De gemeten hoogtes zijn ruim 40 m hoger dan het maaiveld volgens de AHN.","Je ziet de ellipsoïdische hoogte in plaats van de hoogte in NAP.","Stel de ontvanger of software in op RD + NAP (via RDNAPTRANS™), of reken achteraf om."]],
+map:[
+["Regenboogkaart misleidt","Lezers zien 'harde grenzen' tussen geel en groen die er niet zijn.","Een regenboogpalet heeft sprongen in helderheid.","Gebruik een sequentieel schema (licht naar donker) of een divergerend schema als er een logisch midden is."],
+["Grote gebieden domineren","Op de kaart vallen dunbevolkte plattelandsgemeenten het meest op.","Je kleurt totalen (aantallen) in een choropletenkaart. Grote gebieden lijken dan belangrijker.","Kleur verhoudingen (per inwoner, per km²) of gebruik symbolen die meegroeien met het aantal."],
+["Kaart onleesbaar geprint","Op papier zijn de labels piepklein en lopen kleuren in elkaar over.","De kaart is op een groot scherm ontworpen zonder vaste schaal en printformaat.","Ontwerp in een printlayout op het echte formaat, met een schaalbalk, en print een testversie."]],
+projecten:[
+["Analyse duurt uren","Je eerste run op heel Nederland is na een nacht nog niet klaar.","Je rekent meteen op de volledige dataset, met fijne rasters en zonder ruimtelijke index.","Begin met één wijk of AHN-tegel. Maak ruimtelijke indexen en filter vroeg op je studiegebied."],
+["Niemand kan het herhalen","Een jaar later weet niemand meer hoe de kaart gemaakt is.","Stappen zijn met de hand in een GUI gedaan, zonder model, script of verslag.","Leg de werkstroom vast in een model of script, met versie van de data en metadata."],
+["Bronnen passen niet op elkaar","BGT-wegen en een oude gemeentelijke kaart liggen een paar meter uit elkaar.","Verschillende bronjaren, inwinmethoden en nauwkeurigheden. De oude kaart is mogelijk gedigitaliseerd van papier.","Kies één referentie (meestal de BGT), documenteer de nauwkeurigheid per bron en pas niet alles blind aan."]]
+};
+function probBlock(m){const P=PROB[m.id];if(!P)return"";return`<section class="prob" id="prob"><div class="udh"><h3>Praktijkproblemen</h3><span class="hint">Echte problemen die je tegenkomt. Lees het symptoom, bedenk zelf de oorzaak, en klap dan open.</span><button type="button" class="btn" id="pall">Alles openklappen</button></div>
+ ${P.map((q,k)=>`<details class="pq"><summary><span class="pn">${k+1}</span><span><b>${esc(q[0])}</b><span class="ps">Dit zie je: ${q[1]}</span></span></summary><div class="pb"><p><b class="po nogl">Oorzaak</b>${q[2]}</p><p><b class="pf nogl">Oplossing</b>${q[3]}</p></div></details>`).join("")}</section>`}
+function probWire(){const b=$("#pall");if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll(".pq")],open=all.some(d=>!d.open);all.forEach(d=>d.open=open);b.textContent=open?"Alles dichtklappen":"Alles openklappen"};document.querySelectorAll(".pq .pb").forEach(glossify)}
+
+/* ===== Nederland & België bij projecties ===== */
+{const P=MODS.find(m=>m.id==="proj");
+ P.tabs.push({n:"RD & Lambert",v:"rdlam"});
+ P.prose+=`<h3>In Nederland: het Rijksdriehoeksstelsel (RD)</h3><p>Nederland rekent in <b>RD</b> (EPSG:28992). Het is een <b>stereografische projectie</b> op de Bessel 1841-ellipsoïde (datum Amersfoort): een plat vlak raakt de aarde bij de Onze-Lieve-Vrouwetoren in Amersfoort. Daar is de vervorming nul, en nergens in Nederland is ze groter dan ongeveer 1 cm per 100 m.</p><p>De oorsprong is zo verschoven dat op land alle coördinaten positief zijn, x tussen 0 en 280 km en y tussen 300 en 620 km. Daardoor is <b>x altijd kleiner dan y</b>: een handige controle als je twijfelt of kolommen zijn omgedraaid. Amersfoort zelf heeft x = 155.000 en y = 463.000. Hoogtes geef je in <b>NAP</b>. Van GNSS (ETRS89) reken je met <b>RDNAPTRANS™</b> naar RD en NAP.</p>
+<h3>In België: Lambert 72 en Lambert 2008</h3><p>België is breder dan hoog en ligt op middelbare breedte. Daarom koos het een <b>Lambert-kegelprojectie</b> met twee standaardparallellen (49°50' en 51°10'). <b>Lambert 72</b> (EPSG:31370, datum BD72) is nog veel in gebruik; Brussel ligt daar rond x = 150.000, y = 170.000. <b>Lambert 2008</b> (EPSG:3812) gebruikt ETRS89 en heeft bewust ongeveer 500 km grotere getallen, zodat je de twee niet verwart. Hoogtes geef je in België in <b>TAW</b>; het nulpunt daarvan ligt ruim 2 m lager dan NAP. Bij grensoverschrijdende projecten, zoals langs de Schelde of de Maas, moet je dus zowel het stelsel als de hoogtereferentie omrekenen.</p>`;
+ P.terms.push(["RD (EPSG:28992)","Nederlands stelsel in meters; x 0–280 km, y 300–620 km; x < y."],["Lambert 72 / 2008","Belgische kegelprojecties; 2008 ligt ca. 500 km 'hoger' dan 72."],["NAP / TAW","Hoogtereferenties van Nederland en België; TAW-nul ligt ruim 2 m lager."]);
+ P.quiz.push(["Een collega stuurt coördinaten x = 463.210, y = 155.840 voor een punt in Nederland. Wat is er waarschijnlijk aan de hand?",["Niets, dat klopt","x en y zijn verwisseld: in RD is x altijd kleiner dan y","Het zijn graden","Het is Lambert 2008"],1,"In Nederland ligt x tussen 0 en 280 km en y tussen 300 en 620 km, dus x < y."],
+  ["Waarom heeft Lambert 2008 ongeveer 500 km grotere coördinaten dan Lambert 72?",["Door plaattektoniek","Zodat je de twee stelsels niet per ongeluk verwisselt","Omdat België groter is geworden","Omdat het in graden is"],1,"Het verschil is bewust gekozen: een getal rond 150.000 is Lambert 72, rond 650.000 Lambert 2008."]);
+}
+RES.proj=(RES.proj||[]).concat([["Coördinatenstelsel voor Nederland (IPLO)","Waarom RD, en dat x altijd kleiner is dan y","https://iplo.nl/thema/lucht/vaststellen-luchtkwaliteit/coordinatenstelsel/"],["EPSG:3812 – Belgian Lambert 2008","De parameters van het Belgische stelsel","https://epsg.io/3812"]]);
+
+/* ===== Module 15: Projecten met GIS ===== */
+MODS.push({id:"projecten",t:"Projecten met GIS",s:"Wat je allemaal met GIS doet, en zelf een werkstroom samenstellen.",
+lead:"GIS wordt gebruikt bij gemeenten, waterschappen, netbeheerders, ingenieursbureaus, natuurorganisaties en in de landbouw. Ontdek de projectsoorten op de kaart, met Nederlandse en Belgische open data, en stel daarna zelf werkstromen samen voor echte opdrachten.",
+tabs:[{n:"Projectkaart",v:"pmap"},{n:"Werkstroom-bouwer",v:"builder"}],
+prose:`<h3>Hoe pak je een GIS-project aan?</h3><ol><li><b>Vraag scherp</b>: wat moet er aan het eind liggen (kaart, getal, rapport, dataset), voor wie en hoe vaak?</li><li><b>Data-inventaris</b>: welke bronnen, welk formaat, welk coördinatenstelsel, welke datum en nauwkeurigheid? Lees de metadata.</li><li><b>Alles in één stelsel</b>: RD in Nederland, Lambert in België, met dezelfde celgrootte voor rasters.</li><li><b>Klein beginnen</b>: één wijk of één AHN-tegel, en pas opschalen als het klopt.</li><li><b>Analyse als model of script</b>: Model Builder, de QGIS-modelbouwer of Python, zodat je het kunt herhalen.</li><li><b>Controleren</b>: steekproeven op de kaart, vergelijken met bekende waarden, randgevallen.</li><li><b>Presenteren</b>: een kaart met één duidelijke boodschap, plus metadata en een korte methode.</li></ol>
+<h3>Portfolio-ideeën met open data</h3><ul><li><b>Hittestress per buurt</b>: BGT-verharding en -groen + AHN-boomhoogtes + CBS-buurten → aandeel groen en schaduw per buurt.</li><li><b>Zonnepotentieel van daken</b>: BAG-panden + AHN-puntenwolk → dakhelling en -oriëntatie → geschikte dakoppervlakte.</li><li><b>Bereikbaarheid</b>: NWB-wegennet + huisartsen of scholen → reistijd per adres.</li><li><b>Beekherstel</b>: oude en nieuwe beekloop uit kaarten → sinuositeit en lengte vergelijken.</li><li><b>Landgebruik in Vlaanderen</b>: Sentinel-2 + trainingsgebieden → classificatie, gecontroleerd met het GRB.</li></ul>`,
+terms:[["Prototype","Eerste versie op een klein gebied."],["Data-inventaris","Overzicht van bronnen, formaten, stelsels en nauwkeurigheid."],["Werkstroom","De volgorde van stappen van ruwe data naar product."],["Portfolio-project","Eigen project waarmee je laat zien wat je kunt."]],
+quiz:[["Waarmee begin je een nieuw GIS-project het best?",["Meteen heel Nederland doorrekenen","De vraag scherp krijgen en een data-inventaris maken","Een mooie kaartlayout ontwerpen","Zo veel mogelijk lagen downloaden"],1,"Een scherpe vraag bepaalt welke data en analyse je nodig hebt."],
+["Je combineert Nederlandse en Vlaamse data langs de grens. Wat moet je zeker doen?",["Niets, beide zijn in meters","Alles in één stelsel zetten en ook de hoogtes (NAP en TAW) gelijktrekken","Alleen de kleuren gelijk maken","Alles in graden laten"],1,"RD en Lambert verschillen, en NAP en TAW liggen ruim 2 m uit elkaar."],
+["Je wilt gebouwhoogtes voor een wijk. Welke bronnen combineer je?",["BAG-panden en AHN","Alleen de BGT","CBS-buurten en de BRO","Sentinel-2 en NWB"],0,"BAG geeft de pandcontouren, de AHN de hoogtes."],
+["Waarom leg je je analyse vast in een model of script?",["Omdat het sneller tekent","Zodat jij of een collega hem later kan herhalen en controleren","Omdat GIS dat verplicht","Om de kaart mooier te maken"],1,"Herhaalbaarheid maakt je werk betrouwbaar."]]});
+STARTER.projecten={tab:1,simpel:"Je kent nu de bouwstenen van GIS. Nu zet je ze zelf in de goede volgorde voor een echte opdracht.",vergelijk:"Net als koken: je kent de ingrediënten, nu volg je een recept in de juiste volgorde.",probeer:"Kies opdracht 1 en klik de stappen in de goede volgorde aan. Klik daarna op 'Controleer'."};
+RES.projecten=[["PDOK","Nederlandse open geodata voor je eigen projecten","https://www.pdok.nl/"],["QGIS-documentatie","Modelbouwer en alle tools","https://docs.qgis.org/latest/en/docs/"],["Copernicus Browser","Gratis Sentinel-beelden","https://browser.dataspace.copernicus.eu/"]];
+const DOMAINS=[
+{n:"Beheer openbare ruimte",k:"Basis",c:"#2f6f4e",d:"Alle objecten in de openbare ruimte bijhouden en onderhoud plannen.",ex:["Bomen, lantaarnpalen en bestrating","Onderhoudsplanning per wijk","Meldingen op de kaart"],data:"BGT, eigen beheerdata (BOR), luchtfoto's",t:"Buffer, overlay, zonale statistiek, dashboards",idee:"Kaart van boomleeftijden per straat met onderhoudsprioriteit."},
+{n:"Ruimtelijke ordening",k:"Basis",c:"#2b6cb0",d:"Waar mag wat? Bestemmingen, regels en plannen op de kaart.",ex:["Omgevingsplan raadplegen","Geschiktheidskaart woningbouw","Effect van een nieuw plan"],data:"Omgevingsplannen, BAG, BGT, CBS",t:"Overlay, buffer, weighted overlay, kaartopmaak",idee:"Locatiekeuze voor nieuwe woningen buiten geluids- en geurzones."},
+{n:"Water & klimaatadaptatie",k:"Gevorderd",c:"#3a9cc4",d:"Waar loopt water heen, waar wordt het te heet of te droog?",ex:["Wateroverlast bij hoosbuien","Hittekaart per buurt","Droogte en grondwater"],data:"AHN, BGT, BRO-grondwater, KNMI, Klimaateffectatlas",t:"Afvoerrichting, accumulatie, interpolatie, zonale statistiek",idee:"Laagste plekken in een wijk waar regenwater blijft staan (AHN + putjes)."},
+{n:"Natuur & ecologie",k:"Gevorderd",c:"#3e8a57",d:"Leefgebieden, verbindingen en versnippering in kaart brengen.",ex:["Habitatgeschiktheid","Ecologische verbindingszones","Stikstof en Natura 2000"],data:"Natura 2000-gebieden, NDFF-waarnemingen, BGT, satellietbeelden",t:"Fuzzy overlay, Bayes, kostenpaden, fragmentatie",idee:"Kanskaart voor een diersoort uit waarnemingen en terreinkenmerken."},
+{n:"Landbouw",k:"Gevorderd",c:"#b7791f",d:"Gewassen, bodem en opbrengst per perceel volgen.",ex:["NDVI per perceel","Taakkaarten voor bemesting","Droogteschade"],data:"Gewaspercelen (BRP), Sentinel-2, bodemkaart (BRO)",t:"NDVI, classificatie, zonale statistiek",idee:"Wekelijkse NDVI per perceel met een signaal bij achterblijvende groei."},
+{n:"Kabels & leidingen",k:"Gevorderd",c:"#c4661f",d:"Netten van water, gas, elektriciteit en telecom beheren.",ex:["Ligging en leeftijd van leidingen","Graafmeldingen (KLIC)","Netcongestie in beeld"],data:"Eigen netdata, BGT, KLIC-leveringen",t:"Netwerkanalyse, buffer, overlay, CAD naar GIS",idee:"Leidingen ouder dan 50 jaar onder drukke wegen als vervangingsprioriteit."},
+{n:"Mobiliteit & bereikbaarheid",k:"Gevorderd",c:"#46506a",d:"Hoe snel is iets bereikbaar, en voor wie?",ex:["Reistijd naar huisarts of school","Aanrijtijden hulpdiensten","Fietsnetwerk"],data:"NWB-wegennet, OpenStreetMap, CBS 100 m-vierkanten",t:"Kostenoppervlak, allocatie, netwerkanalyse",idee:"Aandeel inwoners binnen 15 minuten van een ziekenhuis."},
+{n:"Veiligheid & crisis",k:"Expert",c:"#c0392b",d:"Snel een gedeeld beeld bij brand, overstroming of evacuatie.",ex:["Evacuatiegebied bepalen","Kwetsbare objecten in een zone","Rookpluim en windrichting"],data:"BAG, BGT, AHN, overstromingsscenario's",t:"Buffer, viewshed, overlay, realtime kaarten",idee:"Welke kwetsbare objecten (scholen, zorg) liggen binnen 1 km van een incident?"},
+{n:"Landmeten & bijhouding",k:"Basis",c:"#7a4a2a",d:"Veldmetingen verwerken tot betrouwbare basiskaarten.",ex:["Inmeten met RTK","BGT- en BAG-mutaties","Uitzettekeningen"],data:"GNSS-metingen, BGT, BAG, Kadaster",t:"GNSS/RTK, RDNAPTRANS™, topologie, CAD naar GIS",idee:"Een nieuwe straat inmeten en als BGT-mutatie verwerken."},
+{n:"Remote sensing & monitoring",k:"Expert",c:"#5b21b6",d:"Veranderingen volgen met satellieten, luchtfoto's en lidar.",ex:["Nieuwbouw signaleren","Bodemdaling met InSAR","Groenverlies per jaar"],data:"Sentinel-1/2, luchtfoto's (PDOK), AHN-reeksen",t:"Classificatie, veranderingsdetectie, PCA, InSAR",idee:"Verlies aan tuingroen in een stad tussen twee luchtfotojaren."},
+{n:"3D & digitale tweeling",k:"Expert",c:"#0f766e",d:"Een 3D-model van de stad voor zon, schaduw, zicht en geluid.",ex:["3D-gebouwen","Schaduwstudie","Zichtbaarheid van hoogbouw"],data:"BAG, AHN-puntenwolk, 3D BAG",t:"Lidar-filtering, viewshed, DSM − DTM",idee:"Schaduwkaart van een geplande toren op 21 maart."},
+{n:"Analyse & dashboards",k:"Basis",c:"#14213d",d:"Cijfers op de kaart voor bestuur en publiek.",ex:["Buurtdashboard","Kerncijfers per gemeente","Meldingen per week"],data:"CBS Kerncijfers wijken en buurten, eigen registraties",t:"Joins, choropleten, normaliseren, kleurschema's",idee:"Dashboard met groen, hitte en inkomen per buurt, genormaliseerd per inwoner."}];
+const RRg=(ctx,x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+V.pmap=h=>{
+ let sel=0,lvl=0,hov=-1;const ro=h.readout();
+ h.seg("Niveau",["Alles","Basis","Gevorderd","Expert"],0,i=>{lvl=i;h.draw()});
+ h.hint("Klik op een projectsoort. Hieronder zie je voorbeelden, Nederlandse en Belgische databronnen, de belangrijkste technieken en een projectidee.");
+ const vis=()=>DOMAINS.map((d,i)=>[d,i]).filter(([d])=>!lvl||d.k===["","Basis","Gevorderd","Expert"][lvl]);
+ const lay=()=>{const W=h.W,H=h.H,cols=W<520?2:W<820?3:4,L=vis(),rows=Math.max(1,Math.ceil(L.length/cols)),g=10,tw=(W-20-g*(cols-1))/cols,th=Math.min(120,(H-20-g*(rows-1))/rows);return L.map(([d,i],k)=>({d,i,x:10+(k%cols)*(tw+g),y:10+Math.floor(k/cols)*(th+g),w:tw,h:th}))};
+ const at=(x,y)=>lay().find(t=>x>=t.x&&x<=t.x+t.w&&y>=t.y&&y<=t.y+t.h);
+ h.ptr=(x,y,ty)=>{const t=at(x,y);if(ty==="move"||ty==="leave"){const n=t?t.i:-1;if(n!==hov){hov=n;h.cv.style.cursor=t?"pointer":"";h.draw()}}else if(ty==="down"&&t){sel=t.i;h.draw()}};
+ h.draw=()=>{const{ctx,C}=h;h.clear();const T=lay();if(!T.some(t=>t.i===sel)&&T.length)sel=T[0].i;
+  T.forEach(t=>{const on=t.i===sel,hv=t.i===hov;RRg(ctx,t.x,t.y,t.w,t.h,10);ctx.fillStyle=on?t.d.c:hv?C.bg:C.paper;ctx.fill();ctx.strokeStyle=t.d.c;ctx.lineWidth=on?0:1.5;if(!on)ctx.stroke();
+   ctx.fillStyle=on?"rgba(255,255,255,.3)":t.d.c;ctx.fillRect(t.x+12,t.y+12,22,4);
+   ctx.save();ctx.beginPath();ctx.rect(t.x+6,t.y,t.w-12,t.h);ctx.clip();
+   h.text(t.d.n,t.x+12,t.y+32,{s:t.w<150?12.5:14.5,w:700,c:on?"#fff":C.ink});
+   h.text(t.d.k,t.x+12,t.y+52,{s:11.5,w:600,c:on?"rgba(255,255,255,.85)":t.d.c});
+   if(t.h>90){h.text(t.d.ex[0],t.x+12,t.y+74,{s:11.5,c:on?"rgba(255,255,255,.9)":C.mute});if(t.h>108)h.text(t.d.ex[1],t.x+12,t.y+92,{s:11.5,c:on?"rgba(255,255,255,.9)":C.mute})}
+   ctx.restore()});
+  const d=DOMAINS[sel];ro.innerHTML=`<b style="font-size:17px">${esc(d.n)}</b> <span class="hint">· ${d.k}</span><p style="margin:4px 0 8px">${esc(d.d)}</p><b>Voorbeelden</b><ul style="margin:2px 0 8px;padding-left:18px">${d.ex.map(e=>`<li>${esc(e)}</li>`).join("")}</ul><b>Data in NL en BE</b><p style="margin:2px 0 8px">${esc(d.data)}</p><b>Technieken uit deze cursus</b><p style="margin:2px 0 8px">${esc(d.t)}</p><b>Projectidee</b><p style="margin:2px 0 0">${esc(d.idee)}</p>`;glossify(ro)};
+};
+const BUILD=[
+{n:"Woningen bij een basisschool",task:"Welke adressen liggen binnen 500 m van een basisschool? Lever een Excel-lijst voor een rapport over verkeersveiligheid.",
+ sol:[["BAG-adressen inlezen","De verblijfsobjecten met adres, als punten."],["Scholen inlezen","De locaties van de basisscholen."],["Omrekenen naar RD","Zo zijn afstanden in meters (bij data in graden)."],["Buffer 500 m","Zone rond elke school."],["Selecteren op locatie","Adressen die in een buffer liggen."],["Exporteren naar Excel","De lijst voor het rapport."]],
+ extra:["Hillshade","NDVI berekenen","IDW-interpolatie"]},
+{n:"Zonnepark zoeken",task:"Zoek percelen voor een zonnepark: vlak terrein (helling < 5°) en binnen 2 km van een onderstation. Het gebied moet minstens 5 ha zijn.",
+ sol:[["AHN-hoogtemodel inlezen","Het DEM van het gebied, in RD."],["Helling berekenen","Steilheid per cel."],["Herclassificeren","Helling < 5° wordt 1, de rest 0."],["Euclidische afstand","Afstand tot het dichtstbijzijnde onderstation; < 2 km wordt 1."],["Raster Calculator (AND)","Alleen cellen waar beide 1 zijn."],["RegionGroup + oppervlakte","Losse gebieden nummeren en alles onder 5 ha weggooien."]],
+ extra:["Viewshed","Thiessen-polygonen","Georefereren"]},
+{n:"Grondwaterkaart",task:"Maak een kaart van de grondwaterstand uit metingen in peilbuizen.",
+ sol:[["Peilbuizen inlezen (BRO)","Meetpunten met grondwaterstand."],["Filteren op datum en kwaliteit","Alleen betrouwbare metingen uit dezelfde periode."],["Interpoleren (kriging)","Doorlopend oppervlak tussen de punten, met onzekerheid."],["Knippen op het studiegebied","Geen waarden ver van de metingen."],["Herclassificeren","Klassen in cm onder maaiveld."],["Kaart met legenda","Sequentieel kleurschema van nat naar droog."]],
+ extra:["Buffer 500 m","Hillshade","K-means"]},
+{n:"Bomen in de wijk",task:"Hoeveel boomkroon heeft elke buurt? Gebruik hoogtedata en een luchtfoto met infrarood.",
+ sol:[["AHN-DSM en DTM inlezen","Oppervlakte- en maaiveldhoogte."],["DSM − DTM","Hoogte van objecten boven de grond."],["Drempel hoogte > 3 m","Alleen hoge objecten."],["NDVI uit de luchtfoto","Groen onderscheiden van daken."],["Combineren (AND)","Hoog én groen = boomkroon."],["Zonale statistiek per buurt","Aandeel boomkroon per CBS-buurt."]],
+ extra:["Thiessen-polygonen","UTM-zone kiezen","Goedkoopste pad"]},
+{n:"Verzorgingsgebied ambulanceposten",task:"Welke post is het snelst bij elk adres, en hoeveel inwoners vallen onder elke post?",
+ sol:[["Posten en wegen inlezen","Ambulanceposten en het NWB-wegennet."],["Frictielaag maken","Reistijd per cel uit wegtype en snelheid."],["Kostenoppervlak","Reistijd vanaf elke post."],["Allocatie per post","Elke cel naar de snelste post."],["Zonale statistiek","Inwoners per gebied (CBS 100 m-vierkanten)."],["Kaart met normtijd","Gebieden boven 15 minuten markeren."]],
+ extra:["Hillshade","PCA","Spline"]},
+{n:"Landgebruik uit Sentinel-2",task:"Maak een landgebruikskaart van een Vlaamse gemeente uit een zomerbeeld van Sentinel-2.",
+ sol:[["Sentinel-2 L2A downloaden","Beeld met reflectantie, uit de Copernicus Browser."],["Wolkenmasker toepassen","Bewolkte pixels eruit."],["Trainingsgebieden tekenen","Voorbeelden van water, bos, akker, stad."],["Gesuperviseerd classificeren","Bijvoorbeeld maximum likelihood."],["Majority-filter","Losse snippers opruimen."],["Nauwkeurigheid controleren","Met aparte controlepunten, bijvoorbeeld uit het GRB."]],
+ extra:["Buffer 500 m","Kriging","Viewshed"]}];
+V.builder=h=>{
+ let pi=0,pick=[],checked=false,hint=0,ro;store.proj=store.proj||{};
+ h.seg("Opdracht",BUILD.map((_,i)=>String(i+1)),0,i=>{pi=i;pick=[];checked=false;hint=0;fillPal();h.draw()});
+ const pal=h.el('<div class="hint" style="margin-bottom:4px">Stappen (klik in volgorde)</div><div class="seg" id="pal"></div>');
+ const shuffle=a=>{const r=rng(pi*7+3),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+ const fillPal=()=>{const P=BUILD[pi],items=shuffle([...P.sol.map(s=>s[0]),...P.extra]);$("#pal",pal).innerHTML=items.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#pal",pal).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(pick.length>=8)return;pick.push(b.dataset.n);checked=false;h.draw()})};
+ const row=h.el('<div style="display:flex;flex-wrap:wrap;gap:6px"></div>').firstChild;
+ const mk=(t,fn,pri)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(pri?" pri":"");b.textContent=t;b.onclick=fn;row.appendChild(b)};
+ mk("Controleer",()=>{checked=true;const P=BUILD[pi],ok=pick.length===P.sol.length&&pick.every((p,i)=>p===P.sol[i][0]);if(ok&&!store.proj[pi]){store.proj[pi]=1;save();progress();confetti();toast("Opdracht opgelost! +15 XP")}else if(ok)toast("Opgelost!");h.draw()},1);
+ mk("Ongedaan",()=>{pick.pop();checked=false;h.draw()});mk("Wissen",()=>{pick=[];checked=false;h.draw()});mk("Hint",()=>{hint++;h.draw()});ro=h.readout();
+ fillPal();
+ h.draw=()=>{const{ctx,W,C}=h;h.clear();const P=BUILD[pi],n=P.sol.length,solved=checked&&pick.length===n&&pick.every((p,i)=>p===P.sol[i][0]);
+  h.text(`Opdracht ${pi+1}: ${P.n}`,14,20,{s:15,w:700,c:C.water});
+  const words=P.task.split(" ");let line="",ly=44;ctx.font="400 13px Archivo,system-ui,sans-serif";words.forEach(w=>{if(ctx.measureText(line+w).width>W-28){h.text(line,14,ly,{s:13,c:C.mute});ly+=18;line=""}line+=w+" "});h.text(line,14,ly,{s:13,c:C.mute});
+  const cols=W<560?2:3,gap=30,bw=(W-28-(cols-1)*gap)/cols,bh=50,y0=ly+26,slots=Math.max(n,pick.length);
+  for(let i=0;i<slots;i++){const x=14+(i%cols)*(bw+gap),y=y0+Math.floor(i/cols)*(bh+26),nm=pick[i];
+   if(i>0){const px=14+((i-1)%cols)*(bw+gap),py=y0+Math.floor((i-1)/cols)*(bh+26);ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.setLineDash(i%cols?[]:[4,4]);ctx.beginPath();if(i%cols){ctx.moveTo(px+bw,py+bh/2);ctx.lineTo(x,y+bh/2)}else{ctx.moveTo(px+bw/2,py+bh);ctx.lineTo(px+bw/2,py+bh+13);ctx.lineTo(x+bw/2,py+bh+13);ctx.lineTo(x+bw/2,y)}ctx.stroke();ctx.setLineDash([])}
+   if(nm){const good=checked&&P.sol[i]&&P.sol[i][0]===nm,bad=checked&&!good;RRg(ctx,x,y,bw,bh,8);ctx.fillStyle=good?"rgba(47,125,79,.12)":bad?"rgba(169,50,38,.10)":C.paper;ctx.fill();ctx.strokeStyle=good?C.ok:bad?C.bad:C.water;ctx.lineWidth=good||bad?2.5:1.5;ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.rect(x+4,y,bw-8,bh);ctx.clip();h.text((i+1)+". "+nm,x+10,y+(checked?18:bh/2),{s:12.5,w:600,c:C.ink});if(checked)h.text(good?"✓ goed":"✗ hier niet",x+10,y+36,{s:11.5,w:600,c:good?C.ok:C.bad});ctx.restore()}
+   else{ctx.setLineDash([5,4]);ctx.strokeStyle=C.line;ctx.lineWidth=1.5;RRg(ctx,x,y,bw,bh,8);ctx.stroke();ctx.setLineDash([]);h.text(i<n?"stap "+(i+1):"",x+bw/2,y+bh/2,{s:12,c:C.mute,a:"center"})}}
+  const nOK=pick.filter((p,i)=>P.sol[i]&&P.sol[i][0]===p).length,dn=Object.keys(store.proj).length;
+  ro.innerHTML=solved?`<b style="color:var(--ok)">Opgelost!</b> Waarom deze volgorde:<ol style="margin:4px 0 0;padding-left:18px">${P.sol.map(s=>`<li><b>${esc(s[0])}</b>: ${esc(s[1])}</li>`).join("")}</ol>`
+   :`${checked?`<b>${nOK} van ${n}</b> stappen staan goed.${pick.length<n?` Er ontbreken nog ${n-pick.length} stappen.`:""}<br>`:`Kies ${n} stappen in de goede volgorde. Let op: er zitten afleiders tussen.<br>`}${hint?`<span class="hint">Hint: stap ${Math.min(hint,n)} is <b>${esc(P.sol[Math.min(hint,n)-1][0])}</b>.</span><br>`:""}<span class="hint">${dn} van ${BUILD.length} opdrachten opgelost (+15 XP per stuk)</span>`;glossify(ro)};
+};
+
+/* ===== RD & Lambert: van graden naar meters ===== */
+const RDP=[[0,1,190094.945],[1,1,-11832.228],[2,1,-114.221],[0,3,-32.391],[1,0,-0.705],[3,1,-2.34],[1,3,-0.608],[0,2,-0.008],[2,3,0.148]],
+ RDQ=[[1,0,309056.544],[0,2,3638.893],[2,0,73.077],[1,2,-157.984],[3,0,59.788],[0,1,0.433],[2,2,-6.439],[1,1,-0.032],[0,4,0.092],[1,4,-0.054]];
+function toRD(lat,lon){const dp=.36*(lat-52.1551744),dl=.36*(lon-5.38720621);let x=155000,y=463000;for(const[p,q,r]of RDP)x+=r*dp**p*dl**q;for(const[p,q,r]of RDQ)y+=r*dp**p*dl**q;return[x,y]}
+const toL08=(()=>{const a=6378137,f=1/298.257222101,e=Math.sqrt(2*f-f*f),r=Math.PI/180,p1=(49+50/60)*r,p2=(51+10/60)*r,p0=50.797815*r,l0=4.359215833*r;
+ const m=p=>Math.cos(p)/Math.sqrt(1-e*e*Math.sin(p)**2),t=p=>Math.tan(Math.PI/4-p/2)/((1-e*Math.sin(p))/(1+e*Math.sin(p)))**(e/2);
+ const n=(Math.log(m(p1))-Math.log(m(p2)))/(Math.log(t(p1))-Math.log(t(p2))),F=m(p1)/(n*t(p1)**n),rho=p=>a*F*t(p)**n,r0=rho(p0);
+ return(lat,lon)=>{const rr=rho(lat*r),th=n*(lon*r-l0);return[649328+rr*Math.sin(th),665262+r0-rr*Math.cos(th)]}})();
+const NLC=[[3.37,51.37],[3.82,51.21],[4.24,51.37],[4.53,51.48],[4.77,51.43],[5.08,51.47],[5.24,51.31],[5.48,51.29],[5.84,51.16],[5.64,50.85],[5.70,50.76],[6.02,50.76],[6.09,50.92],[5.88,51.05],[6.17,51.16],[6.07,51.24],[6.22,51.36],[6.21,51.52],[5.95,51.75],[6.17,51.85],[6.72,51.90],[6.83,52.12],[7.05,52.23],[6.70,52.47],[7.05,52.64],[7.21,53.00],[7.20,53.24],[6.90,53.35],[6.18,53.41],[5.60,53.32],[5.40,53.18],[5.05,52.95],[4.73,52.96],[4.62,52.60],[4.52,52.35],[4.28,52.12],[4.05,51.98],[3.90,51.82],[3.70,51.70],[3.45,51.55]];
+const BEC=[[2.54,51.09],[3.37,51.37],[3.82,51.21],[4.24,51.37],[4.53,51.48],[4.77,51.43],[5.08,51.47],[5.24,51.31],[5.48,51.29],[5.84,51.16],[5.64,50.85],[5.70,50.76],[6.02,50.76],[6.25,50.62],[6.40,50.33],[6.13,50.13],[5.97,50.17],[5.75,49.86],[5.86,49.57],[5.47,49.50],[4.85,49.80],[4.84,50.15],[4.15,49.98],[4.21,50.27],[3.70,50.31],[3.29,50.53],[3.18,50.75],[2.90,50.70],[2.62,50.80]];
+const CITIES=[["Amersfoort",52.1552,5.3872,"nl"],["Amsterdam",52.3728,4.8936,"nl"],["Groningen",53.2194,6.5665,"nl"],["Maastricht",50.8514,5.6910,"nl"],["Den Helder",52.9563,4.7600,"nl"],["Vlissingen",51.4425,3.5736,"nl"],["Enschede",52.2215,6.8937,"nl"],["Ukkel",50.7980,4.3592,"be"],["Antwerpen",51.2194,4.4025,"be"],["Gent",51.0543,3.7174,"be"],["Luik",50.6326,5.5797,"be"],["Oostende",51.2154,2.9286,"be"],["Aarlen",49.6833,5.8167,"be"]];
+V.rdlam=h=>{
+ let mode=0,t=0,play=!RM,sel=0,dir=1,hold=0;
+ h.seg("Stelsel",["Nederland: RD","België: Lambert 2008"],0,i=>{mode=i;sel=CITIES.findIndex(c=>c[3]===(i?"be":"nl"));h.draw()});
+ const sl=h.slider("Van graden naar meters",0,100,1,0,v=>{t=v/100;play=false;pb.textContent="▶ Speel animatie";h.draw()},v=>v+"%");
+ const pb=h.btn(play?"❚❚ Pauze":"▶ Speel animatie",()=>{play=!play;pb.textContent=play?"❚❚ Pauze":"▶ Speel animatie"});
+ h.hint("Links in de animatie: plat getekend in graden. Dan is alles ruim 1,6 × te breed, want een lengtegraad is hier maar ca. 69 km en een breedtegraad 111 km. De projectie maakt er echte meters van. Klik op een stad voor de coördinaten.");const ro=h.readout();h.hint("Contouren vereenvoudigd; RD berekend met de bekende benaderingsformule (± 1 m).");
+ sel=0;
+ const proj=(lat,lon)=>mode?toL08(lat,lon):toRD(lat,lon);
+ const box=()=>{const L0=[2.4,49.4],L1=[7.3,53.6],pad=34,W=h.W,H=h.H-26;
+  const g=(lat,lon)=>[lon,lat];
+  let A=[g(L0[1],L0[0]),g(L1[1],L1[0])];const pts=[[49.4,2.4],[49.4,7.3],[53.6,2.4],[53.6,7.3],[51.5,2.4],[51.5,7.3],[49.4,4.85],[53.6,4.85],[49.4,3.6],[49.4,6.1]].map(([a,b])=>proj(a,b));
+  const px=pts.map(p=>p[0]),py=pts.map(p=>p[1]),B=[[Math.min(...px),Math.min(...py)],[Math.max(...px),Math.max(...py)]];
+  const fit=(b0,b1)=>{const s=Math.min((W-2*pad)/(b1[0]-b0[0]),(H-2*pad)/(b1[1]-b0[1]));return p=>[pad+(W-2*pad-(b1[0]-b0[0])*s)/2+(p[0]-b0[0])*s,26+pad+(H-2*pad-(b1[1]-b0[1])*s)/2+(b1[1]-p[1])*s]};
+  const fg=fit(A[0],A[1]),fm=fit(B[0],B[1]);return{fg:(lat,lon)=>fg(g(lat,lon)),fm:(lat,lon)=>fm(proj(lat,lon)),fmXY:p=>fm(p)}};
+ let B=null;h.onResize=()=>{B=null};
+ const P=(lat,lon,e)=>{const a=B.fg(lat,lon),b=B.fm(lat,lon);return[lerp(a[0],b[0],e),lerp(a[1],b[1],e)]};
+ const hit=(x,y)=>{if(!B)return-1;const e=ease(t);let best=-1,bd=18;CITIES.forEach((c,i)=>{const p=P(c[1],c[2],e),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}});return best};
+ h.ptr=(x,y,ty)=>{const i=hit(x,y);h.cv.style.cursor=i>=0?"pointer":"";if(ty==="down"&&i>=0){sel=i;h.draw()}};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();B=B||box();const e=ease(t),c=mode?"#7a4a2a":"#2b6cb0";
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  // graticule (graden) dat meebuigt
+  ctx.lineWidth=1;ctx.strokeStyle=`rgba(70,80,106,${.45-.3*e})`;
+  for(let lon=2.5;lon<=7.01;lon+=.5){ctx.beginPath();for(let lat=49.4;lat<=53.61;lat+=.1){const p=P(lat,lon,e);lat<49.45?ctx.moveTo(...p):ctx.lineTo(...p)}ctx.stroke()}
+  for(let lat=49.5;lat<=53.51;lat+=.5){ctx.beginPath();for(let lon=2.4;lon<=7.31;lon+=.1){const p=P(lat,lon,e);lon<2.45?ctx.moveTo(...p):ctx.lineTo(...p)}ctx.stroke()}
+  // landen
+  const poly=(L,fill,stroke,lw)=>{ctx.beginPath();L.forEach(([lon,lat],i)=>{const p=P(lat,lon,e);i?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()};
+  poly(BEC,mode?"rgba(122,74,42,.16)":"rgba(70,80,106,.08)",mode?"#7a4a2a":C.mute,mode?2:1);
+  poly(NLC,mode?"rgba(70,80,106,.08)":"rgba(43,108,176,.16)",mode?C.mute:"#2b6cb0",mode?1:2);
+  // meterraster (50 km) verschijnt aan het eind
+  if(e>.6){const a=(e-.6)/.4,step=50000;ctx.strokeStyle=`rgba(192,57,43,${.5*a})`;ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.font="500 10.5px Archivo,system-ui,sans-serif";ctx.fillStyle=`rgba(192,57,43,${a})`;
+   const x0=mode?500000:0,x1=mode?800000:300000,y0=mode?500000:300000,y1=mode?800000:650000;
+   for(let x=x0;x<=x1;x+=step){const p=B.fmXY([x,y0]),q=B.fmXY([x,y1]);ctx.beginPath();ctx.moveTo(p[0],Math.min(H,p[1]));ctx.lineTo(q[0],Math.max(26,q[1]));ctx.stroke();if(p[0]>8&&p[0]<W-30)ctx.fillText((x/1000)+" km",p[0]+3,H-8)}
+   for(let y=y0;y<=y1;y+=step){const p=B.fmXY([x0,y]),q=B.fmXY([x1,y]);ctx.beginPath();ctx.moveTo(Math.max(0,p[0]),p[1]);ctx.lineTo(Math.min(W,q[0]),q[1]);ctx.stroke();if(p[1]>40&&p[1]<H-14)ctx.fillText((y/1000)+" km",4,p[1]-3)}ctx.setLineDash([])}
+  // oorsprong / raakpunt
+  const o=mode?[50.797815,4.3592158]:[52.1551744,5.38720621],op=P(o[0],o[1],e);ctx.strokeStyle=c;ctx.lineWidth=2;for(const r of[8,14])ctx.strokeRect(op[0]-r/2,op[1]-r/2,r,r);
+  // steden
+  CITIES.forEach((ci,i)=>{const p=P(ci[1],ci[2],e),on=i===sel;ctx.beginPath();ctx.arc(p[0],p[1],on?6:4,0,7);ctx.fillStyle=on?"#c0392b":C.ink;ctx.fill();if(on||W>520)h.text(ci[0],p[0]+8,p[1]-1,{s:on?13:11.5,w:on?700:500,c:on?"#c0392b":C.ink,bg:on?"rgba(255,255,255,.85)":null})});
+  // titel
+  h.text(e<.05?"Graden, plat getekend (te breed!)":e>.95?(mode?"Lambert 2008 (kegelprojectie), in meters":"RD (stereografische projectie), in meters"):"Projecteren…",12,14,{s:13.5,w:700,c:C.ink});
+  // uitlezing
+  const ci=CITIES[sel],rd=toRD(ci[1],ci[2]),lb=toL08(ci[1],ci[2]),own=ci[3]==="nl"?"RD":"Lambert";const f0=v=>Math.round(v).toLocaleString("nl-NL");
+  ro.innerHTML=`<b style="font-size:16px">${ci[0]}</b> <span class="hint">· ${ci[3]==="nl"?"Nederland":"België"}</span><table><tr><td>WGS84 (graden)</td><td>${fmt(ci[1],4)}° N, ${fmt(ci[2],4)}° O</td></tr><tr><td>RD x / y</td><td>${f0(rd[0])} / ${f0(rd[1])}${ci[3]==="be"?" *":""}</td></tr><tr><td>Lambert 2008 x / y</td><td>${f0(lb[0])} / ${f0(lb[1])}${ci[3]==="nl"?" *":""}</td></tr><tr><td>Lambert 72 (ca.)</td><td>${f0(lb[0]-5e5)} / ${f0(lb[1]-5e5)}</td></tr></table>
+   ${ci[3]==="nl"?`<p style="margin:6px 0 0">Controle: x (${f0(rd[0]/1000)} km) ${rd[0]<rd[1]?"is kleiner dan":"is níet kleiner dan"} y (${f0(rd[1]/1000)} km). ${ci[0]==="Amersfoort"?"Dit is het raakpunt van de RD-projectie: 155.000 / 463.000.":""}</p>`:`<p style="margin:6px 0 0">${ci[0]==="Ukkel"?"Hier ligt de oorsprong van Lambert 2008: 649.328 / 665.262.":"In Lambert 72 is dit ongeveer 500 km minder in beide richtingen."}</p>`}
+   <p class="hint" style="margin:6px 0 0">* buiten het eigen gebied van dit stelsel: rekenkundig mogelijk, maar niet bedoeld. ${own} is het stelsel voor dit punt. Lambert 72 is hier benaderd als Lambert 2008 − 500 km; echte omrekening gaat via de datums BD72 en ETRS89.</p>`};
+ h.loop((T,dt)=>{if(!play)return;if(hold>0){hold-=dt;return}t=clamp(t+dir*dt/2.6,0,1);if(t===1||t===0){dir=-dir;hold=1.6}sl.value=Math.round(t*100);sl.closest("label").querySelector("output").textContent=Math.round(t*100)+"%";h.draw()});
+ if(RM)t=1;
+};
+
 /* ---------- app ---------- */
 const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("gis-training")||"{}")}catch(e){}
 store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
@@ -1121,11 +1709,11 @@ const save=()=>{try{localStorage.setItem("gis-training",JSON.stringify(store))}c
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
 function done(id){const q=store.ans[id];return q&&Object.keys(q).length>=MODS.find(m=>m.id===id).quiz.length}
-function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30}return x}
-const BADGES=[["Kaartlezer",1],["Lagenstapelaar",3],["Terreinkenner",5],["Afstandsmeter",7],["Patroonzoeker",9],["Satellietspotter",11],["GIS-held",14]];
+function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30;x+=5*Object.values((store.ud||{})[m.id]||{}).filter(Boolean).length}x+=15*Object.keys(store.proj||{}).length;return x}
+const BADGES=[["Kaartlezer",1],["Lagenstapelaar",3],["Terreinkenner",5],["Afstandsmeter",7],["Patroonzoeker",9],["Satellietspotter",11],["Kaartmaker",14],["GIS-held",15]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
-function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("");const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
 function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
 /* gids: een klein satellietje (eigen ontwerp) */
 const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M8 38v24M14 38v24M20 38v24" stroke="#b9c2d6" stroke-width="1.5"/><rect x="74" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M80 38v24M86 38v24M92 38v24" stroke="#b9c2d6" stroke-width="1.5"/><path d="M26 50h8M66 50h8" stroke="#8aa" stroke-width="4"/><rect x="32" y="28" width="36" height="44" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M50 28V14" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="11" r="5" fill="#c0392b"/><circle cx="43" cy="47" r="4" fill="#10202b"/><circle cx="57" cy="47" r="4" fill="#10202b"/><circle cx="44.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="58.5" cy="45.5" r="1.3" fill="#fff"/>${mood==="blij"?'<path d="M42 57q8 8 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M43 58q7 4 14 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="38" cy="56" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="62" cy="56" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
@@ -1135,44 +1723,119 @@ function confetti(){if(RM)return;const c=document.createElement("canvas");c.id="
  const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.45;p[5]+=.2;x.save();x.translate(p[0],p[1]);x.rotate(p[5]);x.fillStyle=p[4];x.fillRect(-4,-2,8,4);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
 function routeV(){const next=MODS.findIndex(m=>!done(m.id)),pts=MODS.map((m,i)=>[i%2?250:90,50+i*86]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b+50} ${c} ${e-50} ${c} ${e}`}
  return`<svg viewBox="0 0 400 ${60+MODS.length*86}" role="img" aria-label="Routekaart"><path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next,lx=i%2?x-36:x+36;return`<a href="#${m.id}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="26" fill="${ok?"#2f7d4f":nx?"#e0685a":"#fff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${lx}" y="${y+7}" text-anchor="${i%2?"end":"start"}" font-size="21" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
-const SHORT=["Data & GIS","Projecties","Overlays","Terrein","Modelleren","Afstand","Buurtanalyse","Vormen","Fuzzy & Bayes","Satellietdata","Beeldbewerking","Classificatie","GPS","Kaartopmaak"];
+const SHORT=["Data & GIS","Projecties","Overlays","Terrein","Modelleren","Afstand","Buurtanalyse","Vormen","Fuzzy & Bayes","Satellietdata","Beeldbewerking","Classificatie","GPS","Kaartopmaak","Projecten"];
 function routeSVG(){if(MOB)return routeV();const pts=MODS.map((m,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?900-col*180:100+col*180;return[x,80+row*120]});
  const next=MODS.findIndex(m=>!done(m.id));let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=a===c||b===e?` L${c} ${e}`:` C${a+(a<500?80:-80)} ${b} ${c+(a<500?80:-80)} ${e} ${c} ${e}`}
  const N=noise2(5);let cont="";for(let k=0;k<7;k++){let p="";for(let x=0;x<=1000;x+=20){const y=30+k*58+N(x/180,k*.7,3)*50;p+=(x?"L":"M")+x+" "+y.toFixed(1)}cont+=`<path d="${p}" stroke="rgba(255,255,255,.09)" fill="none" stroke-width="2"/>`}
  return`<svg viewBox="0 0 1000 400" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
  ${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next;return`<a href="#${m.id}" aria-label="Module ${i+1}: ${esc(m.t)}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="24" fill="${ok?"#2f7d4f":nx?"#e0685a":"#ffffff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${x}" y="${y+48}" text-anchor="middle" font-size="18" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
 function start(){teardown();nav(null);const nd=MODS.filter(m=>done(m.id)).length,nxt=MODS.find(m=>!done(m.id))||MODS[0],X=xp();
- $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · 14 modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer GIS stap voor stap, met kaarten die je zelf bedient":"GIS & remote sensing, bewerking voor bewerking"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Sat, je gids, het idee in gewone taal uit. Daarna probeer je het zelf en verdien je punten met een mini-quiz.":"Elke module laat een GIS-functie live rekenen: buffers groeien, vensters schuiven over een DEM, satellieten trianguleren en klassen vormen zich in de feature space."}</p>
- <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a></p></div><div class="fig" id="herofig"></div></section>
- <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van 14 modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
+ $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · ${MODS.length} modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer GIS stap voor stap, met kaarten die je zelf bedient":"GIS & remote sensing, bewerking voor bewerking"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Sat, je gids, het idee in gewone taal uit. Daarna probeer je het zelf en verdien je punten met een mini-quiz.":"Elke module laat een GIS-functie live rekenen: buffers groeien, vensters schuiven over een DEM, satellieten trianguleren en klassen vormen zich in de feature space."}</p>
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a></p><div class="startlinks"><a href="#woordenlijst"><b>Woordenlijst</b><span>${GLOS.length} vakwoorden in gewone taal</span></a><a href="#proj"><b>RD & Lambert</b><span>Animatie: van graden naar meters</span></a><a href="#projecten"><b>Projecten met GIS</b><span>Projectkaart en werkstroom-bouwer</span></a></div><p class="hint" style="margin-top:12px">Tip: zoek alles met <b>Ctrl K</b> of <b>/</b>. Onderstreepte woorden hebben uitleg. Elke module heeft een voorbeeld uit Nederland of België en eindigt met echte praktijkproblemen.</p></div><div class="fig" id="herofig"></div></section>
+ <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van ${MODS.length} modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
  <h3>Badges</h3><div class="badges">${BADGES.map(([b,n])=>`<span class="${nd>=n?"got":""}">${nd>=n?"★ ":""}${b} <small>(${n} module${n>1?"s":""})</small></span>`).join("")}</div>
  <h2 id="allmods" style="margin:34px 0 14px">Alle modules</h2><div class="grid">${MODS.map((m,i)=>`<a class="card" href="#${m.id}"><span class="n">${i+1}</span><h3>${esc(m.t)}</h3><p>${esc(starter()?STARTER[m.id].simpel:m.s)}</p><span class="st ${done(m.id)?"ok":""}">${done(m.id)?"✓ afgerond":m.quiz.length+" quizvragen"}</span></a>`).join("")}</div>
  <section class="bronnen" id="bronnen"><h2>Bronnen en verder leren</h2><p class="hint" style="margin:6px 0 0">Deze cursus is gebaseerd op de cursusnotities <a href="https://geol260.academic.wlu.edu/course-notes/" target="_blank" rel="noopener">EEG 260 – GIS & Remote Sensing</a> van David Harbor (Washington and Lee University), vrij vertaald en bewerkt door Enes Demir. De visualisaties gebruiken gesimuleerde data, tenzij anders vermeld.</p>
  <div class="cols2">${resList([["EEG 260 cursusnotities","De oorspronkelijke cursus, per onderwerp","https://geol260.academic.wlu.edu/course-notes/"],["QGIS-documentatie","Gratis GIS om alles zelf te oefenen","https://docs.qgis.org/latest/en/docs/"],["PDOK","Nederlandse kaartdiensten (BGT, BAG, luchtfoto's)","https://www.pdok.nl/"],["AHN","Hoogtekaart van Nederland, gemeten met lidar","https://www.ahn.nl/"]])}${resList([["EarthExplorer (USGS)","Landsat- en andere satellietbeelden","https://earthexplorer.usgs.gov/"],["Copernicus Browser","Sentinel-beelden van de EU","https://browser.dataspace.copernicus.eu/"],["EPSG:28992 – RD New","Het Nederlandse coördinatenstelsel","https://epsg.io/28992"],["ColorBrewer","Kleuren voor kaarten","https://colorbrewer2.org/"]])}</div>
  <p class="hint" style="margin-top:14px">Boeken die in de cursus worden aangehaald: Bonham-Carter (1994), <i>Geographic Information Systems for Geoscientists</i>; Sabins, <i>Remote Sensing: Principles and Interpretation</i>.</p></section>`;
- stopHero=hero($("#herofig"));window.scrollTo(0,0)}
+ stopHero=hero($("#herofig"));document.querySelectorAll("#main .lead,.card p").forEach(glossify);window.scrollTo(0,0)}
 function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();teardown();const m=MODS[i],S=STARTER[id];nav(id);
  const prev=MODS[i-1],next=MODS[i+1],tab0=starter()?S.tab:0;
- $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}</div></div>
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}${extraHead(m)}</div></div>
  ${starter()?`<div class="guide">${SAT()}<div class="bubble"><div><b>In gewone taal</b><p>${esc(S.simpel)}</p></div><div><b>Vergelijk het met…</b><p>${esc(S.vergelijk)}</p></div></div></div>`:""}
  ${m.tabs.length>1?`<div class="tabs" role="tablist">${m.tabs.map((t,k)=>`<button type="button" role="tab" data-k="${k}" class="${k===tab0?"on":""}">${t.n}</button>`).join("")}</div>`:'<div style="height:10px"></div>'}
  ${starter()?`<div class="try"><p><b>Probeer dit:</b> ${esc(S.probeer)}${m.tabs.length>1?` <span class="hint">(tabblad "${esc(m.tabs[S.tab].n)}")</span>`:""}</p><button type="button" class="btn ${store.tried[id]?"okd":""}" id="tried">${store.tried[id]?"✓ Gelukt (+10 XP)":"Gelukt!"}</button></div>`:""}
  <div class="stage" id="stage"><div class="fig"></div><div class="ctl"></div></div>
+ ${extraBody(m)}${probBlock(m)}
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
  const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize()};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
- mount(tab0);
+ mount(tab0);extraWire(m);probWire();
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};
  const ans=store.ans[id]||{},upd=()=>{const k=Object.keys(ans).length,ok=Object.entries(ans).filter(([q,a])=>m.quiz[q][2]===a).length;$("#qs").textContent=k?`${ok} van ${k} goed${k===m.quiz.length?" – module afgerond!":""}`:"Kies per vraag één antwoord; je krijgt direct uitleg. Elk goed antwoord = 20 XP."};
- const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3]};
+ const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3];glossify(w)};
  document.querySelectorAll(".q").forEach(qd=>{const k=+qd.dataset.q;if(ans[k]!=null)mark(qd,k,ans[k]);qd.querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,was=done(id);ans[k]=j;store.ans[id]=ans;save();mark(qd,k,j);upd();progress();nav(id);
   if(j===m.quiz[k][2])toast("+20 XP");if(!was&&done(id)){confetti();const nd=MODS.filter(x=>done(x.id)).length,bd=BADGES.find(b=>b[1]===nd);setTimeout(()=>toast(bd?`Badge verdiend: ${bd[0]}!`:`Module ${i+1} afgerond! +30 XP`),400)}})});
  upd();window.scrollTo(0,0)}
+/* ---------- woordenlijst-engine: vakwoorden in de tekst krijgen uitleg ---------- */
+const NORM=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const GIDX=new Map();GLOS.forEach((g,i)=>[g[0],...g[4]].forEach(a=>{const k=NORM(a);if(!GIDX.has(k))GIDX.set(k,i)}));
+const GRE=new RegExp("(?<![\\p{L}\\p{N}_@])("+[...GIDX.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}\\p{N}_])","giu");
+const GSKIP=new Set(["A","BUTTON","H1","H2","H3","DT","SCRIPT","STYLE","INPUT","TEXTAREA","SELECT","SUMMARY","KBD"]);
+function glossify(root){if(!root)return;const seen=new Set(),tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){if(GSKIP.has(p.nodeName)||(p.classList&&(p.classList.contains("gl")||p.classList.contains("formula")||p.classList.contains("nogl"))))return NodeFilter.FILTER_REJECT}return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ for(const n of nodes){const t=n.nodeValue;GRE.lastIndex=0;let m,last=0,frag=null;
+  while((m=GRE.exec(t))){const gi=GIDX.get(NORM(m[1]));if(gi==null||seen.has(gi))continue;seen.add(gi);frag=frag||document.createDocumentFragment();frag.append(t.slice(last,m.index));const s=document.createElement("span");s.className="gl";s.tabIndex=0;s.dataset.g=gi;s.setAttribute("role","button");s.setAttribute("aria-label",m[1]+": uitleg");s.textContent=m[1];frag.append(s);last=m.index+m[1].length}
+  if(frag){frag.append(t.slice(last));n.replaceWith(frag)}}}
+const gpop=document.createElement("div");gpop.id="gpop";gpop.setAttribute("role","tooltip");gpop.hidden=true;document.body.appendChild(gpop);
+let gT=null,gCur=null;
+function gShow(el){clearTimeout(gT);const g=GLOS[+el.dataset.g];if(!g)return;gCur=el;
+ gpop.innerHTML=`<div class="gh"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div><p>${esc(g[2])}</p>${g[3]?`<p class="gx"><i>Voorbeeld:</i> ${esc(g[3])}</p>`:""}<a href="#woordenlijst:${encodeURIComponent(g[0])}">In de woordenlijst →</a>`;
+ gpop.hidden=false;const r=el.getBoundingClientRect(),pw=Math.min(340,innerWidth-20);gpop.style.width=pw+"px";const ph=gpop.offsetHeight;
+ let x=clamp(r.left+r.width/2-pw/2,10,innerWidth-pw-10),y=r.bottom+8;if(y+ph>innerHeight-10&&r.top-ph-8>10)y=r.top-ph-8;gpop.style.left=x+"px";gpop.style.top=y+"px"}
+function gHide(d=180){clearTimeout(gT);gT=setTimeout(()=>{gpop.hidden=true;gCur=null},d)}
+document.addEventListener("mouseover",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el&&matchMedia("(hover:hover)").matches){clearTimeout(gT);gT=setTimeout(()=>gShow(el),120)}else if(e.target.closest&&e.target.closest("#gpop"))clearTimeout(gT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest&&(e.target.closest(".gl")||e.target.closest("#gpop")))gHide()});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el)gShow(el)});
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el){e.preventDefault();gCur===el&&!gpop.hidden?gHide(0):gShow(el)}else if(!e.target.closest("#gpop"))gHide(0);else if(e.target.closest("#gpop a"))gHide(0)});
+addEventListener("scroll",()=>{if(!gpop.hidden)gHide(0)},{passive:true});
+/* waar komt een begrip voor? */
+const GMOD=GLOS.map(g=>{const keys=[g[0],...g[4]].map(NORM);return MODS.filter(m=>{const txt=NORM((m.lead+" "+m.prose+" "+m.terms.map(t=>t.join(" ")).join(" ")).replace(/<[^>]+>/g," "));return keys.some(k=>new RegExp("(?<![\\p{L}\\p{N}_])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}_])","u").test(txt))}).map(m=>m.id)});
+/* ---------- woordenlijst-pagina ---------- */
+function glosPage(target){teardown();nav("woordenlijst");let q="",cat=-1;
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Naslag · ${GLOS.length} begrippen</p><h1>Woordenlijst</h1><p class="lead">Alle vakwoorden uit de cursus, in gewone taal uitgelegd en met een voorbeeld. Tip: in de modules zijn deze woorden onderstreept. Beweeg erover of tik erop voor de uitleg.</p></div></div>
+ <div class="gtool"><input id="gq" type="search" placeholder="Zoek een begrip, bijv. buffer, NDVI, RD, kriging…" aria-label="Zoek in de woordenlijst" autocomplete="off"><div class="seg" id="gcat"><button type="button" class="on" data-c="-1">Alles</button>${GCAT.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join("")}</div></div>
+ <p class="hint" id="gcount"></p><div id="glist"></div>`;
+ const draw=()=>{const nq=NORM(q),L=GLOS.map((g,i)=>[g,i]).filter(([g])=>(cat<0||g[1]===GCAT[cat])&&(!nq||NORM(g[0]+" "+g[4].join(" ")+" "+g[2]).includes(nq))).sort((a,b)=>a[0][0].localeCompare(b[0][0],"nl",{sensitivity:"base"}));
+  $("#gcount").textContent=`${L.length} van ${GLOS.length} begrippen`;const by={};L.forEach(x=>{const l=NORM(x[0][0]).replace(/[^a-z]/,"#")[0].toUpperCase();(by[l]=by[l]||[]).push(x)});
+  $("#glist").innerHTML=Object.keys(by).length?`<nav class="az">${Object.keys(by).map(l=>`<a href="#woordenlijst" data-l="${l}">${l}</a>`).join("")}</nav>`+Object.entries(by).map(([l,arr])=>`<h2 class="gl-l" id="gl-${l}">${l}</h2><div class="gcards">${arr.map(([g,i])=>`<article class="gcard" id="g-${i}"><div class="gh"><h3>${esc(g[0])}</h3><span>${esc(g[1])}</span></div><p>${esc(g[2])}</p>${g[3]?`<p class="gx"><i>Voorbeeld:</i> <span class="nogl">${esc(g[3])}</span></p>`:""}${g[4].length?`<p class="hint" style="margin:6px 0 0">Ook: ${g[4].map(esc).join(", ")}</p>`:""}${GMOD[i].length?`<p class="gm">${GMOD[i].slice(0,4).map(id=>{const k=MODS.findIndex(m=>m.id===id);return`<a href="#${id}">Module ${k+1}: ${esc(MODS[k].t)}</a>`}).join("")}</p>`:""}</article>`).join("")}</div>`).join(""):`<p>Geen begrip gevonden voor "${esc(q)}". Probeer een ander woord, of <a href="#woordenlijst" id="gclr">wis het filter</a>.</p>`;
+  document.querySelectorAll(".az a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=$("#gl-"+a.dataset.l);if(t)t.scrollIntoView({behavior:RM?"auto":"smooth"})});const c=$("#gclr");if(c)c.onclick=e=>{e.preventDefault();q="";$("#gq").value="";draw()};
+  document.querySelectorAll(".gcard>p:not(.gx):not(.gm):not(.hint)").forEach(p=>glossify(p))};
+ $("#gq").oninput=e=>{q=e.target.value;draw()};
+ document.querySelectorAll("#gcat button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#gcat button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=+b.dataset.c;draw()});
+ draw();window.scrollTo(0,0);
+ if(target){const i=GLOS.findIndex(g=>NORM(g[0])===NORM(target));const el=$("#g-"+i);if(el){el.classList.add("flash");setTimeout(()=>el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"}),60)}}}
+/* ---------- zoeken (Ctrl/⌘ K) ---------- */
+const cmd=document.createElement("div");cmd.id="cmdk";cmd.hidden=true;cmd.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="Zoeken in de cursus"><input id="cq" type="search" placeholder="Zoek een module, begrip of techniek…" autocomplete="off" aria-label="Zoekterm"><ul id="cres" role="listbox"></ul><p class="hint">↑ ↓ kiezen · Enter openen · Esc sluiten</p></div>`;document.body.appendChild(cmd);
+let cSel=0,cItems=[];
+function cmdSearch(q){const nq=NORM(q.trim()),R=[];
+ MODS.forEach((m,i)=>{const hay=NORM(m.t+" "+m.s+" "+m.lead+" "+m.tabs.map(t=>t.n).join(" ")),sc=!nq?1:NORM(m.t).includes(nq)?3:hay.includes(nq)?2:NORM(m.prose).includes(nq)?1:0;if(sc)R.push({sc:sc+.5,k:"Module "+(i+1),t:m.t,d:m.s,h:"#"+m.id})});
+ if(nq)GLOS.forEach((g,i)=>{const n=NORM(g[0]),al=g[4].some(a=>NORM(a).includes(nq)),sc=n===nq?4:n.startsWith(nq)?3.2:n.includes(nq)||al?2.6:NORM(g[2]).includes(nq)?1:0;if(sc)R.push({sc,k:"Begrip",t:g[0],d:g[2],h:"#woordenlijst:"+encodeURIComponent(g[0])})});
+ if(nq)Object.entries(PROB).forEach(([id,P])=>P.forEach(q=>{const t=NORM(q[0]+" "+q[1]+" "+q[2]+" "+q[3]);if(t.includes(nq)){const k=MODS.findIndex(m=>m.id===id);R.push({sc:NORM(q[0]).includes(nq)?2.4:1.2,k:"Praktijkprobleem",t:q[0],d:"Module "+(k+1)+": "+q[1].replace(/<[^>]+>/g,""),h:"#"+id})}}));
+ if(nq)DOMAINS.forEach(d=>{if(NORM(d.n+" "+d.d+" "+d.t+" "+d.f).includes(nq))R.push({sc:1.5,k:"Projectsoort",t:d.n,d:d.d,h:"#proj"})});
+ if(!nq)R.push({sc:.1,k:"Naslag",t:"Woordenlijst",d:GLOS.length+" begrippen in gewone taal",h:"#woordenlijst"});
+ return R.sort((a,b)=>b.sc-a.sc).slice(0,12)}
+function cmdDraw(){cItems=cmdSearch($("#cq").value);cSel=Math.min(cSel,Math.max(0,cItems.length-1));$("#cres").innerHTML=cItems.length?cItems.map((r,i)=>`<li role="option" aria-selected="${i===cSel}" class="${i===cSel?"on":""}" data-i="${i}"><span class="k">${esc(r.k)}</span><b>${esc(r.t)}</b><span class="d">${esc(r.d)}</span></li>`).join(""):`<li class="none">Niets gevonden. Probeer een ander woord.</li>`;
+ $("#cres").querySelectorAll("li[data-i]").forEach(li=>{li.onclick=()=>cmdGo(+li.dataset.i);li.onmousemove=()=>{if(cSel!==+li.dataset.i){cSel=+li.dataset.i;cmdDraw()}}});const on=$("#cres li.on");if(on)on.scrollIntoView({block:"nearest"})}
+function cmdOpen(){cmd.hidden=false;$("#cq").value="";cSel=0;cmdDraw();$("#cq").focus()}
+function cmdClose(){cmd.hidden=true}
+function cmdGo(i){const r=cItems[i];if(!r)return;cmdClose();if(location.hash===r.h)route();else location.hash=r.h}
+$("#cq").oninput=()=>{cSel=0;cmdDraw()};
+$("#cq").onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();cSel=Math.min(cItems.length-1,cSel+1);cmdDraw()}else if(e.key==="ArrowUp"){e.preventDefault();cSel=Math.max(0,cSel-1);cmdDraw()}else if(e.key==="Enter"){e.preventDefault();cmdGo(cSel)}};
+cmd.onclick=e=>{if(e.target===cmd)cmdClose()};
+{const b=document.createElement("button");b.type="button";b.id="srch";b.className="srch";b.setAttribute("aria-label","Zoeken");b.innerHTML=`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoeken</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"} K</kbd>`;b.onclick=cmdOpen;$("#xp").after(b)}
+/* ---------- sneltoetsen ---------- */
+document.addEventListener("keydown",e=>{const tag=(document.activeElement||{}).tagName,typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(document.activeElement&&document.activeElement.isContentEditable);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();cmd.hidden?cmdOpen():cmdClose();return}
+ if(e.key==="Escape"){if(!cmd.hidden)cmdClose();gHide(0);return}
+ if(typing||e.altKey||e.ctrlKey||e.metaKey||!cmd.hidden)return;
+ if(e.key==="/"){e.preventDefault();cmdOpen();return}
+ const i=MODS.findIndex(m=>m.id===location.hash.slice(1));if(i<0)return;
+ if(e.key==="ArrowRight"&&MODS[i+1])location.hash=MODS[i+1].id;else if(e.key==="ArrowLeft"&&MODS[i-1])location.hash=MODS[i-1].id});
+/* ---------- extra blokken op een modulepagina ---------- */
+function readMin(m){const w=(m.lead+" "+m.prose).replace(/<[^>]+>/g," ").split(/\s+/).length;return Math.max(2,Math.round(w/180))}
+function extraHead(m){const E=EXTRA[m.id];return`<div class="meta"><span>≈ ${readMin(m)} min lezen</span><span>${m.tabs.length} experiment${m.tabs.length>1?"en":""}</span><span>${m.quiz.length} quizvragen</span>${E?`<span>${E.ud.length} uitdagingen</span>`:""}${PROB[m.id]?`<a href="#prob" class="pchip" onclick="event.preventDefault();document.getElementById('prob').scrollIntoView({behavior:'smooth'})">${PROB[m.id].length} praktijkproblemen</a>`:""}</div>${E?`<div class="doel"><b>Na deze module kun je</b><ul>${E.doel.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}`}
+function extraBody(m){const E=EXTRA[m.id];if(!E)return"";const u=(store.ud||{})[m.id]||{};
+ return`<div class="insight"><div class="i1"><b>Waarom dit telt</b><p>${esc(E.why)}</p></div><div class="i2"><b>Veelgemaakte fout</b><p>${esc(E.fout)}</p></div><div class="i3"><b>Typisch praktijkvoorbeeld</b><p>${esc(E.praktijk)}</p></div>${E.nl?`<div class="i4"><b>In Nederland en België</b><p>${esc(E.nl)}</p></div>`:""}</div>
+ <section class="ud"><div class="udh"><h3>Uitdagingen</h3><span class="hint">Doe ze in het experiment hierboven en vink af: +5 XP per stuk</span></div><ol>${E.ud.map((t,k)=>`<li class="${u[k]?"ok":""}"><span>${esc(t)}</span><button type="button" class="btn" data-k="${k}" aria-pressed="${!!u[k]}">${u[k]?"✓ Gedaan":"Gedaan"}</button></li>`).join("")}</ol></section>`}
+function extraWire(m){document.querySelectorAll(".ud button").forEach(b=>b.onclick=()=>{store.ud=store.ud||{};const u=store.ud[m.id]=store.ud[m.id]||{},k=+b.dataset.k;u[k]=!u[k];save();b.textContent=u[k]?"✓ Gedaan":"Gedaan";b.setAttribute("aria-pressed",u[k]);b.parentNode.classList.toggle("ok",u[k]);if(u[k])toast("+5 XP");progress()});
+ ["#main .lead","#main .prose","#main .terms","#main .bubble","#main .try p","#main .insight","#main .doel","#main .ro"].forEach(s=>document.querySelectorAll(s).forEach(glossify))}
+
 function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
  b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
-function route(){const id=location.hash.slice(1),i=MODS.findIndex(m=>m.id===id);if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
 $("#home").onclick=()=>{location.hash="start";route()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
 addEventListener("hashchange",route);progress();route();
