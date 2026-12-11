@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cursus FME | Enes Demir</title>
-<meta name="description" content="Gratis interactieve FME-cursus in 14 modules: workspaces, schema, transformers, joins, coördinaatsystemen, ruimtelijke analyse, Python, API's, change detection, performance en FME Flow. Met experimenten, quizzen en bronnen.">
+<meta name="description" content="Gratis interactieve FME-cursus in 15 modules met woordenlijst: workspaces, schema, transformers, joins, coördinaatsystemen, ruimtelijke analyse, Python, API's, change detection, performance en FME Flow. Met experimenten, quizzen en bronnen.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Cursus FME: van beginner tot expert">
 <meta property="og:image" content="https://medemir.github.io/cursussen/fme/thumb.png">
-<meta property="og:description" content="14 interactieve modules met experimenten: van je eerste workspace tot FME Flow en de REST API.">
+<meta property="og:description" content="15 interactieve modules met experimenten, een workspace-bouwer en een woordenlijst: van je eerste workspace tot FME Flow.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,6 +156,53 @@ h1{font-size:clamp(30px,8vw,44px)}
 .bronnen{margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
 .bronnen .cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
 .top .brand{font-stretch:112%}
+/* ---- upgrade: woordenlijst, uitleg, zoeken ---- */
+.gl{border-bottom:1.5px dotted color-mix(in srgb,var(--water) 70%,transparent);cursor:help;border-radius:2px;transition:background .12s}
+.gl:hover,.gl:focus-visible{background:color-mix(in srgb,var(--water) 12%,transparent);outline:none}
+code .gl,.gl code{border-bottom-style:dotted}
+#gpop{position:fixed;z-index:70;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,33,61,.18);font-size:14.5px;line-height:1.5}
+#gpop .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+#gpop .gh b{font-size:16px;font-stretch:112%;color:var(--water)}#gpop .gh span{font-size:12px;color:var(--mute);white-space:nowrap}
+#gpop p{margin:0 0 6px}#gpop .gx{color:var(--mute);font-size:13.5px}#gpop a{font-weight:600;font-size:13.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.meta span{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:3px 10px;color:var(--mute)}
+.doel{margin:14px 0 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--water);border-radius:10px;padding:10px 14px;max-width:820px}
+.doel b{font-size:14px;color:var(--water)}.doel ul{margin:4px 0 0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 18px}.doel li{font-size:15px}
+.insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.insight>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;border-top:4px solid var(--water)}
+.insight .i2{border-top-color:var(--bad)}.insight .i3{border-top-color:#b7791f}
+.insight b{display:block;font-stretch:112%;font-size:16px;margin-bottom:4px}.insight .i1 b{color:var(--water)}.insight .i2 b{color:var(--bad)}.insight .i3 b{color:#8a5a12}
+.insight p{margin:0;font-size:15px}
+.ud{margin:14px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.udh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.udh h3{margin:0;font-size:19px}
+.ud ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}.ud li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}.ud li:last-child{border-bottom:0}
+.ud li span{flex:1}.ud li.ok span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--ok)}.ud li.ok .btn{background:var(--ok);border-color:var(--ok);color:#fff}
+.srch{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;min-height:36px;font-size:14px}
+.srch kbd{font:inherit;font-size:11.5px;background:rgba(255,255,255,.18);border-radius:5px;padding:1px 5px}.srch:hover{background:rgba(255,255,255,.2)}
+#cmdk{position:fixed;inset:0;z-index:80;background:rgba(5,15,22,.55);display:flex;align-items:flex-start;justify-content:center;padding:10vh 14px 14px}
+#cmdk[hidden]{display:none}
+#cmdk .box{width:min(640px,100%);background:var(--paper);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+#cmdk input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:18px;outline:none;background:var(--paper)}
+#cmdk ul{list-style:none;margin:0;padding:6px;max-height:min(60vh,520px);overflow:auto}
+#cmdk li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:9px 12px;border-radius:9px;cursor:pointer}
+#cmdk li.on{background:color-mix(in srgb,var(--water) 12%,var(--paper))}
+#cmdk li .k{grid-row:span 2;font-size:11.5px;font-weight:600;color:var(--water);background:color-mix(in srgb,var(--water) 10%,transparent);border-radius:6px;padding:2px 7px;align-self:start;margin-top:2px;white-space:nowrap}
+#cmdk li .d{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cmdk li.none{display:block;color:var(--mute)}
+#cmdk .hint{margin:0;padding:8px 18px;border-top:1px solid var(--line)}
+.gtool{display:flex;flex-direction:column;gap:10px;margin:18px 0 8px;position:sticky;top:116px;z-index:5;background:var(--bg);padding:8px 0}
+.gtool input{font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);max-width:620px}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.az a{text-decoration:none;font-weight:600;min-width:32px;text-align:center;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+.gl-l{font-size:30px;margin:26px 0 10px;color:var(--water);scroll-margin-top:200px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;scroll-margin-top:200px}
+.gcard .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gcard h3{font-size:19px;margin:0}.gcard .gh span{font-size:12px;color:var(--mute);white-space:nowrap}
+.gcard p{margin:6px 0 0;font-size:15px}.gcard .gx{color:var(--mute);font-size:14px}
+.gcard .gm{display:flex;flex-wrap:wrap;gap:6px}.gcard .gm a{font-size:12.5px;text-decoration:none;background:color-mix(in srgb,var(--water) 10%,transparent);border-radius:20px;padding:2px 9px}
+.gcard.flash{animation:gfl 2.2s ease}@keyframes gfl{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}100%{box-shadow:none}}
+.startlinks{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.startlinks a{text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;color:var(--ink);display:flex;flex-direction:column;min-width:220px}
+.startlinks a b{font-stretch:112%;font-size:18px;color:var(--water)}.startlinks a span{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.insight{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.srch span,.srch kbd{display:none}.srch{padding:6px 9px;margin-left:auto}.gtool{position:static}.gcards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gcard.flash{animation:none;border-color:var(--acc)}}
 </style>
 </head>
 <body>
@@ -414,6 +461,226 @@ db:[["ChangeDetector (documentatie)","Inserted, Updated, Deleted en Unchanged",D
 perf:[["FME 2026.2 feature highlights","Native loops op het canvas","https://community.safe.com/product-updates/fme-2026-2-feature-highlights-40528"],["WorkspaceRunner (documentatie)","Workspaces vanuit een workspace starten",DOC+"workspacerunner.htm"]],
 flow:[["Een job starten via REST API V4","Stap voor stap, van Safe Software","https://support.safe.com/hc/en-us/articles/38420159907213"],["V3 REST API deprecated","Waarom je V4 gebruikt","https://support.safe.com/hc/en-us/articles/25407519073165"]],
 review:[["FME Certified Professional","Het examen en de voorbereiding","https://academy.safe.com/fme-certified-professional"],["FME Flow Certified Professional","Het vervolgexamen","https://academy.safe.com/fme-flow-certified-professional"]]};
+
+/* ---------- woordenlijst: [term, categorie, uitleg in gewone taal, voorbeeld of tip, extra zoekvormen] ---------- */
+const GCAT=["Basis","Data & schema","Transformers","Geometrie & coördinaten","Expressies & code","Databases & web","Performance","FME Flow"];
+const GLOS=[
+["ETL","Basis","Extract, Transform, Load: data ophalen uit een bron, bewerken en wegschrijven naar een doel. Dat is precies wat een FME-workspace doet.","Excel-lijst inlezen (E), adressen opschonen (T), in een database zetten (L).",[]],
+["FME","Basis","Feature Manipulation Engine: het data-integratieplatform van Safe Software. Leest en schrijft honderden formaten en bewerkt data met visuele bouwblokken.","Met FME zet je een DWG-tekening om naar een GIS-laag zonder één regel code.",[]],
+["FME Form","Basis","Het desktopprogramma waarin je workspaces bouwt en draait. Vroeger heette het FME Desktop.","Workbench, Data Inspector en Quick Translator horen bij FME Form.",["FME Desktop"]],
+["Workbench","Basis","Het venster van FME Form waarin je een workspace tekent: readers, transformers en writers verbonden met lijntjes.","Je sleept een Tester op het canvas en verbindt hem met je reader.",["FME Workbench"]],
+["Data Inspector","Basis","Programma om data te bekijken: kaart, tabel, geometrie en coördinaatsysteem. Handig om te controleren wat er in een bestand zit.","Open een GeoPackage en klik op een vlak om de attributen te zien.",["FME Data Inspector"]],
+["FME Flow","FME Flow","De server-versie van FME (vroeger FME Server). Draait workspaces automatisch: op een tijdschema, bij een nieuw bestand of via een API.","Elke nacht om 2:00 de BAG-sync draaien, zonder dat iemand op een knop drukt.",["FME Server"]],
+["FME Flow Hosted","FME Flow","FME Flow als clouddienst van Safe Software, zodat je zelf geen server hoeft te beheren.","Handig voor kleine teams zonder eigen IT-beheer.",[]],
+["Workspace","Basis","Een FME-proces, opgeslagen als .fmw-bestand. Bevat readers, transformers, writers en de verbindingen ertussen.","bag_naar_postgis.fmw is een workspace.",["workspaces",".fmw"]],
+["Feature","Basis","Eén record in FME: een geometrie (punt, lijn, vlak of niets) plus attributen plus een coördinaatsysteem. Alles wat door een workspace stroomt is een feature.","Eén pand uit de BAG, met zijn vorm en zijn bouwjaar, is één feature.",["features"]],
+["Feature type","Data & schema","Een laag of tabel binnen een dataset. Een reader levert per feature type een stroom features.","In de BAG zijn 'pand' en 'verblijfsobject' twee feature types.",["feature types"]],
+["Reader","Basis","Het onderdeel dat data inleest uit een bepaald formaat. Een workspace kan meerdere readers hebben.","Een CSV Reader, een PostGIS Reader, een DWG Reader.",["readers"]],
+["Writer","Basis","Het onderdeel dat data wegschrijft naar een bepaald formaat.","Een GeoPackage Writer schrijft je resultaat naar een .gpkg-bestand.",["writers"]],
+["Transformer","Transformers","Een bouwblok dat features bewerkt. FME heeft er honderden: voor attributen, geometrie, joins, rasters, web en meer.","Reprojector, Tester en AttributeManager zijn transformers.",["transformers"]],
+["Custom transformer","Transformers","Je eigen bouwblok: een groep transformers die je samenvoegt en hergebruikt, met eigen parameters. Embedded zit in één workspace; linked is een los .fmx-bestand dat je in meerdere workspaces gebruikt.","Een 'PostcodeNormalizer' die je in tien workspaces gebruikt.",["custom transformers",".fmx","linked","embedded"]],
+["FME Hub","Basis","De online bibliotheek met extra readers, writers en transformers (packages), van Safe en van de community.","Een connector voor een nieuwe cloud-dienst installeer je vaak via FME Hub.",["package","packages"]],
+["Poort","Basis","Een ingang of uitgang van een transformer. Features komen binnen via een inputpoort en gaan eruit via een outputpoort, bijvoorbeeld Passed of Failed.","De Tester heeft twee uitgangen: Passed en Failed.",["poorten","port","ports"]],
+["Rejected-poort","Basis","Uitgang voor features die een transformer niet kon verwerken, met de reden in een attribuut. Laat je hem open, dan verdwijnen die features ongemerkt.","Punten die de Reprojector niet kan omrekenen komen hier uit.",["Rejected","Rejected-poorten"]],
+["Record counting","Basis","De getallen op de verbindingen in Workbench: hoeveel features er langs kwamen. Vroeger 'feature counting'.","Staat er 0 na je Tester, dan filtert die test alles weg.",["record counts","feature counts"]],
+["Data Caching","Basis","Workbench bewaart tijdens een run de data na elke stap, zodat je die kunt bekijken. Vroeger 'feature caching'.","Klik op het vergrootglas naast een transformer om zijn uitvoer te zien.",["feature caching","caching","cache"]],
+["Translation log","Basis","Het logboek van een run: wat er gebeurde, hoeveel features, waarschuwingen en fouten.","Afgekapte attribuutnamen van een Shapefile zie je in de log.",["log","joblog"]],
+["Annotatie","Basis","Een tekstnotitie op het canvas bij een transformer of verbinding, om uit te leggen wat er gebeurt.","'Hier filteren we panden zonder bouwjaar.'",["annotaties"]],
+["Bookmark","Basis","Een gekleurd kader rond een deel van je workspace, om het in fasen te verdelen.","Groen voor lezen, blauw voor bewerken, oranje voor schrijven.",["bookmarks"]],
+["Blocking","Performance","Een transformer die wacht tot álle features binnen zijn voordat hij iets doorstuurt. Kost geheugen, omdat alles tegelijk wordt vastgehouden.","Sorter, Aggregator en FeatureMerger zijn blocking.",["blocking transformer","blocking transformers"]],
+["Streaming","Performance","Het tegenovergestelde van blocking: elke feature gaat direct door naar de volgende stap. Zuinig met geheugen.","AttributeManager werkt streaming.",[]],
+["Schema","Data & schema","De opbouw van een dataset: welke feature types er zijn, welke attributen ze hebben en van welk type die zijn.","Een tabel 'pand' met de kolommen id (tekst) en bouwjaar (getal).",["schema's"]],
+["Source schema","Data & schema","Het schema zoals de reader het aantreft in de bron.","De kolommen in je CSV zoals FME ze inleest.",[]],
+["Destination schema","Data & schema","Het schema dat de writer gaat schrijven: de feature types en attributen van je uitvoer.","Alleen attributen die in het destination schema staan, komen in je bestand.",[]],
+["Dynamisch schema","Data & schema","De writer neemt het schema automatisch over van de binnenkomende data in plaats van een vaste lijst. Zo werkt één workspace voor elke invoer.","Een workspace die elke GeoPackage, met welke lagen ook, naar PostGIS kopieert.",["dynamic schema","dynamische workflow"]],
+["Attribuut","Data & schema","Een eigenschap van een feature, zoals een kolom in een tabel: naam, bouwjaar, inwoners.","Het attribuut 'bouwjaar' heeft bij de Domtoren de waarde 1382.",["attributen"]],
+["Format attribute","Data & schema","Een attribuut dat FME zelf toevoegt, meestal beginnend met fme_. Zegt iets over het formaat of de geometrie.","fme_feature_type, fme_geometry, fme_basename.",["format attributes","fme_feature_type","fme_type","fme_geometry"]],
+["Exposen","Data & schema","Een verborgen attribuut zichtbaar maken in Workbench, zodat je het in volgende transformers kunt kiezen.","Na een PythonCaller expose je het nieuwe attribuut 'klasse'.",["expose","AttributeExposer"]],
+["Fanout","Data & schema","De uitvoer automatisch opsplitsen op basis van een attribuutwaarde: per waarde een eigen bestand (dataset fanout) of een eigen laag (feature type fanout).","Eén GeoPackage per gemeente, zonder 342 writers te tekenen.",["dataset fanout","feature type fanout"]],
+["Search Envelope","Data & schema","Een rechthoek die je als reader-parameter opgeeft: alleen data binnen dat gebied wordt gelezen. Veel sneller dan alles lezen en daarna filteren.","Alleen de BAG binnen de gemeente Utrecht inlezen.",[]],
+["Where Clause","Data & schema","Een SQL-filter in een database-reader. De database filtert zelf, dus FME krijgt alleen wat je nodig hebt.","bouwjaar < 1945",[]],
+["Null","Data & schema","Het attribuut bestaat, maar heeft geen waarde. Iets anders dan 0 of een lege tekst.","Een pand waarvan het bouwjaar onbekend is.",["null-waarde"]],
+["Missing","Data & schema","Het attribuut bestaat helemaal niet op deze feature.","Na een join zonder match ontbreekt het attribuut 'inwoners'.",["ontbrekend"]],
+["Lege string","Data & schema","Een tekstwaarde met nul tekens: \"\". In een CSV is een lege cel meestal een lege string, geen null.","\"\" is niet hetzelfde als null.",["empty string"]],
+["GeoPackage","Data & schema","Een open, modern GIS-bestandsformaat (.gpkg) gebaseerd op SQLite. Eén bestand, meerdere lagen, lange attribuutnamen.","CBS levert de Wijk- en Buurtkaart als GeoPackage.",["gpkg"]],
+["Shapefile","Data & schema","Een oud maar nog veel gebruikt GIS-formaat, bestaande uit meerdere bestanden (.shp, .dbf, .shx). Beperkingen: attribuutnamen maximaal 10 tekens, maximaal 2 GB.","'bevolkingsdichtheid' wordt 'bevolkings'.",["shp"]],
+["GeoJSON","Data & schema","Een tekstformaat voor geodata op basis van JSON, populair voor webkaarten. Coördinaten in WGS84 (lengte, breedte).","{\"type\":\"Point\",\"coordinates\":[5.12,52.09]}",[]],
+["GML","Data & schema","Geography Markup Language: een XML-formaat voor geodata. In Nederland gebruikt voor onder meer BAG, BGT en IMGeo.","Een BGT-extract van PDOK is GML.",["CityGML"]],
+["WKT","Data & schema","Well-Known Text: geometrie als leesbare tekst. WKB is de binaire variant.","POINT (136013 455943)",["WKB"]],
+["Tester","Transformers","Stelt een ja/nee-vraag aan elke feature. Ja gaat naar Passed, nee naar Failed.","inwoners > 5000",[]],
+["TestFilter","Transformers","Een Tester met meerdere uitgangen: elke test krijgt een eigen poort.","Splitsen in 'klein', 'middel' en 'groot'.",[]],
+["AttributeManager","Transformers","Alles-in-één voor attributen: maken, hernoemen, verwijderen, waarde zetten en de volgorde bepalen.","bouwjaar hernoemen naar jaar én een nieuw attribuut 'leeftijd' maken.",[]],
+["StringReplacer","Transformers","Vervangt tekst in een attribuut, ook met een regex.","Alle dubbele spaties vervangen door één spatie.",[]],
+["Regex","Expressies & code","Regular expression: een patroon om tekst te zoeken of te controleren. \\d betekent een cijfer, {4} vier keer, [A-Z] een hoofdletter.","^\\d{4}\\s?[A-Z]{2}$ herkent een postcode als 3511 AB.",["regex","regular expression","regexen"]],
+["Capture group","Expressies & code","Een deel van een regex tussen haakjes. Wat daar matcht, kun je terugzetten met \\1, \\2 enzovoort.","(\\d{4})\\s*([A-Z]{2}) → \\1 \\2",["capture groups"]],
+["Join","Transformers","Twee datasets koppelen op een gemeenschappelijke sleutel, zoals een gemeentecode.","Kerncijfers van het CBS koppelen aan gemeentegrenzen.",["joins","joinen"]],
+["Inner join","Transformers","Alleen features met een match aan beide kanten blijven over.","Gemeenten zonder kerncijfers vallen weg.",[]],
+["Left join","Transformers","Alle features van de linkerkant blijven, aangevuld met gegevens waar er een match is.","Alle gemeenten blijven, ook die zonder kerncijfers.",[]],
+["Full outer join","Transformers","Alle features van beide kanten blijven, gekoppeld waar dat kan.","Je ziet ook kerncijfers waar geen gemeente bij hoort.",["Full Outer"]],
+["Sleutel","Transformers","Het attribuut waarop je koppelt. Moet aan beide kanten precies gelijk zijn, tot op spaties en voorloopnullen.","GM0344 en 344 zijn voor FME verschillende sleutels.",["key","sleutels"]],
+["Unjoined","Transformers","De uitgang voor features die geen partner vonden bij een join. Altijd even controleren.","Hier ontdek je dat de sleutels net anders geschreven zijn.",[]],
+["Cartesisch product","Transformers","Als een sleutel aan beide kanten vaker voorkomt, krijg je elke combinatie: 3 × 4 = 12 features. Meestal een fout.","Je record count verdubbelt ineens na een join.",["1:n"]],
+["FeatureJoiner","Transformers","Koppelt twee stromen zoals een SQL-join (Inner, Left, Full Outer).","Gemeenten (links) aan kerncijfers (rechts) op gemeentecode.",[]],
+["FeatureMerger","Transformers","Koppelt een Requestor-stroom aan een Supplier-stroom en kan bij 1:n een list bouwen.","Aan elke gemeente alle buurten als list hangen.",[]],
+["List","Data & schema","Een attribuut met meerdere waarden, genummerd vanaf 0: _buurten{0}.naam, _buurten{1}.naam enzovoort.","Alle buurten van Utrecht in één gemeente-feature.",["lists","list attribute"]],
+["ListExploder","Transformers","Maakt van elk element van een list een eigen feature.","Van één gemeente met 4 buurten maak je 4 buurt-features.",[]],
+["Aggregator","Transformers","Voegt features samen tot één, bijvoorbeeld per groep. Kan attributen optellen en geometrie combineren.","Alle panden per buurt samenvoegen tot één multi-geometrie.",[]],
+["Group By","Transformers","Parameter waarmee een transformer per groep werkt in plaats van over alles.","Een Counter met Group By 'gemeente' telt per gemeente opnieuw vanaf 1.",[]],
+["Conditional Value","Expressies & code","Een parameterwaarde met als-dan-anders-regels. De eerste regel die waar is, wint.","Als dichtheid > 8000 → hoog, anders → laag.",["conditionele waarde","conditionele waarden"]],
+["ChangeDetector","Transformers","Vergelijkt een oude en een nieuwe versie van data en zegt per record: Inserted, Updated, Deleted of Unchanged.","Alleen de 12 gewijzigde panden naar de database schrijven.",[]],
+["Geometrie","Geometrie & coördinaten","De vorm en ligging van een feature: punt, lijn, vlak, of iets complexers zoals 3D of raster.","Het vlak van een pand.",[]],
+["Hoekpunt","Geometrie & coördinaten","Een punt waaruit een lijn of vlak is opgebouwd (Engels: vertex).","Een rechthoekig pand heeft 4 hoekpunten (plus het sluitpunt).",["vertex","vertices","hoekpunten"]],
+["Polygoon","Geometrie & coördinaten","Een vlak: een gesloten lijn met een binnenkant.","Een perceel of een buurtgrens.",["polygon","vlak","vlakken"]],
+["Aggregaat","Geometrie & coördinaten","Een geometrie die uit meerdere delen bestaat, zoals een gemeente met eilanden (multi-polygoon).","Texel en Den Helder zouden samen een aggregaat zijn.",["multi-geometrie","multipolygoon"]],
+["Donut","Geometrie & coördinaten","Een vlak met één of meer gaten erin.","Een gebouw rond een binnenplaats.",[]],
+["Coördinaatsysteem","Geometrie & coördinaten","De afspraak die bepaalt wat de getallen van een coördinaat betekenen: meters of graden, en vanaf welk nulpunt.","RD New, WGS84, Web Mercator.",["coördinaatsystemen","CRS"]],
+["EPSG","Geometrie & coördinaten","Een register met nummers voor coördinaatsystemen. Met de code weet iedereen welk systeem je bedoelt.","EPSG:28992 is RD New, EPSG:4326 is WGS84.",["EPSG-code"]],
+["RD New","Geometrie & coördinaten","Het Nederlandse Rijksdriehoeksstelsel (EPSG:28992), in meters. Standaard voor BAG, BGT en kadaster.","De Onze Lieve Vrouwetoren in Amersfoort ligt op x 155000, y 463000.",["Rijksdriehoek","RD"]],
+["WGS84","Geometrie & coördinaten","Het wereldwijde systeem van GPS, in graden lengte en breedte (EPSG:4326).","Utrecht ligt rond 52,09° N, 5,12° O.",["EPSG:4326"]],
+["Web Mercator","Geometrie & coördinaten","Het systeem van de meeste webkaarten (EPSG:3857), in meters. Vervormt sterk richting de polen.","Google Maps en OpenStreetMap-tegels gebruiken het.",["EPSG:3857"]],
+["Reprojector","Geometrie & coördinaten","Rekent coördinaten om van het ene naar het andere coördinaatsysteem.","Van RD New (meters) naar WGS84 (graden) voor een webkaart.",["herprojecteren"]],
+["CoordinateSystemSetter","Geometrie & coördinaten","Zet alleen het label van het coördinaatsysteem. De getallen blijven gelijk. Gebruik je als het label ontbreekt of fout is.","Een CSV met RD-coördinaten het label EPSG:28992 geven.",["Setter"]],
+["RDNAPTRANS™","Geometrie & coördinaten","De officiële transformatie tussen RD/NAP en ETRS89, met een correctiegrid. Voor nauwkeurig werk.","Nodig als je op centimeters wilt omrekenen.",["RDNAPTRANS"]],
+["Buffer","Geometrie & coördinaten","Een zone op een vaste afstand rond een punt, lijn of vlak. In FME met de Bufferer.","300 meter rond een station.",["Bufferer","bufferen"]],
+["Predicaat","Geometrie & coördinaten","De ruimtelijke vraag die je stelt: raakt het (intersects), ligt het er helemaal in (contains/within), raken alleen de randen (touches)?","Intersects telt een half overlappend pand mee, contains niet.",["predicaten","Intersects","Contains","Within","Touches"]],
+["SpatialFilter","Geometrie & coördinaten","Laat features door die een ruimtelijke relatie hebben met andere features (filter-features).","Alleen panden die de buffer raken.",[]],
+["NeighborFinder","Geometrie & coördinaten","Zoekt voor elke feature de dichtstbijzijnde andere feature en geeft de afstand (_distance).","De afstand van elk huis tot de dichtstbijzijnde school.",[]],
+["Overlay","Geometrie & coördinaten","Lagen over elkaar leggen en de stukjes berekenen waar ze overlappen.","Bestemmingsplan × buurten: hoeveel procent wonen per buurt?",["AreaOnAreaOverlayer","overlays"]],
+["Dissolve","Geometrie & coördinaten","Aangrenzende vlakken met dezelfde waarde samenvoegen tot één vlak. In FME met de Dissolver.","Buurten samenvoegen tot wijken.",["Dissolver"]],
+["Self-intersection","Geometrie & coördinaten","Een fout in een vlak: twee randen kruisen elkaar, zoals bij een vlinderdas. Overlays en oppervlakteberekeningen gaan dan mis.","Een vlak in de vorm van een 8.",["self-intersections","vlinderdas"]],
+["GeometryValidator","Geometrie & coördinaten","Controleert geometrie op fouten (zoals self-intersections en dubbele punten) en kan veel daarvan repareren.","Draai hem vóór elke overlay.",[]],
+["OGC","Geometrie & coördinaten","Open Geospatial Consortium: de organisatie achter open geo-standaarden, zoals de regels voor geldige geometrie en OGC API Features.","OGC Valid betekent: geldig volgens die standaard.",["OGC Valid","OGC API Features"]],
+["Raster","Geometrie & coördinaten","Data als een raster van cellen (pixels), elk met een waarde. Voor hoogtekaarten, luchtfoto's en satellietbeelden.","Een AHN-hoogtebestand is een raster.",["rasters"]],
+["Puntenwolk","Geometrie & coördinaten","Miljoenen losse 3D-punten, meestal uit laserscanning (lidar). Elk punt kan een klasse hebben, zoals grond of gebouw.","Het AHN is een puntenwolk van heel Nederland.",["puntenwolken","point cloud","LAS","LAZ","lidar"]],
+["IFC","Geometrie & coördinaten","Open formaat voor bouwmodellen (BIM). FME kan IFC lezen, schrijven en omzetten naar GIS.","Muren, deuren en ramen uit een IFC-model naar een GIS-laag.",["BIM"]],
+["Expressie","Expressies & code","Een formule in een FME-parameter die per feature wordt uitgerekend, met functies zoals @Value() en @Evaluate().","@Value(straat) @Value(huisnummer)",["expressies"]],
+["Text Editor","Expressies & code","Het venster in FME waarin je expressies samenstelt uit attributen, parameters en functies.","Klik op het pijltje naast een parameter en kies Open Text Editor.",[]],
+["@Value()","Expressies & code","FME-functie die de waarde van een attribuut van de huidige feature invult.","@Value(naam) geeft 'Utrecht'.",["@Value"]],
+["@Evaluate()","Expressies & code","FME-functie die rekent. Zonder @Evaluate is 1+1 gewoon de tekst '1+1'.","@Evaluate(@Value(m2) / 10000) geeft hectares.",["@Evaluate"]],
+["User parameter","Expressies & code","Een instelbare waarde van je workspace, zoals een pad, een datum of een filter. Je kiest hem bij het starten (vroeger 'published parameter').","$(BRONMAP) in plaats van een vast pad.",["user parameters","published parameter","published parameters","parameter","parameters"]],
+["Scripted parameter","Expressies & code","Een parameter die bij het starten met Python wordt berekend.","De datum van vandaag als parameter.",[]],
+["Python","Expressies & code","Programmeertaal die in FME is ingebouwd. Gebruik je voor logica die met transformers omslachtig wordt.","Een PythonCaller die per gemeente totalen bijhoudt.",[]],
+["PythonCaller","Expressies & code","Transformer die je eigen Python-code per feature uitvoert. input() draait per feature, close() één keer aan het eind.","self.pyoutput(feature) stuurt een feature door.",[]],
+["Startup script","Expressies & code","Python-code die draait vóórdat de workspace begint. Het shutdown script draait erna.","Een uitvoermap aanmaken, of na afloop een bestand verplaatsen.",["shutdown script","Startup Script","Shutdown Script"]],
+["SQL","Databases & web","Structured Query Language: de taal waarmee je databases bevraagt en wijzigt.","SELECT * FROM pand WHERE bouwjaar < 1945",[]],
+["PostGIS","Databases & web","Uitbreiding van de database PostgreSQL voor geodata. Veel gebruikt bij gemeenten en bedrijven.","Een tabel bag.pand met een geometriekolom.",["PostgreSQL"]],
+["Database Connection","Databases & web","Een opgeslagen, versleutelde verbinding met een database. Zo staat er geen wachtwoord in je workspace.","Eén verbinding 'PostGIS productie' die het hele team gebruikt.",["Database Connections","connections"]],
+["SQLExecutor","Databases & web","Voert per binnenkomende feature een SQL-query uit. De SQLCreator voert er één uit aan het begin.","Per gemeente de panden ophalen.",["SQLCreator"]],
+["Upsert","Databases & web","Update of insert in één: bestaat het record al, dan bijwerken; anders toevoegen.","Feature Operation = UPSERT met id als Match Column.",["UPSERT"]],
+["fme_db_operation","Databases & web","Attribuut dat per feature bepaalt wat de database-writer doet: INSERT, UPDATE, DELETE of UPSERT.","Na een ChangeDetector zet je het per uitgang.",[]],
+["Match Column","Databases & web","De kolom waarop een database-writer bestaande records herkent bij update, upsert of delete. Meestal de primaire sleutel.","id",["Match Columns"]],
+["Transactie","Databases & web","Een groep wijzigingen die als geheel slaagt of mislukt. Features Per Transaction bepaalt hoeveel features per keer.","Na elke 1000 features een commit.",["transaction","Transaction Interval"]],
+["Incrementeel laden","Databases & web","Alleen de wijzigingen sinds de vorige keer naar de database schrijven, in plaats van alles opnieuw.","Van 9 miljoen records naar 300 per nacht.",["incrementeel","change detection"]],
+["API","Databases & web","Application Programming Interface: een vaste manier waarop programma's met elkaar praten, vaak via internet.","De PDOK-API geeft BAG-panden als JSON.",["API's"]],
+["REST","Databases & web","Een stijl van web-API's waarbij je met gewone URL's en HTTP-methodes (GET, POST, PUT, DELETE) werkt.","POST /fmeapiv4/jobs start een job op FME Flow.",["REST API"]],
+["HTTPCaller","Databases & web","Transformer die web-verzoeken doet (GET, POST…) en het antwoord als attribuut of bestand teruggeeft.","Per pagina de API aanroepen.",[]],
+["HTTP-statuscode","Databases & web","Het getal waarmee een webserver antwoordt: 200 is goed, 403 geen toegang, 404 niet gevonden, 429 te veel verzoeken, 500 serverfout.","In FME staat hij in _http_status_code.",["statuscode","_http_status_code","429","403"]],
+["JSON","Databases & web","JavaScript Object Notation: een tekstformaat voor gestructureerde data, met objecten {…} en lijsten […]. De taal van de meeste API's.","{\"naam\": \"Utrecht\", \"inwoners\": 367984}",[]],
+["JSON-query","Databases & web","Een pad naar een plek in een JSON-document. [*] betekent: elk element.","json[\"features\"][*]",["JSON query","JSONFragmenter","JSONExtractor","JSONFlattener"]],
+["Paginering","Databases & web","Een API geeft grote resultaten in delen (pagina's). Je vraagt pagina na pagina op tot alles binnen is.","100 records per keer, 24 keer vragen.",["pagineren","pagination"]],
+["Rate limit","Databases & web","Het maximum aantal verzoeken dat een API per tijdseenheid accepteert. Daarboven krijg je 429-fouten.","Maximaal 4 verzoeken tegelijk.",["rate limits"]],
+["OAuth 2.0","Databases & web","Een standaard om veilig in te loggen bij een webdienst zonder je wachtwoord aan het programma te geven. In FME via een Web Connection.","Aanmelden bij Microsoft 365 of Google Drive.",["OAuth"]],
+["Web Connection","Databases & web","Een opgeslagen aanmelding bij een webdienst, vaak via OAuth 2.0.","Een verbinding met SharePoint die de HTTPCaller gebruikt.",["Web Connections"]],
+["Webhook","FME Flow","Een URL die een actie start zodra er een verzoek binnenkomt. Andere systemen kunnen zo FME Flow aanroepen.","Een formulier op je website start via een webhook een workspace.",["webhooks"]],
+["Bulk mode","Performance","FME verwerkt features in groepen in plaats van één voor één. Veel sneller. Sommige oudere transformers breken de bulk.","Na een transformer die bulk breekt, gaat alles weer één voor één.",["bulkverwerking","feature tables"]],
+["Parallel processing","Performance","Meerdere processen tegelijk laten werken, bijvoorbeeld één per groep.","Elke gemeente in een eigen proces.",["parallel","parallelle verwerking"]],
+["Input is Ordered by Group","Performance","Een instelling waarmee je belooft dat de data al per groep gesorteerd binnenkomt. FME kan dan elke groep direct afhandelen en hoeft niet alles vast te houden.","Sorteer in de database met ORDER BY, zet de optie aan, en het geheugen blijft laag.",[]],
+["WorkspaceRunner","Performance","Transformer die vanuit een workspace een andere workspace start, bijvoorbeeld één keer per gemeente.","Een controller-workspace die 342 jobs start.",["FMEFlowJobSubmitter"]],
+["Loop","Performance","Een stuk workspace dat zichzelf herhaalt tot een voorwaarde klopt. Sinds FME 2026.2 kan dat direct op het canvas.","Doorgaan met API-pagina's tot er geen next-link meer is.",["loops","native loop"]],
+["Repository","FME Flow","Een map op FME Flow met gepubliceerde workspaces.","De repository 'Cursus' met al je oefeningen.",["repositories"]],
+["Publiceren","FME Flow","Een workspace vanuit Workbench naar FME Flow sturen, zodat hij daar kan draaien.","Publish to FME Flow, kies repository en services.",["publish","Publish to FME Flow"]],
+["Engine","FME Flow","Een proces op FME Flow dat jobs uitvoert. Twee engines = twee jobs tegelijk.","Met 1 engine wachten alle jobs op elkaar.",["engines"]],
+["Job","FME Flow","Eén run van een workspace op FME Flow.","Job 1042: m5_generiek.fmw, status success.",["jobs"]],
+["Queue","FME Flow","De wachtrij waarin jobs wachten op een vrije engine. Met job routing stuur je zware jobs naar een eigen queue.","Zware nachtjobs in queue 'zwaar', snelle jobs in 'standaard'.",["wachtrij","job routing"]],
+["Automation","FME Flow","Een visuele keten op FME Flow: een trigger start acties, met aparte paden voor succes en falen.","Nieuw bestand in map → workspace → bij falen een e-mail.",["automations"]],
+["Trigger","FME Flow","De gebeurtenis die een automation start: een tijdschema, een nieuw bestand, een e-mail, een webhook.","Elke werkdag om 6:00.",["triggers","Schedule","Directory Watch"]],
+["Resource","FME Flow","Een gedeelde map op FME Flow voor data en bestanden. Verwijs ernaar met $(FME_SHAREDRESOURCE_DATA).","Zo werkt je workspace niet alleen op je eigen laptop.",["resources","FME_SHAREDRESOURCE_DATA"]],
+["Deployment parameter","FME Flow","Een waarde die per omgeving verschilt (test, productie), zodat dezelfde workspace overal werkt.","Database 'test' of 'productie'.",["deployment parameters"]],
+["Flow App","FME Flow","Een eenvoudige webpagina op FME Flow waarmee iemand zonder FME-kennis een workspace start.","Kies een gemeente, klik op Run, download een ZIP.",["Flow Apps","Workspace App","Workspace Apps"]],
+["Token","FME Flow","Een geheime sleutel waarmee een programma de REST API van FME Flow mag gebruiken, met precies de rechten die nodig zijn.","Authorization: fmetoken token=…",["tokens","fmetoken"]],
+["Long polling","FME Flow","Eén verzoek dat open blijft staan tot het antwoord klaar is, in plaats van steeds opnieuw vragen.","GET /jobs/{id}/result?longPoll=true",["longPoll"]],
+["MCP","FME Flow","Model Context Protocol: een standaard waarmee AI-assistenten tools kunnen ontdekken en aanroepen. Sinds 2026.2 kan FME Flow workspaces als MCP-tools aanbieden.","Een AI-assistent die je validatie-workspace start.",["MCP-server","Model Context Protocol"]],
+["Data Virtualization","FME Flow","Functie van FME Flow (sinds 2025.1) om met FME-workflows een eigen REST API te bouwen, bovenop elke bron die FME kan lezen.","Een API /panden?buurt=… die live uit drie bronnen leest.",[]]
+];
+
+/* ---------- extra uitleg per module ---------- */
+const EXTRA={
+intro:{doel:["Uitleggen wat een feature is","Readers, transformers en writers herkennen","Record counts gebruiken om fouten te vinden"],
+ why:"Wie het stroommodel snapt (features die één voor één langs bouwblokken gaan), kan elke workspace lezen, hoe groot ook.",
+ fout:"Een workspace draaien en alleen naar het eindresultaat kijken. Kijk naar de record counts op elke verbinding: daar zie je waar features verdwijnen.",
+ praktijk:"Een GIS-specialist bij een gemeente zet elke maand een Excel-lijst met meldingen om naar een kaartlaag. Eén workspace, drie bouwblokken, klaar.",
+ ud:["Zet de Tester-drempel zo dat precies de helft Passed is.","Klik met Data Caching op een feature vóór en ná de AttributeManager. Welk attribuut komt erbij?","Zet het aantal features op 60. Hoeveel gaan er naar klein.csv?"]},
+rw:{doel:["Source en destination schema uit elkaar houden","Kiezen tussen statisch en dynamisch schema","Fanout gebruiken in plaats van tientallen writers"],
+ why:"80% van de vragen 'waarom komt er niks in mijn bestand?' gaat over schema. Snap je het schema, dan los je die zelf op.",
+ fout:"Een nieuw attribuut maken en vergeten het aan het destination schema toe te voegen. FME schrijft het dan niet weg, zonder foutmelding.",
+ praktijk:"Een adviesbureau levert per gemeente een eigen GeoPackage aan opdrachtgevers: één writer met dataset fanout op gemeentenaam.",
+ ud:["Kies Shapefile en zoek de twee namen die botsen na het inkorten.","Los met de AttributeRenamer alle waarschuwingen op.","Zet fanout op 'laag per gemeente'. Hoeveel bestanden krijg je nu?"]},
+attr:{doel:["Missing, null en een lege string uit elkaar houden","Numeriek en tekstueel vergelijken","Tekst opschonen met regex en capture groups"],
+ why:"Data uit de echte wereld is rommelig. Wie testen en opschonen beheerst, levert betrouwbare data op.",
+ fout:"Getallen uit een CSV als tekst vergelijken: dan is \"900\" groter dan \"5000\". Kies numerieke vergelijking.",
+ praktijk:"Postcodes uit drie systemen, elk anders geschreven, normaliseren met één StringReplacer en een regex, en ze daarna koppelen aan de BAG.",
+ ud:["Vind een test waarbij precies 1 rij Passed is.","Laat in het regex-lab ook '3511-AB' en '3511ab' matchen, en kijk welke waarde nog faalt.","Schrijf een regex die alleen 06-nummers herkent."]},
+join:{doel:["De juiste join-transformer kiezen","Sleutels normaliseren","Een cartesisch product herkennen en oplossen"],
+ why:"Bijna elk project koppelt data uit twee bronnen. Een kapotte sleutel kost je stilletjes de helft van je records.",
+ fout:"Niet naar de Unjoined-poorten kijken. Daar zie je dat 'GM0344' en '344' niet matchen.",
+ praktijk:"CBS-kerncijfers koppelen aan gemeentegrenzen voor een dashboard. Een klassieker: de eerste versie mist tientallen gemeenten door voorloopnullen in de code.",
+ ud:["Krijg met een Inner join alle 5 bekende gemeenten gekoppeld.","Zet de dubbele sleutel aan. Hoeveel features komen er voor Houten uit?","Welke join-modus geeft hier de meeste features, en waarom?"]},
+crs:{doel:["RD New en WGS84 herkennen aan de getallen","Kiezen tussen Setter en Reprojector","Weten wanneer RDNAPTRANS™ nodig is"],
+ why:"Een fout coördinaatsysteem is de bekendste reden dat data 'nergens' op de kaart staat, of honderden kilometers verschoven.",
+ fout:"De CoordinateSystemSetter gebruiken om om te rekenen. Die zet alleen een label; de getallen blijven gelijk.",
+ praktijk:"Een netbeheerder levert kabeldata in RD aan een app die GeoJSON verwacht. Zonder Reprojector staan alle kabels voor de kust van Afrika.",
+ ud:["Klik op Groningen en lees de coördinaten in graden af.","Kies 'label 3857' en zoek op de kaart waar Utrecht terechtkomt.","Klik op een punt in de Noordzee. Wat zegt de omrekening?"]},
+spatial:{doel:["Het juiste predicaat kiezen","Buffer en NeighborFinder vergelijken","De snelste ruimtelijke transformer kiezen"],
+ why:"Ruimtelijke vragen ('wat ligt binnen 300 m?') zijn waarom FME in de geowereld zo populair is.",
+ fout:"Bufferen in WGS84. Een buffer van 300 is dan 300 graden, niet 300 meter. Eerst herprojecteren naar RD.",
+ praktijk:"Een gemeente bepaalt welke woningen binnen 500 m van een basisschool liggen, voor een rapport over verkeersveiligheid.",
+ ud:["Vind een bufferafstand waarbij Intersects precies 2× zoveel panden geeft als Contains.","Sleep in NeighborFinder-modus de stations zo dat de maximale afstand onder 500 m komt.","Waarom verandert Contains nauwelijks bij een kleine buffer?"]},
+geom:{doel:["Ongeldige geometrie herkennen","Begrijpen waarom de oppervlakte dan niet klopt","De GeometryValidator inzetten vóór overlays"],
+ why:"Eén ongeldig vlak kan een overlay van een miljoen features laten mislukken.",
+ fout:"Pas valideren als de overlay al fout ging. Zet de GeometryValidator vóór elke overlay of dissolve.",
+ praktijk:"Bij het inladen van grote vlakkenbestanden, zoals de BGT, eerst alles valideren. Vaak blijkt een klein deel self-intersections te hebben, en die laten de overlay anders vastlopen.",
+ ud:["Maak een vlinderdas waarbij de shoelace-oppervlakte bijna 0 is.","Voeg een dubbel punt toe en repareer het met Repair.","Maak een geldige vorm met maar 4 hoekpunten."]},
+expr:{doel:["Parameters gebruiken in plaats van vaste waarden","Expressies lezen en schrijven met @Value en @Evaluate","Conditionele waarden in de goede volgorde zetten"],
+ why:"Expressies en parameters maken van één workspace een gereedschap dat je steeds opnieuw gebruikt.",
+ fout:"Rekenen zonder @Evaluate: dan krijg je de tekst '1+1' in plaats van 2.",
+ praktijk:"Een team heeft één export-workspace met parameters voor gemeente, formaat en uitvoermap, in plaats van 40 losse kopieën.",
+ ud:["Schrijf een expressie die 'De Bilt (43561 inwoners)' oplevert.","Bereken de bevolkingsdichtheid per km², afgerond op 0 decimalen.","Zet in het lab voor conditionele waarden de regels zo dat geen enkele buurt 'laag' is."]},
+python:{doel:["Het verschil tussen input() en close() uitleggen","State bijhouden over features heen","Bepalen wanneer Python wel en niet de juiste keuze is"],
+ why:"Python vult de gaten die transformers niet dekken, zonder dat je FME hoeft te verlaten.",
+ fout:"Een nieuw attribuut maken in Python en vergeten het te exposen. In de rest van de workspace lijkt het dan te ontbreken.",
+ praktijk:"Een data-engineer berekent in één PythonCaller een eigen checksum per record, voor een koppeling met een ERP-systeem.",
+ ud:["Stap door tot self.teller voor Utrecht 30.600 is.","Bij welke stap wordt de eerste samenvattings-feature verstuurd?","Hoeveel features verlaten de PythonCaller in totaal?"]},
+api:{doel:["Paginering herkennen en aanpakken","Binnen een rate limit blijven","JSON omzetten naar features met een JSON-query"],
+ why:"Steeds meer data komt uit API's in plaats van bestanden. Wie pagineren en JSON beheerst, kan bijna elke bron aansluiten.",
+ fout:"Alleen de eerste pagina ophalen en denken dat je alles hebt. Vergelijk altijd met het totaal (bijv. numberMatched).",
+ praktijk:"Een omgevingsdienst haalt elke nacht alle nieuwe vergunningen op via een REST API, 500 per pagina, en zet ze in PostGIS.",
+ ud:["Zoek de instelling met de kortste totale tijd zonder 429-fouten.","Schrijf een JSON-query die alle bouwjaren ophaalt.","Waarom is next-link met 8 verzoeken tegelijk niet sneller?"]},
+db:{doel:["Incrementeel laden met de ChangeDetector","fme_db_operation per uitgang zetten","Testen dat een tweede run niets schrijft"],
+ why:"Incrementeel laden maakt nachtelijke syncs snel, veilig en controleerbaar.",
+ fout:"Elke nacht de tabel leeggooien en opnieuw vullen. Traag, en als het halverwege misgaat is je tabel leeg.",
+ praktijk:"Een nachtelijke BAG-sync: in plaats van miljoenen records opnieuw te schrijven, gaan alleen de wijzigingen van die dag naar de database.",
+ ud:["Maak 1 insert, 1 update en 1 delete en lees de SQL.","Klik op 'tweede run' en controleer dat er 0 records geschreven worden.","Wijzig dezelfde rij twee keer. Hoeveel UPDATE's komen er?"]},
+perf:{doel:["Weten welke optimalisatie de meeste winst geeft","Blocking transformers temmen","Parallel verwerken en de grenzen ervan kennen"],
+ why:"Een workspace die een nacht duurt, kan vaak in een kwartier. Dat scheelt servertijd, geld en wachttijd.",
+ fout:"Eerst ingewikkelde trucs proberen. Begin bij de simpelste en grootste winst: filter in de reader en gooi attributen vroeg weg.",
+ praktijk:"Een BAG-verwerking die uren duurt, gaat na een Where Clause en Input is Ordered by Group vaak terug naar minuten.",
+ ud:["Haal met het rekenmodel minstens 5× winst op looptijd.","Laat het geheugen boven de 16 GB uitkomen, en los het daarna op.","Waarom helpt 'grootste groep eerst' bij parallel verwerken?"]},
+flow:{doel:["Automations bouwen met succes- en faalpaden","Engines en wachtrijen dimensioneren","Een job starten via de REST API V4"],
+ why:"Pas op FME Flow levert een workspace echt waarde: automatisch, betrouwbaar en voor iedereen bruikbaar.",
+ fout:"Lokale paden (C:\\…) in een gepubliceerde workspace. Op de server bestaan die niet: gebruik resources.",
+ praktijk:"Een waterschap laat veldmedewerkers via een Flow App zelf een kaartpakket per polder downloaden, zonder FME-kennis.",
+ ud:["Vind het minimale aantal engines waarbij de wachtrij bij drukte 10 niet groeit.","Zet het faalpercentage op 50% en kijk naar de failure-tak.","Laat de REST-aanroep een 403 geven en leg uit waarom."]},
+review:{doel:["Een workspace beoordelen als een reviewer","Veiligheid, onderhoudbaarheid en performance checken","Je voorbereiden op certificering"],
+ why:"Een expert wordt herkend aan workspaces die anderen kunnen lezen, beheren en vertrouwen.",
+ fout:"Denken dat 'het werkt' genoeg is. Een workspace met een wachtwoord erin of een open Rejected-poort is een risico.",
+ praktijk:"Bij teams met meerdere FME-ontwikkelaars gaat elke workspace door een review vóór hij naar productie gaat.",
+ ud:["Vind alle 6 fouten zonder hints.","Bedenk voor elke fout de oplossing voordat je hem aanklikt.","Welke fout kan in productie het meeste kwaad doen?"]},
+proj:{doel:["Weten welke soorten projecten je met FME doet","Een project opdelen in lezen, bewerken, valideren en schrijven","Zelf een workspace samenstellen voor een opdracht"],
+ why:"Kennis wordt pas vaardigheid als je hem toepast op een echt project.",
+ fout:"Meteen op de volledige dataset bouwen. Begin met een kleine subset (Max Features to Read) en schaal pas op als het klopt.",
+ praktijk:"Bijna elk FME-project volgt dezelfde vorm: lezen, opschonen, verrijken, valideren, schrijven en daarna automatiseren.",
+ ud:["Los alle 6 bouwopdrachten op.","Los één opdracht op zonder de hint-knop te gebruiken.","Kies op de projectkaart een project voor je portfolio en schrijf de stappen op."]}
+};
 
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -1031,6 +1298,85 @@ V.review=h=>{
   ro.innerHTML=`<b>${found.size} van 6</b> gevonden${miss?` · ${miss}× mis`:""}.${[...found].map(k=>`<br>• ${esc(ISS.find(s=>s.k===k).t)}`).join("")}`};
 };
 
+/* ===== Module 15: Projecten met FME ===== */
+MODS.push({id:"proj",t:"Projecten met FME",s:"Wat je allemaal met FME bouwt, en zelf een workspace samenstellen.",
+lead:"FME wordt gebruikt voor migraties, kwaliteitscontroles, syncs tussen systemen, API-koppelingen, CAD, BIM, lidar, rapportages en automatisering. Ontdek de projectsoorten op de kaart en stel daarna zelf workspaces samen voor echte opdrachten.",
+tabs:[{n:"Projectkaart",v:"pmap"},{n:"Workspace-bouwer",v:"builder"}],
+prose:`<h3>Hoe pak je een FME-project aan?</h3><ol><li><b>Doel scherp</b>: wat moet er aan het eind staan, in welk formaat, voor wie, hoe vaak?</li><li><b>Data-inventaris</b>: welke bronnen, welk formaat, welk coördinaatsysteem, hoe groot? Open alles eerst in Data Inspector.</li><li><b>Prototype op een subset</b>: <i>Max Features to Read</i> op 1000, of een Search Envelope rond één wijk.</li><li><b>Bouw in fasen</b>: lezen → opschonen → verrijken (joins, ruimtelijk) → valideren → schrijven. Markeer elke fase met een bookmark.</li><li><b>Valideer</b>: record counts, Rejected-poorten, een steekproef in Data Inspector, en een test die faalt als er iets mis is.</li><li><b>Maak het herbruikbaar</b>: user parameters, connections en custom transformers.</li><li><b>Automatiseer</b> op FME Flow: schema of trigger, meldingen bij falen, en een Flow App als anderen het moeten kunnen starten.</li><li><b>Documenteer en beheer</b>: README, versiebeheer en een vaste plek voor logs.</li></ol>
+<h3>Portfolio-ideeën met Nederlandse open data</h3><ul><li><b>Buurtdashboard</b>: CBS-buurten + BAG + voorzieningen → kengetallen per buurt in PostGIS en GeoJSON.</li><li><b>3D-stad</b>: BAG-panden + AHN-puntenwolk → gebouwhoogtes → CityJSON of 3D Tiles.</li><li><b>Datakwaliteitsrapport</b>: BGT-extract valideren → Excel-rapport met fouten per type en een kaart.</li><li><b>API-koppeling</b>: PDOK OGC API Features → pagineren → database, elke nacht incrementeel.</li><li><b>Self-service download</b>: Flow App waarin iemand een gemeente kiest en een GeoPackage krijgt.</li></ul>`,
+terms:[["Prototype","Eerste versie op een kleine subset van de data."],["Data-inventaris","Overzicht van bronnen, formaten, coördinaatsystemen en volumes."],["Fase","Deel van de workspace: lezen, opschonen, verrijken, valideren, schrijven."],["Portfolio-project","Eigen project waarmee je laat zien wat je kunt."]],
+quiz:[["Waarmee begin je een nieuw FME-project het best?",["Meteen de volledige dataset verwerken","Doel en data-inventaris, dan een prototype op een subset","Een custom transformer bouwen","FME Flow installeren"],1,"Klein beginnen voorkomt uren wachten op fouten."],
+["Welke volgorde is het meest logisch?",["Schrijven → lezen → valideren","Lezen → opschonen → verrijken → valideren → schrijven","Valideren → lezen → schrijven","Verrijken → lezen → schrijven"],1,"Valideer vóórdat je schrijft."],
+["Je wilt gebouwhoogtes voor heel Nederland. Welke bronnen combineer je?",["BAG en AHN","BGT en CBS","Alleen OpenStreetMap","Kadaster-percelen"],0,"BAG geeft de footprints, de AHN-puntenwolk de hoogtes."],
+["Collega's zonder FME moeten zelf een export starten. Wat bouw je?",["Een Python-script","Een Flow App op FME Flow","Een Shapefile","Een custom transformer"],1,"Een webformulier met de user parameters."]]});
+STARTER.proj={tab:1,simpel:"Je kent nu de bouwblokken. Nu zet je ze zelf in de goede volgorde voor een echte opdracht.",vergelijk:"Net als LEGO: je kent de steentjes, nu bouw je zelf iets volgens een opdracht.",probeer:"Kies opdracht 1 en klik de bouwblokken in de goede volgorde aan. Klik daarna op 'Controleer'."};
+RES.proj=[["FME Academy","Learning paths per toepassing","https://academy.safe.com/"],["PDOK","Open data voor je eigen projecten","https://www.pdok.nl/"],["FME Hub","Extra connectors en transformers","https://hub.safe.com/"]];
+const DOMAINS=[
+{n:"Datamigratie",k:"Basis",c:"#2b6cb0",d:"Data van het ene systeem of formaat naar het andere, met schema-mapping.",ex:["Shapefiles en FileGDB → PostGIS","Oud beheersysteem → nieuw beheersysteem","Excel-lijsten → GeoPackage"],f:"Shapefile, FileGDB, GeoPackage, PostGIS, Oracle, SQL Server, Excel",t:"AttributeManager, SchemaMapper, Reprojector, dynamisch schema, fanout",nl:"Zet de CBS Wijk- en Buurtkaart volledig over naar PostGIS met één dynamische workspace."},
+{n:"Datakwaliteit",k:"Basis",c:"#2f7d4f",d:"Controleren of data aan regels voldoet, en een rapport maken met de fouten.",ex:["BGT/BAG-validatie","Verplichte velden en domeinwaarden","Topologie: gaten en overlap"],f:"GML, GeoPackage, Excel, HTML, PDF",t:"GeometryValidator, AttributeValidator, Tester, SpatialRelator, StatisticsCalculator",nl:"Valideer een BGT-extract en maak een Excel-rapport met fouten per type."},
+{n:"Database-sync",k:"Gevorderd",c:"#b7791f",d:"Twee systemen gelijk houden door alleen wijzigingen door te zetten.",ex:["Nachtelijke BAG-sync","Beheersysteem ↔ GIS","Staging → productie"],f:"PostGIS, Oracle, SQL Server, Esri Feature Service",t:"ChangeDetector, fme_db_operation, DatabaseJoiner, SQLExecutor",nl:"Laad BAG-panden van je gemeente incrementeel in PostGIS, en bewijs dat een tweede run 0 records schrijft."},
+{n:"API's & web",k:"Gevorderd",c:"#6b4fa0",d:"Data uit web-API's halen of ernaartoe sturen, met authenticatie en paginering.",ex:["PDOK OGC API → database","Microsoft 365 / SharePoint-lijsten","CRM- of ERP-koppelingen"],f:"JSON, GeoJSON, XML, REST, OGC API Features, WFS",t:"HTTPCaller, JSONFragmenter, JSONFlattener, GeometryReplacer, Web Connections",nl:"Haal alle BAG-panden in een wijk op via de PDOK OGC API met paginering."},
+{n:"CAD ↔ GIS",k:"Gevorderd",c:"#46506a",d:"Tekeningen omzetten naar GIS-lagen en terug, met lagen, blokken en annotaties.",ex:["DWG-ontwerp → GIS-laag","GIS-data → DXF voor aannemers","Revisietekeningen verwerken"],f:"DWG, DXF, DGN, GeoPackage",t:"AreaBuilder, LineCombiner, Snapper, AttributeManager, CoordinateSystemSetter",nl:"Zet een DWG-tekening van een wijk om naar GIS-lagen met lijnen en vlakken."},
+{n:"BIM & 3D",k:"Expert",c:"#c0392b",d:"Bouwmodellen en 3D-stadsmodellen omzetten en combineren, tot digital twins.",ex:["IFC → GIS","BAG + hoogte → 3D-stad","3D Tiles voor webviewers"],f:"IFC, CityGML, CityJSON, glTF, 3D Tiles",t:"Extruder, 3DForcer, SurfaceDraper, GeometryPartExtractor",nl:"Maak een 3D-model van je wijk: BAG-footprints extruderen met hoogtes uit de 3D BAG of AHN."},
+{n:"Lidar & puntenwolken",k:"Expert",c:"#0f766e",d:"Grote puntenwolken filteren, analyseren en omzetten naar hoogtemodellen.",ex:["AHN-klassen filteren","Gebouwhoogtes","Hoogtemodel (DEM) maken"],f:"LAS, LAZ, E57",t:"PointCloudFilter, PointCloudStatisticsCalculator, DEMGenerator, Clipper",nl:"Bepaal per BAG-pand de mediane hoogte uit een AHN-tegel."},
+{n:"Raster & beelden",k:"Gevorderd",c:"#7a4a2a",d:"Luchtfoto's, satellietbeelden en hoogterasters bewerken en analyseren.",ex:["Mozaïek van luchtfoto's","NDVI uit satellietbanden","Raster → vector"],f:"GeoTIFF, JPEG 2000, Cloud Optimized GeoTIFF, WMS/WMTS",t:"RasterMosaicker, RasterExpressionEvaluator, RasterTiler, RasterToPolygonCoercer",nl:"Bereken een NDVI-kaart uit Sentinel-2-banden en vat hem samen per buurt."},
+{n:"Rapportage",k:"Basis",c:"#3a7ca5",d:"Resultaten als Excel, PDF, Word of HTML naar mensen sturen.",ex:["Excel-rapport per gemeente","PDF-kaartboek","Wekelijkse e-mail met cijfers"],f:"Excel, PDF, Word, HTML, e-mail",t:"Excel Writer, DocumentPDF Writer, HTMLReportGenerator, Emailer",nl:"Maak elke maandag automatisch een Excel-overzicht van nieuwe vergunningen."},
+{n:"Automatisering",k:"Gevorderd",c:"#14213d",d:"Workspaces laten draaien op FME Flow: gepland, op een trigger, of als self-service.",ex:["Nachtelijke jobs","Bestand in map → verwerken","Download-app voor collega's"],f:"FME Flow, webhooks, e-mail, cloudopslag",t:"Automations, Flow Apps, FMEFlowJobSubmitter, REST API V4",nl:"Bouw een Flow App waarmee iemand een gemeente kiest en een GeoPackage downloadt."},
+{n:"Realtime & IoT",k:"Expert",c:"#9b2c2c",d:"Doorlopende datastromen verwerken, zoals sensoren en berichten.",ex:["Sensordata → database","Meldingen bij drempelwaarden","Voertuigposities"],f:"Kafka, MQTT, WebSocket, JSON-berichten",t:"KafkaConnector, TimeWindower, Tester, Emailer",nl:"Simuleer sensormetingen en stuur een melding als een waarde te hoog wordt."},
+{n:"AI & data-API's",k:"Expert",c:"#5b21b6",d:"FME-workflows als API of als tool voor AI-assistenten aanbieden, of AI-diensten aanroepen.",ex:["Eigen REST API met Data Virtualization","Workspaces als MCP-tools (2026.2)","AI-diensten aanroepen vanuit een workspace"],f:"REST, OpenAPI, MCP",t:"Data Virtualization, MCPCaller, HTTPCaller, AI-connectors op FME Hub",nl:"Bied je validatie-workspace aan als API-endpoint dat een rapport teruggeeft."}];
+V.pmap=h=>{
+ let sel=0,lvl=0,hov=-1;const ro=h.readout();
+ h.seg("Niveau",["Alles","Basis","Gevorderd","Expert"],0,i=>{lvl=i;h.draw()});
+ h.hint("Klik op een projectsoort. Rechts zie je voorbeelden, formaten, de belangrijkste transformers en een projectidee met Nederlandse open data.");
+ const vis=()=>DOMAINS.map((d,i)=>[d,i]).filter(([d])=>!lvl||d.k===["","Basis","Gevorderd","Expert"][lvl]);
+ const lay=()=>{const W=h.W,H=h.H,cols=W<520?2:W<820?3:4,L=vis(),rows=Math.ceil(L.length/cols),g=10,tw=(W-20-g*(cols-1))/cols,th=Math.min(120,(H-20-g*(rows-1))/rows);return L.map(([d,i],k)=>({d,i,x:10+(k%cols)*(tw+g),y:10+Math.floor(k/cols)*(th+g),w:tw,h:th}))};
+ const at=(x,y)=>lay().find(t=>x>=t.x&&x<=t.x+t.w&&y>=t.y&&y<=t.y+t.h);
+ h.ptr=(x,y,ty)=>{const t=at(x,y);if(ty==="move"){const n=t?t.i:-1;if(n!==hov){hov=n;h.cv.style.cursor=t?"pointer":"";h.draw()}}else if(ty==="down"&&t){sel=t.i;h.draw()}};
+ h.draw=()=>{const{ctx,C}=h;h.clear();const T=lay();if(!T.some(t=>t.i===sel)&&T.length)sel=T[0].i;
+  T.forEach(t=>{const on=t.i===sel,hv=t.i===hov;RR(ctx,t.x,t.y,t.w,t.h,10);ctx.fillStyle=on?t.d.c:hv?C.bg:C.paper;ctx.fill();ctx.strokeStyle=t.d.c;ctx.lineWidth=on?0:1.5;if(!on)ctx.stroke();
+   ctx.fillStyle=on?"rgba(255,255,255,.25)":t.d.c;ctx.fillRect(t.x+12,t.y+12,22,4);
+   h.text(t.d.n,t.x+12,t.y+32,{s:t.w<150?13:15,w:700,c:on?"#fff":C.ink});
+   h.text(t.d.k,t.x+12,t.y+52,{s:11.5,w:600,c:on?"rgba(255,255,255,.85)":t.d.c});
+   if(t.h>90){ctx.save();ctx.beginPath();ctx.rect(t.x+8,t.y,t.w-16,t.h);ctx.clip();h.text(t.d.ex[0],t.x+12,t.y+74,{s:11.5,c:on?"rgba(255,255,255,.9)":C.mute});if(t.h>108)h.text(t.d.ex[1],t.x+12,t.y+92,{s:11.5,c:on?"rgba(255,255,255,.9)":C.mute});ctx.restore()}});
+  const d=DOMAINS[sel];ro.innerHTML=`<b style="font-size:17px">${esc(d.n)}</b> <span class="hint">· ${d.k}</span><p style="margin:4px 0 8px">${esc(d.d)}</p><b>Voorbeelden</b><ul style="margin:2px 0 8px;padding-left:18px">${d.ex.map(e=>`<li>${esc(e)}</li>`).join("")}</ul><b>Formaten</b><p style="margin:2px 0 8px">${esc(d.f)}</p><b>Kern-transformers</b><p style="margin:2px 0 8px">${esc(d.t)}</p><div style="background:var(--paper);border-left:3px solid ${d.c};padding:6px 10px;border-radius:6px"><b>Projectidee</b><br>${esc(d.nl)}</div>`;glossify(ro)};
+};
+const BUILD=[
+{n:"CSV met coördinaten → webkaart",task:"Je krijgt een CSV met adressen en x/y in RD (meters). Maak er een GeoJSON van voor een webkaart.",
+ sol:[["CSV Reader","Leest de rijen in; nog zonder geometrie."],["VertexCreator","Maakt van x en y een punt."],["CoordinateSystemSetter","Label EPSG:28992: de getallen zíjn al RD, alleen het label ontbreekt."],["Reprojector","Rekent om naar WGS84 (EPSG:4326), want dat verwacht GeoJSON."],["GeoJSON Writer","Schrijft het bestand voor de webkaart."]],extra:["Bufferer","Sorter","Aggregator"]},
+{n:"Panden bij het station",task:"Welke panden liggen binnen 300 m van een treinstation? Lever een Excel-lijst met id en bouwjaar.",
+ sol:[["GeoPackage Reader","Leest panden en stations (in RD, dus in meters)."],["Bufferer","300 m rond de stations."],["SpatialFilter","Houdt panden over die de buffer raken (intersects)."],["AttributeKeeper","Alleen id en bouwjaar blijven over."],["Excel Writer","De lijst voor de opdrachtgever."]],extra:["Reprojector","ListExploder","DuplicateFilter"]},
+{n:"Nachtelijke database-sync",task:"Een nieuwe export moet de PostGIS-tabel bijwerken, maar alleen met wat er veranderd is.",
+ sol:[["GeoPackage Reader","De nieuwe versie (Revised)."],["PostGIS Reader","De huidige tabel (Original)."],["ChangeDetector","Vergelijkt en geeft Inserted, Updated, Deleted, Unchanged."],["AttributeCreator","Zet fme_db_operation per uitgang op INSERT, UPDATE of DELETE."],["PostGIS Writer","Feature Operation = fme_db_operation, met id als Match Column."]],extra:["Sorter","Counter","Clipper"]},
+{n:"API naar database",task:"Haal panden op uit een REST API (GeoJSON, per pagina) en zet ze in PostGIS.",
+ sol:[["Creator","Maakt één start-feature: er is geen bestand om te lezen."],["HTTPCaller","Vraagt de pagina's op bij de API."],["JSONFragmenter","Elk element van json[\"features\"][*] wordt een feature."],["JSONFlattener","Zet properties om naar attributen."],["GeometryReplacer","Maakt de geometrie uit de GeoJSON-geometrie."],["PostGIS Writer","Schrijft naar de database."]],extra:["ListExploder","Tester","Bufferer"]},
+{n:"Kwaliteitsrapport BGT",task:"Controleer een BGT-extract op ongeldige geometrie en lege verplichte velden, en lever een rapport met de fouten.",
+ sol:[["GML Reader","Leest het BGT-extract."],["GeometryValidator","Controleert vlakken op o.a. self-intersections."],["AttributeValidator","Controleert verplichte velden en domeinwaarden."],["StatisticsCalculator","Telt de fouten per type."],["Excel Writer","Het rapport voor de beheerder."]],extra:["Dissolver","Reprojector","Sampler"]},
+{n:"Gebouwhoogtes uit AHN",task:"Bepaal per BAG-pand de hoogte uit een AHN-puntenwolk en maak een 3D-model.",
+ sol:[["LAS Reader","Leest de AHN-tegel (LAZ)."],["PointCloudFilter","Alleen klasse 6: gebouwpunten."],["Clipper","Knipt de punten per BAG-pand (clippers = panden)."],["PointCloudStatisticsCalculator","Mediane hoogte per pand."],["Extruder","Trekt de footprint op tot die hoogte."],["CityJSON Writer","Schrijft het 3D-model."]],extra:["Generalizer","FeatureJoiner","Bufferer"]}];
+V.builder=h=>{
+ let pi=0,pick=[],checked=false,hint=0;store.proj=store.proj||{};const ro=h.readout();
+ const pal=h.el('<div class="hint" style="margin-bottom:4px">Bouwblokken (klik in volgorde)</div><div class="seg" id="pal"></div>');
+ const shuffle=a=>{const r=rng(pi*7+3),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+ const fillPal=()=>{const P=BUILD[pi],items=shuffle([...P.sol.map(s=>s[0]),...P.extra]);$("#pal",pal).innerHTML=items.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#pal",pal).querySelectorAll("button").forEach(b=>b.onclick=()=>{if(pick.length>=8)return;pick.push(b.dataset.n);checked=false;h.draw()})};
+ h.seg("Opdracht",BUILD.map((_,i)=>String(i+1)),0,i=>{pi=i;pick=[];checked=false;hint=0;fillPal();h.draw()});
+ h.btn("Controleer",()=>{checked=true;const P=BUILD[pi],ok=pick.length===P.sol.length&&pick.every((p,i)=>p===P.sol[i][0]);if(ok&&!store.proj[pi]){store.proj[pi]=1;save();progress();confetti();toast("Opdracht opgelost! +15 XP")}else if(ok)toast("Opgelost!");h.draw()},true);
+ h.btn("Ongedaan maken",()=>{pick.pop();checked=false;h.draw()});h.btn("Wissen",()=>{pick=[];checked=false;h.draw()});
+ h.btn("Hint",()=>{hint++;h.draw()});
+ fillPal();
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const P=BUILD[pi],n=P.sol.length,solved=checked&&pick.length===n&&pick.every((p,i)=>p===P.sol[i][0]);
+  h.text(`Opdracht ${pi+1}: ${P.n}`,14,20,{s:15,w:700,c:C.water});
+  const words=P.task.split(" ");let line="",ly=44;ctx.font="400 13px Archivo,system-ui,sans-serif";words.forEach(w=>{if(ctx.measureText(line+w).width>W-28){h.text(line,14,ly,{s:13,c:C.mute});ly+=18;line=""}line+=w+" "});h.text(line,14,ly,{s:13,c:C.mute});
+  const cols=W<560?2:3,bw=(W-28-(cols-1)*34)/cols,bh=52,y0=ly+28,slots=Math.max(n,pick.length);
+  for(let i=0;i<slots;i++){const x=14+(i%cols)*(bw+34),y=y0+Math.floor(i/cols)*(bh+28),nm=pick[i];
+   if(i>0){const px=14+((i-1)%cols)*(bw+34),py=y0+Math.floor((i-1)/cols)*(bh+28);if(i%cols)wire(h,px+bw,py+bh/2,x,y+bh/2,C.mute,1.5);else{ctx.strokeStyle=C.mute;ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(px+bw/2,py+bh);ctx.lineTo(px+bw/2,py+bh+14);ctx.lineTo(x+bw/2,py+bh+14);ctx.lineTo(x+bw/2,y);ctx.stroke();ctx.setLineDash([])}}
+   if(nm){const good=checked&&P.sol[i]&&P.sol[i][0]===nm,bad=checked&&!good,k=/Reader|Creator/.test(nm)?"r":/Writer/.test(nm)?"w":"t";tbox(h,x,y,bw,bh,(i+1)+". "+nm,checked?(good?"✓ goed":"✗ hier niet"):"",k,{hl:bad});if(good){ctx.strokeStyle=C.ok;ctx.lineWidth=2.5;RR(ctx,x,y,bw,bh,7);ctx.stroke()}}
+   else{ctx.setLineDash([5,4]);ctx.strokeStyle=C.line;ctx.lineWidth=1.5;RR(ctx,x,y,bw,bh,7);ctx.stroke();ctx.setLineDash([]);h.text(i<n?"stap "+(i+1):"",x+bw/2,y+bh/2,{s:12,c:C.mute,a:"center"})}}
+  const nOK=pick.filter((p,i)=>P.sol[i]&&P.sol[i][0]===p).length,done_=Object.keys(store.proj).length;
+  ro.innerHTML=solved?`<b style="color:var(--ok)">Opgelost!</b> Waarom deze volgorde:<ol style="margin:4px 0 0;padding-left:18px">${P.sol.map(s=>`<li><b>${esc(s[0])}</b>: ${esc(s[1])}</li>`).join("")}</ol>`
+   :`${checked?`<b>${nOK} van ${n}</b> stappen staan goed.${pick.length<n?` Er ontbreken nog ${n-pick.length} stappen.`:""}<br>`:`Kies ${n} bouwblokken in de goede volgorde. Let op: er zitten afleiders tussen.<br>`}${hint?`<span class="hint">Hint: stap ${Math.min(hint,n)} is <b>${esc(P.sol[Math.min(hint,n)-1][0])}</b>. ${esc(P.sol[Math.min(hint,n)-1][1])}</span><br>`:""}<span class="hint">Opgelost: ${done_} van ${BUILD.length} opdrachten (+15 XP per stuk).</span>`;glossify(ro)};
+};
+
 /* ---------- hero ---------- */
 function hero(fig){const cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");let alive=true,W=0,H=0;
  const rs=()=>{const r=fig.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)};const ro=new ResizeObserver(rs);ro.observe(fig);rs();
@@ -1051,11 +1397,11 @@ const save=()=>{try{localStorage.setItem("fme-training",JSON.stringify(store))}c
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
 function done(id){const q=store.ans[id];return q&&Object.keys(q).length>=MODS.find(m=>m.id===id).quiz.length}
-function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30}return x}
-const BADGES=[["Eerste workspace",1],["Schemakenner",3],["Joinmeester",4],["Ruimtedenker",7],["Scripter",9],["Integrator",11],["FME-expert",14]];
+function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30;x+=5*Object.values((store.ud||{})[m.id]||{}).filter(Boolean).length}x+=15*Object.keys(store.proj||{}).length;return x}
+const BADGES=[["Eerste workspace",1],["Schemakenner",3],["Joinmeester",4],["Ruimtedenker",7],["Scripter",9],["Integrator",11],["Projectbouwer",14],["FME-expert",15]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
-function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("");const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
 function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
 /* gids: Trafo, een kleine transformer (eigen ontwerp) */
 const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 50h14M82 36h14M82 64h14" stroke="#14213d" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="50" r="5" fill="#2b6cb0"/><circle cx="94" cy="36" r="5" fill="#2f7d4f"/><circle cx="94" cy="64" r="5" fill="#c0392b"/><rect x="18" y="22" width="64" height="58" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M18 34a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v4H18z" fill="#46506a"/><path d="M50 22V10" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="#c0392b"/><circle cx="40" cy="52" r="4.5" fill="#10202b"/><circle cx="60" cy="52" r="4.5" fill="#10202b"/><circle cx="41.5" cy="50.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.4" fill="#fff"/>${mood==="blij"?'<path d="M41 63q9 8 18 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M42 64q8 4 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="33" cy="62" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="67" cy="62" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
@@ -1065,43 +1411,117 @@ function confetti(){if(RM)return;const c=document.createElement("canvas");c.id="
  const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.45;p[5]+=.2;x.save();x.translate(p[0],p[1]);x.rotate(p[5]);x.fillStyle=p[4];x.fillRect(-4,-2,8,4);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
 function routeV(){const next=MODS.findIndex(m=>!done(m.id)),pts=MODS.map((m,i)=>[i%2?250:90,50+i*86]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b+50} ${c} ${e-50} ${c} ${e}`}
  return`<svg viewBox="0 0 400 ${60+MODS.length*86}" role="img" aria-label="Routekaart"><path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next,lx=i%2?x-36:x+36;return`<a href="#${m.id}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="26" fill="${ok?"#2f7d4f":nx?"#e0685a":"#fff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${lx}" y="${y+7}" text-anchor="${i%2?"end":"start"}" font-size="21" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
-const SHORT=["Wat is FME","Schema","Testen","Joins","Coördinaten","Ruimtelijk","Geometrie","Expressies","Python","API's & JSON","Databases","Performance","FME Flow","Expert-check"];
+const SHORT=["Wat is FME","Schema","Testen","Joins","Coördinaten","Ruimtelijk","Geometrie","Expressies","Python","API's & JSON","Databases","Performance","FME Flow","Expert-check","Projecten"];
 function routeSVG(){if(MOB)return routeV();const pts=MODS.map((m,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?900-col*180:100+col*180;return[x,80+row*120]});
  const next=MODS.findIndex(m=>!done(m.id));let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=a===c||b===e?` L${c} ${e}`:` C${a+(a<500?80:-80)} ${b} ${c+(a<500?80:-80)} ${e} ${c} ${e}`}
  const N=noise2(5);let cont="";for(let k=0;k<7;k++){let p="";for(let x=0;x<=1000;x+=20){const y=30+k*58+N(x/180,k*.7,3)*50;p+=(x?"L":"M")+x+" "+y.toFixed(1)}cont+=`<path d="${p}" stroke="rgba(255,255,255,.09)" fill="none" stroke-width="2"/>`}
  return`<svg viewBox="0 0 1000 400" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
  ${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next;return`<a href="#${m.id}" aria-label="Module ${i+1}: ${esc(m.t)}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="24" fill="${ok?"#2f7d4f":nx?"#e0685a":"#ffffff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${x}" y="${y+48}" text-anchor="middle" font-size="18" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
 function start(){teardown();nav(null);const nd=MODS.filter(m=>done(m.id)).length,nxt=MODS.find(m=>!done(m.id))||MODS[0],X=xp();
- $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · 14 modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer FME stap voor stap, met experimenten die je zelf bedient":"FME, van workspace tot FME Flow"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Trafo, je gids, het idee in gewone taal uit. Daarna doe je het experiment en verdien je punten met een mini-quiz.":"Elke module is een experiment: features stromen door een workspace, joins vallen uit, coördinaten belanden in de oceaan, wachtrijen lopen vol. Je ziet direct wat elke instelling doet."}</p>
- <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a></p></div><div class="fig" id="herofig"></div></section>
- <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van 14 modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
+ $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · ${MODS.length} modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer FME stap voor stap, met experimenten die je zelf bedient":"FME, van workspace tot FME Flow"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Trafo, je gids, het idee in gewone taal uit. Daarna doe je het experiment en verdien je punten met een mini-quiz.":"Elke module is een experiment: features stromen door een workspace, joins vallen uit, coördinaten belanden in de oceaan, wachtrijen lopen vol. Je ziet direct wat elke instelling doet."}</p>
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a></p><div class="startlinks"><a href="#woordenlijst"><b>Woordenlijst</b><span>${GLOS.length} vakwoorden in gewone taal</span></a><a href="#proj"><b>Projecten met FME</b><span>Projectkaart en workspace-bouwer</span></a></div><p class="hint" style="margin-top:12px">Tip: zoek alles met <b>Ctrl K</b> of <b>/</b>. Onderstreepte woorden hebben uitleg.</p></div><div class="fig" id="herofig"></div></section>
+ <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van ${MODS.length} modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
  <h3>Badges</h3><div class="badges">${BADGES.map(([b,n])=>`<span class="${nd>=n?"got":""}">${nd>=n?"★ ":""}${b} <small>(${n} module${n>1?"s":""})</small></span>`).join("")}</div>
  <h2 id="allmods" style="margin:34px 0 14px">Alle modules</h2><div class="grid">${MODS.map((m,i)=>`<a class="card" href="#${m.id}"><span class="n">${i+1}</span><h3>${esc(m.t)}</h3><p>${esc(starter()?STARTER[m.id].simpel:m.s)}</p><span class="st ${done(m.id)?"ok":""}">${done(m.id)?"✓ afgerond":m.quiz.length+" quizvragen"}</span></a>`).join("")}</div>
  <section class="bronnen" id="bronnen"><h2>Bronnen en verder leren</h2><p class="hint" style="margin:6px 0 0">Deze cursus is geschreven door Enes Demir, op basis van de officiële documentatie en release notes van Safe Software (FME 2025–2026). FME is een product van Safe Software; deze cursus is onafhankelijk. De experimenten gebruiken gesimuleerde data en vereenvoudigde modellen, tenzij anders vermeld.</p>
  <div class="cols2">${resList([["FME Academy","Gratis officiële cursussen en learning paths","https://academy.safe.com/"],["FME-documentatie","Elke transformer, reader en writer","https://docs.safe.com/"],["FME Community","Vragen stellen, ideeën en product updates","https://community.safe.com/"],["Product updates","Wat er per release nieuw is","https://community.safe.com/product-updates"]])}${resList([["FME Certified Professional","Het officiële examen","https://academy.safe.com/fme-certified-professional"],["FME Flow REST API V4","Een job starten via de API","https://support.safe.com/hc/en-us/articles/38420159907213"],["PDOK","Nederlandse open data om mee te oefenen (BAG, BGT, CBS)","https://www.pdok.nl/"],["EPSG:28992 – RD New","Het Nederlandse coördinatenstelsel","https://epsg.io/28992"]])}</div></section>`;
- stopHero=hero($("#herofig"));window.scrollTo(0,0)}
+ stopHero=hero($("#herofig"));document.querySelectorAll("#main .lead,.card p").forEach(glossify);window.scrollTo(0,0)}
 function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();teardown();const m=MODS[i],S=STARTER[id];nav(id);
  const prev=MODS[i-1],next=MODS[i+1],tab0=starter()?S.tab:0;
- $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}</div></div>
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}${extraHead(m)}</div></div>
  ${starter()?`<div class="guide">${SAT()}<div class="bubble"><div><b>In gewone taal</b><p>${esc(S.simpel)}</p></div><div><b>Vergelijk het met…</b><p>${esc(S.vergelijk)}</p></div></div></div>`:""}
  ${m.tabs.length>1?`<div class="tabs" role="tablist">${m.tabs.map((t,k)=>`<button type="button" role="tab" data-k="${k}" class="${k===tab0?"on":""}">${t.n}</button>`).join("")}</div>`:'<div style="height:10px"></div>'}
  ${starter()?`<div class="try"><p><b>Probeer dit:</b> ${esc(S.probeer)}${m.tabs.length>1?` <span class="hint">(tabblad "${esc(m.tabs[S.tab].n)}")</span>`:""}</p><button type="button" class="btn ${store.tried[id]?"okd":""}" id="tried">${store.tried[id]?"✓ Gelukt (+10 XP)":"Gelukt!"}</button></div>`:""}
  <div class="stage" id="stage"><div class="fig"></div><div class="ctl"></div></div>
+ ${extraBody(m)}
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
  const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize()};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
- mount(tab0);
+ mount(tab0);extraWire(m);
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};
  const ans=store.ans[id]||{},upd=()=>{const k=Object.keys(ans).length,ok=Object.entries(ans).filter(([q,a])=>m.quiz[q][2]===a).length;$("#qs").textContent=k?`${ok} van ${k} goed${k===m.quiz.length?" – module afgerond!":""}`:"Kies per vraag één antwoord; je krijgt direct uitleg. Elk goed antwoord = 20 XP."};
- const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3]};
+ const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3];glossify(w)};
  document.querySelectorAll(".q").forEach(qd=>{const k=+qd.dataset.q;if(ans[k]!=null)mark(qd,k,ans[k]);qd.querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,was=done(id);ans[k]=j;store.ans[id]=ans;save();mark(qd,k,j);upd();progress();nav(id);
   if(j===m.quiz[k][2])toast("+20 XP");if(!was&&done(id)){confetti();const nd=MODS.filter(x=>done(x.id)).length,bd=BADGES.find(b=>b[1]===nd);setTimeout(()=>toast(bd?`Badge verdiend: ${bd[0]}!`:`Module ${i+1} afgerond! +30 XP`),400)}})});
  upd();window.scrollTo(0,0)}
+/* ---------- woordenlijst-engine: vakwoorden in de tekst krijgen uitleg ---------- */
+const NORM=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const GIDX=new Map();GLOS.forEach((g,i)=>[g[0],...g[4]].forEach(a=>{const k=NORM(a);if(!GIDX.has(k))GIDX.set(k,i)}));
+const GRE=new RegExp("(?<![\\p{L}\\p{N}_@])("+[...GIDX.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![\\p{L}\\p{N}_])","giu");
+const GSKIP=new Set(["A","BUTTON","H1","H2","H3","DT","SCRIPT","STYLE","INPUT","TEXTAREA","SELECT","SUMMARY","KBD"]);
+function glossify(root){if(!root)return;const seen=new Set(),tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){if(GSKIP.has(p.nodeName)||(p.classList&&(p.classList.contains("gl")||p.classList.contains("formula")||p.classList.contains("nogl"))))return NodeFilter.FILTER_REJECT}return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ for(const n of nodes){const t=n.nodeValue;GRE.lastIndex=0;let m,last=0,frag=null;
+  while((m=GRE.exec(t))){const gi=GIDX.get(NORM(m[1]));if(gi==null||seen.has(gi))continue;seen.add(gi);frag=frag||document.createDocumentFragment();frag.append(t.slice(last,m.index));const s=document.createElement("span");s.className="gl";s.tabIndex=0;s.dataset.g=gi;s.setAttribute("role","button");s.setAttribute("aria-label",m[1]+": uitleg");s.textContent=m[1];frag.append(s);last=m.index+m[1].length}
+  if(frag){frag.append(t.slice(last));n.replaceWith(frag)}}}
+const gpop=document.createElement("div");gpop.id="gpop";gpop.setAttribute("role","tooltip");gpop.hidden=true;document.body.appendChild(gpop);
+let gT=null,gCur=null;
+function gShow(el){clearTimeout(gT);const g=GLOS[+el.dataset.g];if(!g)return;gCur=el;
+ gpop.innerHTML=`<div class="gh"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div><p>${esc(g[2])}</p>${g[3]?`<p class="gx"><i>Voorbeeld:</i> ${esc(g[3])}</p>`:""}<a href="#woordenlijst:${encodeURIComponent(g[0])}">In de woordenlijst →</a>`;
+ gpop.hidden=false;const r=el.getBoundingClientRect(),pw=Math.min(340,innerWidth-20);gpop.style.width=pw+"px";const ph=gpop.offsetHeight;
+ let x=clamp(r.left+r.width/2-pw/2,10,innerWidth-pw-10),y=r.bottom+8;if(y+ph>innerHeight-10&&r.top-ph-8>10)y=r.top-ph-8;gpop.style.left=x+"px";gpop.style.top=y+"px"}
+function gHide(d=180){clearTimeout(gT);gT=setTimeout(()=>{gpop.hidden=true;gCur=null},d)}
+document.addEventListener("mouseover",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el&&matchMedia("(hover:hover)").matches){clearTimeout(gT);gT=setTimeout(()=>gShow(el),120)}else if(e.target.closest&&e.target.closest("#gpop"))clearTimeout(gT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest&&(e.target.closest(".gl")||e.target.closest("#gpop")))gHide()});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el)gShow(el)});
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest(".gl");if(el){e.preventDefault();gCur===el&&!gpop.hidden?gHide(0):gShow(el)}else if(!e.target.closest("#gpop"))gHide(0);else if(e.target.closest("#gpop a"))gHide(0)});
+addEventListener("scroll",()=>{if(!gpop.hidden)gHide(0)},{passive:true});
+/* waar komt een begrip voor? */
+const GMOD=GLOS.map(g=>{const keys=[g[0],...g[4]].map(NORM);return MODS.filter(m=>{const txt=NORM((m.lead+" "+m.prose+" "+m.terms.map(t=>t.join(" ")).join(" ")).replace(/<[^>]+>/g," "));return keys.some(k=>new RegExp("(?<![\\p{L}\\p{N}_])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}_])","u").test(txt))}).map(m=>m.id)});
+/* ---------- woordenlijst-pagina ---------- */
+function glosPage(target){teardown();nav("woordenlijst");let q="",cat=-1;
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Naslag · ${GLOS.length} begrippen</p><h1>Woordenlijst</h1><p class="lead">Alle vakwoorden uit de cursus, in gewone taal uitgelegd en met een voorbeeld. Tip: in de modules zijn deze woorden onderstreept. Beweeg erover of tik erop voor de uitleg.</p></div></div>
+ <div class="gtool"><input id="gq" type="search" placeholder="Zoek een begrip, bijv. fanout, regex, token…" aria-label="Zoek in de woordenlijst" autocomplete="off"><div class="seg" id="gcat"><button type="button" class="on" data-c="-1">Alles</button>${GCAT.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join("")}</div></div>
+ <p class="hint" id="gcount"></p><div id="glist"></div>`;
+ const draw=()=>{const nq=NORM(q),L=GLOS.map((g,i)=>[g,i]).filter(([g])=>(cat<0||g[1]===GCAT[cat])&&(!nq||NORM(g[0]+" "+g[4].join(" ")+" "+g[2]).includes(nq))).sort((a,b)=>a[0][0].localeCompare(b[0][0],"nl",{sensitivity:"base"}));
+  $("#gcount").textContent=`${L.length} van ${GLOS.length} begrippen`;const by={};L.forEach(x=>{const l=NORM(x[0][0]).replace(/[^a-z]/,"#")[0].toUpperCase();(by[l]=by[l]||[]).push(x)});
+  $("#glist").innerHTML=Object.keys(by).length?`<nav class="az">${Object.keys(by).map(l=>`<a href="#woordenlijst" data-l="${l}">${l}</a>`).join("")}</nav>`+Object.entries(by).map(([l,arr])=>`<h2 class="gl-l" id="gl-${l}">${l}</h2><div class="gcards">${arr.map(([g,i])=>`<article class="gcard" id="g-${i}"><div class="gh"><h3>${esc(g[0])}</h3><span>${esc(g[1])}</span></div><p>${esc(g[2])}</p>${g[3]?`<p class="gx"><i>Voorbeeld:</i> <span class="nogl">${esc(g[3])}</span></p>`:""}${g[4].length?`<p class="hint" style="margin:6px 0 0">Ook: ${g[4].map(esc).join(", ")}</p>`:""}${GMOD[i].length?`<p class="gm">${GMOD[i].slice(0,4).map(id=>{const k=MODS.findIndex(m=>m.id===id);return`<a href="#${id}">Module ${k+1}: ${esc(MODS[k].t)}</a>`}).join("")}</p>`:""}</article>`).join("")}</div>`).join(""):`<p>Geen begrip gevonden voor "${esc(q)}". Probeer een ander woord, of <a href="#woordenlijst" id="gclr">wis het filter</a>.</p>`;
+  document.querySelectorAll(".az a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=$("#gl-"+a.dataset.l);if(t)t.scrollIntoView({behavior:RM?"auto":"smooth"})});const c=$("#gclr");if(c)c.onclick=e=>{e.preventDefault();q="";$("#gq").value="";draw()};
+  document.querySelectorAll(".gcard>p:not(.gx):not(.gm):not(.hint)").forEach(p=>glossify(p))};
+ $("#gq").oninput=e=>{q=e.target.value;draw()};
+ document.querySelectorAll("#gcat button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#gcat button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=+b.dataset.c;draw()});
+ draw();window.scrollTo(0,0);
+ if(target){const i=GLOS.findIndex(g=>NORM(g[0])===NORM(target));const el=$("#g-"+i);if(el){el.classList.add("flash");setTimeout(()=>el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"}),60)}}}
+/* ---------- zoeken (Ctrl/⌘ K) ---------- */
+const cmd=document.createElement("div");cmd.id="cmdk";cmd.hidden=true;cmd.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="Zoeken in de cursus"><input id="cq" type="search" placeholder="Zoek een module, begrip of transformer…" autocomplete="off" aria-label="Zoekterm"><ul id="cres" role="listbox"></ul><p class="hint">↑ ↓ kiezen · Enter openen · Esc sluiten</p></div>`;document.body.appendChild(cmd);
+let cSel=0,cItems=[];
+function cmdSearch(q){const nq=NORM(q.trim()),R=[];
+ MODS.forEach((m,i)=>{const hay=NORM(m.t+" "+m.s+" "+m.lead+" "+m.tabs.map(t=>t.n).join(" ")),sc=!nq?1:NORM(m.t).includes(nq)?3:hay.includes(nq)?2:NORM(m.prose).includes(nq)?1:0;if(sc)R.push({sc:sc+.5,k:"Module "+(i+1),t:m.t,d:m.s,h:"#"+m.id})});
+ if(nq)GLOS.forEach((g,i)=>{const n=NORM(g[0]),al=g[4].some(a=>NORM(a).includes(nq)),sc=n===nq?4:n.startsWith(nq)?3.2:n.includes(nq)||al?2.6:NORM(g[2]).includes(nq)?1:0;if(sc)R.push({sc,k:"Begrip",t:g[0],d:g[2],h:"#woordenlijst:"+encodeURIComponent(g[0])})});
+ if(nq)DOMAINS.forEach(d=>{if(NORM(d.n+" "+d.d+" "+d.t+" "+d.f).includes(nq))R.push({sc:1.5,k:"Projectsoort",t:d.n,d:d.d,h:"#proj"})});
+ if(!nq)R.push({sc:.1,k:"Naslag",t:"Woordenlijst",d:GLOS.length+" begrippen in gewone taal",h:"#woordenlijst"});
+ return R.sort((a,b)=>b.sc-a.sc).slice(0,12)}
+function cmdDraw(){cItems=cmdSearch($("#cq").value);cSel=Math.min(cSel,Math.max(0,cItems.length-1));$("#cres").innerHTML=cItems.length?cItems.map((r,i)=>`<li role="option" aria-selected="${i===cSel}" class="${i===cSel?"on":""}" data-i="${i}"><span class="k">${esc(r.k)}</span><b>${esc(r.t)}</b><span class="d">${esc(r.d)}</span></li>`).join(""):`<li class="none">Niets gevonden. Probeer een ander woord.</li>`;
+ $("#cres").querySelectorAll("li[data-i]").forEach(li=>{li.onclick=()=>cmdGo(+li.dataset.i);li.onmousemove=()=>{if(cSel!==+li.dataset.i){cSel=+li.dataset.i;cmdDraw()}}});const on=$("#cres li.on");if(on)on.scrollIntoView({block:"nearest"})}
+function cmdOpen(){cmd.hidden=false;$("#cq").value="";cSel=0;cmdDraw();$("#cq").focus()}
+function cmdClose(){cmd.hidden=true}
+function cmdGo(i){const r=cItems[i];if(!r)return;cmdClose();if(location.hash===r.h)route();else location.hash=r.h}
+$("#cq").oninput=()=>{cSel=0;cmdDraw()};
+$("#cq").onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();cSel=Math.min(cItems.length-1,cSel+1);cmdDraw()}else if(e.key==="ArrowUp"){e.preventDefault();cSel=Math.max(0,cSel-1);cmdDraw()}else if(e.key==="Enter"){e.preventDefault();cmdGo(cSel)}};
+cmd.onclick=e=>{if(e.target===cmd)cmdClose()};
+{const b=document.createElement("button");b.type="button";b.id="srch";b.className="srch";b.setAttribute("aria-label","Zoeken");b.innerHTML=`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoeken</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"} K</kbd>`;b.onclick=cmdOpen;$("#xp").after(b)}
+/* ---------- sneltoetsen ---------- */
+document.addEventListener("keydown",e=>{const tag=(document.activeElement||{}).tagName,typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(document.activeElement&&document.activeElement.isContentEditable);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();cmd.hidden?cmdOpen():cmdClose();return}
+ if(e.key==="Escape"){if(!cmd.hidden)cmdClose();gHide(0);return}
+ if(typing||e.altKey||e.ctrlKey||e.metaKey||!cmd.hidden)return;
+ if(e.key==="/"){e.preventDefault();cmdOpen();return}
+ const i=MODS.findIndex(m=>m.id===location.hash.slice(1));if(i<0)return;
+ if(e.key==="ArrowRight"&&MODS[i+1])location.hash=MODS[i+1].id;else if(e.key==="ArrowLeft"&&MODS[i-1])location.hash=MODS[i-1].id});
+/* ---------- extra blokken op een modulepagina ---------- */
+function readMin(m){const w=(m.lead+" "+m.prose).replace(/<[^>]+>/g," ").split(/\s+/).length;return Math.max(2,Math.round(w/180))}
+function extraHead(m){const E=EXTRA[m.id];return`<div class="meta"><span>≈ ${readMin(m)} min lezen</span><span>${m.tabs.length} experiment${m.tabs.length>1?"en":""}</span><span>${m.quiz.length} quizvragen</span>${E?`<span>${E.ud.length} uitdagingen</span>`:""}</div>${E?`<div class="doel"><b>Na deze module kun je</b><ul>${E.doel.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}`}
+function extraBody(m){const E=EXTRA[m.id];if(!E)return"";const u=(store.ud||{})[m.id]||{};
+ return`<div class="insight"><div class="i1"><b>Waarom dit telt</b><p>${esc(E.why)}</p></div><div class="i2"><b>Veelgemaakte fout</b><p>${esc(E.fout)}</p></div><div class="i3"><b>Typisch praktijkvoorbeeld</b><p>${esc(E.praktijk)}</p></div></div>
+ <section class="ud"><div class="udh"><h3>Uitdagingen</h3><span class="hint">Doe ze in het experiment hierboven en vink af: +5 XP per stuk</span></div><ol>${E.ud.map((t,k)=>`<li class="${u[k]?"ok":""}"><span>${esc(t)}</span><button type="button" class="btn" data-k="${k}" aria-pressed="${!!u[k]}">${u[k]?"✓ Gedaan":"Gedaan"}</button></li>`).join("")}</ol></section>`}
+function extraWire(m){document.querySelectorAll(".ud button").forEach(b=>b.onclick=()=>{store.ud=store.ud||{};const u=store.ud[m.id]=store.ud[m.id]||{},k=+b.dataset.k;u[k]=!u[k];save();b.textContent=u[k]?"✓ Gedaan":"Gedaan";b.setAttribute("aria-pressed",u[k]);b.parentNode.classList.toggle("ok",u[k]);if(u[k])toast("+5 XP");progress()});
+ ["#main .lead","#main .prose","#main .terms","#main .bubble","#main .try p","#main .insight","#main .doel"].forEach(s=>document.querySelectorAll(s).forEach(glossify))}
+
 function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
  b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
-function route(){const id=location.hash.slice(1),i=MODS.findIndex(m=>m.id===id);if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
 $("#home").onclick=()=>{location.hash="start";route()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
 addEventListener("hashchange",route);progress();route();
