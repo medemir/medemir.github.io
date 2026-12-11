@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursus FME | Enes Demir</title>
+<meta name="description" content="Gratis interactieve FME-cursus in 14 modules: workspaces, schema, transformers, joins, coördinaatsystemen, ruimtelijke analyse, Python, API's, change detection, performance en FME Flow. Met experimenten, quizzen en bronnen.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Cursus FME: van beginner tot expert">
+<meta property="og:image" content="https://medemir.github.io/cursussen/fme/thumb.png">
+<meta property="og:description" content="14 interactieve modules met experimenten: van je eerste workspace tot FME Flow en de REST API.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --bg:#f6f7f4;--paper:#ffffff;--ink:#14213d;--mute:#46506a;--line:#cdd4d6;
+ --water:#2f6f4e;--waterbg:#14213d;--contour:#7a4a2a;
+ --acc:#c0392b;--ok:#2f7d4f;--bad:#a93226}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:750;font-stretch:112%;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px;margin:0 0 8px}
+a{color:var(--water)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--waterbg);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px)}
+.top .brand{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:20px;font-weight:600;white-space:nowrap;background:none;border:0;color:#fff;padding:8px 0;min-height:44px}
+.top .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;max-width:260px;margin-left:auto}
+.top .bar i{display:block;height:100%;background:#e0685a;width:0;transition:width .4s}
+.top .pct{font-size:14px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px max(3vw,12px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:19;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.nav a b{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;color:var(--water)}
+.nav a.on{background:var(--water);color:var(--paper);border-color:var(--water)}.nav a.on b{color:var(--paper)}
+.nav a.done::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.lead{max-width:70ch;color:var(--mute);font-size:18px;margin:12px 0 0}
+.kicker{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:18px;color:var(--acc);margin:0 0 6px}
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:36px}
+.hero .fig{min-height:360px;border-radius:14px;overflow:hidden;background:var(--waterbg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--water)}
+.card .n{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:30px;color:var(--water);line-height:1}
+.card h3{font-size:22px;margin:0}.card p{margin:0;color:var(--mute);font-size:15px}
+.card .st{margin-top:auto;font-size:13px;color:var(--mute)}.card .st.ok{color:var(--ok)}
+/* module */
+.mhead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;margin-bottom:18px}
+.mhead>div{flex:1 1 420px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 14px;min-height:44px}
+.tabs button.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fig{position:relative;min-height:440px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ctl{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.ctl label{display:flex;flex-direction:column;gap:4px}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}.ctl label output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--water)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 11px;min-height:40px;font-size:14px}
+.seg button.on{background:var(--water);color:var(--paper);border-color:var(--water)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.readout{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+.readout b{color:var(--water)}.readout .big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:30px;color:var(--acc);line-height:1.1}
+.readout table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.readout td{padding:2px 4px;border-bottom:1px solid var(--line)}.readout td:last-child{text-align:right}
+.hint{font-size:13.5px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);margin-top:30px}
+.prose p,.prose li{max-width:70ch}.prose ol,.prose ul{padding-left:1.2em}.prose li{margin:4px 0}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre}
+dl.terms{margin:0;display:grid;gap:10px}
+dl.terms div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+dl.terms dt{font-weight:600;color:var(--water)}dl.terms dd{margin:2px 0 0;font-size:15px}
+.quiz{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.q{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.q p{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{font-size:15px;color:var(--mute);margin:8px 0 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--paper);color:var(--ink);min-height:44px}
+.pager a b{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:20px;color:var(--water)}
+.src{font-size:13.5px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+
+/* starters */
+.mode{display:flex;background:rgba(255,255,255,.14);border-radius:22px;padding:3px}
+.mode button{border:0;background:none;color:#fff;border-radius:18px;padding:6px 12px;min-height:36px;font-size:14px}
+.mode button.on{background:#fff;color:var(--water);font-weight:600}
+.xp{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:18px;background:#e0685a;color:#ffffff;border-radius:14px;padding:2px 10px;white-space:nowrap}
+.guide{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0 4px}
+.guide svg{width:96px;height:96px}
+.bubble{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bubble div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.bubble b{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-size:19px;color:var(--water);margin-bottom:2px}
+.bubble p{margin:0;font-size:17px}
+.try{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:2px dashed var(--acc);border-radius:14px;padding:12px 16px;margin:16px 0 12px;background:color-mix(in srgb,var(--acc) 6%,var(--paper))}
+.try p{margin:0;flex:1 1 320px}.try p b{color:var(--acc)}
+.try .btn.okd{background:var(--ok);border-color:var(--ok);color:#fff}
+.vbtn{display:inline-flex;align-items:center;gap:8px}
+.vbtn::before{content:"";border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+details.deep{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--paper)}
+details.deep summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;color:var(--water)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,22,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{width:min(1100px,100%);background:#000;border-radius:14px;overflow:hidden;position:relative}
+.modal video{display:block;width:100%;height:auto;max-height:80vh}
+.modal .x{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:22px;min-height:44px;min-width:44px;background:#fff;color:#111;font-weight:600}
+.route{position:relative;background:var(--waterbg);border-radius:16px;overflow:hidden;margin:0 0 30px;min-height:360px}
+.route svg{display:block;width:100%;height:auto}
+.route a text{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.badges span{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px}
+.badges span.got{border-color:var(--ok);color:var(--ok);font-weight:600}
+.top .sh{display:none}@media(max-width:700px){.top .lg{display:none}.top .sh{display:inline}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:61;font-weight:600}
+@media(max-width:700px){.xp{display:none}.guide{grid-template-columns:minmax(0,1fr)}.guide svg{width:56px;height:56px}.top{gap:8px}.top .brand{font-size:16px}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:340px}.top .bar,.top .pct{display:none}.top .brand{font-size:18px}.nav{top:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){
+body{padding-bottom:84px}
+.nav,#mode{display:none!important}
+.top .xp{display:inline!important}
+#bbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px 14px;background:var(--paper);border-top:1px solid var(--line)}
+#bbar a{flex:1;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:600;min-height:48px}
+#bbar a.go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fig>canvas{touch-action:pan-y}
+.stage{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--line)}
+.stage .fig{min-height:min(105vw,560px)}
+.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:230px}
+.route{max-width:460px;margin-inline:auto}
+#allmods,.grid{display:none}
+.seg button,.btn{min-height:44px;font-size:15px}
+.cols{grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(30px,8vw,44px)}
+}
+/* site chrome */
+.site-nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 max(4vw,16px)}
+.site-nav img{height:52px;width:auto;display:block}
+.site-nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;font-size:.95rem}
+.site-nav ul a{color:var(--mute);text-decoration:none}.site-nav ul a:hover,.site-nav ul a[aria-current]{color:var(--ink)}
+@media(max-width:720px){.site-nav ul li:not(:last-child){display:none}.site-nav img{height:44px}}
+.site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var(--mute)}
+.site-foot .in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-foot ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}.site-foot a{color:var(--water)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.res li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.res a{font-weight:600;text-decoration:none}.res a:hover{text-decoration:underline}.res span{display:block;color:var(--mute);font-size:14px}
+.bronnen{margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
+.bronnen .cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.top .brand{font-stretch:112%}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Hoofdmenu"><div class="in">
+<a href="../../index.html"><img src="../../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56"></a>
+<ul><li><a href="../../index.html#diensten">Diensten</a></li><li><a href="../../index.html#ervaring">Ervaring</a></li><li><a href="../../index.html#artikelen">Artikelen</a></li><li><a href="../index.html" aria-current="page">Cursussen</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<header class="top"><button class="brand" id="home"><span class="lg">Cursus FME</span><span class="sh">FME-cursus</span></button><div class="mode" id="mode" role="group" aria-label="Niveau"><button type="button" data-m="s">Starter</button><button type="button" data-m="g">Gevorderd</button></div><span class="xp" id="xp">0 XP</span><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 van 14 modules</span></header>
+<nav class="nav" id="nav" aria-label="Modules"></nav>
+<main id="main"><p>Cursus wordt geladen…</p></main>
+<footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
+<script>{
+const MODS=[
+{id:"intro",t:"Wat is FME",s:"Workspaces, features, readers, transformers en writers.",
+lead:"FME is een ETL-platform: het leest data (Extract), bewerkt die (Transform) en schrijft het resultaat weg (Load). Je bouwt een workspace (.fmw) in FME Form en draait die lokaal of automatisch op FME Flow. Alles wat door een workspace stroomt is een feature.",
+tabs:[{n:"Workspace-stroom",v:"flow"},{n:"Anatomie van een feature",v:"feature"}],
+prose:`<h3>Het platform</h3><ul><li><b>FME Form</b> (Workbench): workspaces visueel bouwen en draaien. Bestanden: <code>.fmw</code> (workspace), <code>.fmx</code> (custom transformer).</li><li><b>FME Data Inspector</b>: data bekijken, met geometrie, attributen en coördinaatsysteem.</li><li><b>FME Flow</b> (vroeger FME Server): workspaces publiceren, plannen, triggeren en als web-app aanbieden. Ook als SaaS: FME Flow Hosted.</li><li><b>Packages</b> uit FME Hub voegen readers, writers en transformers toe.</li></ul>
+<h3>De vier bouwstenen</h3><ol><li><b>Reader</b>: leest een formaat (450+ formaten: CSV, Excel, Shapefile, GeoPackage, PostGIS, GML, DWG, IFC, LAS…).</li><li><b>Feature type</b>: een laag of tabel, zoals <code>pand</code> in de BAG.</li><li><b>Transformer</b>: een verwerkingsstap met input- en outputpoorten. Veel transformers hebben ook een <code>&lt;Rejected&gt;</code>-poort.</li><li><b>Writer</b>: schrijft naar een doelformaat.</li></ol>
+<h3>Blocking of streaming?</h3><p>De meeste transformers sturen elke feature direct door (streaming). <b>Blocking</b> transformers wachten tot álle features binnen zijn, zoals <code>Sorter</code>, <code>Aggregator</code> en <code>FeatureMerger</code>. Dat kost geheugen: het onderwerp van module 12.</p>
+<h3>Werken in Workbench</h3><ul><li><b>Data Caching</b> (voorheen feature caching): run met caching aan en klik op het vergrootglas om de data na elke stap te zien.</li><li><b>Run to This / Run from This</b>: draai een deel van de workspace op gecachte data.</li><li><b>Record counting</b>: elk lijntje toont hoeveel features erdoor gingen. Een onverwachte 0 wijst direct naar je fout.</li><li><b>Translation log</b>: lees altijd de waarschuwingen.</li></ul>`,
+terms:[["Workspace","Een FME-proces (.fmw) van readers, transformers en writers."],["Feature","Eén record: geometrie + attributen + coördinaatsysteem."],["Feature type","Een laag of tabel binnen een dataset."],["Transformer","Verwerkingsstap met input- en outputpoorten."],["Blocking","Transformer die wacht tot alle features binnen zijn."]],
+quiz:[["Wat is een feature in FME?",["Een workspace","Eén record met geometrie, attributen en coördinaatsysteem","Een formaat","Een FME Flow-engine"],1,"Alles wat door een workspace stroomt is een feature."],
+["Welke transformer is blocking?",["AttributeManager","Tester","Sorter","Reprojector"],2,"Sorteren kan pas als alle features binnen zijn."],
+["Waar zie je hoeveel features een verbinding passeerden?",["Alleen in de writer","Bij record counting op de verbinding","In FME Hub","Nergens"],1,"De getallen op de lijntjes zijn je eerste debug-hulpmiddel."],
+["Wat doet FME Flow?",["Data bekijken","Workspaces plannen, triggeren en als dienst aanbieden","Python schrijven","Projecties tekenen"],1,"Flow automatiseert wat je in Form bouwt."]]},
+
+{id:"rw",t:"Readers, writers & schema",s:"Source- en destination-schema, dynamische workflows en fanout.",
+lead:"De meeste vragen als 'waarom schrijft hij niks?' gaan over schema. Wie begrijpt hoe source schema, destination schema en de koppeling van feature types werken, lost ze zelf op.",
+tabs:[{n:"Schema-mapping",v:"schema"},{n:"Fanout",v:"fanout"}],
+prose:`<h3>Reader-parameters die tijd besparen</h3><ul><li><b>Feature Types to Read</b>: lees alleen wat je nodig hebt.</li><li><b>Search Envelope</b>: ruimtelijk filter al bij het lezen, optioneel met <i>Clip to Envelope</i>.</li><li><b>Where Clause</b> (databases): het filter draait in de database zelf.</li><li><b>Max Features to Read</b>: testen met een subset.</li><li><b>Coordinate System</b>: alleen overschrijven als de bron het fout of niet meegeeft.</li></ul>
+<h3>Writer-parameters</h3><ul><li><b>Feature Operation</b>: <code>INSERT</code>, <code>UPDATE</code>, <code>UPSERT</code>, <code>DELETE</code>, of <code>fme_db_operation</code> als attribuut.</li><li><b>Table Handling</b>: Create If Needed, Drop and Create, Truncate Existing, Use Existing.</li><li><b>Transaction Interval</b>: features per commit.</li><li><b>Fanout</b>: per attribuutwaarde een eigen bestand (Dataset Fanout) of laag (Feature Type Fanout).</li></ul>
+<h3>Drie manieren om te koppelen</h3><ol><li><b>Statisch</b>: vaste feature types en attributen. Voor een bekende doelstructuur.</li><li><b>Feature Type Name uit een attribuut</b>: bijv. <code>@Value(laagnaam)</code>. Het aantal lagen hangt van de data af.</li><li><b>Dynamisch schema</b>: de writer neemt het schema over van de bron (Schema From Schema Feature / From First Feature). Voor generieke workspaces.</li></ol>
+<h3>Formaatbeperkingen</h3><p>Elk formaat heeft eigen typen en grenzen. Een Shapefile (dbf) staat attribuutnamen van maximaal 10 tekens toe: FME kort ze in. Stuur dat zelf met <code>AttributeRenamer</code>, of kies GeoPackage.</p>
+<h3>FeatureReader en FeatureWriter</h3><p>Deze transformers lezen en schrijven <i>midden</i> in de workspace. <code>FeatureWriter</code> geeft daarna een summary-feature door, zodat je na het schrijven verder kunt; sinds 2026.3 met een opt-in Rejected-poort.</p>`,
+terms:[["Source schema","Feature types en attributen zoals de reader ze ziet."],["Destination schema","Wat de writer gaat schrijven."],["Dynamisch schema","Writer neemt het schema van de invoer over."],["Fanout","Uitvoer splitsen naar bestanden of lagen per attribuutwaarde."],["Search Envelope","Ruimtelijk filter in de reader."]],
+quiz:[["Je schrijft naar Shapefile en 'bevolkingsdichtheid' heet ineens 'bevolkings'. Waarom?",["Bug in FME","Shapefile-attribuutnamen zijn maximaal 10 tekens","Het attribuut is null","De reader is fout"],1,"Gebruik AttributeRenamer of een ander formaat zoals GeoPackage."],
+["Hoe maak je één bestand per gemeente?",["Met Dataset Fanout op het gemeente-attribuut","Met een Sorter","Met een Tester","Kan niet"],0,"Fanout splitst de uitvoer per waarde."],
+["Welke reader-parameter filtert ruimtelijk al bij het lezen?",["Where Clause","Search Envelope","Fanout","Transaction Interval"],1,"Veel sneller dan achteraf met een SpatialFilter."],
+["Wanneer kies je een dynamisch schema?",["Als de doelstructuur vast is","Als de workspace elk invoerschema moet doorgeven","Bij CSV","Nooit"],1,"Ideaal voor generieke kopieer-workspaces."]]},
+
+{id:"attr",t:"Attributen & testen",s:"Tester, missing vs null vs leeg, regex en conditionele waarden.",
+lead:"Zo'n 40 transformers dekken het grootste deel van alle workspaces. Hier oefen je de belangrijkste: testen, filteren en tekst opschonen, inclusief het verschil tussen een ontbrekend, een null en een leeg attribuut.",
+tabs:[{n:"Tester-lab",v:"tester"},{n:"Regex-lab",v:"regex"}],
+prose:`<h3>De kernset</h3><ul><li><b>Attributen</b>: <code>AttributeManager</code> (alles in één stap, ook waarden van vorige/volgende feature), <code>AttributeCreator</code>, <code>AttributeRenamer</code>, <code>AttributeKeeper</code>, <code>AttributeRemover</code>, <code>AttributeExposer</code>.</li><li><b>Tekst</b>: <code>StringReplacer</code> (met regex), <code>StringConcatenator</code>, <code>SubstringExtractor</code>, <code>StringCaseChanger</code>, <code>AttributeSplitter</code>.</li><li><b>Rekenen</b>: <code>ExpressionEvaluator</code>, <code>Counter</code>, <code>StatisticsCalculator</code>.</li><li><b>Filteren</b>: <code>Tester</code>, <code>TestFilter</code> (meerdere uitgangen), <code>AttributeFilter</code>, <code>AttributeRangeFilter</code>, <code>DuplicateFilter</code>, <code>GeometryFilter</code>.</li><li><b>Validatie</b>: <code>AttributeValidator</code>, <code>NullAttributeMapper</code>.</li></ul>
+<h3>Missing, null en leeg</h3><p>Een attribuut kan <b>ontbreken</b> (bestaat niet op deze feature), <b>null</b> zijn, of een <b>lege string</b> bevatten. De Tester heeft daarvoor aparte operatoren: <i>Attribute Is Missing</i>, <i>Attribute Is Null</i>, <i>Attribute Is Empty String</i> en <i>Attribute Has a Value</i> (geen van de drie). Writers behandelen ze verschillend; maak het expliciet met <code>NullAttributeMapper</code>.</p>
+<h3>Tekstvergelijking is geen getalvergelijking</h3><p>Bij de Tester kies je de <i>Comparison Mode</i>: automatisch, numeriek of tekst. Als tekst is <code>"900" &gt; "10000"</code> waar, omdat '9' na '1' komt. Let daarop bij CSV-data, waar alles tekst is.</p>
+<h3>Conditionele waarden</h3><p>In bijna elk parametervak kies je <i>Conditional Value</i>: een als-dan-anders-tabel met dezelfde tests als de Tester. Dat vervangt vaak een hele <code>TestFilter</code>-tak.</p>
+<h3>Regex in de StringReplacer</h3><div class="formula">Patroon:      ^(\\d{4})\\s*-?\\s*([A-Za-z]{2})$
+Vervanging:   \\1 \\2          (capture groups)
+Resultaat:    3511ab → 3511 ab   (daarna StringCaseChanger: UPPER)</div>`,
+terms:[["Tester","Eén of meer tests; uitgangen Passed en Failed."],["Missing","Het attribuut bestaat niet op de feature."],["Null","Het attribuut bestaat, maar heeft geen waarde."],["Conditional Value","Als-dan-anders-waarde in een parameter."],["Capture group","Deel van een regex tussen haakjes, terug te gebruiken als \\1."]],
+quiz:[["Een CSV-kolom is leeg in één rij. Wat is het attribuut dan meestal?",["Missing","Een lege string","Een getal","Een list"],1,"CSV kent geen null; een lege cel wordt een lege string."],
+["Welke test is waar voor een attribuut dat wél bestaat en een echte waarde heeft?",["Is Missing","Is Null","Attribute Has a Value","Is Empty String"],2,"Has a Value = niet missing, niet null en niet leeg."],
+["Waarom is \"900\" > \"10000\" waar?",["Afronding","Bij tekstvergelijking telt het eerste teken: 9 komt na 1","FME rekent fout","Door null-waarden"],1,"Kies numerieke vergelijking bij getallen."],
+["Wat betekent \\1 in de vervanging van een regex?",["Het eerste teken","De eerste capture group","Regel 1","Een backslash"],1,"Alles wat tussen de eerste haakjes matchte."]]},
+
+{id:"join",t:"Joins & lists",s:"FeatureJoiner, FeatureMerger, sleutels en 1:n-relaties.",
+lead:"Data koppelen is dagelijks werk: kerncijfers aan gemeenten, adressen aan panden. Het misgaat bijna altijd op de sleutel, of op een 1:n-relatie die je niet had verwacht.",
+tabs:[{n:"FeatureJoiner",v:"joiner"},{n:"Lists",v:"lists"}],
+prose:`<h3>Welke join kies je?</h3><ul><li><code>FeatureJoiner</code>: SQL-achtige join (Inner, Left, Full Outer) op één of meer sleutels. Snel en voorspelbaar.</li><li><code>FeatureMerger</code>: Requestor + Supplier; bouwt lists bij 1:n met <i>Generate List</i>, en regelt conflicten.</li><li><code>DatabaseJoiner</code>: zoekt per feature in een database-tabel. Niet blocking; gebruikt de index van de database.</li><li><code>InlineQuerier</code>: echte SQL (SQLite) op je features, met GROUP BY en subqueries.</li><li><code>SpatialRelator</code> en <code>PointOnAreaOverlayer</code>: ruimtelijk koppelen (module 6).</li></ul>
+<h3>Sleutels die niet matchen</h3><p>Klassiekers: <code>GM0344</code> tegen <code>344</code>, voorloopnullen (<code>0344</code> tegen <code>344</code>), spaties en hoofdletters. Normaliseer de sleutel aan beide kanten vóór de join, en kijk altijd naar de <i>Unjoined</i>-poorten.</p>
+<h3>1:n en het cartesisch product</h3><p>Komt een sleutel meerdere keren voor aan beide kanten, dan krijg je elke combinatie: 3 × 4 = 12 features in plaats van 3. Herken het aan de record counts en los het op met een unieke sleutel of <code>DuplicateFilter</code>.</p>
+<h3>Lists</h3><p>Een list is een attribuut met meerdere waarden: <code>_buurten{0}.naam</code>, <code>_buurten{1}.naam</code>… Ze ontstaan door <code>FeatureMerger</code>, <code>ListBuilder</code>, <code>SpatialRelator</code> en JSON-parsing. Bewerk ze met <code>ListExploder</code> (elk element een feature), <code>ListIndexer</code>, <code>ListElementCounter</code>, <code>ListSorter</code>, <code>ListConcatenator</code> en <code>ListSummer</code>. Lists zijn standaard verborgen: expose de elementen die je nodig hebt.</p>`,
+terms:[["Inner join","Alleen features met een match aan beide kanten."],["Left join","Alle features links, aangevuld waar er een match is."],["Unjoined","Features zonder match; altijd controleren."],["List","Attribuut met meerdere waarden: naam{i}.attribuut."],["ListExploder","Maakt van elk list-element een eigen feature."]],
+quiz:[["Links staat 'GM0344', rechts '344'. Wat gebeurt er bij een Inner join?",["Ze matchen","Ze matchen niet en vallen weg","FME raadt het","Er komt een fout"],1,"Normaliseer de sleutel eerst."],
+["Links 3 features met sleutel A, rechts 4 met sleutel A. Hoeveel features geeft een join?",["3","4","7","12"],3,"Elke combinatie: 3 × 4."],
+["Hoe maak je van elk list-element een eigen feature?",["ListIndexer","ListExploder","ListConcatenator","Aggregator"],1,"De exploder 'pakt de list uit'."],
+["Welke join werkt niet blocking en gebruikt de database-index?",["FeatureJoiner","FeatureMerger","DatabaseJoiner","InlineQuerier"],2,"Handig bij een grote tabel die je niet helemaal wilt lezen."]]},
+
+{id:"crs",t:"Coördinaatsystemen",s:"RD New, WGS84 en het verschil tussen Setter en Reprojector.",
+lead:"Elke feature draagt een coördinaatsysteem. Een label zetten is iets anders dan coördinaten omrekenen. Wie die twee verwart, ziet zijn Utrechtse panden in de oceaan verschijnen.",
+tabs:[{n:"Setter of Reprojector?",v:"crs"}],
+prose:`<h3>Systemen in Nederland</h3><ul><li><b>EPSG:28992</b>, Amersfoort / RD New: standaard voor BAG, BGT, CBS en kadaster. Meters, oorsprong zo gekozen dat x en y in Nederland positief zijn en x altijd kleiner dan y.</li><li><b>EPSG:7415</b>: RD New + NAP-hoogte, voor 3D (AHN, 3D BAG).</li><li><b>EPSG:4258</b>: ETRS89, voor Europese uitwisseling.</li><li><b>EPSG:4326</b>: WGS84 in graden. Standaard voor GeoJSON en GPS.</li><li><b>EPSG:3857</b>: Web Mercator voor webkaarten.</li></ul>
+<h3>Drie transformers</h3><ul><li><code>Reprojector</code>: rekent de coördinaten om naar een ander systeem (sinds 2025.1 met Rejected-poort).</li><li><code>CoordinateSystemSetter</code>: zet alleen het label. De getallen blijven gelijk.</li><li><code>CoordinateSystemExtractor</code>: schrijft het systeem naar een attribuut.</li></ul>
+<h3>Nauwkeurigheid RD ↔ ETRS89</h3><p>Voor nauwkeurig werk gebruik je de officiële transformatie RDNAPTRANS™ (met correctiegrid). Een eenvoudige benadering, zoals de polynoom in dit experiment, zit er al snel een meter naast.</p>
+<h3>Snelle diagnose</h3><p>Getallen rond <code>155000, 463000</code> zijn RD-meters. Getallen rond <code>52, 5</code> zijn graden. Staat er EPSG:4326 bij getallen van zes cijfers, dan is het label fout: gebruik de Setter (met het juiste label), en daarna pas eventueel de Reprojector.</p>`,
+terms:[["EPSG-code","Nummer van een coördinaatsysteem in het EPSG-register."],["RD New","Nederlands stelsel, EPSG:28992, in meters."],["Reprojector","Rekent coördinaten om naar een ander systeem."],["CoordinateSystemSetter","Zet alleen het label, rekent niets om."],["RDNAPTRANS™","Officiële transformatie tussen RD/NAP en ETRS89."]],
+quiz:[["Coördinaten 136013, 455943 met label EPSG:4326. Wat is er mis?",["Niets","Het zijn RD-meters met een verkeerd label","Het zijn graden","De x en y zijn omgedraaid"],1,"Eerst het juiste label zetten (28992), dan pas omrekenen."],
+["Welke transformer verandert de getallen van de coördinaten?",["CoordinateSystemSetter","Reprojector","CoordinateSystemExtractor","AttributeManager"],1,"De Setter verandert alleen het label."],
+["In welk systeem verwacht GeoJSON coördinaten?",["RD New","WGS84 (EPSG:4326)","Web Mercator","Maakt niet uit"],1,"De GeoJSON-standaard (RFC 7946) gebruikt WGS84."],
+["Je moet op centimeters nauwkeurig van RD naar ETRS89. Wat gebruik je?",["Een eenvoudige polynoom","RDNAPTRANS™","Web Mercator","De Setter"],1,"De officiële, grid-gebaseerde transformatie."]]},
+
+{id:"spatial",t:"Ruimtelijke analyse",s:"Bufferer, SpatialFilter, NeighborFinder en predicaten.",
+lead:"Ruimtelijke kracht is waar FME zich onderscheidt van gewone ETL-tools. Als expert weet je welke transformer welke ruimtelijke vraag het snelst beantwoordt.",
+tabs:[{n:"Buffer, filter & buren",v:"spatial"}],
+prose:`<h3>Welke vraag, welke transformer?</h3><ul><li><b>Welke punten liggen in welk vlak?</b> <code>PointOnAreaOverlayer</code>: sneller dan een algemene relator.</li><li><b>Algemene relatie</b> (intersects, contains, within, touches…): <code>SpatialFilter</code> (doorlaten of tegenhouden) en <code>SpatialRelator</code> (tellen of een list bouwen).</li><li><b>Bufferen</b>: <code>Bufferer</code>. De afstand is in de eenheid van het systeem: meters in RD, graden in WGS84!</li><li><b>Dichtstbijzijnde</b>: <code>NeighborFinder</code> met Max Distance en Number of Neighbors; geeft <code>_distance</code> en de attributen van de buur.</li><li><b>Overlap opknippen</b>: <code>AreaOnAreaOverlayer</code>, <code>LineOnAreaOverlayer</code>.</li><li><b>Samenvoegen</b>: <code>Dissolver</code> (vlakken), <code>LineCombiner</code> (lijnen), <code>Aggregator</code> (multi-geometrie).</li><li><b>Uitknippen</b>: <code>Clipper</code>, met <i>Clippers First</i> voor betere performance.</li></ul>
+<h3>Predicaten</h3><p><b>Intersects</b>: raakt of overlapt, hoe weinig ook. <b>Contains</b>: A bevat B volledig. <b>Within</b>: het omgekeerde. <b>Touches</b>: alleen de randen raken. De keuze bepaalt welke panden 'binnen 300 m' tellen: elk pand dat de buffer raakt, of alleen panden die er volledig in liggen?</p>
+<h3>Buffer of NeighborFinder?</h3><p>Een buffer beantwoordt 'wat ligt binnen X meter?' met ja of nee. De NeighborFinder geeft de echte afstand tot de dichtstbijzijnde. Gebruik de afstand als je wilt rangschikken of klassen wilt maken.</p>`,
+terms:[["Bufferer","Maakt een zone op afstand rond een geometrie."],["SpatialFilter","Laat features door op basis van een ruimtelijk predicaat."],["Intersects","Raakt of overlapt."],["Contains","Bevat de ander volledig."],["NeighborFinder","Zoekt de dichtstbijzijnde buur en geeft _distance."]],
+quiz:[["Je buffert 300 in een dataset in EPSG:4326. Wat krijg je?",["300 meter","300 graden: een buffer om de hele wereld","Een fout","300 kilometer"],1,"Eerst herprojecteren naar een systeem in meters."],
+["Welk predicaat telt een pand dat half in de buffer ligt wél mee?",["Contains","Intersects","Within","Disjoint"],1,"Intersects is waar zodra er overlap is."],
+["Wat is de snelste manier om punten aan vlakken te koppelen?",["SpatialRelator","PointOnAreaOverlayer","Bufferer","Clipper"],1,"Gespecialiseerd voor punt-in-vlak."],
+["Welk attribuut geeft de NeighborFinder?",["_area","_distance","_count","_overlaps"],1,"De afstand tot de gevonden buur."]]},
+
+{id:"geom",t:"Geometrie valideren",s:"Self-intersections, dubbele punten en reparatie.",
+lead:"Ongeldige geometrie is de grootste oorzaak van mislukte overlays en dissolves. Valideer daarom vóór je ruimtelijk gaat rekenen. In dit lab maak je zelf een ongeldige polygoon.",
+tabs:[{n:"Polygoon-lab",v:"valid"}],
+prose:`<h3>Het geometriemodel</h3><p>FME beschrijft geometrie met o.a. <code>fme_type</code> (fme_point, fme_line, fme_area, fme_no_geom…) en <code>fme_geometry</code>. Daarnaast bestaan aggregaten (multi), donuts (vlak met gat), bogen, raster, puntenwolken en 3D (surface, solid). Een feature kan ook géén geometrie hebben, zoals een rij uit een CSV.</p>
+<h3>Wat controleert de GeometryValidator?</h3><ul><li><b>Self-intersections</b>: een rand kruist een andere rand van dezelfde polygoon (een 'vlinderdas').</li><li><b>Duplicate consecutive points</b>: twee keer hetzelfde punt achter elkaar.</li><li><b>Null of degenerate geometry</b>: bijvoorbeeld een vlak zonder oppervlak.</li><li><b>OGC Simple / OGC Valid</b>: de regels van de OGC-standaard.</li><li><b>Wrong orientation</b> en meer.</li></ul><p>Met <i>Repair</i> lost de validator veel problemen zelf op; de rest gaat naar de Failed-poort met de reden in een attribuut.</p>
+<h3>Waarom het telt</h3><p>Bij een vlinderdas heffen de twee lussen elkaar deels op in de oppervlakteformule (shoelace): de berekende oppervlakte klopt niet. En overlays struikelen over randen die zichzelf kruisen.</p>
+<h3>Andere geometrie-transformers</h3><p><code>VertexCreator</code>, <code>GeometryReplacer</code> (uit WKT/WKB/GeoJSON), <code>GeometryExtractor</code>, <code>CenterPointReplacer</code>, <code>Generalizer</code>, <code>Snapper</code>, <code>AreaCalculator</code>, <code>LengthCalculator</code> en <code>GeometryFilter</code> (stroom splitsen per geometrietype).</p>`,
+terms:[["Self-intersection","Een rand die een andere rand van dezelfde vorm kruist."],["Shoelace-formule","Berekent oppervlakte uit de hoekpunten."],["GeometryValidator","Controleert en repareert geometrie."],["OGC Valid","Geldig volgens de OGC Simple Features-regels."],["Donut","Vlak met één of meer gaten."]],
+quiz:[["Waarom valideer je geometrie vóór een overlay?",["Voor de kleur","Ongeldige geometrie laat overlays mislukken of fout rekenen","Het is verplicht in FME","Voor de projectie"],1,"Valideer en repareer eerst."],
+["Wat gebeurt er met de oppervlakte van een vlinderdas-polygoon?",["Die klopt gewoon","De lussen heffen elkaar deels op: de waarde is te klein","Die wordt negatief oneindig","Die is altijd 0"],1,"Daarom is de berekende oppervlakte onbetrouwbaar."],
+["Welke transformer splitst een stroom op geometrietype?",["GeometryFilter","Tester","Sorter","Clipper"],0,"Punten, lijnen en vlakken elk een eigen poort."],
+["Wat is een donut?",["Een cirkel","Een vlak met een gat","Een lijn","Een raster"],1,"Bijvoorbeeld een perceel rond een binnenplaats."]]},
+
+{id:"expr",t:"Parameters & expressies",s:"User parameters, de Text Editor en conditionele waarden.",
+lead:"Een expert-workspace is herbruikbaar: paden, filters en instellingen zijn parameters, en waarden bereken je in de Text Editor met FME-functies. In dit lab typ je zelf expressies.",
+tabs:[{n:"Text Editor-lab",v:"texted"},{n:"Conditionele waarde",v:"cond"}],
+prose:`<h3>User parameters</h3><ul><li>Typen: Text, Number, Choice, Yes/No, File/Folder/URL, Date/Time, Coordinate System, Database Connection, Web Connection, Attribute Name en meer.</li><li>Gebruik: <code>$(BRONMAP)</code> in parameters, of <code>fme.macroValues['BRONMAP']</code> in Python.</li><li><b>Published</b> = zichtbaar bij uitvoeren (ook in FME Flow); <b>private</b> = intern; <b>scripted</b> = berekend met Python bij het starten.</li><li><i>Conditional Visibility</i> toont een parameter alleen als hij relevant is (sinds 2025.0 met samengestelde voorwaarden).</li><li>Sinds 2025.2 heten 'published parameters' in de interface 'user parameters'.</li></ul>
+<h3>FME-functies</h3><div class="formula">@Value(straatnaam) @Value(huisnummer)      attribuut lezen
+@Evaluate(@Value(oppervlakte) / 10000)    rekenen (m² → ha)
+@UpperCase(@Trim(@Value(plaats)))         tekst bewerken
+@round(@Value(x), 2)                      afronden
+$(FME_MF_DIR)                             map van de workspace</div>
+<p>Functies kun je nesten; de binnenste wordt eerst uitgerekend. Rekenen gebeurt alleen binnen <code>@Evaluate()</code>: zonder die functie is <code>1+1</code> gewoon de tekst '1+1'.</p>
+<h3>Datums</h3><p>FME werkt intern met het formaat <code>%Y%m%d%H%M%S</code>, bijvoorbeeld <code>20261211121500</code>. Gebruik <code>DateTimeConverter</code> om van en naar andere formaten te gaan en <code>DateTimeCalculator</code> om met intervallen te rekenen.</p>
+<h3>Conditionele waarden</h3><p>Een als-dan-anders-tabel in een parameter. De tests worden van boven naar beneden gelezen; de eerste die waar is, wint. De volgorde van je regels doet er dus toe.</p>`,
+terms:[["User parameter","Instelbare waarde van een workspace, zoals een pad of filter."],["$(NAAM)","Verwijzing naar een parameter."],["@Value()","Leest een attribuut van de huidige feature."],["@Evaluate()","Rekent een wiskundige expressie uit."],["Conditional Value","Waarde met als-dan-anders-regels."]],
+quiz:[["Wat geeft '1+1' in een tekstveld zonder @Evaluate?",["2","De tekst 1+1","Een fout","Null"],1,"Rekenen gebeurt alleen binnen @Evaluate()."],
+["Hoe lees je in Python de parameter BRONMAP?",["$(BRONMAP)","fme.macroValues['BRONMAP']","@Value(BRONMAP)","os.BRONMAP"],1,"macroValues bevat alle parameters."],
+["Bij een conditionele waarde zijn twee regels waar. Welke wint?",["De laatste","De eerste van boven","Een willekeurige","Beide worden samengevoegd"],1,"Van boven naar beneden; de eerste die waar is."],
+["Wat is het interne datumformaat van FME?",["DD-MM-YYYY","%Y%m%d%H%M%S","Unix-tijd","Excel-serienummer"],1,"Bijvoorbeeld 20261211121500."]]},
+
+{id:"python",t:"Python in FME",s:"PythonCaller, state over features heen en close().",
+lead:"Python vult de laatste 5% die geen transformer dekt. De PythonCaller krijgt features één voor één binnen, kan state bijhouden en in close() extra features uitsturen. Stap hier zelf door de code.",
+tabs:[{n:"PythonCaller-stapper",v:"py"}],
+prose:`<h3>Het sjabloon</h3><div class="formula">import fme
+import fmeobjects
+
+class FeatureProcessor(object):
+    def __init__(self):
+        self.teller = {}                    # state over features heen
+
+    def input(self, feature):               # per feature
+        gem = feature.getAttribute('gemeente')
+        inw = int(feature.getAttribute('inwoners') or 0)
+        self.teller[gem] = self.teller.get(gem, 0) + inw
+        if inw >= 5000:
+            feature.setAttribute('klasse', 'groot')
+        self.pyoutput(feature)
+
+    def close(self):                        # na de laatste feature
+        for gem, totaal in self.teller.items():
+            f = fmeobjects.FMEFeature()
+            f.setAttribute('gemeente', gem)
+            f.setAttribute('totaal', totaal)
+            self.pyoutput(f)</div>
+<h3>Belangrijke API</h3><ul><li><code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code>, <code>getAllAttributeNames()</code>.</li><li><code>getGeometry()</code> en <code>setGeometry()</code> met <code>fmeobjects.FMEPoint</code>, <code>FMELine</code>, <code>FMEPolygon</code>.</li><li>Attributen die je in Python maakt, geef je op bij <i>Attributes to Expose</i>; anders zie je ze niet in de rest van de workspace.</li></ul>
+<h3>Andere plekken voor Python</h3><ul><li><b>Startup Script</b> en <b>Shutdown Script</b> op workspace-niveau, bijvoorbeeld een map aanmaken of na afloop een bestand verplaatsen.</li><li><b>Scripted parameters</b> en de <code>PythonCreator</code>.</li><li>Sinds 2025.2 kun je Python bewerken in een externe editor zoals VS Code.</li></ul>
+<h3>Vuistregel</h3><p>Bestaat er een transformer voor, gebruik die: die is meestal sneller, beter leesbaar voor collega's en werkt met bulkverwerking. Python is voor logica die anders tien transformers kost.</p>`,
+terms:[["PythonCaller","Transformer die Python-code per feature uitvoert."],["input()","Wordt per binnenkomende feature aangeroepen."],["close()","Wordt één keer aangeroepen na de laatste feature."],["pyoutput()","Stuurt een feature naar de uitgang."],["Attributes to Expose","Nieuwe attributen zichtbaar maken voor de workspace."]],
+quiz:[["Wanneer wordt close() aangeroepen?",["Voor elke feature","Eén keer, na de laatste feature","Bij het openen van de workspace","Nooit"],1,"Ideaal voor samenvattingen."],
+["Je maakt in Python een attribuut 'klasse', maar ziet het niet in de volgende transformer. Wat mist er?",["Een Logger","Het staat niet bij Attributes to Expose","Een Sorter","Een herstart"],1,"Expose maakt het zichtbaar in Workbench."],
+["Hoe stuur je een feature naar de uitgang?",["return feature","self.pyoutput(feature)","print(feature)","feature.write()"],1,"pyoutput kan ook meerdere keren per input."],
+["Wanneer kies je beter een transformer dan Python?",["Nooit","Als er een transformer voor bestaat","Altijd","Alleen bij raster"],1,"Leesbaarder en vaak sneller."]]},
+
+{id:"api",t:"API's & JSON",s:"HTTPCaller, paginering en JSON-queries.",
+lead:"Steeds meer data komt uit web-API's. Een API geeft zelden alles in één keer: je moet pagineren, binnen de limieten blijven en de JSON-antwoorden omzetten naar features.",
+tabs:[{n:"Paginering",v:"paging"},{n:"JSON-query",v:"jsonq"}],
+prose:`<h3>De HTTPCaller</h3><p>Doet GET, POST, PUT en DELETE met headers en een body. Het antwoord gaat naar een attribuut of bestand; de statuscode staat in <code>_http_status_code</code>. Handel 4xx- en 5xx-antwoorden af via de Rejected-poort.</p>
+<h3>Authenticatie</h3><p>Gebruik <b>Web Connections</b> voor OAuth 2.0 (Microsoft Graph, Google, Esri, Salesforce). Sinds 2025.2 loopt het aanmelden via je systeembrowser. Zet tokens nooit hard in de workspace.</p>
+<h3>Paginering: drie patronen</h3><ol><li><b>Offset/limit</b>: je weet het totaal, dus genereer alle pagina's vooraf (bijvoorbeeld met <code>Cloner</code>) en roep ze parallel aan.</li><li><b>Next-link</b>: elk antwoord bevat de URL van de volgende pagina. Je moet in een loop werken; sinds 2026.2 kan dat native op het canvas.</li><li><b>Cursor/token</b>: zoals next-link, maar met een token als parameter.</li></ol><p>Let op rate limits: stel <i>Maximum Number of Concurrent HTTP Requests</i> in, en gebruik bij strenge limieten de <code>Decelerator</code>.</p>
+<h3>JSON omzetten</h3><ul><li><code>JSONFragmenter</code>: elk element van een array wordt een feature, bijv. <code>json["features"][*]</code>.</li><li><code>JSONExtractor</code>: één waarde ophalen, bijv. <code>json["links"][0]["href"]</code>.</li><li><code>JSONFlattener</code>: geneste objecten plat slaan naar attributen.</li><li><code>JSONTemplater</code>: JSON opbouwen; <code>JSONValidator</code>: controleren tegen een schema.</li></ul><p>Sinds 2026.2 is JSON ook een volwaardig formaat met feature types en attribuutschema's. Voor GeoJSON gebruik je <code>GeometryReplacer</code> om de geometrie te maken.</p>`,
+terms:[["HTTPCaller","Doet HTTP-verzoeken vanuit een workspace."],["Paginering","Een groot resultaat in delen ophalen."],["Rate limit","Maximaal aantal verzoeken per tijdseenheid."],["JSON query","Pad naar een waarde, bijv. json[\"features\"][*]."],["Web Connection","Opgeslagen (OAuth-)aanmelding voor een webdienst."]],
+quiz:[["Een API geeft 100 records per pagina en heeft er 2.350. Hoeveel verzoeken?",["23","24","100","1"],1,"2.350 / 100 = 23,5, dus 24 pagina's."],
+["Bij welk patroon weet je pas na elk antwoord of er nog een pagina is?",["Offset/limit","Next-link","Geen","Bulk"],1,"Daarom heb je een loop nodig."],
+["Welke JSON-query maakt van elk element in de array 'features' een feature?",["json[\"features\"]","json[\"features\"][*]","json[*]","features.all"],1,"[*] betekent: elk element."],
+["Waar staat de HTTP-statuscode na een HTTPCaller?",["_status","_http_status_code","fme_status","_response"],1,"Gebruik hem om fouten af te handelen."]]},
+
+{id:"db",t:"Databases & change detection",s:"Incrementeel laden met ChangeDetector en fme_db_operation.",
+lead:"Een hele tabel elke nacht leeggooien en opnieuw vullen werkt, maar is traag en riskant. Experts laden incrementeel: alleen wat veranderd is gaat naar de database.",
+tabs:[{n:"ChangeDetector",v:"change"}],
+prose:`<h3>Verbinden</h3><p>Gebruik <b>Database Connections</b>: gedeeld en versleuteld opgeslagen, nooit een wachtwoord in de workspace. Met FME Flow als opslag (sinds 2025.0) delen teams dezelfde verbindingen.</p>
+<h3>SQL in de workspace</h3><ul><li><code>SQLCreator</code>: draait een query zonder invoer, aan het begin.</li><li><code>SQLExecutor</code>: draait een query per binnenkomende feature, met <code>@Value()</code> in de SQL.</li></ul><div class="formula">SELECT identificatie, bouwjaar
+FROM bag.pand
+WHERE gemeentecode = '@Value(gemeentecode)'</div>
+<h3>Incrementeel laden</h3><ol><li>Lees de huidige tabel (Original) en de nieuwe bron (Revised).</li><li><code>ChangeDetector</code> vergelijkt op sleutel en attributen, en geeft vier uitgangen: Inserted, Updated, Deleted, Unchanged.</li><li>Zet <code>fme_db_operation</code> op <code>INSERT</code>, <code>UPDATE</code> of <code>DELETE</code>.</li><li>Writer: Feature Operation = <i>fme_db_operation</i>, met de sleutel als Match Column.</li></ol><p>Unchanged gooi je weg. Een tweede run zonder wijzigingen in de bron hoort 0 records te schrijven: dat is je test.</p>
+<h3>Upsert en bulk</h3><p>Met Feature Operation <code>UPSERT</code> en Match Columns doet de writer insert-of-update. Zorg voor een index op de match-kolommen, en verhoog <i>Features Per Transaction</i> bij grote loads.</p>`,
+terms:[["ChangeDetector","Vergelijkt twee versies en geeft Inserted/Updated/Deleted/Unchanged."],["fme_db_operation","Attribuut dat per feature de database-operatie bepaalt."],["Upsert","Insert als het record niet bestaat, anders update."],["Match Column","Kolom waarop de writer records herkent."],["SQLExecutor","Voert per feature een SQL-query uit."]],
+quiz:[["Wat schrijft een goede incrementele workspace bij een tweede run zonder bronwijzigingen?",["Alles opnieuw","0 records","Alleen deletes","Een fout"],1,"Alles is Unchanged."],
+["Welke waarde van fme_db_operation verwijdert een record?",["REMOVE","DELETE","DROP","TRUNCATE"],1,"INSERT, UPDATE, DELETE (en UPSERT)."],
+["Wat doe je met de Unchanged-uitgang?",["Opnieuw schrijven","Weggooien of alleen tellen","Naar Inserted sturen","Sorteren"],1,"Die hoeven niet naar de database."],
+["Waarop vergelijkt de writer bij UPDATE?",["Op de geometrie","Op de Match Columns","Op de volgorde","Op fme_feature_type"],1,"Meestal de primaire sleutel."]]},
+
+{id:"perf",t:"Performance",s:"Vroeg filteren, blocking beperken en parallel verwerken.",
+lead:"Het verschil tussen gevorderd en expert: je workspace draait op 50 miljoen features net zo betrouwbaar als op 500. Experimenteer met het rekenmodel en zie wat elke maatregel oplevert.",
+tabs:[{n:"Optimalisatie-lab",v:"perf"},{n:"Parallel verwerken",v:"parallel"}],
+prose:`<h3>Regels, in volgorde van impact</h3><ol><li><b>Filter zo vroeg mogelijk</b>: in de reader (Where Clause, Search Envelope, Feature Types to Read) of in de database, niet met een Tester na het lezen.</li><li><b>Gooi attributen weg</b> die je niet nodig hebt (<code>AttributeKeeper</code> vroeg in de stroom).</li><li><b>Beperk blocking transformers</b>, en gebruik <i>Input is Ordered by Group</i> als de data al gesorteerd binnenkomt. Dan geeft FME per groep vrij in plaats van alles vast te houden.</li><li><b>Bulkverwerking</b>: moderne transformers verwerken features in bulk. Sommige oudere transformers breken die bulk en vertragen de stroom.</li><li><b>Parallel processing</b> op transformers met Group By, zoals custom transformers.</li><li><b>De juiste ruimtelijke transformer</b>: <code>PointOnAreaOverlayer</code> in plaats van <code>SpatialRelator</code> voor punt-in-vlak.</li><li><b>Meten</b>: vergelijk tijd en geheugen in de log met een baseline.</li></ol>
+<h3>Debuggen</h3><ul><li>Data Caching en <i>Run to This</i> om één stap te isoleren.</li><li>Feature counts: een plotselinge verdubbeling na een join is een cartesisch product.</li><li>Breakpoints met feature debugging, en <code>Logger</code> met een maximum aantal features.</li></ul>
+<h3>Orkestratie</h3><p><code>WorkspaceRunner</code> (lokaal) en <code>FMEFlowJobSubmitter</code> (op Flow) starten per feature een andere workspace, bijvoorbeeld één job per gemeente. Zo splits je een groot proces in parallelle, herstartbare delen. Native loops op het canvas (sinds 2026.2) vervangen veel oude loop-constructies.</p>
+<p class="hint">Het rekenmodel in dit experiment is vereenvoudigd en dient om de verhoudingen te laten zien, niet om echte looptijden te voorspellen.</p>`,
+terms:[["Bulk mode","Features in groepen verwerken in plaats van één voor één."],["Input is Ordered by Group","Belofte dat groepen achter elkaar binnenkomen; scheelt geheugen."],["Parallel processing","Meerdere processen tegelijk per groep."],["WorkspaceRunner","Start per feature een andere workspace."],["Baseline","Eerste meting om verbeteringen tegen af te zetten."]],
+quiz:[["Wat levert meestal de meeste winst op?",["Mooiere annotaties","Zo vroeg mogelijk filteren, liefst in de reader","Meer Loggers","Een snellere monitor"],1,"Minder data = minder werk in elke stap."],
+["Wat doet 'Input is Ordered by Group'?",["Sorteren","Groepen vrijgeven zodra de volgende groep begint","Parallel draaien","Niets"],1,"Scheelt veel geheugen bij blocking transformers."],
+["Waarom wordt 8 processen zelden 8× zo snel?",["Door overhead en ongelijke groepen","Omdat FME maar 2 kernen gebruikt","Door de licentie","Dat wordt het wel"],0,"De grootste groep bepaalt vaak de eindtijd."],
+["Waarmee start je per gemeente een aparte job op FME Flow?",["Sorter","FMEFlowJobSubmitter","Counter","Tester"],1,"Lokaal doe je hetzelfde met de WorkspaceRunner."]]},
+
+{id:"flow",t:"FME Flow",s:"Automations, engines, wachtrijen en de REST API V4.",
+lead:"FME Flow maakt van je workspaces een dienst: ze draaien op een schema, reageren op gebeurtenissen, worden als web-app aangeboden en zijn via een REST API aan te roepen.",
+tabs:[{n:"Automation & engines",v:"auto"},{n:"REST API V4",v:"rest"}],
+prose:`<h3>Kernbegrippen</h3><ul><li><b>Repository</b>: map met gepubliceerde workspaces. Publiceer vanuit Workbench met <i>Publish to FME Flow</i>.</li><li><b>Engine</b>: proces dat jobs uitvoert. Meer engines = meer jobs tegelijk.</li><li><b>Queue en job routing</b>: zware jobs naar een eigen wachtrij, zodat korte jobs niet wachten.</li><li><b>Resources</b>: gedeelde mappen. Verwijs met <code>$(FME_SHAREDRESOURCE_DATA)</code> in plaats van lokale paden.</li><li><b>Connections</b> en <b>deployment parameters</b>: dezelfde workspace in test en productie, met een andere database.</li><li><b>Projects</b>: workspaces, automations en connections samen exporteren en importeren tussen omgevingen.</li></ul>
+<h3>Automations</h3><p>Een visuele keten: <b>trigger</b> (schema, Directory Watch, e-mail, webhook, handmatig, cloudopslag, Kafka) → <b>actie</b> (workspace, e-mail, log) → <b>success/failure</b>-uitgangen. Stuur bij falen altijd een melding met de joblog.</p>
+<h3>Flow Apps</h3><p><i>Workspace Apps</i> geven niet-FME-gebruikers een webformulier met de user parameters. Combineer met Data Download voor self-service: kies een gemeente en download een ZIP.</p>
+<h3>REST API V4</h3><p>V3 is sinds Flow 2025.1 deprecated. De documentatie van V4 staat op <code>https://&lt;flow-host&gt;/fmeapiv4/docs/index.html</code>. Een job start je met <code>POST /fmeapiv4/jobs</code> en de header <code>Authorization: fmetoken token=…</code>. Synchroon wachten: <code>GET /jobs/{id}/result?longPoll=true</code>; asynchroon: <code>GET /jobs/{id}</code> tot de status <code>success</code> of <code>failure</code> is. Het token heeft Repositories &gt; Run en Jobs &gt; Manage nodig.</p>
+<h3>Nieuw</h3><p>Data Virtualization (2025.1) bouwt REST API's direct op FME-workflows. Sinds 2026.2 draait FME Flow ook als MCP-server, zodat AI-agents workspaces als tools kunnen aanroepen.</p>`,
+terms:[["Engine","Proces op FME Flow dat jobs uitvoert."],["Automation","Keten van trigger, acties en uitkomsten."],["Queue","Wachtrij waarin jobs op een vrije engine wachten."],["Token","Sleutel voor de REST API, met beperkte rechten."],["Deployment parameter","Waarde die per omgeving verschilt."]],
+quiz:[["Jobs komen sneller binnen dan je engines ze afhandelen. Wat gebeurt er?",["Jobs verdwijnen","De wachtrij groeit","Engines draaien sneller","FME Flow stopt"],1,"Meer engines, of zware jobs naar een eigen queue."],
+["Welke REST-versie gebruik je voor nieuwe integraties?",["V2","V3","V4","V1"],2,"V3 is sinds 2025.1 deprecated."],
+["Hoe ziet de autorisatieheader eruit?",["Bearer <token>","fmetoken token=<token>","Basic <token>","X-FME <token>"],1,"Zoals in de documentatie van Safe."],
+["Je workspace werkt lokaal, maar faalt op Flow met 'bestand niet gevonden'. Eerste verdachte?",["De engine","Een lokaal pad in plaats van een resource-pad","Het token","De queue"],1,"Gebruik $(FME_SHAREDRESOURCE_DATA)."]]},
+
+{id:"review",t:"Expert-check",s:"Zoek de fouten in een workspace, zoals een reviewer.",
+lead:"Een expert-workspace werkt niet alleen, maar is ook leesbaar, veilig en onderhoudbaar. Hieronder staat een workspace met zes klassieke fouten. Vind ze allemaal.",
+tabs:[{n:"Workspace-review",v:"review"}],
+prose:`<h3>Waar reviewers op letten</h3><ul><li>Leesbare namen op transformers, niet <code>Tester_12</code>.</li><li>Annotaties per blok en bookmarks met kleur per fase: lezen, transformeren, valideren, schrijven.</li><li>Geen hard-coded paden of wachtwoorden: parameters, resources en connections.</li><li>Elke Rejected-poort afgehandeld: gelogd, geschreven of bewust beëindigd.</li><li>Vroeg filteren en attributen weggooien.</li><li>Geen verbindingen die kriskras lopen.</li><li>Versiebeheer: de workspace in Git, met een korte README.</li></ul>
+<h3>Custom transformers</h3><p>Herhaal je een blok vaker, maak er dan een custom transformer van: <i>embedded</i> (zit in de workspace) of <i>linked</i> (los <code>.fmx</code>-bestand, centraal te onderhouden). Ontwerp duidelijke parameters en poorten en schrijf de help-tekst: een goede custom transformer is een zwarte doos met een contract.</p>
+<h3>Certificering</h3><p>Safe Software biedt het examen <b>FME Certified Professional</b> aan (online, onder toezicht, ongeveer 3 uur; geldig 3 jaar). Daarna kun je <b>FME Flow Certified Professional</b> halen. Bereid je voor met de learning paths op FME Academy en controleer daar de actuele voorwaarden.</p>
+<h3>Eindproject</h3><p>Bouw een nachtelijke pipeline: lees CBS-buurten, BAG-data via een API en een CSV met voorzieningen; valideer; bereken per buurt kengetallen; laad incrementeel naar PostGIS; publiceer op FME Flow met een foutmelding per e-mail en een self-service app. Klaar als een tweede run 0 records schrijft en een collega de workspace in vijf minuten snapt.</p>`,
+terms:[["Custom transformer","Herbruikbaar blok transformers met eigen parameters."],["Linked","Custom transformer als los .fmx-bestand."],["Bookmark","Gekleurd kader rond een deel van de workspace."],["Annotatie","Uitleg bij een transformer of verbinding."],["FME Certified Professional","Officieel examen van Safe Software."]],
+quiz:[["Welke custom transformer onderhoud je centraal voor meerdere workspaces?",["Embedded","Linked","Private","Scripted"],1,"Eén .fmx, overal hetzelfde."],
+["Waarom is een wachtwoord in een SQLExecutor-parameter een probleem?",["Het is langzaam","Het staat leesbaar in de workspace en in Git","Het werkt niet","Het mag niet in SQL"],1,"Gebruik een Database Connection."],
+["Een Rejected-poort zonder verbinding: wat is het risico?",["Geen","Features verdwijnen ongemerkt","De workspace stopt altijd","Het wordt sneller"],1,"Log of schrijf ze altijd."],
+["Wat moet je hebben vóór je FME Flow Certified Professional doet?",["Niets","FME Certified Professional","Een masterdiploma","Een Flow-licentie van 5 jaar"],1,"Zo staat het op FME Academy."]]}
+];
+const STARTER={
+intro:{tab:0,simpel:"FME is een fabriek voor data. Aan de ene kant gaat ruwe data erin, in het midden staan machines (transformers), aan de andere kant komt nette data eruit.",vergelijk:"Een lopende band in een fabriek: elke machine doet één bewerking, en jij ziet precies hoeveel producten er langs elke machine gingen.",probeer:"Klik op 'Data Caching' en daarna op een bolletje dat langs de band rolt. Wat staat er in de feature?"},
+rw:{tab:0,simpel:"Elk bestandsformaat heeft eigen regels. Als je van het ene naar het andere formaat schrijft, moet je opletten dat alles past.",vergelijk:"Verhuizen naar een kleiner huis: niet elke kast past, soms moet je iets inkorten of anders neerzetten.",probeer:"Kies 'Shapefile' als doel. Welke kolomnamen worden ingekort?"},
+attr:{tab:0,simpel:"Met een Tester stel je een ja/nee-vraag aan elke rij. Ja gaat links, nee gaat rechts.",vergelijk:"Een portier bij de deur: 'Ben je ouder dan 18?' Wie geen identiteitsbewijs heeft (missing), komt er ook niet in.",probeer:"Kies de test 'Is Missing' en daarna 'Is Empty String'. Welke rijen gaan nu door?"},
+join:{tab:0,simpel:"Twee lijsten aan elkaar plakken op een gemeenschappelijk kenmerk, zoals de gemeentecode.",vergelijk:"Klassenlijst en cijferlijst naast elkaar leggen. Als op de ene lijst 'Jan' staat en op de andere 'J.', vind je hem niet terug.",probeer:"Kies 'Inner'. Hoeveel gemeenten blijven over? Zet daarna 'Normaliseer sleutel' aan."},
+crs:{tab:0,simpel:"Coördinaten zijn getallen die een plek aanwijzen. Maar dezelfde plek heeft in elk systeem andere getallen.",vergelijk:"Een temperatuur van 20 is lekker in Celsius en ijskoud in Fahrenheit. Je moet weten welke 'eenheid' erbij hoort.",probeer:"Kies 'Alleen label zetten (Setter)'. Waar komt Utrecht op de wereldkaart terecht?"},
+spatial:{tab:0,simpel:"Ruimtelijke vragen gaan over afstand en ligging: wat ligt binnen 300 meter van het station?",vergelijk:"Een cirkel met een passer om je huis trekken en kijken welke winkels erin vallen.",probeer:"Wissel tussen 'Intersects' en 'Contains'. Waarom verandert het aantal panden?"},
+geom:{tab:0,simpel:"Een vlak is een rij hoekpunten die rondloopt. Als de randen elkaar kruisen, klopt de vorm niet meer.",vergelijk:"Een elastiekje om spijkers: als je het in een 8 draait, is het geen normale vorm meer.",probeer:"Sleep een hoekpunt naar de overkant zodat de randen kruisen. Wat zegt de validator, en wat gebeurt er met de oppervlakte?"},
+expr:{tab:0,simpel:"In bijna elk veld in FME kun je een formule typen die met de gegevens van de rij rekent.",vergelijk:"Net als een formule in Excel, maar dan per feature.",probeer:"Klik op een paar voorbeelden en typ daarna zelf: @UpperCase(@Value(naam))"},
+python:{tab:0,simpel:"Als geen enkele machine in de fabriek doet wat je wilt, schrijf je een klein stukje code dat elk product één voor één bekijkt.",vergelijk:"Een kassamedewerker die elk product scant en bijhoudt wat er al langs is gekomen; aan het eind print hij de bon.",probeer:"Klik vijf keer op 'Volgende stap' en kijk hoe self.teller groeit."},
+api:{tab:0,simpel:"Een API geeft je data in hapjes, pagina voor pagina. Je blijft vragen tot alles binnen is.",vergelijk:"Een boek uit de bibliotheek dat je per hoofdstuk mag lenen.",probeer:"Zet de paginagrootte op 10 en daarna op 500. Hoeveel verzoeken zijn er nodig?"},
+db:{tab:0,simpel:"In plaats van elke nacht alles opnieuw in de database te zetten, schrijf je alleen wat veranderd is.",vergelijk:"Je hoeft niet je hele adresboek opnieuw over te schrijven als één vriend verhuist.",probeer:"Klik op 'Wijzig een rij' en 'Voeg een rij toe'. Welke SQL zou FME uitvoeren?"},
+perf:{tab:0,simpel:"Een workspace wordt sneller als hij minder data hoeft mee te sjouwen: eerder filteren, minder kolommen.",vergelijk:"Inpakken voor vakantie: hoe minder je meeneemt, hoe sneller je bij de gate bent.",probeer:"Zet 'Filter in de reader' aan. Hoeveel sneller wordt het?"},
+flow:{tab:0,simpel:"FME Flow is een server die je workspaces automatisch draait, bijvoorbeeld elke nacht, of zodra er een bestand binnenkomt.",vergelijk:"Een vaatwasser met een timer: jij laadt hem één keer in, hij draait vanzelf.",probeer:"Zet het aantal engines op 1 en de drukte hoog. Wat gebeurt er met de wachtrij?"},
+review:{tab:0,simpel:"Een goede workspace werkt niet alleen, maar is ook netjes en veilig, zodat een collega hem snapt.",vergelijk:"Een recept dat alleen jij kunt lezen, is geen goed recept.",probeer:"Klik op alles wat je verdacht vindt in de workspace. Vind je alle zes de fouten?"}
+};
+const DOC="https://docs.safe.com/fme/html/FME-Form-Documentation/FME-Transformers/Transformers/";
+const RES={
+intro:[["FME Academy","Gratis officiële cursussen en learning paths van Safe Software","https://academy.safe.com/"],["FME-documentatie","Elke transformer, reader en writer","https://docs.safe.com/"],["FME Community","Vragen stellen en meelezen","https://community.safe.com/"]],
+rw:[["FME 2025.2 update notes","Nieuwe termen in Workbench (Data Caching, Data Preview)","https://academy.safe.com/page/fme-2025-2-update-notes"],["PDOK","Gratis Nederlandse data om mee te oefenen","https://www.pdok.nl/"]],
+attr:[["Tester (documentatie)","Alle testoperatoren, ook missing, null en leeg",DOC+"tester.htm"],["StringReplacer (documentatie)","Tekst en regex vervangen",DOC+"stringreplacer.htm"]],
+join:[["FeatureJoiner (documentatie)","Inner, Left en Full Outer joins",DOC+"featurejoiner.htm"],["FeatureMerger (documentatie)","Requestor, Supplier en lists",DOC+"featuremerger.htm"]],
+crs:[["EPSG:28992 – RD New","Het Nederlandse Rijksdriehoeksstelsel","https://epsg.io/28992"],["Reprojector (documentatie)","Coördinaten omrekenen",DOC+"reprojector.htm"]],
+spatial:[["SpatialFilter (documentatie)","Ruimtelijke predicaten",DOC+"spatialfilter.htm"],["NeighborFinder (documentatie)","Dichtstbijzijnde buren en _distance",DOC+"neighborfinder.htm"]],
+geom:[["GeometryValidator (documentatie)","Alle controles en reparaties",DOC+"geometryvalidator.htm"]],
+expr:[["FME 2025.1 feature highlights","Onder meer nieuwe menu's en termen","https://community.safe.com/product-updates/fme-2025-1-feature-highlights-38558"]],
+python:[["PythonCaller (documentatie)","Sjabloon en API",DOC+"pythoncaller.htm"],["FME 2025.2 feature highlights","Onder meer de externe Python-editor","https://community.safe.com/product-updates/fme-2025-2-feature-highlights-39517"]],
+api:[["HTTPCaller (documentatie)","Verzoeken, headers en statuscodes",DOC+"httpcaller.htm"],["FME 2026.2 feature highlights","Native loops en JSON als volwaardig formaat","https://community.safe.com/product-updates/fme-2026-2-feature-highlights-40528"]],
+db:[["ChangeDetector (documentatie)","Inserted, Updated, Deleted en Unchanged",DOC+"changedetector.htm"]],
+perf:[["FME 2026.2 feature highlights","Native loops op het canvas","https://community.safe.com/product-updates/fme-2026-2-feature-highlights-40528"],["WorkspaceRunner (documentatie)","Workspaces vanuit een workspace starten",DOC+"workspacerunner.htm"]],
+flow:[["Een job starten via REST API V4","Stap voor stap, van Safe Software","https://support.safe.com/hc/en-us/articles/38420159907213"],["V3 REST API deprecated","Waarom je V4 gebruikt","https://support.safe.com/hc/en-us/articles/25407519073165"]],
+review:[["FME Certified Professional","Het examen en de voorbereiding","https://academy.safe.com/fme-certified-professional"],["FME Flow Certified Professional","Het vervolgexamen","https://academy.safe.com/fme-flow-certified-professional"]]};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const fmt=(v,d=1)=>Number(v).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise2(seed){const r=rng(seed),P=new Float32Array(256*256);for(let i=0;i<P.length;i++)P[i]=r();
+ const g=(x,y)=>P[((y&255)<<8)|(x&255)],s=t=>t*t*(3-2*t);
+ const n=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=s(x-xi),yf=s(y-yi);return lerp(lerp(g(xi,yi),g(xi+1,yi),xf),lerp(g(xi,yi+1),g(xi+1,yi+1),xf),yf)};
+ return(x,y,o=4)=>{let v=0,a=1,f=1,t=0;for(let i=0;i<o;i++){v+=a*n(x*f,y*f);t+=a;a*=.5;f*=2}return v/t}}
+function makeDEM(n,seed=7,sc=4){const N=noise2(seed),d=new Float32Array(n*n);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n;let h=N(u*sc,v*sc,5);h=h*h*1.6+.25*u;d[y*n+x]=200+h*900}return d}
+const ramp=(stops,t)=>{t=clamp(t,0,1);const i=Math.min(stops.length-2,Math.floor(t*(stops.length-1))),f=t*(stops.length-1)-i,a=stops[i],b=stops[i+1];return[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)]};
+const HYP=[[46,110,86],[120,160,90],[214,200,130],[176,124,80],[240,236,230]];
+const SEQ=[[247,251,255],[158,202,225],[66,146,198],[8,69,148]];
+const HEAT=[[255,255,204],[254,178,76],[240,59,32],[128,0,38]];
+const rgb=a=>`rgb(${a[0]|0},${a[1]|0},${a[2]|0})`;
+function hsl2rgb(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]}
+function slopeAspect(d,n,cs){const S=new Float32Array(n*n),A=new Float32Array(n*n),at=(x,y)=>d[clamp(y,0,n-1)*n+clamp(x,0,n-1)];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=at(x-1,y-1),b=at(x,y-1),c=at(x+1,y-1),dd=at(x-1,y),f=at(x+1,y),g=at(x-1,y+1),h=at(x,y+1),i=at(x+1,y+1);
+  const dx=((c+2*f+i)-(a+2*dd+g))/(8*cs),dy=((g+2*h+i)-(a+2*b+c))/(8*cs);
+  S[y*n+x]=Math.atan(Math.hypot(dx,dy))*57.29578;let asp=Math.atan2(dy,-dx)*57.29578;asp=asp<0?90-asp:asp>90?450-asp:90-asp;A[y*n+x]=asp%360}
+ return{S,A}}
+function hillshade(d,n,cs,az=315,alt=45){const r=Math.PI/180,zen=(90-alt)*r,azr=((360-az+90)%360)*r,out=new Float32Array(n*n),at=(x,y)=>d[clamp(y,0,n-1)*n+clamp(x,0,n-1)];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=at(x-1,y-1),b=at(x,y-1),c=at(x+1,y-1),dd=at(x-1,y),f=at(x+1,y),g=at(x-1,y+1),h=at(x,y+1),i=at(x+1,y+1);
+  const dx=((c+2*f+i)-(a+2*dd+g))/(8*cs),dy=((g+2*h+i)-(a+2*b+c))/(8*cs),sl=Math.atan(Math.hypot(dx,dy));let as=Math.atan2(dy,-dx);if(as<0)as+=2*Math.PI;
+  out[y*n+x]=Math.max(0,Math.cos(zen)*Math.cos(sl)+Math.sin(zen)*Math.sin(sl)*Math.cos(azr-as))}return out}
+function gridImage(n,fn){const c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),im=x.createImageData(n,n);
+ for(let i=0;i<n*n;i++){const v=fn(i);im.data[i*4]=v[0];im.data[i*4+1]=v[1];im.data[i*4+2]=v[2];im.data[i*4+3]=v[3]??255}x.putImageData(im,0,0);return c}
+function blit(ctx,img,x,y,w,h,smooth=false){ctx.imageSmoothingEnabled=smooth;ctx.drawImage(img,x,y,w,h);ctx.imageSmoothingEnabled=true}
+const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
+function colors(){const o={};for(const k of["paper","bg","ink","mute","line","water","contour","acc","ok","bad"]){probe.style.color=`var(--${k})`;o[k]=getComputedStyle(probe).color}return o}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- viz host ---------- */
+function makeHost(stage){
+ const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
+ const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
+  resize(){const r=fig.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;h.W=r.width;h.H=r.height;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);h.onResize&&h.onResize();if(h.W>40&&h.H>40)h.draw&&h.draw(0)},
+  loop(fn){const t0=performance.now();let last=t0;const f=t=>{if(!h.alive)return;if(h.W>40&&h.H>40)fn(Math.max(0,(t-t0)/1000),clamp((t-last)/1000,0,.05));last=t;requestAnimationFrame(f)};requestAnimationFrame(f)},
+  clear(){ctx.clearRect(0,0,h.W,h.H)},
+  el(html){const d=document.createElement("div");d.innerHTML=html;ctl.appendChild(d);return d},
+  slider(label,min,max,step,val,fn,f=v=>v){const w=document.createElement("label");w.innerHTML=`<span>${label}<output>${f(val)}</output></span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;const i=$("input",w),o=$("output",w);i.oninput=()=>{o.textContent=f(+i.value);fn(+i.value)};ctl.appendChild(w);return i},
+  seg(label,opts,idx,fn){const w=document.createElement("div");w.innerHTML=(label?`<div class="hint" style="margin-bottom:4px">${label}</div>`:"")+`<div class="seg">${opts.map((o,i)=>`<button type="button" class="${i===idx?"on":""}">${o}</button>`).join("")}</div>`;
+   const bs=[...w.querySelectorAll("button")];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(i)});ctl.appendChild(w);return w},
+  btn(t,fn,pri){const b=document.createElement("button");b.type="button";b.className="btn"+(pri?" pri":"");b.textContent=t;b.onclick=fn;ctl.appendChild(b);return b},
+  check(t,val,fn){const w=document.createElement("label");w.style.flexDirection="row";w.style.alignItems="center";w.innerHTML=`<input type="checkbox" ${val?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"> ${t}`;$("input",w).onchange=e=>fn(e.target.checked);ctl.appendChild(w);return w},
+  readout(){const d=document.createElement("div");d.className="readout";ctl.appendChild(d);return d},
+  hint(t){const d=document.createElement("p");d.className="hint";d.style.margin=0;d.innerHTML=t;ctl.appendChild(d);return d},
+  text(t,x,y,o={}){ctx.font=`${o.w||500} ${o.s||13}px Archivo,system-ui,sans-serif`;ctx.fillStyle=o.c||h.C.ink;ctx.textAlign=o.a||"left";ctx.textBaseline=o.b||"middle";if(o.bg){const m=ctx.measureText(t).width,p=4,xx=o.a==="center"?x-m/2:o.a==="right"?x-m:x;ctx.save();ctx.fillStyle=o.bg;ctx.fillRect(xx-p,y-(o.s||13)/2-p,m+2*p,(o.s||13)+2*p);ctx.restore();ctx.fillStyle=o.c||h.C.ink}ctx.fillText(t,x,y)}
+ };
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);h.ptr&&h.ptr(...pos(e),"down")});
+ cv.addEventListener("pointermove",e=>{h.ptr&&h.ptr(...pos(e),e.buttons?"drag":"move")});
+ cv.addEventListener("pointerup",e=>{h.ptr&&h.ptr(...pos(e),"up")});
+ cv.addEventListener("pointerleave",e=>{h.ptr&&h.ptr(-1,-1,"leave")});
+ const ro=new ResizeObserver(()=>h.resize());ro.observe(fig);h.ro=ro;
+ return h}
+const V={};
+/* ---------- FME-tekenhulpen ---------- */
+const RR=(ctx,x,y,w,hh,r)=>{w=Math.max(0,w);hh=Math.max(0,hh);r=Math.max(0,Math.min(r,w/2,hh/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+hh,r);ctx.arcTo(x+w,y+hh,x,y+hh,r);ctx.arcTo(x,y+hh,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+const MONO=(ctx,t,x,y,s=12,c="#14213d",a="left",w=400)=>{ctx.font=`${w} ${s}px ui-monospace,Menlo,Consolas,monospace`;ctx.fillStyle=c;ctx.textAlign=a;ctx.textBaseline="middle";ctx.fillText(t,x,y)};
+const KCOL={r:"#2b6cb0",w:"#7a4a2a",t:"#46506a",c:"#6b4fa0"};
+function tbox(h,x,y,w,hh,title,sub,kind="t",o={}){const{ctx,C}=h,col=KCOL[kind]||KCOL.t,hd=Math.min(22,hh);
+ RR(ctx,x,y,w,hh,7);ctx.fillStyle=o.fill||C.paper;ctx.fill();ctx.lineWidth=o.hl?2.5:1.3;ctx.strokeStyle=o.hl?C.acc:col;ctx.stroke();
+ ctx.save();RR(ctx,x,y,w,hh,7);ctx.clip();ctx.fillStyle=col;ctx.fillRect(x,y,w,hd);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(x+4,y,w-8,hh);ctx.clip();h.text(title,x+8,y+hd/2+.5,{s:w<120?10.5:12,w:600,c:"#fff"});if(sub)h.text(sub,x+8,y+hd+(hh-hd)/2,{s:w<120?10.5:11.5,c:C.mute});ctx.restore()}
+function pin(h,x,y,col,label,right=true){const{ctx}=h;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();if(label)h.text(label,x+(right?8:-8),y,{s:11,c:col,a:right?"left":"right",w:600})}
+const bez=(x1,y1,x2,y2,t)=>{const d=Math.max(30,Math.abs(x2-x1)*.5),cx1=x1+d,cx2=x2-d,u=1-t;return[u*u*u*x1+3*u*u*t*cx1+3*u*t*t*cx2+t*t*t*x2,u*u*u*y1+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y2]};
+function wire(h,x1,y1,x2,y2,col,lw=1.6,dash){const{ctx,C}=h,d=Math.max(30,Math.abs(x2-x1)*.5);ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo(x1+d,y1,x2-d,y2,x2,y2);ctx.strokeStyle=col||C.mute;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
+function badge(h,x,y,t,col){const{ctx}=h;ctx.font="600 11px Archivo,system-ui,sans-serif";const w=ctx.measureText(t).width+10;RR(ctx,x-w/2,y-9,w,18,9);ctx.fillStyle=col;ctx.fill();h.text(t,x,y,{s:11,w:600,c:"#fff",a:"center"})}
+const NL=n=>Number(n).toLocaleString("nl-NL");
+const BUURT=["Binnenstad","Lombok","Oog in Al","Tuinwijk","Wittevrouwen","Zuilen","Ondiep","Lunetten","Hoograven","Rivierenwijk","Kanaleneiland","Overvecht","Voordorp","Leidsche Rijn","Vleuten","De Meern","Hoge Weide","Terwijde","Dichterswijk","Votulast"];
+function buurten(n,seed=11){const r=rng(seed);return Array.from({length:n},(_,i)=>({id:i+1,naam:BUURT[i%BUURT.length]+(i>=BUURT.length?" "+(Math.floor(i/BUURT.length)+1):""),inwoners:Math.round(400+r()**1.6*11600),gem:["Utrecht","Zeist","Nieuwegein","Houten","IJsselstein"][Math.floor(r()**1.3*5)]}))}
+
+/* ===== Module 1: Wat is FME ===== */
+V.flow=h=>{
+ let N=24,speed=1,cache=true,sel=null,feats=[],t0=0,thr=5000;const ro=h.readout();
+ const reset=()=>{feats=buurten(N,5).map((f,i)=>({...f,t:-i*.42,edge:0,p:0,out:null}));t0=performance.now();sel=null};
+ h.slider("Aantal features",6,60,1,N,v=>{N=v;reset()});
+ h.slider("Tester: inwoners >",1000,10000,500,thr,v=>{thr=v;reset()},v=>NL(v));
+ h.check("Data Caching (klik op een bolletje)",cache,v=>{cache=v;if(!v)sel=null});
+ h.btn("Opnieuw draaien",()=>reset(),true);
+ h.hint("Elk bolletje is een feature. De getallen op de lijntjes zijn de record counts: zo zie je direct waar je data blijft.");
+ const L=()=>{const W=h.W,H=h.H,bw=Math.min(150,W*.19),bh=54,y=H*.44;return{bw,bh,
+  nodes:[{x:W*.03,y:y-bh/2,t:"CSV Reader",s:"buurten.csv",k:"r"},{x:W*.27,y:y-bh/2,t:"AttributeManager",s:"+ dichtheid",k:"t"},{x:W*.51,y:y-bh/2,t:"Tester",s:"inwoners > "+NL(thr),k:"t"},{x:W*.77,y:H*.2-bh/2,t:"GeoPackage Writer",s:"groot.gpkg",k:"w"},{x:W*.77,y:H*.7-bh/2,t:"CSV Writer",s:"klein.csv",k:"w"}]}};
+ const edges=lay=>{const n=lay.nodes,o=k=>[n[k].x+lay.bw,n[k].y+lay.bh/2+(k===2?0:0)],i=k=>[n[k].x,n[k].y+lay.bh/2];
+  return[[...o(0),...i(1)],[...o(1),...i(2)],[n[2].x+lay.bw,n[2].y+lay.bh*.38,...i(3)],[n[2].x+lay.bw,n[2].y+lay.bh*.8,...i(4)]]};
+ reset();
+ h.ptr=(x,y,ty)=>{if(ty!=="down"||!cache)return;let best=null,bd=16;for(const f of feats){if(f.px==null)continue;const d=Math.hypot(f.px-x,f.py-y);if(d<bd){bd=d;best=f}}sel=best};
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();const lay=L(),E=edges(lay),cnt=[0,0,0,0];
+  E.forEach((e,k)=>wire(h,...e,k===2?C.ok:k===3?C.bad:C.mute,1.8));
+  lay.nodes.forEach((n,k)=>tbox(h,n.x,n.y,lay.bw,lay.bh,n.t,n.s,n.k));
+  pin(h,E[2][0],E[2][1],C.ok,"Passed");pin(h,E[3][0],E[3][1],C.bad,"Failed");
+  for(const f of feats){f.t+=dt*speed*1.2;if(f.t<0){f.px=null;continue}
+   let p=f.t,k=0;const seq=[0,1,f.inwoners>thr?2:3];let pos=null;
+   for(;k<seq.length;k++){if(p<1){pos=bez(...E[seq[k]],p);break}cnt[seq[k]]++;p-=1}
+   if(!pos){f.px=null;f.done=true;continue}f.px=pos[0];f.py=pos[1];f.edge=seq[k];
+   ctx.beginPath();ctx.arc(pos[0],pos[1],f===sel?8:5.5,0,7);ctx.fillStyle=k<2?C.water:f.inwoners>thr?C.ok:C.bad;ctx.fill();if(f===sel){ctx.strokeStyle=C.acc;ctx.lineWidth=3;ctx.stroke()}}
+  const fin=feats.filter(f=>f.done),pas=fin.filter(f=>f.inwoners>thr).length;
+  E.forEach((e,k)=>{const m=bez(...e,.5);const c=k===0?feats.filter(f=>f.t>=1).length:k===1?feats.filter(f=>f.t>=2).length:k===2?fin.filter(f=>f.inwoners>thr).length:fin.length-pas;badge(h,m[0],m[1]-14,NL(c),k===2?C.ok:k===3?C.bad:C.ink)});
+  const all=fin.length===feats.length;
+  h.text(all?"Translation was SUCCESSFUL":"Bezig met vertalen…",W*.03,H-22,{s:13,w:600,c:all?C.ok:C.mute});
+  if(sel){const s=sel;ro.innerHTML=`<b>Gecachte feature #${s.id}</b><table><tr><td>naam</td><td>${esc(s.naam)}</td></tr><tr><td>inwoners</td><td>${NL(s.inwoners)}</td></tr>${s.t>=1?`<tr><td>dichtheid</td><td>${NL(Math.round(s.inwoners/1.8))} /km²</td></tr>`:""}<tr><td>fme_feature_type</td><td>buurten</td></tr><tr><td>fme_type</td><td>fme_area</td></tr><tr><td>nu op</td><td>${["Reader → AttributeManager","AttributeManager → Tester","Passed → writer","Failed → writer"][s.edge]}</td></tr></table>${s.t<1?'<p class="hint" style="margin:6px 0 0">Het attribuut <i>dichtheid</i> komt pas na de AttributeManager.</p>':""}`}
+  else ro.innerHTML=`<b>Record counts</b><table><tr><td>Gelezen</td><td>${feats.filter(f=>f.t>=1).length}</td></tr><tr><td>Passed (groot)</td><td>${pas}</td></tr><tr><td>Failed (klein)</td><td>${fin.length-pas}</td></tr></table>${cache?'<p class="hint" style="margin:6px 0 0">Klik op een bolletje om de feature te inspecteren.</p>':""}`});
+};
+V.feature=h=>{
+ let g=2,drag=-1;const ro=h.readout();
+ const G={0:[[136200,455900]],1:[[134800,454600],[135900,455500],[137200,455200],[138100,456300]],2:[[135200,455000],[137600,454800],[138200,456600],[136000,457100]]};
+ const P=JSON.parse(JSON.stringify(G));
+ h.seg("Geometrie",["Punt","Lijn","Vlak","Geen geometrie"],g,i=>{g=i;drag=-1;h.draw()});
+ h.btn("Hoekpunten terugzetten",()=>{Object.assign(P,JSON.parse(JSON.stringify(G)));h.draw()});
+ h.hint("Sleep de hoekpunten. Een feature is geometrie + attributen + coördinaatsysteem; FME voegt zelf format attributes toe (fme_…).");
+ const box=()=>{const W=h.W,H=h.H,m=Math.min(W*.48,H-40);return{x:14,y:(H-m)/2,s:m,x0:133000,y0:452000,ext:8000}};
+ const tp=(b,c)=>[b.x+(c[0]-b.x0)/b.ext*b.s,b.y+b.s-(c[1]-b.y0)/b.ext*b.s],fp=(b,x,y)=>[Math.round(b.x0+(x-b.x)/b.s*b.ext),Math.round(b.y0+(b.y+b.s-y)/b.s*b.ext)];
+ h.ptr=(x,y,ty)=>{if(g===3)return;const b=box(),pts=P[g];if(ty==="down"){drag=pts.findIndex(c=>{const q=tp(b,c);return Math.hypot(q[0]-x,q[1]-y)<14})}else if(ty==="drag"&&drag>=0){pts[drag]=fp(b,clamp(x,b.x,b.x+b.s),clamp(y,b.y,b.y+b.s));h.draw()}else if(ty==="up")drag=-1};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const b=box();ctx.fillStyle=C.bg;ctx.fillRect(b.x,b.y,b.s,b.s);ctx.strokeStyle=C.line;ctx.lineWidth=1;
+  for(let k=0;k<=8;k++){const v=b.x+k/8*b.s,w=b.y+k/8*b.s;ctx.beginPath();ctx.moveTo(v,b.y);ctx.lineTo(v,b.y+b.s);ctx.moveTo(b.x,w);ctx.lineTo(b.x+b.s,w);ctx.stroke()}
+  h.text("EPSG:28992 (RD New), raster 1 km",b.x+6,b.y+12,{s:11,c:C.mute,bg:C.bg});
+  const pts=P[g]||[];if(g===3){h.text("Geen geometrie",b.x+b.s/2,b.y+b.s/2-8,{a:"center",s:15,w:600,c:C.mute});h.text("(zoals een rij uit een CSV)",b.x+b.s/2,b.y+b.s/2+12,{a:"center",s:12,c:C.mute})}
+  else{const q=pts.map(c=>tp(b,c));ctx.beginPath();q.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));if(g===2){ctx.closePath();ctx.fillStyle="rgba(47,111,78,.25)";ctx.fill()}ctx.strokeStyle=C.water;ctx.lineWidth=3;if(g>0)ctx.stroke();
+   q.forEach((p,i)=>{ctx.beginPath();ctx.arc(...p,g?6:8,0,7);ctx.fillStyle=g?C.ink:C.acc;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()})}
+  const fx=b.x+b.s+20,cw=W-fx-14,types=[["fme_point","fme_point"],["fme_line","fme_line"],["fme_area","fme_polygon"],["fme_no_geom","fme_undefined"]][g];
+  let area=0;if(g===2){for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length];area+=a[0]*c[1]-c[0]*a[1]}area=Math.abs(area/2)}
+  let len=0;if(g===1)for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  const rows=[["Attributen",null],["buurtcode","BU03440101"],["naam","Binnenstad"],["inwoners","4.215"],["Format attributes",null],["fme_feature_type","buurten"],["fme_type",types[0]],["fme_geometry",types[1]],["fme_basename","wijkenbuurten_2025"],["Coördinaatsysteem",null],["EPSG","28992"]];
+  if(cw>150){let y=b.y+6;rows.forEach(([k,v])=>{if(v==null){y+=8;h.text(k,fx,y,{s:13,w:700,c:C.water});y+=20}else{MONO(ctx,k,fx,y,12,C.mute);MONO(ctx,v,fx+Math.min(150,cw*.5),y,12,C.ink,"left",600);y+=19}})}
+  ro.innerHTML=`<b>Geometrie</b><br>${g===3?"geen":pts.length+" hoekpunt"+(pts.length>1?"en":"")}${g===1?`<br>Lengte: <b>${NL(Math.round(len))} m</b>`:""}${g===2?`<br>Oppervlakte: <b>${fmt(area/1e6,2)} km²</b>`:""}${g!==3?`<br><span class="hint">Eerste punt: ${pts[0].join(", ")}</span>`:""}${cw<=150?`<br>fme_type: <b>${types[0]}</b>`:""}`};
+};
+
+/* ===== Module 2: Readers, writers & schema ===== */
+V.schema=h=>{
+ let fmt_=1,meth=0,ren=false;const ro=h.readout();
+ const SRC=["identificatie","bouwjaar","status","oppervlakte_m2","oppervlakte_netto","gebruiksdoel","bevolkingsdichtheid","gemeentecode","(geometrie)"];
+ const STATIC=["identificatie","bouwjaar","status","oppervlakte_m2"];
+ const REN={oppervlakte_m2:"opp_m2",oppervlakte_netto:"opp_netto",gebruiksdoel:"gebr_doel",bevolkingsdichtheid:"bev_dicht",gemeentecode:"gem_code",identificatie:"ident"};
+ h.seg("Doelformaat",["GeoPackage","Shapefile","CSV"],fmt_,i=>{fmt_=i;h.draw()});
+ h.seg("Destination schema",["Statisch (4 attributen)","Dynamisch"],meth,i=>{meth=i;h.draw()});
+ h.check("AttributeRenamer: korte namen",ren,v=>{ren=v;h.draw()});
+ h.hint("Statisch schrijft alleen de attributen die in de writer staan. Shapefile kort namen in tot 10 tekens; CSV bewaart geen geometrie, tenzij je x/y of WKT als attribuut toevoegt.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const rh=Math.min(36,(H-70)/SRC.length),y0=(H-rh*SRC.length)/2+14,cw=Math.min(210,W*.36);
+  h.text("Source schema (reader)",14,y0-22,{s:13,w:700,c:C.water});h.text("Destination schema ("+["GeoPackage","Shapefile","CSV"][fmt_]+")",W-14,y0-22,{s:13,w:700,c:"#7a4a2a",a:"right"});
+  const out=[],warn=[];const seen={};
+  SRC.forEach((a,i)=>{const y=y0+i*rh;RR(ctx,14,y,cw,rh-6,6);ctx.fillStyle=C.bg;ctx.fill();MONO(ctx,a,24,y+(rh-6)/2,12,C.ink);
+   let dest=a,ok=true,why="";const geo=a==="(geometrie)";
+   if(meth===0&&!geo&&!STATIC.includes(a)){ok=false;why="niet in schema"}
+   if(geo&&fmt_===2){ok=false;why="CSV: geen geometrie"}
+   if(ok&&!geo){if(ren&&REN[a])dest=REN[a];if(fmt_===1&&dest.length>10){const tr=dest.slice(0,10);warn.push(`${dest} → ${tr}`);dest=tr;if(seen[dest]){warn.push(`naamconflict: twee keer '${dest}'`);dest=dest.slice(0,9)+"1"}}}
+   if(ok)seen[dest]=1;out.push([y,ok,dest,why,geo])});
+  out.forEach(([y,ok,dest,why,geo],i)=>{const x2=W-14-cw,yy=y+(rh-6)/2;
+   if(ok){wire(h,14+cw,yy,x2,yy,dest!==SRC[i]&&!geo?C.acc:C.ok,1.6);RR(ctx,x2,y,cw,rh-6,6);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=dest!==SRC[i]&&!geo?C.acc:C.line;ctx.lineWidth=1.2;ctx.stroke();MONO(ctx,geo?["geom (GPKG)","shape (.shp)",""][fmt_]:dest,x2+10,yy,12,C.ink)}
+   else{ctx.strokeStyle=C.bad;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14+cw+10,yy-6);ctx.lineTo(14+cw+22,yy+6);ctx.moveTo(14+cw+22,yy-6);ctx.lineTo(14+cw+10,yy+6);ctx.stroke();h.text(why,14+cw+30,yy,{s:11.5,c:C.bad})}});
+  const n=out.filter(o=>o[1]).length;
+  ro.innerHTML=`<b>${n} van ${SRC.length}</b> velden komen in de uitvoer.${warn.length?`<br><b style="color:var(--acc)">Waarschuwingen in de log:</b><br>${warn.map(esc).join("<br>")}`:"<br>Geen waarschuwingen."}`};
+};
+V.fanout=h=>{
+ let mode=1,N=30,t0=performance.now();const ro=h.readout();
+ const restart=()=>{t0=performance.now()};
+ h.seg("Fanout",["Geen","Dataset fanout (bestand per gemeente)","Feature type fanout (laag per gemeente)"],mode,i=>{mode=i;restart()});
+ h.slider("Aantal buurten",10,80,1,N,v=>{N=v;restart()});
+ h.hint("Dataset fanout: fanout-expressie <code>@Value(gem)</code> in de naam van de dataset. Feature type fanout: hetzelfde in de naam van de laag.");
+ const G=["Utrecht","Zeist","Nieuwegein","Houten","IJsselstein"];
+ h.loop(t=>{const{ctx,W,H,C}=h;h.clear();const F=buurten(N,9),cnt={};F.forEach(f=>cnt[f.gem]=(cnt[f.gem]||0)+1);
+  const wx=W*.06,wy=H/2-30,bw=Math.min(150,W*.26);tbox(h,wx,wy,bw,60,"GeoPackage Writer",mode===0?"buurten.gpkg":mode===1?"@Value(gem).gpkg":"laag: @Value(gem)","w");
+  const tx=W*.62,targets=mode===1?G.map((g,i)=>[g,tx,H*(.12+i*.19)]):[[mode===0?"buurten":"buurten.gpkg",tx,H/2]];
+  const ox=wx+bw,oy=wy+30,el=(performance.now()-t0)/1000;
+  targets.forEach(([g,x,y],i)=>{wire(h,ox,oy,x,y,C.line,1.2)});
+  F.forEach((f,i)=>{const p=clamp((el-i*.06)/.9,0,1);if(p<=0||p>=1)return;const ti=mode===1?G.indexOf(f.gem):0,[,x,y]=targets[ti],q=bez(ox,oy,x,y,ease(p));ctx.beginPath();ctx.arc(q[0],q[1],4.5,0,7);ctx.fillStyle=["#2b6cb0","#c0392b","#2f7d4f","#b7791f","#6b4fa0"][G.indexOf(f.gem)];ctx.fill()});
+  const done=F.filter((f,i)=>el-i*.06>=.9);
+  targets.forEach(([g,x,y],i)=>{const n=mode===1?done.filter(f=>f.gem===g).length:done.length,fw=Math.min(W-x-14,200),fh=mode===1?Math.min(48,H*.16):Math.min(200,H*.6);
+   RR(ctx,x,y-fh/2,fw,fh,6);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle="#7a4a2a";ctx.lineWidth=1.3;ctx.stroke();
+   if(mode===1){h.text(g+".gpkg",x+10,y-7,{s:12.5,w:600});h.text(n+" features",x+10,y+11,{s:11.5,c:C.mute})}
+   else{h.text(g+(mode===0?".gpkg":""),x+10,y-fh/2+14,{s:12.5,w:600});
+    if(mode===0)h.text("laag 'buurten': "+n,x+10,y-fh/2+36,{s:11.5,c:C.mute});
+    else G.forEach((gg,k)=>h.text("laag "+gg+": "+done.filter(f=>f.gem===gg).length,x+10,y-fh/2+36+k*20,{s:11.5,c:C.mute}))}});
+  ro.innerHTML=mode===0?`<b>1 bestand</b>, 1 laag met ${N} buurten.`:mode===1?`<b>${Object.keys(cnt).length} bestanden</b>:<br>${G.filter(g=>cnt[g]).map(g=>`${g}.gpkg (${cnt[g]})`).join("<br>")}`:`<b>1 bestand</b> met ${Object.keys(cnt).length} lagen.`});
+};
+
+/* ===== Module 3: Attributen & testen ===== */
+V.tester=h=>{
+ const M="⟨missing⟩",NU="⟨null⟩";
+ const D=[["Binnenstad","17400","bestaand"],["Lombok","900","bestaand"],["Oog in Al","10000",""],["Tuinwijk","4500",NU],["Zuilen","12750","gesloopt"],["Ondiep","8800",M],["Lunetten","2300","bestaand"],["Hoograven","950","bestaand"],["Voordorp","",""],["Overvecht",NU,"bestaand"]];
+ let attr=0,op=1,val=5000,mode=0;const ro=h.readout();
+ const OPS=["=",">","<","Is Missing","Is Null","Is Empty String","Has a Value"];
+ h.seg("Attribuut",["inwoners","status"],attr,i=>{attr=i;h.draw()});
+ h.seg("Operator",OPS,op,i=>{op=i;h.draw()});
+ h.slider("Waarde (bij =, >, <)",0,20000,100,val,v=>{val=v;h.draw()},v=>attr?"bestaand":NL(v));
+ h.seg("Comparison Mode",["Numeriek","Tekst"],mode,i=>{mode=i;h.draw()});
+ h.hint("Alles in een CSV is tekst. Zet de modus op 'Tekst' en test inwoners > 5000: kijk naar Lombok (900) en Oog in Al (10000).");
+ const test=r=>{const v=r[attr+1];
+  if(op===3)return v===M;if(op===4)return v===NU;if(op===5)return v==="";if(op===6)return v!==M&&v!==NU&&v!=="";
+  if(v===M||v===NU)return false;const b=attr?"bestaand":String(val);
+  if(mode===0&&attr===0){if(v==="")return false;const a=+v,c=+b;return op===0?a===c:op===1?a>c:a<c}
+  return op===0?v===b:op===1?v>b:v<b};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const top=44,rh=Math.min(34,(H-top-20)/D.length),cx=[14,W*.36,W*.58];
+  h.text("Tester: "+["inwoners","status"][attr]+" "+OPS[op]+(op<3?" "+(attr?"bestaand":(mode?'"'+val+'"':NL(val))):""),14,18,{s:14,w:700,c:C.water});
+  ["naam","inwoners","status"].forEach((k,i)=>MONO(ctx,k,cx[i],top-8,12,C.mute,"left",600));
+  let p=0;D.forEach((r,i)=>{const y=top+i*rh,ok=test(r);if(ok)p++;ctx.fillStyle=ok?"rgba(47,125,79,.12)":"rgba(169,50,38,.08)";ctx.fillRect(10,y,W-20,rh-3);
+   r.forEach((v,k)=>{const sp=v===M||v===NU,em=v==="";MONO(ctx,k===0?v:em?'""':v,cx[k],y+rh/2-1,12.5,sp||em?C.acc:C.ink,"left",k===attr+1?700:400)});
+   badge(h,W-50,y+rh/2-1,ok?"Passed":"Failed",ok?C.ok:C.bad)});
+  ro.innerHTML=`<table><tr><td style="color:var(--ok)">Passed</td><td>${p}</td></tr><tr><td style="color:var(--bad)">Failed</td><td>${D.length-p}</td></tr></table><p class="hint" style="margin:6px 0 0">${op>=3?"Missing = bestaat niet; null = bestaat zonder waarde; \"\" = lege tekst.":mode===1&&attr===0?"Tekstvergelijking: \"900\" > \"5000\" is waar, want '9' komt na '5'.":"Missing en null falen altijd bij =, > en <."}</p>`};
+};
+V.regex=h=>{
+ const PRE=[["Postcode",String.raw`^\s*(\d{4})\s*-?\s*([A-Za-z]{2})\s*$`,String.raw`\1 \2`,["3511ab","3511 AB","3511-ab","  1012 jx ","35111AB","ab3511"]],
+  ["Telefoon",String.raw`^(?:\+31|0031|0)\s*-?\s*(\d{2})\s*-?\s*(\d{3})\s*-?\s*(\d{4})$`,String.raw`+31 \1 \2 \3`,["030-1234567","+31 30 123 4567","0031301234567","06-12345678","12345"]],
+  ["Dubbele spaties",String.raw`\s{2,}`," ",["Oude  Gracht","Kanaalstraat   12","Nobelstraat 3"]],
+  ["Huisnummer splitsen",String.raw`^(.*?)\s+(\d+)\s*([A-Za-z]?)$`,String.raw`\1 | \2 | \3`,["Oudegracht 231","Biltstraat 12A","Domplein"]]];
+ let pi=0,pat=PRE[0][1],rep=PRE[0][2],ci=false,tests=PRE[0][3].slice();const ro=h.readout();
+ const w=h.el(`<label><span>Regex-patroon</span><input id="rxp" type="text" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px"></label><label><span>Vervanging</span><input id="rxr" type="text" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px"></label>`);
+ const ip=$("#rxp",w),ir=$("#rxr",w);
+ const sync=()=>{ip.value=pat;ir.value=rep;h.draw()};
+ h.seg("Voorbeeld",PRE.map(p=>p[0]),0,i=>{pi=i;pat=PRE[i][1];rep=PRE[i][2];tests=PRE[i][3].slice();sync()});
+ h.check("Hoofdletterongevoelig",ci,v=>{ci=v;h.draw()});
+ ip.oninput=()=>{pat=ip.value;h.draw()};ir.oninput=()=>{rep=ir.value;h.draw()};
+ h.hint("Zoals in de StringReplacer met Mode 'Replace Regular Expression': \\1 en \\2 verwijzen naar de capture groups.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();let re=null,err="";try{re=new RegExp(pat,(ci?"i":"")+(pi===2?"g":""))}catch(e){err=e.message}
+  h.text("Invoer",14,22,{s:13,w:700,c:C.water});h.text("Na StringReplacer",W*.52,22,{s:13,w:700,c:C.water});
+  if(err){h.text("Ongeldige regex: "+err.slice(0,60),14,60,{s:13,c:C.bad});ro.innerHTML="Pas het patroon aan.";return}
+  const jsRep=rep.replace(/\\(\d)/g,"$$$1");let m=0;const rh=Math.min(46,(H-60)/tests.length);
+  tests.forEach((s,i)=>{const y=52+i*rh,hit=re.test(s);re.lastIndex=0;if(hit)m++;const out=hit?s.replace(re,jsRep):s;
+   RR(ctx,10,y-rh/2+3,W-20,rh-6,6);ctx.fillStyle=hit?"rgba(47,125,79,.1)":C.bg;ctx.fill();
+   MONO(ctx,JSON.stringify(s),20,y,13,C.ink);MONO(ctx,"→",W*.46,y,13,C.mute);MONO(ctx,hit?JSON.stringify(out):"(geen match → _matched = no)",W*.52,y,13,hit?C.ok:C.mute,"left",hit?600:400)});
+  ro.innerHTML=`<b>${m} van ${tests.length}</b> waarden matchen.<br><span class="hint">Niet-matchende waarden blijven ongewijzigd; met <i>Set Attribute Value To</i> en de _matched-uitgang vang je ze af.</span>`};
+ sync();
+};
+
+/* ===== Module 4: Joins & lists ===== */
+V.joiner=h=>{
+ const LFT=[["GM0344","Utrecht"],["GM0355","Zeist"],["GM0356","Nieuwegein"],["GM0321","Houten"],["GM0353","IJsselstein"],["GM0310","De Bilt"]];
+ const RGT=[["344","367.984"],["GM0355","66.233"],["0356","66.081"],["GM0321","50.773"],["353 ","35.264"],["GM0999","12.000"]];
+ let type=0,norm=false,dup=false;const ro=h.readout();
+ h.seg("Join Mode",["Inner","Left","Full Outer"],type,i=>{type=i;h.draw()});
+ h.check("Normaliseer sleutel (zonder GM, nullen, spaties)",norm,v=>{norm=v;h.draw()});
+ h.check("Kerncijfers bevat Houten 3× (dubbele sleutel)",dup,v=>{dup=v;h.draw()});
+ h.hint("Kijk altijd naar de Unjoined-poorten. Een sleutel die niet exact gelijk is, matcht niet.");
+ const nk=k=>norm?String(+k.trim().replace(/^GM/i,"")):k;
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const R=dup?[...RGT,["GM0321","50.773"],["GM0321","50.773"]]:RGT,rh=Math.min(40,(H-60)/Math.max(LFT.length,R.length)),bw=Math.min(190,W*.34);
+  h.text("Left: gemeenten",14,20,{s:13,w:700,c:C.water});h.text("Right: kerncijfers",W-14,20,{s:13,w:700,c:"#7a4a2a",a:"right"});
+  const pairs=[];LFT.forEach((l,i)=>R.forEach((r,j)=>{if(nk(l[0])===nk(r[0]))pairs.push([i,j])}));
+  pairs.forEach(([i,j])=>wire(h,14+bw,44+i*rh+rh/2-3,W-14-bw,44+j*rh+rh/2-3,C.ok,2));
+  LFT.forEach((l,i)=>{const y=44+i*rh,hit=pairs.some(p=>p[0]===i);RR(ctx,14,y,bw,rh-6,6);ctx.fillStyle=hit?"rgba(47,125,79,.12)":"rgba(169,50,38,.1)";ctx.fill();MONO(ctx,l[0],22,y+rh/2-3,12.5,C.ink,"left",600);h.text(l[1],22+80,y+rh/2-3,{s:12})});
+  R.forEach((r,j)=>{const y=44+j*rh,x=W-14-bw,hit=pairs.some(p=>p[1]===j);RR(ctx,x,y,bw,rh-6,6);ctx.fillStyle=hit?"rgba(47,125,79,.12)":"rgba(169,50,38,.1)";ctx.fill();MONO(ctx,JSON.stringify(r[0]),x+8,y+rh/2-3,12.5,C.ink,"left",600);h.text(r[1]+" inw.",x+bw-8,y+rh/2-3,{s:12,a:"right"})});
+  const uL=LFT.filter((l,i)=>!pairs.some(p=>p[0]===i)).length,uR=R.filter((r,j)=>!pairs.some(p=>p[1]===j)).length,out=pairs.length+(type>=1?uL:0)+(type===2?uR:0);
+  ro.innerHTML=`<table><tr><td>Joined</td><td>${pairs.length}</td></tr><tr><td>Unjoined Left</td><td>${uL}</td></tr><tr><td>Unjoined Right</td><td>${uR}</td></tr><tr><td><b>Uitvoer (${["Inner","Left","Full Outer"][type]})</b></td><td><b>${out}</b></td></tr></table>${dup&&pairs.filter(p=>p[0]===3).length>1?'<p class="hint" style="margin:6px 0 0;color:var(--bad)">Houten komt er 3× uit: een 1:n-join. Controleer je sleutels of gebruik DuplicateFilter.</p>':""}`};
+};
+V.lists=h=>{
+ const B=[["Binnenstad",17400],["Lombok",9100],["Zuilen",12750],["Lunetten",8300]];
+ let step=0;const ro=h.readout();
+ const ST=["FeatureMerger (Generate List)","ListElementCounter","ListSorter (inwoners, aflopend)","ListConcatenator (naam)","ListExploder"];
+ h.seg("Stap",ST,0,i=>{step=i;h.draw()});
+ h.hint("Een list is één attribuut met meerdere waarden. Lists zijn standaard verborgen; expose alleen wat je nodig hebt.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const sorted=step>=2?B.slice().sort((a,b)=>b[1]-a[1]):B;
+  if(step<4){const x=14,w=Math.min(W-28,420),rows=[["gemeente","Utrecht"],...sorted.flatMap((b,i)=>[[`_buurten{${i}}.naam`,b[0]],[`_buurten{${i}}.inwoners`,NL(b[1])]])];
+   if(step>=1)rows.push(["_aantal",String(B.length)]);if(step>=3)rows.push(["buurtnamen",sorted.map(b=>b[0]).join(",")]);
+   const rh=Math.min(26,(H-60)/rows.length),hh=rows.length*rh+40;RR(ctx,x,20,w,hh,8);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+   h.text("1 feature: Utrecht",x+12,36,{s:13,w:700,c:C.water});
+   rows.forEach(([k,v],i)=>{const y=60+i*rh,isNew=(step>=1&&k==="_aantal")||(step>=3&&k==="buurtnamen");MONO(ctx,k,x+12,y,12,isNew?C.acc:k.startsWith("_buurten")?"#6b4fa0":C.mute,"left",isNew?700:400);MONO(ctx,v.length>34?v.slice(0,33)+"…":v,x+Math.min(210,w*.5),y,12,C.ink,"left",600)})}
+  else{const n=B.length,bw=Math.min(W-28,300),bh=Math.min(64,(H-40)/n-10);sorted.forEach((b,i)=>{const y=20+i*(bh+10);RR(ctx,14,y,bw,bh,8);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();h.text("feature "+(i+1),24,y+14,{s:12,w:700,c:C.water});MONO(ctx,"gemeente  Utrecht",24,y+bh*.5+4,12,C.mute);MONO(ctx,`naam      ${b[0]}   inwoners ${NL(b[1])}`,24,y+bh*.5+20,12,C.ink)})}
+  ro.innerHTML=[`Alle buurten zitten als list in één gemeente-feature.`,`<b>_aantal = ${B.length}</b>: het aantal elementen.`,`De list is gesorteerd op inwoners: Binnenstad staat nu op index {0}.`,`Alle namen in één attribuut, gescheiden door komma's.`,`<b>${B.length} features</b>: elk list-element is een eigen feature geworden, met de attributen van de ouder erbij.`][step]};
+};
+
+/* ===== Module 5: Coördinaatsystemen ===== */
+const RD2W=(X,Y)=>{const p=(X-155000)*1e-5,q=(Y-463000)*1e-5;
+ const K=[[0,1,3235.65389],[2,0,-32.58297],[0,2,-.2475],[2,1,-.84978],[0,3,-.0655],[2,2,-.01709],[1,0,-.00738],[4,0,.0053],[2,3,-.00039],[4,1,.00033],[1,1,-.00012]];
+ const L=[[1,0,5260.52916],[1,1,105.94684],[1,2,2.45656],[3,0,-.81885],[1,3,.05594],[3,1,-.05607],[0,1,.01199],[3,2,-.00256],[1,4,.00128],[0,2,.00022],[2,0,-.00022],[5,0,.00026]];
+ let a=0,b=0;K.forEach(([i,j,c])=>a+=c*p**i*q**j);L.forEach(([i,j,c])=>b+=c*p**i*q**j);return[5.38720621+b/3600,52.1551744+a/3600]};
+const W2RD=(lon,lat)=>{const p=.36*(lat-52.1551744),q=.36*(lon-5.38720621);
+ const R=[[0,1,190094.945],[1,1,-11832.228],[2,1,-114.221],[0,3,-32.391],[1,0,-.705],[3,1,-2.34],[1,3,-.608],[0,2,-.008],[2,3,.148]];
+ const S=[[1,0,309056.544],[0,2,3638.893],[2,0,73.077],[1,2,-157.984],[3,0,59.788],[0,1,.433],[2,2,-6.439],[1,1,-.032],[0,4,.092],[1,4,-.054]];
+ let x=155000,y=463000;R.forEach(([i,j,c])=>x+=c*p**i*q**j);S.forEach(([i,j,c])=>y+=c*p**i*q**j);return[x,y]};
+const NLW=[[3.36,51.37],[3.83,51.21],[4.23,51.36],[4.76,51.45],[5.04,51.48],[5.66,51.2],[5.84,51.16],[5.64,50.85],[5.7,50.76],[6.01,50.76],[6.08,50.93],[5.87,51.05],[6.2,51.36],[6,51.83],[6.68,51.92],[6.83,52.11],[7.06,52.24],[6.7,52.49],[7.07,52.64],[7.21,53.24],[6.85,53.32],[6.07,53.41],[5.2,53.34],[4.75,52.96],[4.57,52.47],[4.26,52.1],[3.99,51.97],[4.03,51.7],[3.58,51.6]];
+const CITY=[["Amsterdam",4.9,52.37],["Utrecht",5.12,52.09],["Groningen",6.57,53.22],["Maastricht",5.69,50.85],["Amersfoort",5.39,52.16]];
+V.crs=h=>{
+ let sc=0,pt=W2RD(5.1214,52.0907);const ro=h.readout();const NLR=NLW.map(c=>W2RD(...c));
+ h.seg("Wat doe je in FME?",["Reprojector 28992 → 4326","Alleen label 4326 (Setter)","Alleen label 3857 (Setter)"],sc,i=>{sc=i;h.draw()});
+ h.hint("Klik links op de kaart om een punt in RD te kiezen. Rechts zie je waar het belandt na de gekozen bewerking.");
+ const lay=()=>{const W=h.W,H=h.H,s=Math.min(W*.46,H-50);return{L:{x:12,y:30,w:s*.82,h:s},R:{x:W*.5,y:30,w:W*.5-12,h:s}}};
+ const rdB={x0:0,x1:290000,y0:290000,y1:640000};
+ const toL=(b,x,y)=>[b.x+(x-rdB.x0)/(rdB.x1-rdB.x0)*b.w,b.y+b.h-(y-rdB.y0)/(rdB.y1-rdB.y0)*b.h];
+ h.ptr=(x,y,ty)=>{if(ty!=="down")return;const{L}=lay();if(x<L.x||x>L.x+L.w||y<L.y||y>L.y+L.h)return;pt=[Math.round(rdB.x0+(x-L.x)/L.w*(rdB.x1-rdB.x0)),Math.round(rdB.y0+(L.y+L.h-y)/L.h*(rdB.y1-rdB.y0))];h.draw()};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const{L,R}=lay();
+  ctx.fillStyle=C.bg;ctx.fillRect(L.x,L.y,L.w,L.h);ctx.strokeStyle=C.line;ctx.lineWidth=1;for(let v=0;v<=290000;v+=50000){const a=toL(L,v,rdB.y0),b=toL(L,v,rdB.y1);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}for(let v=300000;v<=640000;v+=50000){const a=toL(L,0,v),b=toL(L,290000,v);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+  ctx.beginPath();NLR.forEach((c,i)=>ctx[i?"lineTo":"moveTo"](...toL(L,...c)));ctx.closePath();ctx.fillStyle="rgba(47,111,78,.18)";ctx.fill();ctx.strokeStyle=C.water;ctx.lineWidth=1.5;ctx.stroke();
+  h.text("Bron: EPSG:28992 (meters)",L.x,L.y-14,{s:12.5,w:700,c:C.water});
+  const P=toL(L,...pt);ctx.beginPath();ctx.arc(...P,7,0,7);ctx.fillStyle=C.acc;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+  h.text(`x ${NL(pt[0])}  y ${NL(pt[1])}`,L.x+6,L.y+L.h-12,{s:11.5,bg:C.bg});
+  // rechts
+  let lon,lat,msg,zoom;
+  const asp=R.w/R.h;if(sc===0){[lon,lat]=RD2W(...pt);const hw=3.2*asp/Math.cos(52.1*Math.PI/180)/2;zoom={x0:5.25-hw,x1:5.25+hw,y0:50.6,y1:53.8};msg=`Reprojector rekent om: <b>${fmt(lat,5)}° N, ${fmt(lon,5)}° O</b>.`}
+  else if(sc===1){lon=pt[0];lat=pt[1];msg=`De getallen blijven gelijk, maar heten nu graden. Een lengtegraad van ${NL(pt[0])}° bestaat niet: veel software weigert dit, of tekent onzin.`}
+  else{const Rr=6378137;lon=pt[0]/Rr*180/Math.PI;lat=(2*Math.atan(Math.exp(pt[1]/Rr))-Math.PI/2)*180/Math.PI;zoom={x0:3-35*asp,x1:3+35*asp,y0:-8,y1:62};msg=`Als Web Mercator gelezen ligt het punt op <b>${fmt(lat,2)}° N, ${fmt(lon,2)}° O</b>: in de Golf van Guinee, vlak bij 'Null Island' (0°, 0°).`}
+  h.text(sc===0?"Doel: EPSG:4326 (graden)":"Wat je kaart nu laat zien",R.x,R.y-14,{s:12.5,w:700,c:"#7a4a2a"});
+  ctx.fillStyle="#e8f0f4";ctx.fillRect(R.x,R.y,R.w,R.h);
+  if(sc===1){h.text("✗",R.x+R.w/2,R.y+R.h*.4,{s:60,a:"center",c:C.bad});h.text("lengtegraad buiten −180…180",R.x+R.w/2,R.y+R.h*.6,{s:13,a:"center",c:C.bad,w:600})}
+  else{const z=zoom,tR=(x,y)=>[R.x+(x-z.x0)/(z.x1-z.x0)*R.w,R.y+R.h-(y-z.y0)/(z.y1-z.y0)*R.h],st=sc?10:1;
+   ctx.strokeStyle="rgba(20,33,61,.15)";for(let v=Math.ceil(z.x0/st)*st;v<=z.x1;v+=st){const a=tR(v,z.y0),b=tR(v,z.y1);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();h.text(v+"°",a[0]+2,a[1]-8,{s:10,c:C.mute})}
+   for(let v=Math.ceil(z.y0/st)*st;v<=z.y1;v+=st){const a=tR(z.x0,v),b=tR(z.x1,v);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();h.text(v+"°",a[0]+3,a[1]-7,{s:10,c:C.mute})}
+   ctx.beginPath();NLW.forEach((c,i)=>ctx[i?"lineTo":"moveTo"](...tR(...c)));ctx.closePath();ctx.fillStyle="rgba(47,111,78,.35)";ctx.fill();ctx.strokeStyle=C.water;ctx.stroke();
+   if(sc===0)CITY.forEach(([n,x,y])=>{const q=tR(x,y);ctx.beginPath();ctx.arc(...q,2.5,0,7);ctx.fillStyle=C.ink;ctx.fill();h.text(n,q[0]+5,q[1],{s:10.5,c:C.mute})});
+   else{const q=tR(0,0);h.text("0°, 0°",q[0]+4,q[1]+10,{s:11,c:C.mute});h.text("Nederland",tR(5,52)[0]+6,tR(5,52)[1]-10,{s:11,c:C.water,w:600})}
+   const q=tR(lon,lat);ctx.beginPath();ctx.arc(...q,7,0,7);ctx.fillStyle=C.acc;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()}
+  ro.innerHTML=msg+(sc===0?`<br><span class="hint">Deze polynoom-benadering zit binnen ongeveer een meter; voor precisie gebruik je RDNAPTRANS™.</span>`:`<br><b style="color:var(--acc)">Oplossing:</b> label 28992 zetten met de Setter, daarna Reprojector naar 4326.`)};
+};
+
+/* ===== Module 6: Ruimtelijke analyse ===== */
+V.spatial=h=>{
+ let mode=0,R=300,drag=-1;const ro=h.readout(),r=rng(4),M=1600;
+ const B=Array.from({length:46},()=>{const w=30+r()*60,hh=25+r()*55;return{x:r()*(M-w),y:r()*(M-hh),w,h:hh}});
+ const S=[[800,800],[260,330],[1330,1250]];
+ h.seg("Analyse",["Buffer + Intersects","Buffer + Contains","NeighborFinder"],mode,i=>{mode=i;h.draw()});
+ h.slider("Bufferafstand",50,700,10,R,v=>{R=v;h.draw()},v=>v+" m");
+ h.hint("Sleep een station (rood). Kaartvlak 1,6 × 1,6 km, coördinaten in meters (RD).");
+ const T=()=>{const s=Math.min(h.W,h.H)-20;return{ox:(h.W-s)/2,oy:10,k:s/M}};
+ h.ptr=(x,y,ty)=>{const t=T(),mx=(x-t.ox)/t.k,my=(y-t.oy)/t.k,ns=mode===2?3:1;if(ty==="down")drag=S.slice(0,ns).findIndex(s=>Math.hypot(s[0]-mx,s[1]-my)<40/t.k*1.5);else if(ty==="drag"&&drag>=0){S[drag]=[clamp(mx,0,M),clamp(my,0,M)];h.draw()}else if(ty==="up")drag=-1};
+ const nd=(b,s)=>{const dx=Math.max(b.x-s[0],0,s[0]-b.x-b.w),dy=Math.max(b.y-s[1],0,s[1]-b.y-b.h);return Math.hypot(dx,dy)};
+ const fd=(b,s)=>Math.max(...[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].map(c=>Math.hypot(c[0]-s[0],c[1]-s[1])));
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const t=T(),X=v=>t.ox+v*t.k,Y=v=>t.oy+v*t.k;ctx.fillStyle=C.bg;ctx.fillRect(X(0),Y(0),M*t.k,M*t.k);
+  let pass=0,ds=[];
+  if(mode<2){const s=S[0];ctx.beginPath();ctx.arc(X(s[0]),Y(s[1]),R*t.k,0,7);ctx.fillStyle="rgba(192,57,43,.1)";ctx.fill();ctx.strokeStyle=C.acc;ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+   B.forEach(b=>{const ok=mode===0?nd(b,s)<=R:fd(b,s)<=R;if(ok)pass++;ctx.fillStyle=ok?C.ok:"#b8c0c4";ctx.fillRect(X(b.x),Y(b.y),b.w*t.k,b.h*t.k)})}
+  else{B.forEach(b=>{const c=[b.x+b.w/2,b.y+b.h/2];let bi=0,bd=1e9;S.forEach((s,i)=>{const d=Math.hypot(s[0]-c[0],s[1]-c[1]);if(d<bd){bd=d;bi=i}});ds.push(bd);
+   ctx.strokeStyle="rgba(20,33,61,.35)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(c[0]),Y(c[1]));ctx.lineTo(X(S[bi][0]),Y(S[bi][1]));ctx.stroke();ctx.fillStyle=rgb(ramp(HEAT,bd/900));ctx.fillRect(X(b.x),Y(b.y),b.w*t.k,b.h*t.k)})}
+  (mode===2?S:[S[0]]).forEach(s=>{ctx.beginPath();ctx.arc(X(s[0]),Y(s[1]),8,0,7);ctx.fillStyle=C.acc;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke()});
+  const sb=200*t.k;ctx.fillStyle=C.ink;ctx.fillRect(X(40),Y(M-50),sb,4);h.text("200 m",X(40)+sb/2,Y(M-50)-10,{s:11,a:"center",bg:C.bg});
+  if(mode<2)ro.innerHTML=`<b>${pass} van ${B.length}</b> panden gaan door de SpatialFilter (${mode?"buffer <i>contains</i> pand: volledig erin":"buffer <i>intersects</i> pand: raakt de buffer"}).`;
+  else{const avg=ds.reduce((a,b)=>a+b,0)/ds.length;ro.innerHTML=`NeighborFinder: elk pand krijgt <b>_distance</b> tot het dichtstbijzijnde station.<table><tr><td>Gemiddelde</td><td>${NL(Math.round(avg))} m</td></tr><tr><td>Maximum</td><td>${NL(Math.round(Math.max(...ds)))} m</td></tr><tr><td>Binnen ${R} m</td><td>${ds.filter(d=>d<=R).length}</td></tr></table>`}};
+};
+
+/* ===== Module 7: Geometrie valideren ===== */
+V.valid=h=>{
+ const BASE=[[.2,.25],[.55,.15],[.82,.35],[.78,.72],[.45,.85],[.18,.62]],BOW=[[.2,.25],[.55,.15],[.82,.35],[.18,.62],[.45,.85],[.78,.72]];
+ let P=BASE.map(p=>p.slice()),drag=-1,repair=false;const ro=h.readout();
+ h.btn("Normale vorm",()=>{P=BASE.map(p=>p.slice());repair=false;h.draw()});
+ h.btn("Maak een vlinderdas",()=>{P=BOW.map(p=>p.slice());repair=false;h.draw()});
+ h.btn("Voeg een dubbel punt toe",()=>{P.splice(2,0,P[1].slice());h.draw()});
+ h.check("GeometryValidator: Repair",repair,v=>{repair=v;h.draw()});
+ h.hint("Sleep de hoekpunten. Het vak is 100 × 100 m.");
+ const T=()=>{const s=Math.min(h.W*.62,h.H-20);return{ox:14,oy:(h.H-s)/2,s}};
+ h.ptr=(x,y,ty)=>{const t=T();if(ty==="down")drag=P.findIndex(p=>Math.hypot(t.ox+p[0]*t.s-x,t.oy+p[1]*t.s-y)<14);else if(ty==="drag"&&drag>=0){P[drag]=[clamp((x-t.ox)/t.s,0,1),clamp((y-t.oy)/t.s,0,1)];h.draw()}else if(ty==="up")drag=-1};
+ const X=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+ const inP=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const t=T(),n=P.length;ctx.fillStyle=C.bg;ctx.fillRect(t.ox,t.oy,t.s,t.s);
+  const xs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(j===i+1||(i===0&&j===n-1))continue;const a=P[i],b=P[(i+1)%n],c=P[j],d=P[(j+1)%n];if(X(a,b,c,d))xs.push([i,j])}
+  const dups=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];if(Math.hypot(a[0]-b[0],a[1]-b[1])<.004)dups.push(i)}
+  let sh=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];sh+=a[0]*b[1]-b[0]*a[1]}sh=Math.abs(sh/2)*1e4;
+  let cov=0;const G=160;for(let y=0;y<G;y++)for(let x=0;x<G;x++)if(inP((x+.5)/G,(y+.5)/G))cov++;cov=cov/G/G*1e4;
+  ctx.beginPath();P.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](t.ox+p[0]*t.s,t.oy+p[1]*t.s));ctx.closePath();
+  ctx.fillStyle=xs.length&&!repair?"rgba(169,50,38,.18)":"rgba(47,111,78,.25)";ctx.fill("evenodd");ctx.strokeStyle=xs.length&&!repair?C.bad:C.water;ctx.lineWidth=2.5;ctx.stroke();
+  xs.forEach(([i,j])=>{const a=P[i],b=P[(i+1)%n],c=P[j],d=P[(j+1)%n],den=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]),u=((a[0]-c[0])*(c[1]-d[1])-(a[1]-c[1])*(c[0]-d[0]))/den,px=a[0]+u*(b[0]-a[0]),py=a[1]+u*(b[1]-a[1]);ctx.beginPath();ctx.arc(t.ox+px*t.s,t.oy+py*t.s,9,0,7);ctx.strokeStyle=repair?C.ok:C.bad;ctx.lineWidth=2.5;ctx.stroke()});
+  P.forEach((p,i)=>{ctx.beginPath();ctx.arc(t.ox+p[0]*t.s,t.oy+p[1]*t.s,dups.includes(i)?9:6,0,7);ctx.fillStyle=dups.includes(i)?C.acc:C.ink;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke()});
+  const fx=t.ox+t.s+18,ok="✓",no="✗",rows=[["Self-intersections",xs.length?xs.length+" gevonden":"geen",!xs.length],["Duplicate consecutive points",dups.length?dups.length+" gevonden":"geen",!dups.length],["OGC Valid",xs.length||dups.length?"nee":"ja",!xs.length&&!dups.length]];
+  if(W-fx>140){h.text("GeometryValidator",fx,t.oy+14,{s:14,w:700,c:C.water});rows.forEach(([k,v,g],i)=>{const y=t.oy+46+i*42;h.text((g?ok:no)+" "+k,fx,y,{s:12.5,w:600,c:g?C.ok:C.bad});h.text(v,fx+18,y+17,{s:12,c:C.mute})})}
+  const fixed=repair&&(xs.length||dups.length);
+  ro.innerHTML=`<table><tr><td>Shoelace-oppervlakte</td><td>${fmt(sh,0)} m²</td></tr><tr><td>Werkelijk bedekt</td><td>${fmt(cov,0)} m²</td></tr></table>${xs.length&&!repair?'<p class="hint" style="margin:6px 0 0;color:var(--bad)">De lussen van de vlinderdas heffen elkaar deels op: de shoelace-oppervlakte is te klein.</p>':""}${fixed?`<p class="hint" style="margin:6px 0 0;color:var(--ok)">Repair: ${xs.length?"de vorm wordt opgesplitst in losse vlakken (een aggregaat)":""}${xs.length&&dups.length?" en ":""}${dups.length?"dubbele punten worden verwijderd":""}. Uitvoer via de Repaired-poort.</p>`:""}`};
+};
+
+/* ===== Module 8: Parameters & expressies ===== */
+function fmeEval(s,F,PAR,log){
+ let i=0;
+ const arith=e=>{let k=0;const tk=e.replace(/\s+/g,"");
+  const num=()=>{if(tk[k]==="("){k++;const v=add();if(tk[k]!==")")throw Error("haakje mist");k++;return v}if(tk[k]==="-"){k++;return-num()}const m=/^\d+(\.\d+)?/.exec(tk.slice(k));if(!m)throw Error("geen getal bij '"+(tk.slice(k,k+10)||"einde")+"'");k+=m[0].length;return+m[0]};
+  const mul=()=>{let v=num();while(tk[k]==="*"||tk[k]==="/"||tk[k]==="%"){const o=tk[k++],w=num();v=o==="*"?v*w:o==="/"?v/w:v%w}return v};
+  const add=()=>{let v=mul();while(tk[k]==="+"||tk[k]==="-"){const o=tk[k++],w=mul();v=o==="+"?v+w:v-w}return v};
+  const cmp=()=>{let v=add();const m=/^(<=|>=|==|!=|<|>)/.exec(tk.slice(k));if(m){k+=m[0].length;const w=add();v={"<":v<w,">":v>w,"<=":v<=w,">=":v>=w,"==":v==w,"!=":v!=w}[m[0]]?1:0}return v};
+  const v=cmp();if(k<tk.length)throw Error("onverwacht teken '"+tk[k]+"'");return String(Math.round(v*1e10)/1e10)};
+ const now=new Date(),p2=v=>String(v).padStart(2,"0"),NOW=`${now.getFullYear()}${p2(now.getMonth()+1)}${p2(now.getDate())}${p2(now.getHours())}${p2(now.getMinutes())}${p2(now.getSeconds())}`;
+ const FN={Value:a=>{if(!(a[0] in F))throw Error("attribuut '"+a[0]+"' bestaat niet (missing)");return String(F[a[0]])},
+  Evaluate:a=>arith(a[0]),UpperCase:a=>a[0].toUpperCase(),LowerCase:a=>a[0].toLowerCase(),Trim:a=>a[0].trim(),
+  StringLength:a=>String(a[0].length),round:a=>{const d=+(a[1]||0),v=+a[0];if(a[0].trim()===""||isNaN(v))throw Error("@round verwacht een getal");return String(Math.round(v*10**d)/10**d)},
+  DateTimeNow:()=>NOW,DateTimeFormat:a=>{const d=a[0].trim();if(!/^\d{14}$/.test(d))throw Error("datum niet in FME-formaat %Y%m%d%H%M%S");const P={Y:d.slice(0,4),m:d.slice(4,6),d:d.slice(6,8),H:d.slice(8,10),M:d.slice(10,12),S:d.slice(12,14)};return(a[1]||"").replace(/%([YmdHMS])/g,(_,c)=>P[c])}};
+ const call=()=>{
+  if(s[i]==="$"){const j=s.indexOf(")",i);if(j<0)throw Error("')' mist na $(");const nm=s.slice(i+2,j);if(!(nm in PAR))throw Error("parameter "+nm+" bestaat niet");log.push(`$(${nm}) → ${PAR[nm]}`);i=j+1;return PAR[nm]}
+  let j=i+1;while(/\w/.test(s[j]||""))j++;const name=s.slice(i+1,j);if(s[j]!=="(")throw Error("na @"+name+" verwacht '('");i=j+1;const args=[];
+  if(name==="Evaluate")args.push(text(true,false));else for(;;){args.push(text(false,false));if(s[i]===","){i++;continue}break}
+  if(s[i]!==")")throw Error("')' mist na @"+name);i++;if(!FN[name])throw Error("@"+name+" kent dit lab niet");
+  const r=FN[name](args);log.push(`@${name}(${args.join(",")}) → ${r}`);return r};
+ const text=(whole,top)=>{let out="",d=0;while(i<s.length){const c=s[i];
+   if(!top){if(c===")"&&d===0)break;if(c===","&&d===0&&!whole)break}
+   if((c==="@"&&/[A-Za-z]/.test(s[i+1]||""))||(c==="$"&&s[i+1]==="(")){out+=call();continue}
+   if(c==="(")d++;else if(c===")")d--;out+=c;i++}
+  return out};
+ return text(false,true)}
+V.texted=h=>{
+ const F={naam:"  de bilt ",inwoners:43561,oppervlakte:67110000,gemeentecode:"GM0310",peildatum:"20260101000000"},PAR={DREMPEL:"40000",UITVOER:"C:\\data\\uit"};
+ const EX=["@Value(naam)","@UpperCase(@Trim(@Value(naam)))","@Evaluate(@Value(oppervlakte) / 10000)","@round(@Evaluate(@Value(inwoners) / (@Value(oppervlakte) / 1000000)), 1)","$(UITVOER)\\@Value(gemeentecode).gpkg","@Evaluate(@Value(inwoners) > $(DREMPEL))","@DateTimeFormat(@Value(peildatum),%d-%m-%Y)","1+1"];
+ let ex=EX[1];const ro=h.readout();
+ const w=h.el(`<label><span>Expressie (Text Editor)</span><textarea id="tx" rows="3" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical"></textarea></label>`),ta=$("#tx",w);
+ ta.value=ex;ta.oninput=()=>{ex=ta.value;h.draw()};
+ const sw=h.el(`<div class="hint" style="margin-bottom:4px">Voorbeelden</div><div class="seg">${EX.map((e,k)=>`<button type="button" data-k="${k}">${k+1}</button>`).join("")}</div>`);
+ sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{ex=EX[+b.dataset.k];ta.value=ex;h.draw()});
+ h.hint("Dit lab kent @Value, @Evaluate, @UpperCase, @LowerCase, @Trim, @StringLength, @round, @DateTimeNow, @DateTimeFormat en $(PARAMETER). De echte Text Editor kent er veel meer.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();let res="",err="",log=[];try{res=fmeEval(ex,F,PAR,log)}catch(e){err=e.message}
+  const bw=Math.min(W-28,520);let y=22;h.text("Feature",14,y,{s:13,w:700,c:C.water});y+=20;
+  Object.entries(F).forEach(([k,v])=>{MONO(ctx,k,24,y,12,C.mute);MONO(ctx,JSON.stringify(v),24+Math.min(130,bw*.32),y,12,C.ink,"left",600);y+=18});
+  y+=6;h.text("User parameters",14,y,{s:13,w:700,c:C.water});y+=20;Object.entries(PAR).forEach(([k,v])=>{MONO(ctx,"$("+k+")",24,y,12,C.mute);MONO(ctx,typeof v==="string"?`"${v}"`:String(v),24+Math.min(130,bw*.32),y,12,C.ink,"left",600);y+=18});
+  y+=14;RR(ctx,14,y,bw,46,8);ctx.fillStyle=err?"rgba(169,50,38,.1)":"rgba(47,125,79,.1)";ctx.fill();h.text(err?"Fout":"Resultaat",24,y+13,{s:11.5,w:700,c:err?C.bad:C.ok});
+  const show=err||JSON.stringify(res);ctx.save();ctx.beginPath();ctx.rect(14,y,bw,46);ctx.clip();MONO(ctx,show.length>70?show.slice(0,69)+"…":show,24,y+32,13,err?C.bad:C.ink,"left",600);ctx.restore();
+  ro.innerHTML=log.length?`<b>Volgorde van uitrekenen</b><br>${log.map(l=>`<code style="font-size:12.5px">${esc(l)}</code>`).join("<br>")}`:err?"":"Geen functies: de tekst wordt letterlijk overgenomen."};
+};
+V.cond=h=>{
+ const D=buurten(14,21).map(b=>({...b,d:Math.round(b.inwoners/(0.4+rng(b.id)()*1.4))}));
+ let A=8000,B=3000,wrong=false;const ro=h.readout();
+ h.slider("Regel: hoog als dichtheid >",2000,15000,250,A,v=>{A=v;h.draw()},v=>NL(v));
+ h.slider("Regel: midden als dichtheid >",500,10000,250,B,v=>{B=v;h.draw()},v=>NL(v));
+ h.check("Verkeerde volgorde (midden-regel eerst)",wrong,v=>{wrong=v;h.draw()});
+ h.hint("Een conditionele waarde leest de regels van boven naar beneden. De eerste regel die waar is, bepaalt de waarde.");
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const mx=Math.max(...D.map(d=>d.d))*1.08,bh=(H-80)/D.length,x0=Math.min(150,W*.3),cw=W-x0-20;
+  const cls=d=>wrong?(d.d>B?"midden":d.d>A?"hoog":"laag"):(d.d>A?"hoog":d.d>B?"midden":"laag"),col={hoog:C.acc,midden:"#e0a030",laag:"#7fb3a0"},cnt={hoog:0,midden:0,laag:0};
+  const rules=wrong?[`Als dichtheid > ${NL(B)} → midden`,`Anders als dichtheid > ${NL(A)} → hoog`,"Anders → laag"]:[`Als dichtheid > ${NL(A)} → hoog`,`Anders als dichtheid > ${NL(B)} → midden`,"Anders → laag"];
+  rules.forEach((r,i)=>h.text((i+1)+". "+r,14,16+i*18,{s:12.5,w:i===0?600:400,c:C.ink}));
+  D.forEach((d,i)=>{const y=70+i*bh,c=cls(d);cnt[c]++;h.text(d.naam,x0-8,y+bh/2,{s:11.5,a:"right",c:C.mute});ctx.fillStyle=col[c];ctx.fillRect(x0,y+2,d.d/mx*cw,bh-4);h.text(c,x0+d.d/mx*cw+6,y+bh/2,{s:11,c:C.mute})});
+  [[A,C.acc],[B,"#b7791f"]].forEach(([v,c])=>{const x=x0+v/mx*cw;ctx.strokeStyle=c;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,H-8);ctx.stroke();ctx.setLineDash([])});
+  ro.innerHTML=`<table><tr><td>hoog</td><td>${cnt.hoog}</td></tr><tr><td>midden</td><td>${cnt.midden}</td></tr><tr><td>laag</td><td>${cnt.laag}</td></tr></table>${wrong?'<p class="hint" style="margin:6px 0 0;color:var(--bad)">Met de midden-regel eerst wordt bijna niets meer "hoog": alles boven de lage grens stopt al bij regel 1.</p>':""}`};
+};
+
+/* ===== Module 9: Python ===== */
+V.py=h=>{
+ const CODE=["class FeatureProcessor(object):","    def __init__(self):","        self.teller = {}","","    def input(self, feature):","        gem = feature.getAttribute('gemeente')","        inw = int(feature.getAttribute('inwoners') or 0)","        self.teller[gem] = self.teller.get(gem, 0) + inw","        if inw >= 5000:","            feature.setAttribute('klasse', 'groot')","        self.pyoutput(feature)","","    def close(self):","        for gem, totaal in self.teller.items():","            f = fmeobjects.FMEFeature()","            f.setAttribute('totaal', totaal)","            self.pyoutput(f)"];
+ const IN=[["Utrecht",17400],["Zeist",3100],["Utrecht",9100],["Houten",6200],["Zeist",2800],["Utrecht",4100]];
+ let steps=[],k=0,auto=false,last=0;const ro=h.readout();
+ const build=()=>{steps=[];let st={},out=[];const S=(line,msg,cur)=>steps.push({line,msg,st:JSON.parse(JSON.stringify(st)),out:out.slice(),cur});
+  S(1,"FME maakt het object één keer aan.",-1);S(2,"Lege dictionary voor de totalen: dit is state die blijft bestaan tussen features.",-1);
+  IN.forEach(([g,n],i)=>{S(4,`input() wordt aangeroepen voor feature ${i+1}.`,i);S(5,`gem = '${g}'`,i);S(6,`inw = ${n}`,i);st[g]=(st[g]||0)+n;S(7,`self.teller['${g}'] is nu ${NL(st[g])}.`,i);S(8,`${n} >= 5000? ${n>=5000?"ja":"nee"}.`,i);if(n>=5000)S(9,"Attribuut klasse = 'groot' gezet.",i);out.push(`${g} ${NL(n)}${n>=5000?" (groot)":""}`);S(10,"pyoutput: de feature gaat naar de uitgang.",i)});
+  S(12,"Alle features zijn binnen: close() wordt één keer aangeroepen.",-2);Object.entries(st).forEach(([g,v])=>{S(13,`Volgende gemeente: ${g}.`,-2);S(14,"Een nieuwe, lege feature.",-2);S(15,`totaal = ${NL(v)}`,-2);out.push(`samenvatting ${g}: ${NL(v)}`);S(16,"pyoutput: de samenvattings-feature gaat de deur uit.",-2)})};
+ build();
+ h.btn("Volgende stap",()=>{k=Math.min(steps.length-1,k+1);h.draw()},true);
+ h.btn("Opnieuw",()=>{k=0;h.draw()});
+ h.check("Automatisch afspelen",auto,v=>{auto=v});
+ h.hint("Let op het verschil: input() draait per feature, close() maar één keer, aan het eind.");
+ h.loop(t=>{if(auto&&t-last>.9){last=t;k=k<steps.length-1?k+1:0;h.draw()}});
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const s=steps[k],lh=Math.min(20,(H-24)/CODE.length),cw=W<600?W-16:Math.min(W*.62,560),fs=Math.max(10,Math.min(12.5,cw/50));
+  RR(ctx,8,8,cw,CODE.length*lh+16,8);ctx.fillStyle="#14213d";ctx.fill();ctx.save();RR(ctx,8,8,cw,CODE.length*lh+16,8);ctx.clip();
+  CODE.forEach((l,i)=>{const y=16+i*lh+lh/2;if(i===s.line){ctx.fillStyle="rgba(224,104,90,.35)";ctx.fillRect(8,y-lh/2,cw,lh)}MONO(ctx,String(i+1).padStart(2," "),16,y,fs-1,"rgba(255,255,255,.4)");MONO(ctx,l,40,y,fs,i===s.line?"#fff":"#c9d3e0")});ctx.restore();
+  const fx=cw+22,fw=W-fx-10;if(fw>120){let y=18;h.text("Invoer",fx,y,{s:12.5,w:700,c:C.water});y+=18;IN.forEach(([g,n],i)=>{const cur=s.cur===i,done=s.cur===-2||s.cur>i;h.text(`${g} ${NL(n)}`,fx+6,y,{s:11.5,c:cur?C.acc:done?C.mute:C.ink,w:cur?700:400});y+=16});
+   y+=8;h.text("self.teller",fx,y,{s:12.5,w:700,c:C.water});y+=18;Object.entries(s.st).forEach(([g,v])=>{MONO(ctx,`${g}: ${NL(v)}`,fx+6,y,11.5,C.ink);y+=16});if(!Object.keys(s.st).length){MONO(ctx,"{}",fx+6,y,11.5,C.mute);y+=16}
+   y+=8;h.text("Uitvoer",fx,y,{s:12.5,w:700,c:C.water});y+=18;s.out.slice(-7).forEach(o=>{h.text(o,fx+6,y,{s:11.5,c:o.startsWith("samen")?C.acc:C.ink});y+=16})}
+  ro.innerHTML=`<b>Stap ${k+1} van ${steps.length}</b> · regel ${s.line+1}<br>${esc(s.msg)}`};
+};
+
+/* ===== Module 10: API's & JSON ===== */
+V.paging=h=>{
+ let tot=2350,ps=100,pat=0,con=4,t0=performance.now();const ro=h.readout(),LAT=.35,LIM=4;
+ const re=()=>{t0=performance.now()};
+ h.slider("Records in de API",100,10000,50,tot,v=>{tot=v;re()},v=>NL(v));
+ h.slider("Paginagrootte (limit)",10,1000,10,ps,v=>{ps=v;re()});
+ h.seg("Patroon",["Offset/limit","Next-link (loop)"],pat,i=>{pat=i;re()});
+ h.slider("Gelijktijdige verzoeken",1,8,1,con,v=>{con=v;re()});
+ h.hint("Gesimuleerde API: 350 ms per verzoek en maximaal 4 verzoeken tegelijk. Daarboven antwoordt hij met 429 Too Many Requests.");
+ h.loop(()=>{const{ctx,W,H,C}=h;h.clear();const n=Math.ceil(tot/ps),par=pat===0?con:1,el=(performance.now()-t0)/1000;
+  const sched=[];let slot=Array(par).fill(0),retry=0;
+  for(let p=0;p<n;p++){let s=0;for(let k=1;k<par;k++)if(slot[k]<slot[s])s=k;const st=slot[s],busy=sched.filter(q=>q.st<st+LAT&&q.en>st&&!q.bad).length,bad=par>LIM&&busy>=LIM;
+   sched.push({p,s,st,en:st+LAT,bad});slot[s]=st+LAT;if(bad){retry++;p--;slot[s]+=.15}}
+  const total=Math.max(...sched.map(q=>q.en)),sp=Math.max(1,total/6),now=el*sp;
+  const x0=70,cw=W-x0-20,rows=Math.min(par,8),rh=Math.min(40,(H-110)/rows);
+  h.text(pat?"Next-link: elk antwoord vertelt pas waar de volgende pagina is, dus één voor één":"Offset/limit: alle pagina's zijn vooraf bekend, dus parallel",14,18,{s:12.5,w:600,c:C.water});
+  for(let r=0;r<rows;r++)h.text("verzoek "+(r+1),x0-8,50+r*rh+rh/2,{s:11,a:"right",c:C.mute});
+  sched.forEach(q=>{if(q.st>now)return;const x=x0+q.st/total*cw,w=Math.max(1.5,(Math.min(q.en,now)-q.st)/total*cw-1),y=50+q.s*rh;ctx.fillStyle=q.bad?C.bad:C.water;ctx.fillRect(x,y+3,w,rh-6)});
+  const tx=x0+Math.min(now,total)/total*cw;ctx.strokeStyle=C.acc;ctx.beginPath();ctx.moveTo(tx,44);ctx.lineTo(tx,50+rows*rh);ctx.stroke();
+  const fetched=Math.min(tot,sched.filter(q=>!q.bad&&q.en<=now).length*ps);
+  h.text(`${NL(fetched)} van ${NL(tot)} records binnen`,14,H-40,{s:13,w:600});h.text(`tijd: ${fmt(Math.min(now,total),1)} s`,14,H-20,{s:12,c:C.mute});
+  ro.innerHTML=`<table><tr><td>Pagina's</td><td>${n}</td></tr><tr><td>Verzoeken (incl. herhaald)</td><td>${n+retry}</td></tr><tr><td>429-fouten</td><td style="color:${retry?"var(--bad)":"inherit"}">${retry}</td></tr><tr><td>Totale tijd</td><td>${fmt(total,1)} s</td></tr></table>${pat&&con>1?'<p class="hint" style="margin:6px 0 0">Bij next-link helpt parallel niet: je kent de volgende URL pas na het antwoord.</p>':""}`});
+};
+V.jsonq=h=>{
+ const DOC={type:"FeatureCollection",numberMatched:3,links:[{rel:"next",href:"https://api.example.nl/panden?offset=3"}],features:[{type:"Feature",id:"0344100000012345",properties:{bouwjaar:1931,status:"Pand in gebruik"},geometry:{type:"Point",coordinates:[5.1214,52.0907]}},{type:"Feature",id:"0344100000067890",properties:{bouwjaar:2004,status:"Pand in gebruik"},geometry:{type:"Point",coordinates:[5.0911,52.0805]}},{type:"Feature",id:"0344100000011111",properties:{bouwjaar:1889,status:"Sloopvergunning verleend"},geometry:{type:"Point",coordinates:[5.1302,52.0951]}}]};
+ const Q=['json["features"][*]','json["features"][*]["properties"]','json["features"][0]["id"]','json["links"][0]["href"]','json["numberMatched"]'];
+ let q=Q[0];const ro=h.readout();
+ const w=h.el(`<label><span>JSON-query</span><input id="jq" type="text" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:8px"></label>`),inp=$("#jq",w);inp.value=q;inp.oninput=()=>{q=inp.value;h.draw()};
+ h.seg("Voorbeelden",Q.map((_,i)=>String(i+1)),0,i=>{q=Q[i];inp.value=q;h.draw()});
+ h.hint("[\"sleutel\"] gaat een object in, [0] pakt een element, [*] pakt elk element. Met [*] maakt de JSONFragmenter van elk element een feature; zonder [*] haalt de JSONExtractor één waarde op.");
+ const run=s=>{const m=/^\s*json((?:\[(?:"[^"]*"|\d+|\*)\])*)\s*$/.exec(s);if(!m)throw Error("schrijf de query als json[\"sleutel\"][0][*]…");const parts=[...m[1].matchAll(/\[("([^"]*)"|(\d+)|\*)\]/g)].map(p=>p[2]!=null?p[2]:p[3]!=null?+p[3]:"*");
+  let cur=[DOC],multi=false;for(const p of parts){const nx=[];for(const c of cur){if(p==="*"){if(Array.isArray(c))nx.push(...c);else if(c&&typeof c==="object")nx.push(...Object.values(c));multi=true}else if(c!=null&&c[p]!==undefined)nx.push(c[p])}cur=nx}return{cur,multi}};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const lines=JSON.stringify(DOC,null,2).split("\n"),lh=Math.min(13.5,(H-16)/lines.length),cw=W*.52,fs=Math.max(8.5,Math.min(11.5,lh-1.5));
+  RR(ctx,6,6,cw,lines.length*lh+10,8);ctx.fillStyle="#14213d";ctx.fill();ctx.save();ctx.beginPath();ctx.rect(6,6,cw,H);ctx.clip();lines.forEach((l,i)=>MONO(ctx,l,14,12+i*lh+lh/2,fs,/"(features|links|properties|numberMatched)"/.test(l)?"#f2b8b0":"#c9d3e0"));ctx.restore();
+  const fx=cw+18,fw=W-fx-10;let res,err="";try{res=run(q)}catch(e){err=e.message}
+  h.text(err?"Fout":res.multi?`JSONFragmenter → ${res.cur.length} features`:"JSONExtractor → waarde",fx,20,{s:13,w:700,c:err?C.bad:C.water});
+  if(!err){let y=44;res.cur.slice(0,6).forEach((v,i)=>{const t=typeof v==="object"?JSON.stringify(v):String(v),lines2=[];let s=t;while(s.length&&lines2.length<4){const n=Math.max(10,Math.floor(fw/6.6));lines2.push(s.slice(0,n));s=s.slice(n)}if(s.length)lines2[lines2.length-1]+="…";
+   const bh=lines2.length*15+12;RR(ctx,fx,y,fw,bh,6);ctx.fillStyle=C.bg;ctx.fill();lines2.forEach((l,k)=>MONO(ctx,l,fx+8,y+12+k*15,11,C.ink));y+=bh+8});if(!res.cur.length)h.text("Geen resultaat: controleer de sleutels (hoofdlettergevoelig).",fx,50,{s:12,c:C.mute})}
+  else h.text(err,fx,46,{s:12,c:C.bad});
+  ro.innerHTML=err?"Pas de query aan.":res.multi?`Elk element wordt een feature met het attribuut <code>json_fragment</code>. Daarna: <code>JSONFlattener</code> voor attributen en <code>GeometryReplacer</code> (GeoJSON) voor de geometrie.`:`Eén waarde. Handig voor de next-link bij paginering of voor een totaal.`};
+};
+
+/* ===== Module 11: Databases ===== */
+V.change=h=>{
+ const ORIG=[[1,"Domtoren",1382],[2,"Stadhuis",2000],[3,"Tivoli",2014],[4,"Hoog Catharijne",1973],[5,"Jaarbeurs",1917],[6,"Rietveld Schröderhuis",1924]];
+ let orig=ORIG.map(r=>r.slice()),rev=ORIG.map(r=>r.slice()),nid=7,r=rng(3);const ro=h.readout();
+ h.btn("Wijzig een rij",()=>{if(!rev.length)return;const x=rev[Math.floor(r()*rev.length)];x[2]+=Math.round(1+r()*20);h.draw()});
+ h.btn("Verwijder een rij",()=>{if(rev.length)rev.splice(Math.floor(r()*rev.length),1);h.draw()});
+ h.btn("Voeg een rij toe",()=>{rev.push([nid++,["Neude","Vredenburg","Bibliotheek","Ganzenmarkt"][nid%4],1990+Math.round(r()*30)]);h.draw()});
+ h.btn("Schrijf naar database (tweede run)",()=>{orig=rev.map(x=>x.slice());h.draw()},true);
+ h.btn("Reset",()=>{orig=ORIG.map(x=>x.slice());rev=ORIG.map(x=>x.slice());nid=7;h.draw()});
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const O=new Map(orig.map(x=>[x[0],x])),R=new Map(rev.map(x=>[x[0],x])),st={};
+  for(const[k,x]of R)st[k]=!O.has(k)?"Inserted":O.get(k)[2]!==x[2]||O.get(k)[1]!==x[1]?"Updated":"Unchanged";for(const k of O.keys())if(!R.has(k))st[k]="Deleted";
+  const col={Inserted:C.ok,Updated:"#b7791f",Deleted:C.bad,Unchanged:C.mute},keys=[...new Set([...O.keys(),...R.keys()])].sort((a,b)=>a-b),rh=Math.min(26,(H*.55)/Math.max(1,keys.length)),cw=(W-40)/2;
+  h.text("Original (database)",14,16,{s:12.5,w:700,c:C.water});h.text("Revised (nieuwe bron)",24+cw,16,{s:12.5,w:700,c:C.water});
+  keys.forEach((k,i)=>{const y=34+i*rh,o=O.get(k),v=R.get(k);[[o,14],[v,24+cw]].forEach(([x,xx])=>{if(!x)return;ctx.fillStyle=st[k]==="Unchanged"?C.bg:"rgba(0,0,0,.03)";ctx.fillRect(xx,y,cw-60,rh-3);const fs2=Math.max(9.5,Math.min(12,cw/24)),nl=Math.max(6,Math.min(16,Math.floor((cw-60)/(fs2*.62))-10));MONO(ctx,`${x[0]} ${x[1].slice(0,nl).padEnd(nl)} ${x[2]}`,xx+6,y+rh/2-1,fs2,C.ink)});badge(h,W-48,y+rh/2-1,st[k],col[st[k]])});
+  const cnt={Inserted:0,Updated:0,Deleted:0,Unchanged:0};keys.forEach(k=>cnt[st[k]]++);
+  let y=40+keys.length*rh+10;h.text("SQL via fme_db_operation",14,y,{s:12.5,w:700,c:C.water});y+=18;
+  const sql=keys.filter(k=>st[k]!=="Unchanged").map(k=>{const v=R.get(k);return st[k]==="Inserted"?`INSERT INTO gebouw VALUES (${k}, '${v[1]}', ${v[2]});`:st[k]==="Updated"?`UPDATE gebouw SET bouwjaar = ${v[2]} WHERE id = ${k};`:`DELETE FROM gebouw WHERE id = ${k};`});
+  if(!sql.length)MONO(ctx,"-- niets te schrijven: alles is Unchanged",14,y,12,C.ok,"left",600);sql.slice(0,Math.floor((H-y)/16)).forEach((s,i)=>MONO(ctx,s,14,y+i*16,Math.max(9,Math.min(12,W/60)),C.ink));
+  ro.innerHTML=`<table>${Object.entries(cnt).map(([k,v])=>`<tr><td style="color:${col[k]}">${k}</td><td>${v}</td></tr>`).join("")}</table><p class="hint" style="margin:6px 0 0">Records naar de database: <b>${cnt.Inserted+cnt.Updated+cnt.Deleted}</b> in plaats van ${rev.length} bij volledig herladen.</p>`};
+};
+
+/* ===== Module 12: Performance ===== */
+V.perf=h=>{
+ let n=2e6,fr=false,kp=false,blk=true,ord=false,bulk=true;const ro=h.readout();
+ h.slider("Features in de bron",4,7.7,.1,6.3,v=>{n=Number((10**v).toPrecision(2));h.draw()},v=>NL(Number((10**v).toPrecision(2))));
+ h.check("Filter in de reader (Where Clause)",fr,v=>{fr=v;h.draw()});
+ h.check("AttributeKeeper vroeg in de stroom",kp,v=>{kp=v;h.draw()});
+ h.check("Blocking stap (Aggregator met Group By)",blk,v=>{blk=v;h.draw()});
+ h.check("Input is Ordered by Group",ord,v=>{ord=v;h.draw()});
+ h.check("Bulkverwerking intact",bulk,v=>{bulk=v;h.draw()});
+ h.hint("Vereenvoudigd rekenmodel: het laat de verhoudingen zien, geen echte looptijden. De workspace houdt 20% van de features over na het filter.");
+ const model=o=>{const keep=.2,read=n*(o.fr?.9:2.2)*(o.fr?keep:1)+(o.fr?n*.15:0),proc=(o.fr?n*keep*5:n*1+n*keep*4)*(o.bulk?1.4:4.2),kb=o.kp?.6:2.4,m=n*keep;
+  let mem=180,time=(read+proc)/1e6;if(o.blk){if(o.ord)mem+=m/400*kb/1024+40;else{mem+=m*kb/1024;time+=m*Math.log2(Math.max(2,m))*.04/1e6}}else mem+=60;
+  const swap=mem>16000;if(swap)time*=3;return{time,mem,swap}};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const base=model({fr:false,kp:false,blk:true,ord:false,bulk:true}),cur=model({fr,kp,blk,ord,bulk});
+  const x0=Math.min(130,W*.26),cw=W-x0-30;
+  const bar=(y,lab,b,c,unit,f)=>{const mx=Math.max(b,c)*1.1;h.text(lab,14,y,{s:13,w:700,c:C.water});[["Baseline",b,"#b8c0c4"],["Jouw workspace",c,C.acc]].forEach(([l,v,col],i)=>{const yy=y+22+i*30;h.text(l,x0-8,yy+10,{s:11.5,a:"right",c:C.mute});ctx.fillStyle=col;ctx.fillRect(x0,yy,v/mx*cw,20);h.text(f(v)+" "+unit,x0+v/mx*cw+6,yy+10,{s:11.5,w:600})})};
+  bar(24,"Looptijd",base.time,cur.time,"s",v=>fmt(v,v<10?1:0));bar(124,"Piekgeheugen",base.mem,cur.mem,"MB",v=>NL(Math.round(v)));
+  const gy=232,gh=H-gy-30;if(gh>60){h.text("Geheugen tijdens de run",14,gy,{s:13,w:700,c:C.water});const gx=x0,gw=cw;ctx.strokeStyle=C.line;ctx.strokeRect(gx,gy+12,gw,gh);
+   const f=t=>{if(!blk)return 180+60*Math.min(1,t*8);if(ord)return 180+(cur.mem-180)*(t<.05?t/.05:1)*(.7+.3*Math.abs(Math.sin(t*60)));return t<.8?180+(cur.mem-180)*t/.8:t<.85?cur.mem:200};
+   const mx=Math.max(cur.mem,base.mem)*1.1;ctx.beginPath();for(let k=0;k<=200;k++){const t=k/200,x=gx+t*gw,y=gy+12+gh-f(t)/mx*gh;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.stroke();
+   if(16000<mx){const y=gy+12+gh-16000/mx*gh;ctx.setLineDash([5,4]);ctx.strokeStyle=C.bad;ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gx+gw,y);ctx.stroke();ctx.setLineDash([]);h.text("16 GB RAM",gx+gw-4,y-8,{s:10.5,a:"right",c:C.bad})}}
+  ro.innerHTML=`Winst t.o.v. baseline: <b>${fmt(base.time/cur.time,1)}× sneller</b>, <b>${fmt(base.mem/cur.mem,1)}× minder geheugen</b>.${cur.swap?'<br><b style="color:var(--bad)">Geheugen vol: het systeem gaat swappen.</b>':""}${blk&&!ord?'<br><span class="hint">De blocking stap houdt alle features vast tot de laatste binnen is.</span>':""}`};
+};
+V.parallel=h=>{
+ const G=[["Amsterdam",38],["Rotterdam",30],["Den Haag",24],["Utrecht",17],["Eindhoven",11],["Groningen",10],["Tilburg",10],["Almere",9],["Breda",9],["Nijmegen",8],["Apeldoorn",7],["Arnhem",7],["Haarlem",7],["Enschede",7],["Amersfoort",7],["Zaanstad",7]];
+ let P=4,lpt=false,t0=performance.now();const ro=h.readout(),OV=2;
+ h.slider("Parallelle processen",1,8,1,P,v=>{P=v;t0=performance.now()});
+ h.check("Grootste groep eerst",lpt,v=>{lpt=v;t0=performance.now()});
+ h.hint("Elke gemeente is een groep (Group By). Opstarten van een proces kost 2 s overhead. De grootste groep bepaalt vaak de eindtijd.");
+ h.loop(()=>{const{ctx,W,H,C}=h;h.clear();const jobs=lpt?G.slice().sort((a,b)=>b[1]-a[1]):G,lanes=Array(P).fill(0),sch=[];
+  jobs.forEach(([g,d])=>{let s=0;for(let k=1;k<P;k++)if(lanes[k]<lanes[s])s=k;const st=lanes[s]+(lanes[s]===0?OV:0);sch.push({g,s,st,en:st+d});lanes[s]=st+d});
+  const tot=Math.max(...lanes),ser=G.reduce((a,b)=>a+b[1],0)+OV,mx=ser,x0=80,cw=W-x0-20,rh=Math.min(36,(H-70)/P),now=(performance.now()-t0)/1000*mx/5;
+  for(let k=0;k<P;k++){h.text("proces "+(k+1),x0-8,30+k*rh+rh/2,{s:11,a:"right",c:C.mute});ctx.fillStyle="rgba(192,57,43,.25)";ctx.fillRect(x0,30+k*rh+4,OV/mx*cw,rh-8)}
+  sch.forEach((q,i)=>{if(q.st>now)return;const x=x0+q.st/mx*cw,w=(Math.min(q.en,now)-q.st)/mx*cw,y=30+q.s*rh;ctx.fillStyle=["#2b6cb0","#2f7d4f","#b7791f","#6b4fa0"][i%4];ctx.fillRect(x,y+4,Math.max(1,w-1),rh-8);if(w>48&&rh>20)h.text(q.g,x+4,y+rh/2,{s:10.5,c:"#fff",w:600})});
+  const xs=x0+ser/mx*cw;ctx.setLineDash([4,4]);ctx.strokeStyle=C.mute;ctx.beginPath();ctx.moveTo(xs,24);ctx.lineTo(xs,30+P*rh);ctx.stroke();ctx.setLineDash([]);h.text("serieel",xs-4,18,{s:10.5,a:"right",c:C.mute});
+  const xt=x0+tot/mx*cw;ctx.strokeStyle=C.acc;ctx.beginPath();ctx.moveTo(xt,24);ctx.lineTo(xt,30+P*rh);ctx.stroke();h.text("klaar",xt+4,18,{s:10.5,c:C.acc,w:600});
+  ro.innerHTML=`<table><tr><td>Serieel</td><td>${ser} min</td></tr><tr><td>Met ${P} processen</td><td>${tot} min</td></tr><tr><td>Versnelling</td><td>${fmt(ser/tot,1)}×</td></tr></table>`});
+};
+
+/* ===== Module 13: FME Flow ===== */
+V.auto=h=>{
+ let trig=0,eng=2,rate=4,fail=10,jobs=[],acc=0,id=1000,done=0,failed=0,waits=[];const ro=h.readout(),r=rng(8);
+ h.seg("Trigger",["Schedule","Directory Watch","Webhook"],trig,i=>{trig=i});
+ h.slider("Engines",1,6,1,eng,v=>{eng=v});
+ h.slider("Drukte (jobs per minuut)",1,12,1,rate,v=>{rate=v});
+ h.slider("Kans op falen",0,50,5,fail,v=>{fail=v},v=>v+"%");
+ h.btn("Teller resetten",()=>{jobs=[];done=failed=0;waits=[]});
+ h.hint("Gesimuleerd: 1 seconde hier is 10 seconden op de server. Een job duurt 20 tot 60 seconden.");
+ h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();const sdt=dt*10;acc+=sdt*rate/60;
+  while(acc>=1){acc--;jobs.push({id:id++,st:"q",tq:t,dur:20+r()*40,p:0,bad:r()*100<fail,eng:-1,x:0,y:0})}
+  const busy=new Set(jobs.filter(j=>j.st==="r").map(j=>j.eng));for(const j of jobs)if(j.st==="q"){for(let k=0;k<eng;k++)if(!busy.has(k)){j.st="r";j.eng=k;busy.add(k);waits.push((t-j.tq)*10);break}}
+  for(const j of jobs)if(j.st==="r"){j.p+=sdt/j.dur;if(j.p>=1){j.st=j.bad?"f":"s";j.tend=t;j.bad?failed++:done++}}
+  jobs=jobs.filter(j=>!(j.st==="s"||j.st==="f")||t-j.tend<1.2);
+  const cx=[W*.02,W*.22,W*.44,W*.76],bw=Math.min(130,W*.18),my=H*.42;
+  tbox(h,cx[0],my-28,bw,56,"Trigger",["elke 15 min","map: inbox/","POST /webhook"][trig],"c");
+  tbox(h,cx[1],my-28,bw,56,"Wachtrij",jobs.filter(j=>j.st==="q").length+" jobs","t");
+  const eh=Math.min(40,(H-60)/eng-6);for(let k=0;k<eng;k++){const y=my-(eng*(eh+6))/2+k*(eh+6),j=jobs.find(q=>q.st==="r"&&q.eng===k);RR(ctx,cx[2],y,bw*1.3,eh,6);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=KCOL.t;ctx.lineWidth=1.2;ctx.stroke();
+   if(j){ctx.fillStyle="rgba(47,111,78,.25)";ctx.fillRect(cx[2]+1,y+1,(bw*1.3-2)*j.p,eh-2);h.text("engine "+(k+1)+" · job "+j.id,cx[2]+8,y+eh/2,{s:11,w:600})}else h.text("engine "+(k+1)+" · vrij",cx[2]+8,y+eh/2,{s:11,c:C.mute})}
+  wire(h,cx[0]+bw,my,cx[1],my,C.mute);wire(h,cx[1]+bw,my,cx[2],my,C.mute);
+  tbox(h,cx[3],H*.18-24,bw,48,"Success","log + rapport","w");tbox(h,cx[3],H*.7-24,bw,48,"Failure","e-mail met joblog","w",{hl:failed>0});
+  wire(h,cx[2]+bw*1.3,my,cx[3],H*.18,C.ok);wire(h,cx[2]+bw*1.3,my,cx[3],H*.7,C.bad);
+  const q=jobs.filter(j=>j.st==="q");q.slice(0,24).forEach((j,i)=>{ctx.beginPath();ctx.arc(cx[1]+12+(i%8)*14,my+38+Math.floor(i/8)*14,5,0,7);ctx.fillStyle=C.acc;ctx.fill()});
+  jobs.filter(j=>j.st==="s"||j.st==="f").forEach(j=>{const p=clamp((t-j.tend)/1,0,1),q2=bez(cx[2]+bw*1.3,my,cx[3],j.st==="s"?H*.18:H*.7,p);ctx.beginPath();ctx.arc(...q2,5,0,7);ctx.fillStyle=j.st==="s"?C.ok:C.bad;ctx.fill()});
+  const aw=waits.length?waits.slice(-30).reduce((a,b)=>a+b,0)/Math.min(30,waits.length):0;
+  ro.innerHTML=`<table><tr><td>In wachtrij</td><td>${q.length}</td></tr><tr><td>Geslaagd</td><td>${done}</td></tr><tr><td>Mislukt</td><td>${failed}</td></tr><tr><td>Gem. wachttijd</td><td>${fmt(aw,0)} s</td></tr></table>${q.length>12?'<p class="hint" style="margin:6px 0 0;color:var(--bad)">De wachtrij groeit: meer engines, of zware jobs naar een eigen queue.</p>':""}`});
+};
+V.rest=h=>{
+ let gem=0,sync=0,perm=true,run=null;const ro=h.readout();
+ h.seg("Parameter GEMEENTE",["GM0344","GM0355","Beide"],gem,i=>{gem=i;h.draw()});
+ h.seg("Resultaat ophalen",["Synchroon (longPoll)","Asynchroon (status pollen)"],sync,i=>{sync=i;h.draw()});
+ h.check("Token heeft Jobs > Manage",perm,v=>{perm=v;h.draw()});
+ h.btn("Verstuur",()=>{run={t0:performance.now(),id:1000+Math.floor(Math.random()*900)}},true);
+ h.hint("Gesimuleerd verloop, met de endpoints en header uit de documentatie van FME Flow REST API V4.");
+ const req=()=>{const g=gem===2?'["GM0344", "GM0355"]':`["${["GM0344","GM0355"][gem]}"]`;return["POST https://flow.example.nl/fmeapiv4/jobs","Authorization: fmetoken token=a1b2c3…","Content-Type: application/json","","{",'  "repository": "Cursus",','  "workspace": "m5_generiek.fmw",','  "publishedParameters": {',`    "GEMEENTE": ${g}`,"  }","}"]};
+ h.loop(()=>{const{ctx,W,H,C}=h;h.clear();const L=req(),cw=Math.min(W-20,W*.56),lh=17;
+  RR(ctx,8,8,cw,L.length*lh+16,8);ctx.fillStyle="#14213d";ctx.fill();L.forEach((l,i)=>MONO(ctx,l,18,24+i*lh,Math.min(12,cw/40),i===0?"#f2b8b0":"#c9d3e0"));
+  const fx=cw+24,fw=W-fx-10,top=L.length*lh+40;let ev=[];
+  if(run){const el=(performance.now()-run.t0)/1000;ev.push([0,"→ POST /jobs","client"],[.6,`← { "id": ${run.id} }`,"flow"]);
+   if(sync===0){ev.push([1,`→ GET /jobs/${run.id}/result?longPoll=true`,"client"]);ev.push([perm?4:1.4,perm?"← status: success (na afloop van de job)":"← 403 Forbidden","flow"])}
+   else{ev.push([1.2,`→ GET /jobs/${run.id}`,"client"],[1.5,perm?'← status: "queued"':"← 403 Forbidden","flow"]);if(perm)ev.push([2.3,`→ GET /jobs/${run.id}`,"client"],[2.6,'← status: "running"',"flow"],[3.6,`→ GET /jobs/${run.id}`,"client"],[3.9,'← status: "success"',"flow"])}
+   ev=ev.filter(e=>e[0]<=el)}
+  const sx=fw>160?fx:14,sy=fw>160?20:top,sw=fw>160?fw:W-28;
+  h.text("Client",sx+10,sy,{s:12,w:700,c:C.water});h.text("FME Flow",sx+sw-10,sy,{s:12,w:700,c:"#7a4a2a",a:"right"});
+  ctx.strokeStyle=C.line;[sx+10,sx+sw-10].forEach(x=>{ctx.beginPath();ctx.moveTo(x,sy+10);ctx.lineTo(x,H-10);ctx.stroke()});
+  ev.forEach((e,i)=>{const y=sy+30+i*26,fromC=e[2]==="client",x1=fromC?sx+10:sx+sw-10,x2=fromC?sx+sw-10:sx+10;ctx.strokeStyle=/403/.test(e[1])?C.bad:fromC?C.water:"#7a4a2a";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(x2,y);ctx.lineTo(x2+(fromC?-7:7),y-4);ctx.lineTo(x2+(fromC?-7:7),y+4);ctx.fillStyle=ctx.strokeStyle;ctx.fill();MONO(ctx,e[1].length>sw/6.6?e[1].slice(0,Math.floor(sw/6.6))+"…":e[1],sx+sw/2,y-8,10.5,/403/.test(e[1])?C.bad:C.ink,"center")});
+  ro.innerHTML=!run?"Klik op <b>Verstuur</b>.":!perm?'<b style="color:var(--bad)">403:</b> het token mag de job starten, maar zonder Jobs &gt; Manage niet het resultaat ophalen. Geef het token Repositories &gt; Run én Jobs &gt; Manage.':sync===0?"Eén GET met <code>longPoll=true</code> blijft open tot de job klaar is. Simpel, maar je verbinding wacht.":"Je vraagt de status steeds opnieuw op tot <code>success</code> of <code>failure</code>. Netter voor lange jobs."});
+};
+
+/* ===== Module 14: Expert-check ===== */
+V.review=h=>{
+ const ISS=[{k:"naam",x:.58,y:.4,w:.13,h:.13,t:"Transformer heet 'Tester_12'. Geef hem een naam die zegt wat hij test."},
+  {k:"pad",x:.02,y:.14,w:.19,h:.13,t:"Hard-coded pad C:\\Users\\enes\\Desktop\\bag.gpkg. Maak er een user parameter of resource-pad van."},
+  {k:"ww",x:.58,y:.08,w:.2,h:.13,t:"Wachtwoord leesbaar in de SQLExecutor. Gebruik een Database Connection."},
+  {k:"rej",x:.8,y:.4,w:.07,h:.2,t:"Rejected-poort van de Reprojector is niet verbonden: features verdwijnen ongemerkt."},
+  {k:"laat",x:.41,y:.4,w:.13,h:.13,t:"Er wordt pas gefilterd na een FeatureMerger op 9,2 miljoen features. Filter in de reader."},
+  {k:"log",x:.41,y:.74,w:.13,h:.13,t:"Een Logger op de hoofdstroom schrijft miljoenen regels naar de log. Weg ermee, of Max Features to Log."}];
+ let found=new Set(),hints=false,miss=0;const ro=h.readout();
+ h.check("Toon hints",hints,v=>{hints=v;h.draw()});h.btn("Opnieuw",()=>{found=new Set();miss=0;h.draw()});
+ h.hint("Klik op de plek in de workspace waar je een probleem ziet.");
+ h.ptr=(x,y,ty)=>{if(ty!=="down")return;const W=h.W,H=h.H,hit=ISS.find(s=>x>=s.x*W&&x<=(s.x+s.w)*W&&y>=s.y*H&&y<=(s.y+s.h)*H);if(hit){found.add(hit.k);toast(found.size===6?"Alle fouten gevonden!":`Gevonden: ${found.size} van 6`)}else miss++;h.draw()};
+ h.draw=()=>{const{ctx,W,H,C}=h;h.clear();const bw=W*.16,bh=H*.13,B=(x,y,t,s,k,o)=>tbox(h,x*W,y*H,o&&o.w?o.w*W:bw,bh,t,s,k,o);
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  const m=.465;B(.02,.14,"GeoPackage Reader","C:\\Users\\enes\\Desktop\\bag.gpkg","r",{w:.19});B(.02,.58,"CSV Reader","$(VOORZIENINGEN)","r",{w:.19});
+  B(.24,.4,"FeatureMerger","op postcode","t",{w:.13});B(.41,.4,"Tester","bouwjaar < 1945","t",{w:.13});B(.58,.4,"Tester_12","","t",{w:.13});
+  B(.58,.08,"SQLExecutor","…password=Welkom01","t",{w:.2});B(.41,.74,"Logger","","t",{w:.13});B(.75,.4,"Reprojector","28992 → 4326","t",{w:.12});B(.9,.4,"Writer","GeoJSON","w",{w:.09});
+  wire(h,.21*W,.205*H,.24*W,m*H);wire(h,.21*W,.645*H,.24*W,m*H);wire(h,.37*W,m*H,.41*W,m*H);wire(h,.37*W,m*H,.41*W,.805*H);wire(h,.54*W,m*H,.58*W,m*H);wire(h,.54*W,m*H,.58*W,.145*H);wire(h,.71*W,m*H,.75*W,m*H);wire(h,.87*W,m*H,.9*W,m*H);wire(h,.78*W,.145*H,.9*W,.44*H);
+  badge(h,.39*W,.4*H-6,"9.204.112",C.ink);badge(h,.39*W,.74*H-2,"9.204.112",C.ink);badge(h,.56*W,.4*H-6,"12.044",C.ink);
+  pin(h,.87*W,.5*H,C.bad,"",false);h.text("Rejected",.87*W,.575*H,{s:11,c:C.bad,a:"right",w:600});
+  ISS.forEach(s=>{const f=found.has(s.k);if(f||hints){ctx.strokeStyle=f?C.ok:"rgba(192,57,43,.6)";ctx.lineWidth=f?3:2;ctx.setLineDash(f?[]:[5,4]);RR(ctx,s.x*W-4,s.y*H-4,s.w*W+8,s.h*H+8,9);ctx.stroke();ctx.setLineDash([]);if(f)badge(h,s.x*W+s.w*W,s.y*H-4,"✓",C.ok)}});
+  ro.innerHTML=`<b>${found.size} van 6</b> gevonden${miss?` · ${miss}× mis`:""}.${[...found].map(k=>`<br>• ${esc(ISS.find(s=>s.k===k).t)}`).join("")}`};
+};
+
+/* ---------- hero ---------- */
+function hero(fig){const cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");let alive=true,W=0,H=0;
+ const rs=()=>{const r=fig.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)};const ro=new ResizeObserver(rs);ro.observe(fig);rs();
+ const N=[["Reader",.06,.5,"#5b9bd5"],["AttributeManager",.3,.3,"#9aa5b8"],["Reprojector",.3,.7,"#9aa5b8"],["Tester",.54,.5,"#9aa5b8"],["Writer",.8,.3,"#d08c5a"],["Writer",.8,.7,"#d08c5a"]],E=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5]];
+ const f=t=>{if(!alive||!fig.isConnected){ro.disconnect();return}ctx.clearRect(0,0,W,H);const bw=Math.min(140,W*.22),bh=34,mg=Math.max(10,W*.03),step=(W-2*mg-bw)/3;N.forEach((n,i)=>n[1]=(mg+[0,1,1,2,3,3][i]*step)/W);
+  E.forEach(([a,b],k)=>{const A=N[a],B=N[b],x1=A[1]*W+bw,y1=A[2]*H,x2=B[1]*W,y2=B[2]*H,d=Math.max(30,(x2-x1)*.5);ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo(x1+d,y1,x2-d,y2,x2,y2);ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;ctx.stroke();
+   for(let i=0;i<3;i++){const p=RM?.5:((t/1600+i/3+k*.13)%1),q=bez(x1,y1,x2,y2,p);ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fillStyle=k>=4?(k===4?"#7fd1a0":"#f2a39a"):"#fff";ctx.fill()}});
+  N.forEach(([t2,x,y,c])=>{RR(ctx,x*W,y*H-bh/2,bw,bh,8);ctx.fillStyle="rgba(255,255,255,.08)";ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();ctx.font="600 13px Archivo,sans-serif";ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(t2,x*W+10,y*H)});
+  requestAnimationFrame(f)};requestAnimationFrame(f);return()=>alive=false}
+
+const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span>${d}</span></li>`).join("")}</ul>`;
+/* ---------- app ---------- */
+const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("fme-training")||"{}")}catch(e){}
+store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
+for(const k of Object.keys(store))if(MODS.some(m=>m.id===k)){store.ans[k]=store[k];delete store[k]}
+const save=()=>{try{localStorage.setItem("fme-training",JSON.stringify(store))}catch(e){}};
+
+let host=null,stopHero=null;
+const starter=()=>store.mode==="s";
+function done(id){const q=store.ans[id];return q&&Object.keys(q).length>=MODS.find(m=>m.id===id).quiz.length}
+function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30}return x}
+const BADGES=[["Eerste workspace",1],["Schemakenner",3],["Joinmeester",4],["Ruimtedenker",7],["Scripter",9],["Integrator",11],["FME-expert",14]];
+function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
+ document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("");const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
+/* gids: Trafo, een kleine transformer (eigen ontwerp) */
+const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 50h14M82 36h14M82 64h14" stroke="#14213d" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="50" r="5" fill="#2b6cb0"/><circle cx="94" cy="36" r="5" fill="#2f7d4f"/><circle cx="94" cy="64" r="5" fill="#c0392b"/><rect x="18" y="22" width="64" height="58" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M18 34a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v4H18z" fill="#46506a"/><path d="M50 22V10" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="#c0392b"/><circle cx="40" cy="52" r="4.5" fill="#10202b"/><circle cx="60" cy="52" r="4.5" fill="#10202b"/><circle cx="41.5" cy="50.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.4" fill="#fff"/>${mood==="blij"?'<path d="M41 63q9 8 18 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M42 64q8 4 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="33" cy="62" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="67" cy="62" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function confetti(){if(RM)return;const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,r=rng(Date.now()%1e6),P=[];
+ for(let i=0;i<140;i++)P.push([W/2+(r()-.5)*200,H*.35,(r()-.5)*14,-r()*14-4,["#c0392b","#14213d","#f2a900","#2f7d4f","#3a9cc4"][i%5],r()*6]);let f=0;
+ const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.45;p[5]+=.2;x.save();x.translate(p[0],p[1]);x.rotate(p[5]);x.fillStyle=p[4];x.fillRect(-4,-2,8,4);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+function routeV(){const next=MODS.findIndex(m=>!done(m.id)),pts=MODS.map((m,i)=>[i%2?250:90,50+i*86]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b+50} ${c} ${e-50} ${c} ${e}`}
+ return`<svg viewBox="0 0 400 ${60+MODS.length*86}" role="img" aria-label="Routekaart"><path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next,lx=i%2?x-36:x+36;return`<a href="#${m.id}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="26" fill="${ok?"#2f7d4f":nx?"#e0685a":"#fff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${lx}" y="${y+7}" text-anchor="${i%2?"end":"start"}" font-size="21" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
+const SHORT=["Wat is FME","Schema","Testen","Joins","Coördinaten","Ruimtelijk","Geometrie","Expressies","Python","API's & JSON","Databases","Performance","FME Flow","Expert-check"];
+function routeSVG(){if(MOB)return routeV();const pts=MODS.map((m,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?900-col*180:100+col*180;return[x,80+row*120]});
+ const next=MODS.findIndex(m=>!done(m.id));let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=a===c||b===e?` L${c} ${e}`:` C${a+(a<500?80:-80)} ${b} ${c+(a<500?80:-80)} ${e} ${c} ${e}`}
+ const N=noise2(5);let cont="";for(let k=0;k<7;k++){let p="";for(let x=0;x<=1000;x+=20){const y=30+k*58+N(x/180,k*.7,3)*50;p+=(x?"L":"M")+x+" "+y.toFixed(1)}cont+=`<path d="${p}" stroke="rgba(255,255,255,.09)" fill="none" stroke-width="2"/>`}
+ return`<svg viewBox="0 0 1000 400" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+ ${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next;return`<a href="#${m.id}" aria-label="Module ${i+1}: ${esc(m.t)}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="24" fill="${ok?"#2f7d4f":nx?"#e0685a":"#ffffff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${x}" y="${y+48}" text-anchor="middle" font-size="18" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
+function start(){teardown();nav(null);const nd=MODS.filter(m=>done(m.id)).length,nxt=MODS.find(m=>!done(m.id))||MODS[0],X=xp();
+ $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · 14 modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer FME stap voor stap, met experimenten die je zelf bedient":"FME, van workspace tot FME Flow"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Trafo, je gids, het idee in gewone taal uit. Daarna doe je het experiment en verdien je punten met een mini-quiz.":"Elke module is een experiment: features stromen door een workspace, joins vallen uit, coördinaten belanden in de oceaan, wachtrijen lopen vol. Je ziet direct wat elke instelling doet."}</p>
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="text-decoration:none;display:inline-flex;align-items:center" href="#${nxt.id}">${nd?"Verder met module "+(MODS.indexOf(nxt)+1):"Begin met module 1"}</a></p></div><div class="fig" id="herofig"></div></section>
+ <h2 style="margin-bottom:6px">Jouw route</h2><p class="hint" style="margin:0 0 12px">${X} XP verdiend · ${nd} van 14 modules afgerond. Klik op een stop om erheen te gaan.</p><div class="route">${routeSVG()}</div>
+ <h3>Badges</h3><div class="badges">${BADGES.map(([b,n])=>`<span class="${nd>=n?"got":""}">${nd>=n?"★ ":""}${b} <small>(${n} module${n>1?"s":""})</small></span>`).join("")}</div>
+ <h2 id="allmods" style="margin:34px 0 14px">Alle modules</h2><div class="grid">${MODS.map((m,i)=>`<a class="card" href="#${m.id}"><span class="n">${i+1}</span><h3>${esc(m.t)}</h3><p>${esc(starter()?STARTER[m.id].simpel:m.s)}</p><span class="st ${done(m.id)?"ok":""}">${done(m.id)?"✓ afgerond":m.quiz.length+" quizvragen"}</span></a>`).join("")}</div>
+ <section class="bronnen" id="bronnen"><h2>Bronnen en verder leren</h2><p class="hint" style="margin:6px 0 0">Deze cursus is geschreven door Enes Demir, op basis van de officiële documentatie en release notes van Safe Software (FME 2025–2026). FME is een product van Safe Software; deze cursus is onafhankelijk. De experimenten gebruiken gesimuleerde data en vereenvoudigde modellen, tenzij anders vermeld.</p>
+ <div class="cols2">${resList([["FME Academy","Gratis officiële cursussen en learning paths","https://academy.safe.com/"],["FME-documentatie","Elke transformer, reader en writer","https://docs.safe.com/"],["FME Community","Vragen stellen, ideeën en product updates","https://community.safe.com/"],["Product updates","Wat er per release nieuw is","https://community.safe.com/product-updates"]])}${resList([["FME Certified Professional","Het officiële examen","https://academy.safe.com/fme-certified-professional"],["FME Flow REST API V4","Een job starten via de API","https://support.safe.com/hc/en-us/articles/38420159907213"],["PDOK","Nederlandse open data om mee te oefenen (BAG, BGT, CBS)","https://www.pdok.nl/"],["EPSG:28992 – RD New","Het Nederlandse coördinatenstelsel","https://epsg.io/28992"]])}</div></section>`;
+ stopHero=hero($("#herofig"));window.scrollTo(0,0)}
+function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();teardown();const m=MODS[i],S=STARTER[id];nav(id);
+ const prev=MODS[i-1],next=MODS[i+1],tab0=starter()?S.tab:0;
+ $("#main").innerHTML=`<div class="mhead"><div><p class="kicker">Module ${i+1} van ${MODS.length}</p><h1>${esc(m.t)}</h1>${starter()?"":`<p class="lead">${m.lead}</p>`}</div></div>
+ ${starter()?`<div class="guide">${SAT()}<div class="bubble"><div><b>In gewone taal</b><p>${esc(S.simpel)}</p></div><div><b>Vergelijk het met…</b><p>${esc(S.vergelijk)}</p></div></div></div>`:""}
+ ${m.tabs.length>1?`<div class="tabs" role="tablist">${m.tabs.map((t,k)=>`<button type="button" role="tab" data-k="${k}" class="${k===tab0?"on":""}">${t.n}</button>`).join("")}</div>`:'<div style="height:10px"></div>'}
+ ${starter()?`<div class="try"><p><b>Probeer dit:</b> ${esc(S.probeer)}${m.tabs.length>1?` <span class="hint">(tabblad "${esc(m.tabs[S.tab].n)}")</span>`:""}</p><button type="button" class="btn ${store.tried[id]?"okd":""}" id="tried">${store.tried[id]?"✓ Gelukt (+10 XP)":"Gelukt!"}</button></div>`:""}
+ <div class="stage" id="stage"><div class="fig"></div><div class="ctl"></div></div>
+ <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
+ <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
+ <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize()};
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
+ mount(tab0);
+ const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};
+ const ans=store.ans[id]||{},upd=()=>{const k=Object.keys(ans).length,ok=Object.entries(ans).filter(([q,a])=>m.quiz[q][2]===a).length;$("#qs").textContent=k?`${ok} van ${k} goed${k===m.quiz.length?" – module afgerond!":""}`:"Kies per vraag één antwoord; je krijgt direct uitleg. Elk goed antwoord = 20 XP."};
+ const mark=(qd,k,j)=>{const q=m.quiz[k];qd.querySelectorAll("button").forEach((b,jj)=>{b.disabled=true;if(jj===q[2])b.classList.add("right");else if(jj===j)b.classList.add("wrong")});const w=$(".why",qd);w.hidden=false;w.innerHTML=(j===q[2]?"<b style='color:var(--ok)'>Goed!</b> ":"<b style='color:var(--bad)'>Niet helemaal.</b> ")+q[3]};
+ document.querySelectorAll(".q").forEach(qd=>{const k=+qd.dataset.q;if(ans[k]!=null)mark(qd,k,ans[k]);qd.querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,was=done(id);ans[k]=j;store.ans[id]=ans;save();mark(qd,k,j);upd();progress();nav(id);
+  if(j===m.quiz[k][2])toast("+20 XP");if(!was&&done(id)){confetti();const nd=MODS.filter(x=>done(x.id)).length,bd=BADGES.find(b=>b[1]===nd);setTimeout(()=>toast(bd?`Badge verdiend: ${bd[0]}!`:`Module ${i+1} afgerond! +30 XP`),400)}})});
+ upd();window.scrollTo(0,0)}
+function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
+ b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
+function route(){const id=location.hash.slice(1),i=MODS.findIndex(m=>m.id===id);if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+$("#home").onclick=()=>{location.hash="start";route()};
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
+addEventListener("hashchange",route);progress();route();
+}</script>
+<script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
