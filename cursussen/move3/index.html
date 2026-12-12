@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cursus MOVE3 | Enes Demir</title>
-<meta name="description" content="Gratis interactieve MOVE3-cursus in 12 modules met woordenlijst: netwerken, standaardafwijkingen, kleinste kwadraten, vrij en aangesloten vereffenen, foutellipsen, F- en W-toets, MDB en BNR, netwerkontwerp, waterpassing, GNSS en RD/NAP. Met experimenten, oefendata, quizzen en een praktijkcase.">
+<meta name="description" content="Gratis interactieve MOVE3-cursus in 16 modules met woordenlijst: netwerken, alle waarnemingstypen, standaardafwijkingen, kleinste kwadraten, vrij en aangesloten vereffenen, foutellipsen, F- en W-toets, MDB en BNR, netwerkontwerp, waterpassing, GNSS en RD/NAP. Met experimenten, oefendata, quizzen en een praktijkcase.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Cursus MOVE3: netwerken vereffenen en toetsen">
 <meta property="og:image" content="https://medemir.github.io/cursussen/move3/thumb.png">
-<meta property="og:description" content="12 interactieve modules: van je eerste netwerk tot datasnooping, betrouwbaarheid en een complete praktijkcase. Met oefendata voor MOVE3.">
+<meta property="og:description" content="16 interactieve modules: van je eerste netwerk tot datasnooping, betrouwbaarheid, 3D, GNSS, twaalf praktijkprojecten en een complete praktijkcase. Met oefendata voor MOVE3.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -232,6 +232,20 @@ code .gl,.gl code{border-bottom-style:dotted}
 .quiz.eind .q button.sel{outline:3px solid var(--water);outline-offset:-3px;background:color-mix(in srgb,var(--water) 10%,var(--paper))}
 .meta .xchip{font-size:13px;border:1px solid color-mix(in srgb,var(--water) 40%,var(--line));background:var(--paper);border-radius:20px;padding:3px 10px;color:var(--water);text-decoration:none;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* frame-upgrade v1 */
+.fig .tbar{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:6px;opacity:0;transition:opacity .2s}.fig:hover .tbar,.fig .tbar:focus-within{opacity:1}@media(hover:none){.fig .tbar{opacity:1}}
+.fig .tbar button{border:1px solid var(--line);background:rgba(255,255,255,.94);border-radius:8px;min-height:34px;min-width:34px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.1);cursor:pointer}
+.fig .tbar button:hover,.fig .tbar button:focus-visible{border-color:var(--water);color:var(--water)}
+.fig .tchip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,33,61,.9);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35;padding:8px 16px;border-radius:18px;pointer-events:none;max-width:calc(100% - 28px);text-align:center;box-shadow:0 4px 14px rgba(20,33,61,.25);transition:opacity .45s}
+.fig .tchip.off{opacity:0}
+.fig canvas.ptr{cursor:crosshair}
+.stage{animation:stIn .35s ease both}@keyframes stIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage:fullscreen{grid-template-columns:minmax(0,1fr) 340px;border-radius:0;height:100vh;width:100vw;background:var(--paper)}
+.stage:fullscreen .fig{min-height:0;height:100vh}.stage:fullscreen .ctl{overflow:auto;max-height:100vh}
+.ctl .readout{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+.ctl input[type=range]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.stage{animation:none}.fig .tchip{transition:none}}
+@media(max-width:700px){.fig .tbar button[data-a=f]{display:none}.fig .tchip{font-size:12.5px;bottom:8px}}
 </style>
 </head>
 <body>
@@ -689,6 +703,111 @@ const EIND=[
 ["case","De opdrachtgever wil vandaag coördinaten. De vrije vereffening is nog niet aangenomen. Wat doe je?",["Toch aansluiten en opleveren","Eerst de grove fout oplossen; zonder aangenomen toetsing geen oplevering","Alle σ's verhogen tot de F-toets klopt","Alleen de ellipsen opleveren"],1,"Kwaliteit eerst; σ's opblazen verstopt de fout."]];
 const EINDPROJ=["Het meetplan is vooraf doorgerekend; zwakke punten zijn benoemd","De a-priori standaardafwijkingen zijn onderbouwd (instrument, centreerfout)","De vrije vereffening is aangenomen; elke verwijderde of gecorrigeerde waarneming staat in een logboek met reden","De aansluiting is gewogen uitgevoerd en de bekende punten zijn getoetst","Afwijkende bekende punten zijn als nieuw punt behandeld en gemeld","De precisie (grote halve as) is getoetst aan de eis","Er zijn geen waarnemingen met r ≈ 0 zonder dat dit in het rapport staat","Het rapport bevat fase, datum, σ's, eindtoetsing en conclusie","Een collega kan je conclusie binnen vijf minuten navolgen (laat het testen!)"];
 
+/* ---------- uitbreiding: nieuwe modules en tabbladen ---------- */
+const NEWM={
+obs:{id:"obs",t:"Waarnemingen & extra parameters",s:"Alle waarnemingstypen, series, schaalfactoren, refractie, azimutoffsets en excentrische metingen.",
+lead:"MOVE3 kent veel meer dan richtingen en afstanden. Wie alle waarnemingstypen en extra parameters kent, kan elke meting goed invoeren en systematische fouten laten meeschatten in plaats van ze te laten verstoppen in de toetsing.",
+tabs:[{n:"Excentrische meting",v:"ecc"},{n:"Schaalfactor schatten",v:"scalef"}],
+prose:`<h3>Waarnemingstypen</h3><p>Volgens de MOVE3-handleiding (de code staat tussen haken):</p><ul><li><b>Richtingen [R]</b>, in series R0 t/m R9 per station. Elke serie krijgt een eigen oriëntatieonbekende.</li><li><b>Afstanden [S]</b>, horizontaal of schuin, met schaalfactoren S0 t/m S9.</li><li><b>Zenithoeken [Z]</b>, met refractiecoëfficiënten Z0 t/m Z9.</li><li><b>Azimuts [A]</b>, met azimutoffsets A0 t/m A9 (bijvoorbeeld gyrometingen).</li><li><b>Hoogteverschillen [DH]</b>, uit waterpassing.</li><li><b>Lokale coördinaten [E], [N], [H]</b> als waarneming.</li><li><b>GNSS-basislijnen [DX]</b> en <b>waargenomen GNSS-coördinaten [X]</b>.</li><li><b>2D-geometrische relaties</b>: hoek [AN], loodrechte stand [PD], collineariteit [CL], afstand punt–lijn [PL], evenwijdige lijnen [PA], afstand tussen evenwijdige lijnen [LL], loodrechte lijnen [AL] en kettingmaat [CH] met offset. Handig bij kadastraal werk en gebouwen: "deze gevel is recht", "deze hoek is haaks".</li></ul>
+<h3>Extra parameters</h3><ul><li><b>Schaalfactoren</b> (tot 10 per net): voor afstanden met een systematische schaalfout, bijvoorbeeld door verkeerde meteo-invoer of een ander instrument.</li><li><b>Refractiecoëfficiënten</b> (tot 10): in 3D geschat, in 2D en 1D vast.</li><li><b>Azimutoffsets</b> (tot 10): een vaste afwijking in azimutmetingen.</li><li><b>Transformatieparameters</b>: bij gecombineerde GNSS- en terrestrische netten kan MOVE3 parameters tussen het GNSS-kader en het lokale stelsel schatten (meer daarover in module 12). Parameters kun je ook vastzetten of gewogen vastzetten.</li></ul>
+<p>Een extra parameter kost overtalligheid. Schat hem alleen als je een systematische fout verwacht én genoeg metingen hebt om hem te bepalen.</p>
+<h3>Excentrische metingen</h3><p>Kan het prisma niet op het punt staan, dan meet je het prisma ernaast en meet je de excentriciteit met een meetband. In de MOVE3-handleiding heet dat <b>FB</b> (vóór −, achter +) en <b>LR</b> (links −, rechts +), gezien vanaf het instrument. MOVE3 rekent de meting om naar het eigenlijke punt.</p>
+<h3>Instrument- en doelhoogtes</h3><p>In 3D horen bij elke opstelling een instrumenthoogte en bij elk doel een prisma- of antennehoogte. Een verkeerde hoogte geeft een systematische fout op alle zenithoeken (of basislijnen) van die opstelling: herkenbaar doordat ze allemaal dezelfde kant op wijzen.</p>`,
+terms:[["Serie (R0–R9)","Groep richtingen met een eigen oriëntatieonbekende."],["Schaalfactor","Extra onbekende die een systematische schaalfout in afstanden opvangt."],["Azimutoffset","Vaste afwijking in azimutmetingen, als extra onbekende."],["Excentriciteit","Afstand tussen prisma en eigenlijk punt (FB, LR)."],["Geometrische relatie","Voorwaarde zoals haaks, collineair of evenwijdig, als waarneming."]],
+quiz:[["Een gevelhoek is niet bereikbaar; het prisma staat 6 cm rechts ervan op 40 m. Wat gebeurt er als je dat vergeet?",["Niets","De richting is ongeveer 95 mgon fout","Alleen de afstand is fout","De F-toets ziet het altijd"],1,"0,06 / 40 rad ≈ 95 mgon."],
+["Alle afstanden van één instrument wijken systematisch 80 ppm af. Wat is de nette oplossing?",["Afstanden verwijderen","Een schaalfactor voor die afstanden schatten","De σ's verhogen","Absoluut aansluiten"],1,"Zo verdwijnt de fout niet in de toetsing."],
+["Waarom zie je een uniforme schaalfout niet in een vrij net?",["Het net schaalt gewoon mee; richtingen zijn schaalvrij","Omdat MOVE3 schaal negeert","Omdat de F-toets dan niet werkt","Dat zie je wel"],0,"Pas bekende punten leggen de schaal vast."],
+["Welke waarneming gebruik je voor 'deze twee gevels zijn evenwijdig'?",["[PA] evenwijdige lijnen","[DH]","[DX]","[Z]"],0,"Een geometrische relatie."]]},
+driedim:{id:"driedim",t:"3D: zenithoeken & refractie",s:"Trigonometrische hoogtes, aardkromming, refractie en instrumenthoogtes.",
+lead:"In 3D rekent MOVE3 ligging én hoogte in één keer, met zenithoeken, instrument- en doelhoogtes. Over langere afstanden tellen aardkromming en refractie mee, en de onzekerheid in de refractie bepaalt dan de hoogteprecisie.",
+tabs:[{n:"Kromming & refractie",v:"refr"}],
+prose:`<h3>Trigonometrische hoogtemeting</h3><div class="formula">ΔH ≈ S·cos Z + i − t + (1 − k)·D² / 2R</div><p>met S de schuine afstand, Z de zenithoek, i de instrumenthoogte, t de doelhoogte, k de refractiecoëfficiënt, D de horizontale afstand en R de aardstraal. MOVE3 rekent rigoureus ellipsoïdisch en doet dit zelf: je voert de ruwe metingen in.</p>
+<h3>Refractie</h3><p>De zichtlijn buigt door dichtheidsverschillen in de lucht. Een gangbare waarde is k ≈ 0,13, maar boven warm asfalt of water kan k sterk afwijken, zelfs negatief worden. In <b>3D</b> kan MOVE3 refractiecoëfficiënten schatten (Z0 t/m Z9); in 2D en 1D liggen ze vast.</p>
+<h3>Goede praktijk</h3><ul><li>Meet zenithoeken <b>tweezijdig</b> en zo gelijktijdig mogelijk: refractie valt dan grotendeels weg.</li><li>Houd zichtlijnen hoog boven de grond.</li><li>Meet instrument- en doelhoogtes zorgvuldig: een fout van 1 cm werkt rechtstreeks in de hoogte.</li><li>Combineer met waterpassing waar je millimeters in de hoogte nodig hebt.</li></ul>
+<h3>Dimensie kiezen</h3><p>3D als je hoogtes uit zenithoeken of GNSS nodig hebt. 2D als je alleen de ligging nodig hebt (hoogtes dan alleen voor de reductie). 1D voor zuivere waterpasnetten.</p>`,
+terms:[["Trigonometrische hoogte","Hoogteverschil uit zenithoek en afstand."],["Refractiecoëfficiënt (k)","Maat voor de kromming van de zichtlijn; ≈ 0,13."],["Aardkromming","Correctie D²/2R voor het wegkrommen van het aardoppervlak."],["Tweezijdige meting","Zenithoeken heen en terug, zodat refractie grotendeels wegvalt."]],
+quiz:[["Hoe groot is de gecombineerde correctie (1 − k)·D²/2R op 1 km bij k = 0,13?",["≈ 7 mm","≈ 68 mm","≈ 0,7 mm","≈ 680 mm"],1,"(0,87 · 10⁶) / (2 · 6,38·10⁶) m ≈ 0,068 m."],
+["Waarom meet je zenithoeken tweezijdig?",["Sneller","Refractie valt grotendeels weg","Voor de schaal","Voor de oriëntatie"],1,"De kromming werkt in beide richtingen gelijk."],
+["Kan MOVE3 in 2D een refractiecoëfficiënt schatten?",["Ja","Nee, in 2D en 1D ligt hij vast","Alleen met GNSS","Alleen in 1D"],1,"Schatten kan alleen in 3D."],
+["Alle zenithoeken van één opstelling hebben grote W-toetsen in dezelfde richting. Verdachte oorzaak?",["Instrumenthoogte verkeerd","Te veel richtingen","Verkeerde projectie","Een uitloper"],0,"Een systematische fout per opstelling."]]},
+files:{id:"files",t:"Bestanden, import & hulpprogramma's",s:"Projectbestanden, COGO3, GEOID3, LOOPS3, PRERUN3, import en de MOVE3-werkomgeving.",
+lead:"Een MOVE3-project bestaat uit een handvol tekstbestanden en een paar hulpprogramma's die het werk vóór en na de vereffening doen. Wie weet welk bestand wat bevat, vindt fouten sneller en kan resultaten netjes doorgeven.",
+tabs:[{n:"Bestanden & keten",v:"files"}],
+prose:`<h3>Invoerbestanden</h3><table class="nogl" style="border-collapse:collapse;width:100%;font-size:15px"><tr><td><b>.prj</b></td><td>projectbestand met alle opties en parameters</td></tr><tr><td><b>.tco</b></td><td>terrestrische coördinaten (bekend en benaderd)</td></tr><tr><td><b>.gco</b></td><td>GNSS-coördinaten</td></tr><tr><td><b>.obs</b></td><td>alle waarnemingen</td></tr><tr><td><b>.geo</b></td><td>geoïdehoogtes</td></tr></table>
+<h3>Uitvoerbestanden</h3><table class="nogl" style="border-collapse:collapse;width:100%;font-size:15px"><tr><td><b>.out</b></td><td>rapport: invoer, toetsing (verworpen met **), MDB, BNR, ellipsen, geschatte fouten</td></tr><tr><td><b>.cor</b></td><td>vereffende coördinaten na een aangesloten vereffening</td></tr><tr><td><b>.err</b></td><td>waarschuwingen en fouten van alle modules</td></tr><tr><td><b>.var</b></td><td>coördinaten met covariantiematrix, bijvoorbeeld voor vervormingsanalyse</td></tr></table>
+<h3>Hulpprogramma's</h3><ul><li><b>COGO3</b>: benaderde coördinaten uit de waarnemingen.</li><li><b>GEOID3</b>: geoïdehoogtes uit een geoïdemodel.</li><li><b>LOOPS3</b>: lussen zoeken en sluitfouten toetsen.</li><li><b>PRERUN3</b>: vooranalyse van de waarnemingen.</li></ul>
+<h3>Import en werkomgeving</h3><p>MOVE3 importeert GNSS-, total-station- en digitale-waterpasbestanden van onder meer Leica, Sokkia, Stonex, Topcon en Trimble. In de werkomgeving bewerk je stations en waarnemingen in lijsten, zie je het net in een grafisch venster, en bekijk je na de vereffening de verworpen elementen (in de handleiding <i>Rejected items</i>). Versie 4.7 voegde onder meer achtergrondkaarten via WMS/WMTS en ECW toe, een meetlat die het verschil tussen echte en geprojecteerde afstand laat zien, en een datasnoopinglijst die automatisch ververst na het verwijderen van waarnemingen.</p>
+<h3>Demo</h3><p>Er is een gratis demoversie met volledige functionaliteit voor netten tot 10 punten. De oefendata van deze cursus past daarin (8 en 6 punten).</p>
+<p class="hint">Bestandsnamen en modules volgens de MOVE3-handleiding (versie 3) en de productinformatie van Sweco. Menu's en namen kunnen per versie verschillen.</p>`,
+terms:[[".prj","Projectbestand met opties en parameters."],[".obs","Bestand met alle waarnemingen."],[".out","Rapport met toetsing en kwaliteitsmaten."],[".var","Coördinaten met covariantiematrix."],["COGO3","Hulpprogramma voor benaderde coördinaten."],["LOOPS3","Hulpprogramma voor lussluitingen."]],
+quiz:[["Waar staan de verworpen waarnemingen met hun MDB en BNR?",["In .out","In .tco","In .geo","In .prj"],0,"Het .out-bestand is het rapport."],
+["Je wilt een vervormingsanalyse doen met de volledige precisie. Welk bestand lever je?",[".cor",".var",".err",".obs"],1,".var bevat de covariantiematrix."],
+["Welk hulpprogramma vindt fouten in GNSS-lussen vóór de vereffening?",["COGO3","GEOID3","LOOPS3","MOVE3"],2,"Lussluitingen."],
+["Waarom lees je het .err-bestand?",["Daar staan waarschuwingen en fouten van alle modules","Daar staan de coördinaten","Het is verplicht","Voor de geoïde"],0,"Bijvoorbeeld punten zonder benadering of onbekende puntnummers."]]},
+projecten:{id:"projecten",t:"Projecten met MOVE3",s:"Twaalf praktijkprojecten en zelf de juiste aanpak kiezen.",
+lead:"MOVE3 wordt gebruikt van bouwput tot offshore-platform. Elke projectsoort heeft eigen metingen, een eigen datumaanpak, eigen eisen en eigen valkuilen. Ontdek ze op de projectkaart en kies daarna zelf de aanpak voor echte opdrachten.",
+tabs:[{n:"Projectkaart",v:"pmap"},{n:"Kies de aanpak",v:"pbuild"}],
+prose:`<h3>Zo pak je een MOVE3-project aan</h3><ol><li><b>Eisen helder</b>: welke precisie en betrouwbaarheid, in welk stelsel, voor welk doel?</li><li><b>Ontwerp</b>: reken het meetplan door in de ontwerpfase.</li><li><b>Veldwerk</b>: meet volgens plan, noteer bijzonderheden (excentriciteiten, hoogtes, wisselingen).</li><li><b>Voorcontrole</b>: lussluitingen, vooranalyse, benaderde coördinaten.</li><li><b>Vrij vereffenen</b> tot de toetsing is aangenomen.</li><li><b>Aansluiten</b> (gewogen) en bekende punten toetsen.</li><li><b>Rapporteren</b>: fase, datum, σ's, logboek, eindtoetsing, precisie tegen de eis.</li></ol>
+<h3>Wat de projecten gemeen hebben</h3><p>Steeds dezelfde drie vragen: <i>klopt het</i> (toetsing), <i>hoe goed is het</i> (precisie) en <i>zou ik een fout gezien hebben</i> (betrouwbaarheid). De verschillen zitten in de metingen, de schaal en de valkuilen.</p>
+<h3>Portfolio-ideeën</h3><ul><li>Meet een klein net op je campus of bedrijfsterrein met een total station en vereffen het in de demoversie (≤ 10 punten).</li><li>Waterpas een kring rond een gebouw en sluit aan op NAP-peilmerken.</li><li>Vergelijk twee epochs van hetzelfde net en toon aan welke verplaatsingen significant zijn.</li></ul>`,
+terms:[["Epoch","Eén meetronde in een reeks herhaalmetingen."],["Vervormingsanalyse","Toetsen of verschillen tussen epochs echte verplaatsingen zijn."],["Bouwstelsel","Lokaal coördinatenstelsel van een bouwproject."]],
+quiz:[["Wat hebben alle MOVE3-projecten gemeen?",["Altijd GNSS","Toetsing, precisie en betrouwbaarheid","Altijd 3D","Altijd absoluut aansluiten"],1,"De drie kernvragen."],
+["Bij een vervormingsmeting is de belangrijkste valkuil…",["Een referentiepunt dat zelf beweegt","Te veel metingen","Een te kleine ppm","De geoïde"],0,"Toets de stabiliteit van de S-basis."],
+["Welke waarnemingen gebruik je typisch voor een kadastrale meting met haakse gevels?",["Alleen GNSS","Total station met geometrische relaties","Alleen waterpassing","Alleen azimuts"],1,"Haaksheid en collineariteit als relatie."],
+["Waarom doe je bij een tunnel een ontwerpberekening vóór het boren?",["Om te weten of het meetplan de doorslageis haalt","Omdat het verplicht is","Om de geoïde te bepalen","Voor de import"],0,"Achteraf bijsturen is duur."]]}};
+MODS.splice(2,0,NEWM.obs);
+MODS.splice(MODS.findIndex(m=>m.id==="gnss"),0,NEWM.driedim);
+MODS.splice(MODS.findIndex(m=>m.id==="out"),0,NEWM.files);
+MODS.splice(MODS.findIndex(m=>m.id==="case"),0,NEWM.projecten);
+MODS.find(m=>m.id==="toets").tabs.push({n:"Toetscriteria",v:"criteria"});
+MODS.find(m=>m.id==="gnss").tabs.push({n:"GNSS → lokaal stelsel",v:"helmert"});
+{const g=MODS.find(m=>m.id==="gnss");g.prose+=`<h3>Transformatie tussen GNSS en lokaal</h3><p>Bij een net met GNSS-basislijnen én terrestrische metingen kan MOVE3 transformatieparameters tussen het GNSS-kader en het lokale stelsel meeschatten. Volgens de handleiding zijn dat er 4 bij GNSS plus terrestrisch, en kunnen alle 7 geschat worden als er ook waargenomen GNSS-coördinaten zijn. Je kunt ze ook vastzetten of gewogen vastzetten. Het experiment 'GNSS → lokaal stelsel' laat het principe zien met een 2D-Helmerttransformatie.</p>`}
+{const t=MODS.find(m=>m.id==="toets");t.prose+=`<h3>Toetscriteria in MOVE3</h3><p>In de opties stel je α₀ (0,001, 0,010 of 0,050) en de power (0,70, 0,80 of 0,90) in. De handleiding geeft bij power 0,80 deze kritieke waarden:</p><table class="nogl" style="border-collapse:collapse;font-size:15px"><tr><td>α₀</td><td style="padding:0 12px">W-toets</td><td style="padding:0 12px">T-toets 2D</td><td style="padding:0 12px">T-toets 3D</td></tr><tr><td>0,001</td><td style="padding:0 12px">3,29</td><td style="padding:0 12px">5,91</td><td style="padding:0 12px">4,24</td></tr><tr><td>0,010</td><td style="padding:0 12px">2,58</td><td style="padding:0 12px">3,81</td><td style="padding:0 12px">2,83</td></tr><tr><td>0,050</td><td style="padding:0 12px">1,96</td><td style="padding:0 12px">2,42</td><td style="padding:0 12px">1,89</td></tr></table><p>Let op bij geschatte fouten: alleen die van de grootste W- of T-toets is betekenisvol, en alleen als er één fout in het net zit (of fouten ver uit elkaar liggen).</p>`}
+Object.assign(STARTER,{
+obs:{tab:0,simpel:"Je meet niet alleen hoeken en afstanden. MOVE3 kan ook rekening houden met een prisma dat naast het punt staat, of met een meetlint dat net te lang is.",vergelijk:"Een foto die je net naast het onderwerp maakt: je weet hoeveel ernaast, dus je kunt het terugrekenen.",probeer:"Zet LR op 0,10 m en kijk hoeveel mgon de richting fout zou zijn op 50 m."},
+driedim:{tab:0,simpel:"Over grotere afstanden kromt de aarde weg en buigt de zichtlijn een beetje. Dat telt op tot centimeters in de hoogte.",vergelijk:"Een rietje in een glas water lijkt geknikt: licht buigt als het door iets anders gaat.",probeer:"Zet de afstand op 2000 m en kijk naar de onzekerheid door k."},
+files:{tab:0,simpel:"Een MOVE3-project is een setje bestanden: invoer, hulpprogramma's die vooraf controleren, en het rapport.",vergelijk:"Een recept met ingrediënten (invoer), voorbereiden (hulpprogramma's), koken (MOVE3) en opdienen (uitvoer).",probeer:"Klik op LOOPS3 en kijk welke bestanden het leest."},
+projecten:{tab:1,simpel:"Je kent nu de bouwstenen. Nu kies je zelf de juiste aanpak voor echte opdrachten.",vergelijk:"Na de theorie de praktijk: elke klus vraagt om een iets andere aanpak.",probeer:"Kies opdracht 1, beantwoord de vier vragen en klik op Controleer."}});
+STARTER.toets.tab=0;STARTER.gnss.tab=0;
+Object.assign(EXTRA,{
+obs:{doel:["Alle MOVE3-waarnemingstypen herkennen","Excentrische metingen correct verwerken","Beslissen wanneer je een schaalfactor schat"],why:"Een systematische fout die je niet modelleert, belandt in de toetsing en wijst dan de verkeerde schuldige aan.",fout:"Een excentrisch gemeten gevelhoek invoeren alsof het prisma op de hoek stond.",praktijk:"Bij een kadastrale meting staan prisma's naast gevelhoeken. Met FB/LR in het veldboek rekent MOVE3 de hoeken netjes terug.",ud:["Zoek de excentriciteit die op 30 m precies 1 mgon geeft.","Zet 100 ppm op de afstanden en kijk welke bekende punten verworpen worden.","Schat nu de schaalfactor: hoe nauwkeurig vind je hem terug?"]},
+driedim:{doel:["Kromming en refractie berekenen","Uitleggen waarom tweezijdig meten helpt","Kiezen tussen 1D, 2D en 3D"],why:"Trigonometrische hoogtes zijn snel, maar over afstand bepaalt de refractie hoe goed ze zijn.",fout:"Lange eenzijdige zenithoeken over warm asfalt en dan millimeters verwachten.",praktijk:"Bij een brug over een rivier wordt de hoogte tweezijdig en gelijktijdig overgebracht, omdat refractie boven water sterk wisselt.",ud:["Zoek de afstand waarbij de correctie 1 cm is.","Zet k op 0: hoeveel verandert de correctie op 1 km?","Bij welke afstand is ±0,05 in k meer dan 2 mm?"]},
+files:{doel:["De MOVE3-bestanden benoemen","De hulpprogramma's inzetten","Het juiste bestand doorgeven"],why:"Wie de bestanden kent, vindt invoerfouten sneller en levert de juiste resultaten aan.",fout:"Het .err-bestand nooit openen en daardoor een punt zonder benadering missen.",praktijk:"Een meetbureau levert bij een monitoringproject naast het rapport ook het .var-bestand aan de constructeur.",ud:["Volg de keten van .obs naar .out.","Welke bestanden gebruikt GEOID3?","Welk bestand geef je aan iemand die alleen de coördinaten nodig heeft?"]},
+projecten:{doel:["Projectsoorten en hun aanpak kennen","Valkuilen per projectsoort herkennen","Zelf een aanpak kiezen"],why:"De theorie is overal gelijk, maar elke projectsoort heeft eigen keuzes en valkuilen.",fout:"Elke opdracht met dezelfde standaardinstellingen aanpakken.",praktijk:"Een ingenieursbureau gebruikt hetzelfde MOVE3-sjabloon voor zettingsmetingen, maar een ander voor tunnelnetten.",ud:["Los alle vier opdrachten op.","Bekijk drie expertprojecten op de kaart.","Bedenk een eigen project en kies de aanpak."]}});
+Object.assign(PROB,{
+obs:[["Alle richtingen van één station verworpen","De W-toetsen van één opstelling zijn groot, met wisselend teken.","Een excentrisch geplaatst prisma of instrument, of een verkeerd ingevoerde serie.","Controleer de excentriciteiten en de series (R0–R9) in het veldboek."],["Bekende punten verworpen na aansluiten","Vrij is alles aangenomen; aangesloten worden alle bekende punten verworpen, het grootst aan de randen.","Een schaalverschil tussen je afstanden en de bekende punten.","Schat een schaalfactor of controleer de meteo-invoer en de projectie-instellingen."]],
+driedim:[["Hoogtes over lange zichtlijnen wijken af","Trigonometrische hoogtes op 1–2 km verschillen centimeters van de waterpassing.","Refractie wijkt af van de aangenomen k.","Meet tweezijdig en gelijktijdig, schat k in 3D, of gebruik waterpassing."],["Eén opstelling scheef in de hoogte","Alle zenithoeken van één opstelling hebben dezelfde systematische afwijking.","Verkeerde instrumenthoogte ingevoerd.","Controleer de instrumenthoogte in het veldboek."]],
+files:[["Punt zonder benadering","De vereffening start niet; in het .err-bestand staat een puntnummer zonder coördinaat.","Geen benaderde coördinaat en COGO3 kon hem niet berekenen.","Voeg een benadering toe of controleer of het punt genoeg metingen heeft."],["Import geeft dubbele punten","Na import staan punten twee keer in de lijst (bijv. '101' en '0101').","Verschillende puntnummering in de bronbestanden.","Normaliseer de puntnummers vóór of direct na de import."]],
+projecten:[["Verkeerde aanpak voor de klus","Een vervormingsmeting wordt elke epoch absoluut op RD aangesloten.","Verplaatsingen van RD-punten en meetfouten lopen door elkaar.","Gebruik een vrij net met een S-basis op stabiele punten en toets die stabiliteit."]]});
+Object.assign(RES,{
+obs:[["MOVE3 (Sweco)","Productinformatie: waarnemingstypen en import","https://move3software.com/our-product/"]],
+files:[["MOVE3 downloads","Software, demo en documentatie","https://move3software.com/downloads/"],["Gratis demo","Volledige functionaliteit tot 10 punten","https://move3software.com/free-demo/"]],
+projecten:[["MOVE3 (Sweco)","Over MOVE3 en toepassingen","https://move3software.com/about-move3/"]]});
+RES.intro=[["MOVE3 (Sweco)","Productpagina, versies en documentatie","https://move3software.com/"],["Network quality control (Teunissen)","Open boek van TU Delft over vereffening en toetsing","https://books.open.tudelft.nl/home/catalog/book/181"]];
+PRACT.files={t:"Verken een MOVE3-project",tijd:"15 min",data:["wpw","wpb"],doel:"De bestanden van je eigen oefenproject herkennen en lezen.",stappen:["Open de map van je oefenproject uit module 2 in een verkenner.","Zoek het .prj-, .obs- en (na een vereffening) het .out- en .err-bestand. Open ze in een teksteditor.","Zoek in het .out-bestand de F-toets en de verworpen waarnemingen (gemarkeerd met **).","Kijk in het .err-bestand of er waarschuwingen zijn."],fields:[],oplossing:["De exacte opbouw verschilt per versie; zoek op 'F-test' of 'W-test' in het .out-bestand."]};
+GLOS.push(
+["Serie","Metingen","Groep richtingen (R0–R9) met een eigen oriëntatie.","Twee series op hetzelfde station.",["series"]],
+["Schaalfactor","Metingen","Extra onbekende die een systematische schaalfout in afstanden opvangt (S0–S9).","+62 ± 4 ppm.",["schaalfactoren"]],
+["Refractiecoëfficiënt","Hoogte & GNSS","Maat k voor de kromming van de zichtlijn door de atmosfeer; ≈ 0,13.","",["refractie","refractiecoëfficiënten"]],
+["Azimut","Metingen","Richtingshoek ten opzichte van het noorden, bijv. uit een gyro [A].","",["azimuts","azimutoffset"]],
+["Excentriciteit","Metingen","Afstand tussen prisma en eigenlijk punt (FB, LR).","Prisma 6 cm rechts van een gevelhoek.",["excentrisch","excentrische meting"]],
+["Geometrische relatie","Metingen","Voorwaarde als waarneming: haaks, collineair, evenwijdig.","[PD], [CL], [PA].",["geometrische relaties"]],
+["Instrumenthoogte","Metingen","Hoogte van de kijkas boven het punt.","",["doelhoogte","prismahoogte"]],
+["Trigonometrische hoogte","Hoogte & GNSS","Hoogteverschil uit zenithoek en afstand.","",["trigonometrische hoogtemeting"]],
+["Transformatieparameters","Hoogte & GNSS","Verschuiving, rotatie en schaal tussen twee stelsels.","4 of 7 parameters.",["Helmerttransformatie","transformatie"]],
+["COGO3","Basis","MOVE3-hulpprogramma voor benaderde coördinaten.","",[]],["GEOID3","Basis","MOVE3-hulpprogramma voor geoïdehoogtes.","",[]],["LOOPS3","Basis","MOVE3-hulpprogramma voor lussen en sluitfouten.","",[]],["PRERUN3","Basis","MOVE3-hulpprogramma voor vooranalyse.","",[]],
+["Projectbestand","Basis","Het .prj-bestand met alle opties.","",[".prj"]],["Uitvoerbestand","Basis","Het .out-bestand met resultaten en toetsing.","",[".out"]],
+["Epoch","Betrouwbaarheid","Eén meetronde in een reeks herhaalmetingen.","",["epochs"]],["Vervormingsanalyse","Betrouwbaarheid","Toetsen of verschillen tussen epochs echte verplaatsingen zijn.","",["vervormingsmeting"]],
+["Tweezijdige meting","Hoogte & GNSS","Heen en terug meten, zodat refractie grotendeels wegvalt.","",["tweezijdig"]],["Power","Toetsing","Onderscheidingsvermogen γ₀ in de MOVE3-opties (0,70/0,80/0,90).","",[]],
+["Demoversie","Basis","Gratis MOVE3-versie met volledige functionaliteit tot 10 punten.","",["demo"]]);
+EIND.push(
+["obs","Een prisma staat 10 cm achter een gevelhoek, in het verlengde van de zichtlijn. Wat is er fout als je het vergeet?",["Alleen de afstand, 10 cm","Alleen de richting","Beide evenveel","Niets"],0,"In de zichtlijn verschuift alleen de afstand."],
+["obs","Na aansluiten op RD worden alle bekende punten verworpen, het meest aan de randen. Vrij was alles goed. Wat probeer je?",["Een schaalfactor schatten of meteo/projectie controleren","Richtingen verwijderen","Absoluut aansluiten","Niets"],0,"Een schaalfout groeit met de afstand."],
+["driedim","Trigonometrische hoogtes over 1,5 km wijken 3 cm af van de waterpassing. Beste maatregel?",["Tweezijdig en gelijktijdig meten of k schatten in 3D","Meer series richtingen","Een andere projectie","Absoluut aansluiten"],0,"Refractie is de grote onzekerheid."],
+["files","Een constructeur wil verplaatsingen statistisch toetsen. Welk bestand lever je?",[".var (met covariantiematrix)",".prj",".geo",".err"],0,"Zonder covarianties geen goede vervormingsanalyse."],
+["files","De vereffening start niet; in de foutmeldingen staat een punt zonder coördinaat. Waar kijk je?",["Het .err-bestand en de benaderde coördinaten (COGO3)","Het .var-bestand","De geoïde","De toetscriteria"],0,"Waarschuwingen staan in .err."],
+["projecten","Bij een kwartaalmeting van een kademuur wordt elke epoch absoluut op RD aangesloten. Wat is het probleem?",["Verplaatsingen van RD-punten en meetfouten lopen door elkaar","Te weinig metingen","De geoïde ontbreekt","Er is geen probleem"],0,"Gebruik een S-basis op stabiele punten."]);
+
 function probBlock(m){const P=PROB[m.id];if(!P)return"";return`<section class="prob" id="prob"><div class="udh"><h3>Praktijkproblemen</h3><span class="hint">Echte problemen die je tegenkomt. Lees het symptoom, bedenk zelf de oorzaak, en klap dan open.</span><button type="button" class="btn" id="pall">Alles openklappen</button></div>
  ${P.map((q,k)=>`<details class="pq"><summary><span class="pn">${k+1}</span><span><b>${esc(q[0])}</b><span class="ps">Dit zie je: ${q[1]}</span></span></summary><div class="pb"><p><b class="po nogl">Oorzaak</b>${q[2]}</p><p><b class="pf nogl">Oplossing in MOVE3</b>${q[3]}</p></div></details>`).join("")}</section>`}
 function probWire(){const b=$("#pall");if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll(".pq")],open=all.some(d=>!d.open);all.forEach(d=>d.open=open);b.textContent=open?"Alles dichtklappen":"Alles openklappen"};document.querySelectorAll(".pq .pb").forEach(glossify)}
@@ -729,6 +848,12 @@ function colors(){const o={};for(const k of["paper","bg","ink","mute","line","wa
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- viz host ---------- */
+/* frame-upgrade v1 */
+function enhance(st,remount){const fig=st.querySelector(".fig"),cv=fig&&fig.querySelector("canvas");if(!fig)return;
+ const tb=document.createElement("div");tb.className="tbar";tb.innerHTML='<button type="button" data-a="r" title="Opnieuw beginnen">↺ Opnieuw</button><button type="button" data-a="f" title="Volledig scherm" aria-label="Volledig scherm">⛶</button>';fig.appendChild(tb);
+ tb.querySelector('[data-a=r]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});remount()};
+ tb.querySelector('[data-a=f]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(st.requestFullscreen)st.requestFullscreen().catch(()=>{})};
+ if(host&&host.ptr&&cv&&cv.style.display!=="none"){cv.classList.add("ptr");const c=document.createElement("div");c.className="tchip";c.textContent=host.tip||"Klik of sleep in de figuur";fig.appendChild(c);const off=()=>{c.classList.add("off");setTimeout(()=>c.remove(),500)};cv.addEventListener("pointerdown",off,{once:true});setTimeout(off,8000)}}
 function makeHost(stage){
  const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
  const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
@@ -783,6 +908,7 @@ const chi2cdf=(x,k)=>gamP(k/2,x/2);
 function ncx2cdf(x,k,l){let s=0,p=Math.exp(-l/2);for(let j=0;j<300;j++){s+=p*chi2cdf(x,k+2*j);p*=(l/2)/(j+1);if(j>l&&p<1e-14)break}return s}
 function chi2inv(p,k){let lo=0,hi=Math.max(50,k*10);while(chi2cdf(hi,k)<p)hi*=2;for(let i=0;i<100;i++){const mid=(lo+hi)/2;chi2cdf(mid,k)<p?lo=mid:hi=mid}return(lo+hi)/2}
 const FC={};
+function critq(q,a0=.001,beta=.8){const key=q+"|"+a0+"|"+beta;if(FC[key])return FC[key];const l0=(zinv(1-a0/2)+zinv(beta))**2;let lo=Math.log(1e-9),hi=Math.log(.9);const pw=a=>1-ncx2cdf(chi2inv(1-a,q),q,l0);for(let i=0;i<60;i++){const m=(lo+hi)/2;pw(Math.exp(m))<beta?lo=m:hi=m}const a=Math.exp((lo+hi)/2);return FC[key]={F:chi2inv(1-a,q)/q,alpha:a,l0}}
 function fcrit(b){if(b<1)return NaN;if(FC[b])return FC[b];let lo=Math.log(1e-7),hi=Math.log(.6);const pw=a=>1-ncx2cdf(chi2inv(1-a,b),b,LAM0);
  for(let i=0;i<60;i++){const mid=(lo+hi)/2;pw(Math.exp(mid))<.8?lo=mid:hi=mid}const a=Math.exp((lo+hi)/2);return FC[b]={F:chi2inv(1-a,b)/b,alpha:a}}
 const zinv=p=>{let lo=-10,hi=10;const cdf=z=>.5*(1+erf(z/Math.SQRT2));for(let i=0;i<80;i++){const m=(lo+hi)/2;cdf(m)<p?lo=m:hi=m}return(lo+hi)/2};
@@ -792,26 +918,26 @@ const azi=(a,b)=>Math.atan2(b.x-a.x,b.y-a.y);
 /* --- 2D-net: R (richting, rad), S (afstand, m), X/Y (bekende coördinaat als waarneming) --- */
 function adjust2D(P,O,opt={}){
  const pts=P.map(p=>({...p})),act=O.map((o,k)=>({...o,k})).filter(o=>o.on!==false);
- const st=[...new Set(act.filter(o=>o.t==="R").map(o=>o.i))],oi={};st.forEach((s,k)=>oi[s]=2*pts.length+k);const u=2*pts.length+st.length;
+ const st=[...new Set(act.filter(o=>o.t==="R").map(o=>o.i))],oi={};st.forEach((s,k)=>oi[s]=2*pts.length+k);const ks=opt.scale&&act.some(o=>o.t==="S")?2*pts.length+st.length:-1,u=2*pts.length+st.length+(ks>=0?1:0);let kk=0;
  const ori={};st.forEach(s=>{let sx=0,sy=0;act.filter(o=>o.t==="R"&&o.i===s).forEach(o=>{const d=azi(pts[s],pts[o.j])-o.v;sx+=Math.sin(d);sy+=Math.cos(d)});ori[s]=Math.atan2(sx,sy)});
- const hasS=act.some(o=>o.t==="S"),known=act.some(o=>o.t==="X"||o.t==="Y"),inner=opt.datum!=="known";
+ const hasS=act.some(o=>o.t==="S")&&ks<0,known=act.some(o=>o.t==="X"||o.t==="Y"),inner=opt.datum!=="known";
  const defect=inner?(hasS?3:4):0;const it=opt.it||6;let A,w,s,sol,hist=[];
  const lin=()=>{A=[];w=[];s=[];for(const o of act){const a=new Array(u).fill(0);let f;
   if(o.t==="R"){const p=pts[o.i],q=pts[o.j],dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy;a[2*o.i]=-dy/d2;a[2*o.i+1]=dx/d2;a[2*o.j]=dy/d2;a[2*o.j+1]=-dx/d2;a[oi[o.i]]=-1;f=wrapPi(o.v-(Math.atan2(dx,dy)-ori[o.i]))}
-  else if(o.t==="S"){const p=pts[o.i],q=pts[o.j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);a[2*o.i]=-dx/d;a[2*o.i+1]=-dy/d;a[2*o.j]=dx/d;a[2*o.j+1]=dy/d;f=o.v-d}
+  else if(o.t==="S"){const p=pts[o.i],q=pts[o.j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);a[2*o.i]=-dx/d;a[2*o.i+1]=-dy/d;a[2*o.j]=dx/d*(1+kk);a[2*o.j+1]=dy/d*(1+kk);a[2*o.i]*=(1+kk);a[2*o.i+1]*=(1+kk);if(ks>=0)a[ks]=d;f=o.v-(1+kk)*d}
   else if(o.t==="X"){a[2*o.i]=1;f=o.v-pts[o.i].x}else{a[2*o.i+1]=1;f=o.v-pts[o.i].y}
   A.push(a);w.push(f);s.push(o.s)}};
  const G=()=>{if(!inner)return null;const B=opt.base&&opt.base.length?opt.base:pts.map((_,i)=>i);let cx=0,cy=0;B.forEach(i=>{cx+=pts[i].x;cy+=pts[i].y});cx/=B.length;cy/=B.length;
   const g=[new Array(u).fill(0),new Array(u).fill(0),new Array(u).fill(0)];if(!hasS)g.push(new Array(u).fill(0));
   B.forEach(i=>{const X=(pts[i].x-cx)/100,Y=(pts[i].y-cy)/100;g[0][2*i]=1;g[1][2*i+1]=1;g[2][2*i]=-Y;g[2][2*i+1]=X;if(!hasS){g[3][2*i]=X;g[3][2*i+1]=Y}});return g};
  for(let k=0;k<it;k++){lin();sol=lsqCore(A,w,s,G());if(!sol)return{ok:false,defect,m:act.length,u};let mx=0;
-  pts.forEach((p,i)=>{p.x+=sol.dx[2*i];p.y+=sol.dx[2*i+1];mx=Math.max(mx,Math.abs(sol.dx[2*i]),Math.abs(sol.dx[2*i+1]))});st.forEach(x=>ori[x]+=sol.dx[oi[x]]);hist.push({p:pts.map(p=>({x:p.x,y:p.y})),mx});if(mx<1e-7)break}
+  pts.forEach((p,i)=>{p.x+=sol.dx[2*i];p.y+=sol.dx[2*i+1];mx=Math.max(mx,Math.abs(sol.dx[2*i]),Math.abs(sol.dx[2*i+1]))});st.forEach(x=>ori[x]+=sol.dx[oi[x]]);if(ks>=0)kk+=sol.dx[ks];hist.push({p:pts.map(p=>({x:p.x,y:p.y})),mx});if(mx<1e-7)break}
  lin();sol=lsqCore(A,w,s,G());if(!sol)return{ok:false,defect,m:act.length,u};
  const e=w.map((v,i)=>{let q=0;for(let j=0;j<u;j++)if(A[i][j])q+=A[i][j]*sol.dx[j];return v-q});
  const{R,om}=obsStats(A,e,s,sol.Q),b=act.length-u+defect,fc=b>0?fcrit(b):null;
  const ell=pts.map((_,i)=>ellipse(sol.Q[2*i][2*i],sol.Q[2*i+1][2*i+1],sol.Q[2*i][2*i+1]));
  const res=O.map(()=>null);act.forEach((o,n)=>res[o.k]={...R[n],t:o.t});
- return{ok:true,P:pts,Q:sol.Q,obs:res,b,m:act.length,u,defect,F:b>0?om/b:NaN,Fc:fc?fc.F:NaN,ell,hist,
+ return{ok:true,P:pts,Q:sol.Q,obs:res,b,m:act.length,u,defect,k:kk,sk:ks>=0?Math.sqrt(sol.Q[ks][ks]):NaN,F:b>0?om/b:NaN,Fc:fc?fc.F:NaN,ell,hist,
   rel:(i,j)=>ellipse(sol.Q[2*i][2*i]+sol.Q[2*j][2*j]-2*sol.Q[2*i][2*j],sol.Q[2*i+1][2*i+1]+sol.Q[2*j+1][2*j+1]-2*sol.Q[2*i+1][2*j+1],sol.Q[2*i][2*i+1]+sol.Q[2*j][2*j+1]-sol.Q[2*i][2*j+1]-sol.Q[2*i+1][2*j])}}
 function ellipse(qxx,qyy,qxy){const m=(qxx+qyy)/2,d=Math.sqrt(((qxx-qyy)/2)**2+qxy*qxy);return{a:Math.sqrt(Math.max(m+d,0)),b:Math.sqrt(Math.max(m-d,0)),phi:.5*Math.atan2(2*qxy,qxx-qyy),sx:Math.sqrt(Math.max(qxx,0)),sy:Math.sqrt(Math.max(qyy,0))}}
 /* --- 1D-net (waterpassing): H (hoogteverschil i→j, m), K (bekende hoogte) --- */
@@ -865,29 +991,6 @@ function edgesOf(O){const S=new Map();O.forEach((o,n)=>{if(o.j==null)return;cons
 function ftxt(R){return isFinite(R.F)?`<table><tr><td>F-toets</td><td><b style="color:${R.F>R.Fc?BAD_C:OK_C}">${fmt(R.F,2)}</b></td></tr><tr><td>Kritieke waarde (b = ${R.b})</td><td>${fmt(R.Fc,2)}</td></tr></table><b style="color:${R.F>R.Fc?BAD_C:OK_C}">${R.F>R.Fc?"Verworpen":"Aangenomen"}</b>`:`Overtalligheid b = ${R.b}: geen toetsing mogelijk.`}
 
 /* ===== Module 1 ===== */
-V.netbuild=h=>{
- let P=[],O=[],mode=0,sel=null,drag=null,hov=null;const ro=h.readout();
- const demo=()=>{P=[[.15,.2],[.55,.12],[.85,.38],[.7,.82],[.25,.75]].map(([x,y])=>({x,y}));O=[];[[0,1],[1,2],[2,3],[3,4],[4,0]].forEach(([i,j])=>{O.push({t:"S",i,j});O.push({t:"R",i,j});O.push({t:"R",i:j,j:i})})};
- h.seg("Klik om toe te voegen",["Punt","Afstand","Richting","Verplaats","Wis"],0,i=>{mode=i;sel=null});
- const row=h.el('<div class="seg"></div>').firstChild;[["Voorbeeldnet",()=>{demo();sel=null}],["Leeg",()=>{P=[];O=[];sel=null}]].forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;row.appendChild(b)});
- h.hint("Een richting wijst van station naar doel. Elk station met richtingen krijgt een oriëntatieonbekende.");
- const pos=p=>[p.x*h.W,p.y*h.H],hit=(x,y)=>P.findIndex(p=>Math.hypot(p.x*h.W-x,p.y*h.H-y)<14);
- h.ptr=(x,y,t)=>{if(t==="leave"){hov=null;return}const k=hit(x,y);hov=k;
-  if(t==="down"){if(mode===0&&k<0)P.push({x:x/h.W,y:y/h.H});else if((mode===1||mode===2)&&k>=0){if(sel==null)sel=k;else if(sel!==k){const tt=mode===1?"S":"R";if(!O.some(o=>o.t===tt&&((o.i===sel&&o.j===k)||(tt==="S"&&o.i===k&&o.j===sel))))O.push({t:tt,i:sel,j:k});sel=null}}
-   else if(mode===3&&k>=0)drag=k;else if(mode===4){if(k>=0){O=O.filter(o=>o.i!==k&&o.j!==k).map(o=>({...o,i:o.i>k?o.i-1:o.i,j:o.j>k?o.j-1:o.j}));P.splice(k,1)}else{const n=O.findIndex(o=>segD(x,y,...pos(P[o.i]),...pos(P[o.j]))<7);if(n>=0)O.splice(n,1)}}}
-  else if(t==="drag"&&drag!=null){P[drag].x=clamp(x/h.W,.03,.97);P[drag].y=clamp(y/h.H,.05,.95)}else if(t==="up")drag=null};
- demo();
- h.loop(t=>{const{ctx,C}=h;h.clear();
-  O.forEach(o=>{const[x1,y1]=pos(P[o.i]),[x2,y2]=pos(P[o.j]);if(o.t==="S"){ctx.strokeStyle=C.water;ctx.lineWidth=2.5;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
-   else{const a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*5,ny=Math.cos(a)*5,L=Math.hypot(x2-x1,y2-y1);ctx.setLineDash([5,4]);arrow(h,x1+nx+Math.cos(a)*9,y1+ny+Math.sin(a)*9,x1+nx+Math.cos(a)*(L-12),y1+ny+Math.sin(a)*(L-12),C.acc,1.6);ctx.setLineDash([])}});
-  if(sel!=null&&hov!=null&&hov>=0&&hov!==sel){const[x1,y1]=pos(P[sel]),[x2,y2]=pos(P[hov]);ctx.setLineDash([2,4]);ctx.strokeStyle=C.mute;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])}
-  const st=new Set(O.filter(o=>o.t==="R").map(o=>o.i));
-  P.forEach((p,i)=>{const[x,y]=pos(p);if(st.has(i)){ctx.strokeStyle=C.acc;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,10+Math.sin(t*3)*1.5,0,7);ctx.stroke()}drawPt(h,x,y,String(i+1),{sel:i===sel,r:6})});
-  if(!P.length)h.text("Klik om punten te plaatsen",h.W/2,h.H/2,{a:"center",c:C.mute,s:15});
-  const n=P.length,m=O.length,ns=st.size,u=2*n+ns,hasS=O.some(o=>o.t==="S"),d=n>=2&&m?(hasS?3:4):0,b=m-u+d,loose=P.map((_,i)=>i).filter(i=>!O.some(o=>o.i===i||o.j===i));
-  const msg=!m?"Voeg waarnemingen toe.":loose.length?`<b style="color:${BAD_C}">Punt ${loose.map(i=>i+1).join(", ")} hangt nergens aan.</b>`:b<0?`<b style="color:${BAD_C}">Onderbepaald:</b> te weinig metingen om alle punten te bepalen.`:b===0?`<b style="color:${WARN_C}">Precies bepaald:</b> alles past, maar er is geen controle. Een fout blijft onzichtbaar.`:`<b style="color:${OK_C}">Overtallig:</b> MOVE3 kan toetsen.`;
-  ro.innerHTML=`<table><tr><td>Waarnemingen m</td><td>${m} <span class="hint">(${O.filter(o=>o.t==="S").length} S, ${O.filter(o=>o.t==="R").length} R)</span></td></tr><tr><td>Onbekenden u</td><td>${u} <span class="hint">(${2*n} xy + ${ns} oriëntatie)</span></td></tr><tr><td>Datumdefect d</td><td>${d}${d===4?" (geen schaal)":""}</td></tr></table><div class="big">b = ${b}</div>${msg}`});
-};
 V.field=h=>{
  let mode=0,D=120,dz=3.5,ih=1.55,th=1.6;const ro=h.readout();
  h.seg("Meetmethode",["Total station","Waterpassing","GNSS"],0,i=>mode=i);
@@ -1167,6 +1270,186 @@ function hero(fig){const cv=document.createElement("canvas");fig.appendChild(cv)
   if(T>9){ctx.font="700 15px Archivo,sans-serif";ctx.fillStyle="#7fd1a0";ctx.fillText("F-toets aangenomen ✓",16,H-22)}
   requestAnimationFrame(f)};requestAnimationFrame(f);return()=>alive=false}
 
+/* ===== MOVE3 v2: nieuwe en verbeterde experimenten ===== */
+const bez=(x1,y1,x2,y2,t)=>{const d=Math.max(30,Math.abs(x2-x1)*.5),cx1=x1+d,cx2=x2-d,u=1-t;return[u*u*u*x1+3*u*u*t*cx1+3*u*t*t*cx2+t*t*t*x2,u*u*u*y1+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y2]};
+function tipChip(h,t){h.tip=t}
+const rcol=r=>r==null?"#8a94a6":r<.05?BAD_C:r<.2?WARN_C:OK_C;
+/* --- Module 1: netwerk bouwen (herzien) --- */
+V.netbuild=h=>{tipChip(h,"Klik een punt en dan een tweede punt om ze te verbinden. Sleep punten om ze te verplaatsen.");
+ let P=[],O=[],mode=0,sel=null,hov=-1,hovE=-1,mx=-1,my=-1,down=null,moved=false,showA=true,undo=[];const ro=h.readout(),info=h.readout();
+ const WM=600,snap=()=>undo.push(JSON.stringify([P,O])).length>40&&undo.shift();
+ const demo=()=>{P=[[.14,.22],[.5,.12],[.84,.32],[.74,.8],[.3,.82]].map(([x,y])=>({x,y}));O=[];[[0,1],[1,2],[2,3],[3,4],[4,0]].forEach(([i,j])=>{O.push({t:"S",i,j},{t:"R",i,j},{t:"R",i:j,j:i})})};
+ const MODES=["Zijde (S + 2R)","Afstand S","Richting R","Punt","Wis"];
+ h.seg("Wat voeg je toe?",MODES,0,i=>{mode=i;sel=null});
+ const row=h.el('<div class="seg"></div>').firstChild;[["↶ Ongedaan",()=>{if(undo.length){[P,O]=JSON.parse(undo.pop());sel=null}}],["Voorbeeldnet",()=>{snap();demo();sel=null}],["Leeg",()=>{snap();P=[];O=[];sel=null}]].forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;row.appendChild(b)});
+ h.check("Toon precisie en controle (ellipsen, r)",true,v=>showA=v);
+ const px=p=>[p.x*h.W,p.y*h.H],hitP=(x,y)=>P.findIndex(p=>Math.hypot(p.x*h.W-x,p.y*h.H-y)<16),
+  edges=()=>{const m=new Map();O.forEach((o,n)=>{const k=Math.min(o.i,o.j)+"-"+Math.max(o.i,o.j);if(!m.has(k))m.set(k,{i:Math.min(o.i,o.j),j:Math.max(o.i,o.j),obs:[]});m.get(k).obs.push(n)});return[...m.values()]},
+  hitE=(x,y)=>{const E=edges();let b=-1,bd=9;E.forEach((e,k)=>{const d=segD(x,y,...px(P[e.i]),...px(P[e.j]));if(d<bd){bd=d;b=k}});return b};
+ const add=(i,j)=>{snap();const has=(t,a,b)=>O.some(o=>o.t===t&&((o.i===a&&o.j===b)||(t==="S"&&o.i===b&&o.j===a)));
+  if(mode===0){if(!has("S",i,j))O.push({t:"S",i,j});if(!has("R",i,j))O.push({t:"R",i,j});if(!has("R",j,i))O.push({t:"R",i:j,j:i})}else if(mode===1){if(!has("S",i,j))O.push({t:"S",i,j})}else if(!has("R",i,j))O.push({t:"R",i,j})};
+ h.ptr=(x,y,t)=>{mx=x;my=y;if(t==="leave"){hov=-1;hovE=-1;mx=-1;return}
+  if(t==="move"||t==="drag"){hov=hitP(x,y);hovE=hov<0?hitE(x,y):-1}
+  if(t==="down"){const k=hitP(x,y);down={k,x,y};moved=false;if(k>=0)snap();return}
+  if(t==="drag"&&down&&down.k>=0){if(Math.hypot(x-down.x,y-down.y)>5)moved=true;if(moved){P[down.k].x=clamp(x/h.W,.03,.97);P[down.k].y=clamp(y/h.H,.05,.95)}return}
+  if(t==="up"&&down){const k=down.k;if(moved){down=null;return}if(k>=0)undo.pop();down=null;
+   if(mode===3){if(k<0){snap();P.push({x:x/h.W,y:y/h.H})}return}
+   if(mode===4){if(k>=0){O=O.filter(o=>o.i!==k&&o.j!==k).map(o=>({...o,i:o.i>k?o.i-1:o.i,j:o.j>k?o.j-1:o.j}));P.splice(k,1)}else{const e=hitE(x,y);if(e>=0){const E=edges()[e];snap();O=O.filter((_,n)=>!E.obs.includes(n))}}sel=null;return}
+   if(k<0){if(sel!=null){sel=null;return}if(hitE(x,y)<0&&P.length<14){snap();P.push({x:x/h.W,y:y/h.H})}return}
+   if(sel==null)sel=k;else if(sel===k)sel=null;else{add(sel,k);sel=k}}};
+ demo();
+ h.loop(t=>{const{ctx,C,W,H}=h;h.clear();
+  ctx.strokeStyle="rgba(20,33,61,.05)";ctx.lineWidth=1;const g=W/12;for(let x=g;x<W;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=g;y<H;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  const sbx=14,sby=H-16,sbl=100/WM*W;ctx.fillStyle=C.ink;ctx.fillRect(sbx,sby,sbl,3);h.text("100 m",sbx+sbl/2,sby-9,{a:"center",s:11,c:C.mute});
+  const n=P.length,m=O.length,st=new Set(O.filter(o=>o.t==="R").map(o=>o.i)),u=2*n+st.size,hasS=O.some(o=>o.t==="S"),d=n>=2&&m?(hasS?3:4):0,b=m-u+d,loose=P.map((_,i)=>i).filter(i=>!O.some(o=>o.i===i||o.j===i));
+  let R=null;if(showA&&b>=0&&n>=2&&!loose.length){const PM=P.map((p,i)=>({id:String(i+1),x:p.x*WM,y:(1-p.y)*WM*H/W})),OO=O.map(o=>{const a=PM[o.i],c=PM[o.j],dd=Math.hypot(c.x-a.x,c.y-a.y);return o.t==="S"?{t:"S",i:o.i,j:o.j,v:dd,s:sigS(dd)}:{t:"R",i:o.i,j:o.j,v:((azi(a,c)%(2*Math.PI))+2*Math.PI)%(2*Math.PI),s:sigR(dd)}});R=adjust2D(PM,OO,{it:1});if(!R.ok)R=null}
+  const E=edges();E.forEach((e,k)=>{const[x1,y1]=px(P[e.i]),[x2,y2]=px(P[e.j]),hasSE=e.obs.some(n=>O[n].t==="S"),rmin=R?Math.min(...e.obs.map(n=>R.obs[n]?R.obs[n].r:1)):null;
+   ctx.strokeStyle=R?rcol(rmin):C.water;ctx.lineWidth=k===hovE?6:hasSE?3.5:1.2;ctx.setLineDash(hasSE?[]:[3,4]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+   e.obs.forEach(nn=>{const o=O[nn];if(o.t!=="R")return;const[a1,b1]=px(P[o.i]),[a2,b2]=px(P[o.j]),a=Math.atan2(b2-b1,a2-a1),L=Math.min(42,Math.hypot(a2-a1,b2-b1)*.35),ox=-Math.sin(a)*6,oy=Math.cos(a)*6;arrow(h,a1+ox+Math.cos(a)*13,b1+oy+Math.sin(a)*13,a1+ox+Math.cos(a)*L,b1+oy+Math.sin(a)*L,C.acc,2)})});
+  if(sel!=null&&mx>=0){const[x1,y1]=px(P[sel]);ctx.setLineDash([5,5]);ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(hov>=0?px(P[hov])[0]:mx,hov>=0?px(P[hov])[1]:my);ctx.stroke();ctx.setLineDash([])}
+  P.forEach((p,i)=>{const[x,y]=px(p);if(R)drawEll(h,x,y,R.ell[i],W/WM*1000*6,C.water,1.4);if(st.has(i)){ctx.strokeStyle=C.acc;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.stroke()}
+   const r=i===hov?13:11;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=i===sel?C.acc:loose.includes(i)?"#fde8e6":"#fff";ctx.fill();ctx.strokeStyle=i===sel?C.acc:C.ink;ctx.lineWidth=2;ctx.stroke();h.text(String(i+1),x,y+.5,{a:"center",s:12,w:700,c:i===sel?"#fff":C.ink})});
+  const msg=mode===3?"Klik op een lege plek om een punt te zetten.":mode===4?"Klik op een punt of zijde om die te wissen.":sel==null?"Klik een punt om te verbinden, of een lege plek voor een nieuw punt.":`Punt ${sel+1} gekozen: klik op het doelpunt (of nogmaals op ${sel+1} om te stoppen).`;
+  ctx.font="600 13px Archivo,system-ui,sans-serif";const tw=ctx.measureText(msg).width+20;RR(ctx,12,12,tw,28,14);ctx.fillStyle="rgba(20,33,61,.85)";ctx.fill();h.text(msg,22,26,{s:13,w:600,c:"#fff"});
+  if(hovE>=0&&R){const e=E[hovE];const lines=e.obs.map(nn=>{const o=O[nn],r=R.obs[nn];return`${o.t} ${o.i+1}→${o.j+1}: r = ${fmt(r.r,2)}`});ctx.font="12px Archivo";const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+16;const bx=Math.min(mx+14,W-w-6),by=Math.min(my+10,H-lines.length*17-14);RR(ctx,bx,by,w,lines.length*17+10,8);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();lines.forEach((l,k)=>h.text(l,bx+8,by+14+k*17,{s:12,c:C.ink}))}
+  const bc=b<0?BAD_C:b===0?WARN_C:OK_C,st2=!m?"Voeg waarnemingen toe.":loose.length?`<b style="color:${BAD_C}">Punt ${loose.map(i=>i+1).join(", ")} hangt nergens aan.</b>`:b<0?`<b style="color:${BAD_C}">Onderbepaald:</b> te weinig metingen om alle punten vast te leggen.`:b===0?`<b style="color:${WARN_C}">Precies bepaald:</b> alles past, maar er is geen controle.`:`<b style="color:${OK_C}">Overtallig:</b> MOVE3 kan toetsen.`;
+  ro.innerHTML=`<table><tr><td>Waarnemingen m</td><td>${m} <span class="hint">(${O.filter(o=>o.t==="S").length} S, ${O.filter(o=>o.t==="R").length} R)</span></td></tr><tr><td>Onbekenden u</td><td>${u} <span class="hint">(${2*n} xy + ${st.size} oriënt.)</span></td></tr><tr><td>Datumdefect d</td><td>${d}${d===4?" (geen schaal)":""}</td></tr></table><div style="font:800 34px/1.1 Archivo,system-ui;color:${bc};margin:4px 0">b = ${b}</div>${st2}`;
+  if(R){const L=O.map((o,k)=>R.obs[k]),ctrl=L.filter(r=>r.r<.01).length,ma=Math.max(...R.ell.map(e=>e.a));info.innerHTML=`<b>Ontwerpanalyse</b> <span class="hint">(vrij net, σ uit module 2)</span><table><tr><td>Grootste ellips a</td><td>${fmm(ma,1)} mm</td></tr><tr><td>Kleinste r</td><td style="color:${rcol(Math.min(...L.map(r=>r.r)))}">${fmt(Math.min(...L.map(r=>r.r)),2)}</td></tr><tr><td>Ongecontroleerd (r ≈ 0)</td><td style="color:${ctrl?BAD_C:OK_C}">${ctrl}</td></tr></table><p class="hint" style="margin:4px 0 0">Kleur van een zijde = laagste r: <span style="color:${OK_C}">■</span> goed <span style="color:${WARN_C}">■</span> zwak <span style="color:${BAD_C}">■</span> niet gecontroleerd. Beweeg over een zijde.</p>`}
+  else info.innerHTML=`<b>Ontwerpanalyse</b><p class="hint" style="margin:4px 0 0">${showA?"Verschijnt zodra het net oplosbaar is (b ≥ 0, alle punten verbonden).":"Uitgezet."}</p>`});
+};
+/* --- excentrische meting --- */
+V.ecc=h=>{tipChip(h,"Schuif FB en LR: het prisma staat naast het punt.");let FB=0,LR=.08,D=50;const ro=h.readout();
+ h.slider("Afstand instrument – punt",10,200,5,D,v=>D=v,v=>v+" m");h.slider("FB: vóór (−) / achter (+)",-.5,.5,.01,FB,v=>FB=v,v=>fmt(v,2)+" m");h.slider("LR: links (−) / rechts (+)",-.5,.5,.01,LR,v=>LR=v,v=>fmt(v,2)+" m");
+ h.hint("Kan het prisma niet óp het punt staan (een gevelhoek, een boom), dan meet je het prisma ernaast en de excentriciteit met een meetband. MOVE3 rekent de meting om naar het punt zelf.");
+ h.loop(t=>{const{ctx,C,W,H}=h;h.clear();const I={x:0,y:0},Pt={x:D,y:0},u={x:1,y:0},rv={x:0,y:-1},pr={x:Pt.x+FB*u.x+LR*rv.x,y:Pt.y+FB*u.y+LR*rv.y};
+  const sc=Math.min((W-120)/D,1e9),ox=50,oy=H*.55,X=p=>ox+p.x*sc,Y=p=>oy-p.y*sc,zs=Math.min(140,H*.32)/.6,zc={x:W-zs*.62,y:H*.3};
+  ctx.strokeStyle=C.line;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(I),Y(I));ctx.lineTo(X(Pt),Y(Pt));ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=C.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(I),Y(I));ctx.lineTo(X(pr),Y(pr));ctx.stroke();
+  RR(ctx,X(I)-10,Y(I)-9,20,18,4);ctx.fillStyle=C.water;ctx.fill();h.text("instrument",X(I),Y(I)+22,{a:"center",s:12,c:C.mute});
+  ctx.fillStyle="#d8d2c4";ctx.fillRect(X(Pt),Y(Pt)-60,70,120);ctx.strokeStyle=C.contour;ctx.strokeRect(X(Pt),Y(Pt)-60,70,120);h.text("gebouw",X(Pt)+35,Y(Pt)+74,{a:"center",s:11,c:C.mute});
+  ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(X(Pt),Y(Pt),5,0,7);ctx.fill();h.text("P (gevelhoek)",X(Pt)-6,Y(Pt)-14,{a:"right",s:12,w:600});
+  ctx.save();RR(ctx,zc.x-zs*.6,zc.y-zs*.6,zs*1.2,zs*1.2,10);ctx.fillStyle=C.bg;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();ctx.clip();const Z=p=>[zc.x+(p.x-Pt.x)*zs,zc.y-(p.y-Pt.y)*zs];
+  ctx.fillStyle="#d8d2c4";const[gx,gy]=Z(Pt);ctx.fillRect(gx,gy-zs,zs,zs*2);ctx.strokeStyle=C.mute;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(...Z({x:Pt.x-1,y:0}));ctx.lineTo(...Z(Pt));ctx.stroke();ctx.setLineDash([]);
+  const[px,py]=Z(pr);ctx.strokeStyle="#6b4fa0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+FB*zs,gy);ctx.lineTo(px,py);ctx.stroke();ctx.fillStyle="#f2a900";ctx.beginPath();ctx.arc(px,py,7,0,7);ctx.fill();ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(gx,gy,4,0,7);ctx.fill();
+  if(Math.abs(FB)>.02)h.text("FB",gx+FB*zs/2,gy-10,{a:"center",s:11,w:700,c:"#6b4fa0"});if(Math.abs(LR)>.02)h.text("LR",gx+FB*zs+10,(gy+py)/2,{s:11,w:700,c:"#6b4fa0"});h.text("inzoom ±0,6 m",zc.x,zc.y+zs*.6-10,{a:"center",s:11,c:C.mute});ctx.restore();
+  const Sp=Math.hypot(pr.x,pr.y),Rp=Math.atan2(pr.x,pr.y),SP=D,RP=Math.atan2(Pt.x,Pt.y),dR=(Rp-RP)/MGON,dS=(Sp-SP)*1000,lat=Math.abs(dR*MGON*D*1000);
+  ro.innerHTML=`<table><tr><td></td><td>prisma</td><td>punt P</td></tr><tr><td>Afstand</td><td>${fmt(Sp,3)} m</td><td>${fmt(SP,3)} m</td></tr><tr><td>Richting (rel.)</td><td>${fmt(dR,1)} mgon</td><td>0,0 mgon</td></tr></table><p style="margin:6px 0 0">Vergeet je de excentriciteit, dan zit de richting <b style="color:${Math.abs(dR)>3?BAD_C:OK_C}">${fmt(Math.abs(dR),1)} mgon</b> en de afstand <b>${fmt(Math.abs(dS),0)} mm</b> fout (dwars ${fmt(lat,0)} mm).</p><p class="hint" style="margin:4px 0 0">De MOVE3-handleiding gebruikt FB (vóór −, achter +) en LR (links −, rechts +), gezien vanaf het instrument. Controleer de tekenconventie in jouw versie met een testmeting.</p>`});
+};
+/* --- schaalfactor als extra onbekende --- */
+V.scalef=h=>{tipChip(h,"Zet een systematische fout op alle afstanden en kijk wat de bekende punten doen.");let ppm=60,est=false;const ro=h.readout(),O0=netObs().filter(o=>o.e<12);let R,O;
+ const run=()=>{O=O0.map(o=>o.t==="S"?{...o,v:o.v*(1+ppm*1e-6)}:{...o});KN.forEach(i=>{O.push({t:"X",i,v:NETP[i].x,s:.002,kn:1});O.push({t:"Y",i,v:NETP[i].y,s:.002,kn:1})});R=adjust2D(P0,O,{datum:"known",scale:est})};run();
+ h.slider("Systematische fout op alle afstanden",-150,150,5,ppm,v=>{ppm=v;run()},v=>v+" ppm");h.check("Schaalfactor schatten (extra onbekende)",false,v=>{est=v;run()});
+ h.hint("Oorzaken van een schaalfout: verkeerde temperatuur of luchtdruk ingevoerd, een instrument met een afwijkende frequentie, of een verschil in schaal tussen je net en de bekende punten. 100 ppm = 10 cm per km.");
+ h.loop(()=>{const{ctx,C,W,H}=h;h.clear();const F=netFit(h,NETP,{pl:50,pr:110,pt:40,pb:40});
+  NETE.forEach(([i,j],e)=>{const n=O.findIndex(o=>o.e===e&&o.t==="S"),w=Math.abs(R.obs[n].W);ctx.strokeStyle=wcol(w);ctx.lineWidth=w>WCRIT?5:3;ctx.beginPath();ctx.moveTo(F.X(NETP[i].x),F.Y(NETP[i].y));ctx.lineTo(F.X(NETP[j].x),F.Y(NETP[j].y));ctx.stroke()});
+  NETP.forEach((p,i)=>{const kn=KN.includes(i);let kw=0;if(kn)O.forEach((o,n)=>{if(o.kn&&o.i===i)kw=Math.max(kw,Math.abs(R.obs[n].W))});drawPt(h,F.X(p.x),F.Y(p.y),p.id+(kn?` W ${fmt(kw,1)}`:""),{known:kn,col:kn?wcol(kw):null,lc:kn?wcol(kw):null})});
+  const T=topW(R,O,3);ro.innerHTML=`${ftxt(R)}${est?`<p style="margin:6px 0 0">Geschatte schaalfactor: <b>${fmt(R.k*1e6,1)} ± ${fmt(R.sk*1e6,1)} ppm</b> <span class="hint">(ingesteld: ${ppm})</span></p>`:""}<p style="margin:8px 0 2px"><b>Grootste W-toetsen</b></p><table>${T.map(t=>`<tr><td>${t.o.kn?"bekend ":""}${t.name}</td><td style="color:${wcol(t.w)}">${fW(t.w)}</td></tr>`).join("")}</table><p class="hint" style="margin:6px 0 0">Gewogen aangesloten op 1001, 1003, 1005 (σ 2 mm). ${!est&&Math.abs(ppm)>=40?"Zonder schaalfactor lijken de bekende punten fout, terwijl de afstanden het probleem zijn.":""} In een vrij net zie je een schaalfout niet: het net schaalt gewoon mee.</p>`});
+};
+/* --- refractie en aardkromming (3D) --- */
+V.refr=h=>{tipChip(h,"Schuif de afstand en de refractiecoëfficiënt k.");let D=800,k=.13,dk=.05;const ro=h.readout(),RE=6381000;
+ h.slider("Horizontale afstand",50,3000,50,D,v=>D=v,v=>NL(v)+" m");h.slider("Refractiecoëfficiënt k",0,.3,.01,k,v=>k=v,v=>fmt(v,2));h.slider("Onzekerheid in k",0,.15,.01,dk,v=>dk=v,v=>"± "+fmt(v,2));
+ h.hint("Bij trigonometrische hoogtemeting (zenithoeken) buigt de zichtlijn door de atmosfeer (refractie) en kromt de aarde weg. In 3D kan MOVE3 refractiecoëfficiënten schatten; in 2D en 1D liggen ze vast.");
+ h.loop(t=>{const{ctx,C,W,H}=h;h.clear();const c=D*D/(2*RE),r=k*D*D/(2*RE),tot=c-r,sig=dk*D*D/(2*RE);const L=40,Rr=W-30,B=H*.72,ex=Math.min(H*.45/Math.max(c,.02),4000),X=x=>L+x/D*(Rr-L),Yc=x=>B+(x*x/(2*RE))*ex;
+  ctx.strokeStyle=C.contour;ctx.lineWidth=3;ctx.beginPath();for(let x=0;x<=D;x+=D/80)ctx.lineTo(X(x),Yc(x));ctx.stroke();h.text("aardoppervlak (kromming sterk overdreven)",X(D*.5),Yc(D*.5)+18,{a:"center",s:11,c:C.mute});
+  const iy=B-30;ctx.strokeStyle=C.mute;ctx.setLineDash([5,4]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(0),iy);ctx.lineTo(X(D),iy);ctx.stroke();ctx.setLineDash([]);h.text("horizon (rechte lijn)",X(D)-4,iy-10,{a:"right",s:11,c:C.mute});
+  ctx.strokeStyle=C.acc;ctx.lineWidth=2.5;ctx.beginPath();for(let x=0;x<=D;x+=D/80){const yy=iy+((k*x*(D-x))/(2*RE)-0)*0;ctx.lineTo(X(x),iy+(x*x/(2*RE)*k)*ex-(0))}ctx.stroke();h.text("zichtlijn (refractie)",X(D*.6),iy+(D*D*.36/(2*RE)*k)*ex+16,{s:11,c:C.acc});
+  RR(ctx,X(0)-8,iy-8,16,16,3);ctx.fillStyle=C.water;ctx.fill();ctx.fillStyle="#f2a900";ctx.beginPath();ctx.arc(X(D),Yc(D)-30,6,0,7);ctx.fill();
+  const bx=X(D)+0,by1=iy,by2=Yc(D)-30;ctx.strokeStyle="#6b4fa0";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx-14,by1);ctx.lineTo(bx-14,by1+c*ex);ctx.stroke();
+  ro.innerHTML=`<table><tr><td>Aardkromming D²/2R</td><td>${fmt(c*1000,1)} mm</td></tr><tr><td>Refractie −k·D²/2R</td><td>${fmt(-r*1000,1)} mm</td></tr><tr><td><b>Samen (1−k)·D²/2R</b></td><td><b>${fmt(tot*1000,1)} mm</b></td></tr><tr><td>Onzekerheid door ±${fmt(dk,2)} in k</td><td style="color:${sig>.005?BAD_C:OK_C}">± ${fmt(sig*1000,1)} mm</td></tr></table><p class="hint" style="margin:6px 0 0">Vuistregel: tot ~150 m is het effect klein (&lt; 2 mm). Daarboven bepaalt de onzekerheid in k de precisie van trigonometrische hoogtes. Meet daarom tweezijdig (heen en terug, gelijktijdig): dan valt refractie grotendeels weg.</p>`});
+};
+/* --- toetscriteria: alfa0, power, kritieke waarden --- */
+V.criteria=h=>{tipChip(h,"Kies α₀ en de power, en vergelijk met de tabel uit de handleiding.");let ai=0,bi=1;const AL=[.001,.01,.05],BE=[.7,.8,.9],MAN={".001":[3.29,5.91,4.24],".01":[2.58,3.81,2.83],".05":[1.96,2.42,1.89]};const ro=h.readout();
+ h.seg("Alfa0 (W-toets)",["0,001","0,010","0,050"],0,i=>ai=i);h.seg("Power (onderscheidingsvermogen)",["0,70","0,80","0,90"],1,i=>bi=i);
+ h.hint("In MOVE3 stel je deze in bij de toetscriteria van de opties. De F-toets en de T-toetsen (2D voor een punt, 3D voor een basislijn) krijgen via de B-methode dezelfde λ₀ als de W-toets.");
+ h.loop(()=>{const{ctx,C,W,H}=h;h.clear();const a0=AL[ai],be=BE[bi],l0=(zinv(1-a0/2)+zinv(be))**2,L=60,Rr=W-20,T=30,B=H-50,bmax=30;
+  const fs=[];for(let b=1;b<=bmax;b++)fs.push(critq(b,a0,be).F);const mx=Math.max(...fs)*1.08,X=b=>L+(b-1)/(bmax-1)*(Rr-L),Y=v=>B-v/mx*(B-T);
+  ctx.strokeStyle=C.line;for(let v=0;v<=mx;v+=mx>8?2:.5){ctx.beginPath();ctx.moveTo(L,Y(v));ctx.lineTo(Rr,Y(v));ctx.stroke();h.text(fmt(v,1),L-6,Y(v),{a:"right",s:11,c:C.mute})}[1,5,10,15,20,25,30].forEach(b=>h.text(String(b),X(b),B+14,{a:"center",s:11,c:C.mute}));h.text("overtalligheid b (vrijheidsgraden)",(L+Rr)/2,B+32,{a:"center",s:11,c:C.mute});
+  ctx.strokeStyle=C.water;ctx.lineWidth=3;ctx.beginPath();fs.forEach((f,i)=>ctx.lineTo(X(i+1),Y(f)));ctx.stroke();h.text("kritieke waarde F-toets",X(4),Y(fs[3])-14,{s:12,w:600,c:C.water});
+  [[1,"W² (b=1)"],[2,"T 2D"],[3,"T 3D"]].forEach(([q,l])=>{ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(X(q),Y(fs[q-1]),5,0,7);ctx.fill();h.text(l,X(q)+8,Y(fs[q-1])+(q===1?0:-12),{s:11,w:600,c:C.acc})});
+  const m=MAN[String(a0).replace(/^0/,"")]||null,q1=Math.sqrt(fs[0]);
+  ro.innerHTML=`<table><tr><td>λ₀</td><td><b>${fmt(l0,2)}</b></td></tr><tr><td>Kritieke W</td><td>${fmt(zinv(1-a0/2),2)}</td></tr><tr><td>T-toets 2D (berekend)</td><td>${fmt(fs[1],2)}</td></tr><tr><td>T-toets 3D (berekend)</td><td>${fmt(fs[2],2)}</td></tr><tr><td>F-toets bij b = 18</td><td>${fmt(fs[17],2)}</td></tr></table>${be===.8&&m?`<p style="margin:6px 0 0">Handleiding (power 0,80): W ${fmt(m[0],2)} · T2 ${fmt(m[1],2)} · T3 ${fmt(m[2],2)}. Onze berekening wijkt 1–3 % af door afronding en benadering; gebruik in de praktijk de waarden van MOVE3.</p>`:`<p class="hint" style="margin:6px 0 0">Hogere power of lagere α₀ → grotere λ₀ → grotere MDB's. Je vindt dan minder vaak onterecht een fout, maar kleine fouten glippen er makkelijker door.</p>`}`});
+};
+/* --- bestanden en hulpprogramma's --- */
+const FILES=[
+ {id:"prj",n:".prj",x:.08,y:.12,k:"in",t:"Projectbestand",d:"Alle opties en parameters van het project (dimensie, projectie, standaardafwijkingen, toetscriteria, fase). Dit open je om het project te laden."},
+ {id:"tco",n:".tco",x:.08,y:.3,k:"in",t:"Terrestrische coördinaten",d:"Bekende en benaderde coördinaten in het projectiestelsel (bijv. RD), met hoogtes."},
+ {id:"gco",n:".gco",x:.08,y:.48,k:"in",t:"GNSS-coördinaten",d:"Coördinaten in het GNSS-stelsel (bijv. ETRS89), voor GNSS-netten en transformaties."},
+ {id:"obs",n:".obs",x:.08,y:.66,k:"in",t:"Waarnemingen",d:"Alle waarnemingen: richtingen, afstanden, zenithoeken, azimuts, hoogteverschillen, basislijnen, met instrument-/doelhoogtes en excentriciteiten."},
+ {id:"geo",n:".geo",x:.08,y:.84,k:"in",t:"Geoïdehoogtes",d:"Geoïdehoogte per punt, nodig om ellipsoïdische hoogtes naar NAP (of een ander hoogtestelsel) te brengen."},
+ {id:"cogo",n:"COGO3",x:.36,y:.18,k:"tool",t:"Benaderde coördinaten",d:"Berekent automatisch benaderde coördinaten uit de waarnemingen, zodat je niet elk punt zelf hoeft te benaderen."},
+ {id:"geoid",n:"GEOID3",x:.36,y:.38,k:"tool",t:"Geoïdehoogtes",d:"Interpoleert geoïdehoogtes uit een geoïdemodel en schrijft ze naar het .geo-bestand."},
+ {id:"loops",n:"LOOPS3",x:.36,y:.58,k:"tool",t:"Lussluitingen",d:"Zoekt lussen in het net (vooral GNSS en waterpassing) en toetst de sluitfouten. Vindt fouten vóór de vereffening."},
+ {id:"prerun",n:"PRERUN3",x:.36,y:.78,k:"tool",t:"Vooranalyse",d:"Controleert de waarnemingen vooraf, bijvoorbeeld door herhaalde metingen (series, heen en terug) te vergelijken."},
+ {id:"move",n:"MOVE3",x:.62,y:.48,k:"core",t:"Ontwerp & vereffening",d:"De kern: ontwerp of vereffening in de gekozen fase, met F-, W- en T-toets, precisie en betrouwbaarheid."},
+ {id:"out",n:".out",x:.9,y:.18,k:"out",t:"Uitvoer (rapport)",d:"Echo van de invoer en alle resultaten: toetsing (verworpen met **), MDB, BNR, ellipsen, geschatte fouten."},
+ {id:"cor",n:".cor",x:.9,y:.38,k:"out",t:"Vereffende coördinaten",d:"Coördinaten na een aangesloten vereffening, om verder te gebruiken."},
+ {id:"err",n:".err",x:.9,y:.58,k:"out",t:"Waarschuwingen",d:"Waarschuwingen en fouten van COGO3, GEOID3, LOOPS3, PRERUN3 en MOVE3. Altijd even lezen!"},
+ {id:"var",n:".var",x:.9,y:.78,k:"out",t:"Covariantiematrix",d:"Vereffende coördinaten met de volledige covariantiematrix, bijvoorbeeld voor vervormingsanalyse."}];
+const FLINK=[["obs","cogo"],["tco","cogo"],["gco","geoid"],["tco","geoid"],["obs","loops"],["obs","prerun"],["prj","move"],["tco","move"],["gco","move"],["obs","move"],["geo","move"],["cogo","move"],["geoid","move"],["loops","move"],["prerun","move"],["move","out"],["move","cor"],["move","err"],["move","var"]];
+V.files=h=>{tipChip(h,"Klik op een bestand of hulpprogramma.");let sel="move",hov=null;const ro=h.readout();
+ h.hint("Bestandsnamen en hulpprogramma's volgens de MOVE3-handleiding (versie 3). Nieuwere versies hebben daarnaast importfilters voor GNSS-, total-station- en digitale-waterpasbestanden van Leica, Sokkia, Stonex, Topcon en Trimble.");
+ const box=(f)=>{const w=Math.min(118,h.W*.16),hh=36;return[f.x*h.W-w/2,f.y*h.H-hh/2,w,hh]};
+ h.ptr=(x,y,t)=>{const f=FILES.find(f=>{const[a,b,w,hh]=box(f);return x>a&&x<a+w&&y>b&&y<b+hh});hov=f?f.id:null;if(t==="down"&&f)sel=f.id};
+ const KC={in:"#2b6cb0",tool:"#6b4fa0",core:"#c0392b",out:"#2f7d4f"};
+ h.loop(t=>{const{ctx,C,W,H}=h;h.clear();const B=Object.fromEntries(FILES.map(f=>[f.id,box(f)]));
+  [["invoer",.08],["hulpprogramma's",.36],["rekenen",.62],["uitvoer",.9]].forEach(([l,x])=>h.text(l,x*W,14,{a:"center",s:12,w:700,c:C.mute}));
+  FLINK.forEach(([a,b],k)=>{const A=B[a],Bb=B[b],x1=A[0]+A[2],y1=A[1]+A[3]/2,x2=Bb[0],y2=Bb[1]+Bb[3]/2,on=sel===a||sel===b;ctx.strokeStyle=on?C.acc:"rgba(70,80,106,.25)";ctx.lineWidth=on?2.2:1.2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo((x1+x2)/2,y1,(x1+x2)/2,y2,x2,y2);ctx.stroke();
+   if(on&&!RM){const p=(t*.5+k*.17)%1,q=bez(x1,y1,x2,y2,p);ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(q[0],q[1],3.5,0,7);ctx.fill()}});
+  FILES.forEach(f=>{const[x,y,w,hh]=B[f.id],on=f.id===sel;RR(ctx,x,y,w,hh,8);ctx.fillStyle=on?KC[f.k]:f.id===hov?"#f1f3f6":"#fff";ctx.fill();ctx.strokeStyle=KC[f.k];ctx.lineWidth=2;ctx.stroke();h.text(f.n,x+w/2,y+hh/2,{a:"center",s:f.k==="core"?15:13,w:700,c:on?"#fff":KC[f.k]})});
+  const f=FILES.find(f=>f.id===sel),ins=FLINK.filter(l=>l[1]===sel).map(l=>FILES.find(x=>x.id===l[0]).n),outs=FLINK.filter(l=>l[0]===sel).map(l=>FILES.find(x=>x.id===l[1]).n);
+  ro.innerHTML=`<b style="font-size:17px">${f.n}</b> <span class="hint">· ${f.t}</span><p style="margin:4px 0 6px">${f.d}</p>${ins.length?`<p class="hint" style="margin:0">Leest: ${ins.join(", ")}</p>`:""}${outs.length?`<p class="hint" style="margin:0">Levert aan: ${outs.join(", ")}</p>`:""}`});
+};
+/* --- GNSS naar lokaal: 2D-Helmerttransformatie --- */
+V.helmert=h=>{tipChip(h,"Zet een fout op één punt en kijk naar de restverschillen.");let bad=0,est4=true,k=200;const ro=h.readout();
+ const LOC=[{id:"G1",x:0,y:0},{id:"G2",x:820,y:60},{id:"G3",x:900,y:700},{id:"G4",x:150,y:780},{id:"G5",x:480,y:380}],tr={tx:1250.37,ty:-834.12,s:1+23e-6,a:.00041};const r=rng(5),NZ=LOC.map(()=>[gauss(r)*.004,gauss(r)*.004]);
+ h.seg("Fout op punt",["Geen","G3: 5 cm","G4: verkeerd punt (25 cm)"],0,i=>bad=i);h.check("Schaal schatten (4 parameters i.p.v. 3)",true,v=>est4=v);h.slider("Vergroting restvectoren",50,1000,50,k,v=>k=v,v=>"×"+v);
+ h.hint("Punten met coördinaten in twee stelsels (bijv. GNSS in ETRS89 en een lokaal bouwstelsel). MOVE3 kan bij gecombineerde GNSS- en terrestrische netten transformatieparameters meeschatten; dit experiment laat het idee zien met een 2D-Helmerttransformatie.");
+ h.loop(()=>{const{ctx,C}=h;h.clear();const G=LOC.map((p,i)=>{const c=Math.cos(tr.a),s=Math.sin(tr.a),x=tr.s*(c*p.x-s*p.y)+tr.tx+NZ[i][0]+(bad===1&&i===2?.05:0),y=tr.s*(s*p.x+c*p.y)+tr.ty+NZ[i][1]+(bad===2&&i===3?-.25:0);return{x,y}});
+  const A=[],w=[],sv=[];LOC.forEach((p,i)=>{A.push(est4?[1,0,p.x,-p.y]:[1,0,-p.y]);A.push(est4?[0,1,p.y,p.x]:[0,1,p.x]);w.push(G[i].x-(est4?0:p.x));w.push(G[i].y-(est4?0:p.y));sv.push(.004,.004)});
+  const S=lsqCore(A,w,sv,null),e=w.map((v,i)=>v-A[i].reduce((a,c,j)=>a+c*S.dx[j],0)),st=obsStats(A,e,sv,S.Q),b=A.length-A[0].length,F=st.om/b,Fc=critq(b).F;
+  const sc=est4?Math.hypot(S.dx[2],S.dx[3]):1,rot=est4?Math.atan2(S.dx[3],S.dx[2]):S.dx[2];
+  const Fi=netFit(h,LOC,{pl:60,pr:60,pt:40,pb:40});LOC.forEach((p,i)=>{const ex=e[2*i]*k*Fi.s,ey=e[2*i+1]*k*Fi.s,Wm=Math.max(Math.abs(st.R[2*i].W),Math.abs(st.R[2*i+1].W));if(Math.hypot(ex,ey)>2)arrow(h,Fi.X(p.x),Fi.Y(p.y),Fi.X(p.x)+ex,Fi.Y(p.y)-ey,wcol(Wm),2.5);drawPt(h,Fi.X(p.x),Fi.Y(p.y),`${p.id} (W ${fmt(Wm,1)})`,{known:true,col:wcol(Wm),lc:wcol(Wm)})});
+  ro.innerHTML=`<table><tr><td>Translatie</td><td>${fmt(S.dx[0],3)} / ${fmt(S.dx[1],3)} m</td></tr><tr><td>Schaal</td><td>${est4?fmt((sc-1)*1e6,1)+" ppm":"vast (0)"}</td></tr><tr><td>Rotatie</td><td>${fmt(rot/MGON,2)} mgon</td></tr><tr><td>F-toets (b = ${b})</td><td style="color:${F>Fc?BAD_C:OK_C}">${fmt(F,2)} / ${fmt(Fc,2)}</td></tr></table><p class="hint" style="margin:6px 0 0">${bad===2?"Een fout van 25 cm trekt de hele transformatie scheef: ook de andere punten krijgen restverschillen. De grootste W wijst G4 aan.":!est4?"Zonder schaal blijft er 23 ppm systematisch over: kijk naar de restvectoren die naar buiten wijzen.":"De pijlen zijn restverschillen (vergroot). Kleur = W-toets."}</p>`});
+};
+/* --- Projecten met MOVE3 --- */
+const PJ=[
+ {n:"Kernnet bouwput",k:"Basis",d:"Een net van vaste punten rond een bouwput, waarop de uitzetter de hele bouw uitzet.",m:"Richtingen en afstanden (total station), 2D; hoogte apart met waterpassing",dt:"Vrij toetsen, dan gewogen aangesloten op RD-punten of een bouwstelsel",e:"Puntligging ≤ 3–5 mm, aangenomen eindtoetsing",v:"Punten verdwijnen of verschuiven tijdens de bouw: elke herhaalmeting opnieuw toetsen."},
+ {n:"Vervormingsmeting kademuur",k:"Gevorderd",d:"Periodiek dezelfde punten op een kade meten om verplaatsingen aan te tonen.",m:"Richtingen, afstanden, zenithoeken (3D) vanaf stabiele referentiepunten",dt:"Vrij net met S-basis op stabiele punten; covariantiematrix (.var) naar de vervormingsanalyse",e:"Verplaatsing van 3–5 mm aantoonbaar (MDB, relatieve ellipsen)",v:"Een referentiepunt dat zelf beweegt: toets de stabiliteit van de S-basis per epoch."},
+ {n:"Zettingsmeting dijk of spoor",k:"Basis",d:"Hoogtes van zakbakens en peilbouten elk kwartaal waterpassen.",m:"Hoogteverschillen (digitale waterpassing), 1D",dt:"Vrij op één peilmerk, dan gewogen op ≥ 3 NAP-peilmerken",e:"σ hoogte ≤ 1 mm; sluitfouten binnen tolerantie",v:"Verzakte NAP-peilmerken; omgekeerde verbindingen in de import."},
+ {n:"Tunnelbouw",k:"Expert",d:"Een polygoonnet door een tunnel om de boormachine op koers te houden.",m:"Richtingen en afstanden met korte zijden, vaak gyro-azimuts (A) voor oriëntatie",dt:"Aangesloten op het bovengrondse net via schachten",e:"Doorslagnauwkeurigheid dwars op de tunnelas",v:"Centreerfouten domineren op korte zijden; zijwaartse refractie langs de wand."},
+ {n:"Brugmonitoring",k:"Gevorderd",d:"Vervorming van een brug onder belasting of temperatuur volgen.",m:"Total station (3D) en GNSS op de pijlers",dt:"Vrij net op stabiele punten buiten de brug",e:"Millimeters in de verticaal",v:"Temperatuur verandert de brug én de refractie: meet op vaste tijden."},
+ {n:"GNSS-kernnet infrastructuur",k:"Gevorderd",d:"Een GNSS-net langs een nieuwe weg of spoorlijn als basis voor al het meetwerk.",m:"GNSS-basislijnen in sessies, aangevuld met waterpassing voor hoogte",dt:"Lussluitingen, vrij, dan aangesloten op RD/NAP (RDNAPTRANS™)",e:"Homogene precisie over tientallen km",v:"Antennehoogtes en verwisselde puntnummers; geoïde vergeten."},
+ {n:"Kadastrale meting",k:"Basis",d:"Grenzen inmeten en aansluiten op bestaande kadastrale punten.",m:"Total station en GNSS, met geometrische relaties (haaks, collineair)",dt:"Aangesloten op bestaande meetpunten",e:"Volgens de kadastrale eisen",v:"Oude meetpunten met een andere kwaliteit dan je nieuwe meting."},
+ {n:"Offshore / drijvende objecten",k:"Expert",d:"Posities op een platform of schip bepalen, waar alles beweegt.",m:"Vooral afstanden; weinig of geen richtingen",dt:"Gewogen aangesloten (de handleiding beschrijft dit als 'weighted constrained')",e:"Positie van installatiepunten",v:"MOVE3 rekent in een ellipsoïdisch model: voer afstanden niet vooraf gereduceerd in."},
+ {n:"Hoogbouw verticaliteit",k:"Gevorderd",d:"Controleren of een kern of kolommen loodrecht omhoog gaan.",m:"Richtingen, afstanden en zenithoeken (3D) naar prisma's op verdiepingen",dt:"Kernnet op maaiveld, vrij getoetst",e:"Scheefstand in mm per verdieping",v:"Wind en zon bewegen het gebouw; meet op vaste momenten."},
+ {n:"Sluis of stuw",k:"Gevorderd",d:"Uitzetten en controleren van een kunstwerk met strenge maatvoering.",m:"Total station (2D/3D) en precisiewaterpassing",dt:"Lokaal bouwstelsel, aangesloten op RD/NAP",e:"Relatieve precisie tussen onderdelen",v:"Verschil tussen bouwstelsel en RD (schaal en rotatie) niet meegenomen."},
+ {n:"Industriële meting",k:"Expert",d:"Machines of constructiedelen op tienden van millimeters plaatsen.",m:"Richtingen en afstanden op korte afstand, vaak met geometrische relaties",dt:"Lokaal stelsel, vrij net",e:"Sub-millimeter",v:"Centrering en temperatuur van het object zelf."},
+ {n:"Windpark fundering",k:"Gevorderd",d:"Ankerkooien en funderingen van windturbines uitzetten en controleren.",m:"GNSS en total station, 3D",dt:"Aangesloten op het GNSS-kernnet van het park",e:"Ligging en hoogte van de ankerkooi",v:"GNSS-hoogtes zonder geoïde; vergeten antennehoogte."}];
+V.pmap=h=>{tipChip(h,"Klik op een projectsoort.");let sel=0,lvl=0,hov=-1;const ro=h.readout();
+ h.seg("Niveau",["Alles","Basis","Gevorderd","Expert"],0,i=>{lvl=i;const v=vis();if(!v.some(([,k])=>k===sel)&&v.length)sel=v[0][1]});
+ const vis=()=>PJ.map((p,i)=>[p,i]).filter(([p])=>!lvl||p.k===["","Basis","Gevorderd","Expert"][lvl]);
+ const lay=()=>{const v=vis(),cols=h.W<560?2:3,gap=10,cw=(h.W-24-(cols-1)*gap)/cols,ch=Math.min(78,(h.H-24-(Math.ceil(v.length/cols)-1)*gap)/Math.ceil(v.length/cols));return v.map(([p,i],n)=>({p,i,x:12+(n%cols)*(cw+gap),y:12+Math.floor(n/cols)*(ch+gap),w:cw,h:ch}))};
+ h.ptr=(x,y,t)=>{const c=lay().find(c=>x>c.x&&x<c.x+c.w&&y>c.y&&y<c.y+c.h);hov=c?c.i:-1;if(t==="down"&&c)sel=c.i};
+ const LC={Basis:"#2b6cb0",Gevorderd:"#b7791f",Expert:"#c0392b"};
+ h.loop(()=>{const{ctx,C}=h;h.clear();lay().forEach(c=>{const on=c.i===sel;RR(ctx,c.x,c.y,c.w,c.h,10);ctx.fillStyle=on?C.water:c.i===hov?"#f3f6f8":"#fff";ctx.fill();ctx.strokeStyle=on?C.water:LC[c.p.k];ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle=LC[c.p.k];ctx.fillRect(c.x+12,c.y+12,22,4);h.text(c.p.n,c.x+12,c.y+30,{s:Math.min(14,c.w/15),w:700,c:on?"#fff":C.ink});h.text(c.p.k,c.x+12,c.y+48,{s:11.5,w:600,c:on?"#dfe9ee":LC[c.p.k]});
+   ctx.save();ctx.beginPath();ctx.rect(c.x+8,c.y,c.w-16,c.h);ctx.clip();h.text(c.p.m.split(",")[0],c.x+12,c.y+64,{s:11,c:on?"#dfe9ee":C.mute});ctx.restore()});
+  const p=PJ[sel];ro.innerHTML=`<b style="font-size:17px">${esc(p.n)}</b> <span class="hint">· ${p.k}</span><p style="margin:4px 0 6px">${esc(p.d)}</p><table><tr><td><b>Metingen</b></td></tr><tr><td>${esc(p.m)}</td></tr><tr><td><b>Datum en fasen</b></td></tr><tr><td>${esc(p.dt)}</td></tr><tr><td><b>Typische eis</b></td></tr><tr><td>${esc(p.e)}</td></tr><tr><td><b style="color:${BAD_C}">Valkuil</b></td></tr><tr><td>${esc(p.v)}</td></tr></table>`});
+};
+const BRIEF=[
+ {t:"Een aannemer wil elk kwartaal weten of een kademuur beweegt. Eis: 4 mm verplaatsing aantoonbaar.",q:[["Dimensie",["1D","2D","3D"],2],["Datum",["Absoluut op RD-punten","Vrij net met S-basis op stabiele punten","Geen datum nodig"],1],["Belangrijkste kwaliteitsmaat",["Alleen de F-toets","MDB en relatieve ellipsen","Aantal opstellingen"],1],["Wat lever je extra aan?",["De .var met covariantiematrix voor de vervormingsanalyse","Alleen een PDF met coördinaten","De ruwe veldboeken"],0]]},
+ {t:"Zettingen van een spoordijk over 2 km, gemeten met digitale waterpassing. Er zijn 4 NAP-peilmerken in de buurt.",q:[["Dimensie",["1D","2D","3D"],0],["Eerste controle vóór de vereffening",["Lussluitingen per kring","De geoïde","Excentriciteiten"],0],["Aansluiten op",["Eén peilmerk","Alle vier, gewogen, en toetsen","Alle vier, absoluut"],1],["Een peilmerk wordt verworpen. Je…",["behandelt het als nieuw punt en meldt het","verhoogt de σ van alle metingen","laat het weg uit het rapport"],0]]},
+ {t:"Een GNSS-kernnet van 12 punten langs een nieuwe provinciale weg, met hoogtes in NAP.",q:[["Wat stel je zeker in?",["Een geoïdemodel (NLGEO2018) en RD/NAP","Alleen een lokale projectie","Niets bijzonders"],0],["Eerste controle",["Lussluitingen van de basislijnen","De MDB van richtingen","Excentriciteiten"],0],["Welke toets per basislijn?",["Alleen de F-toets","W-toets per component en T-toets per vector","Alleen sluitfouten"],1],["Typische invoerfout",["Antennehoogte verkeerd (schuin i.p.v. verticaal)","Te veel satellieten","Te kleine ppm"],0]]},
+ {t:"Een tunnelnet met zijden van 30–60 m en een eis voor de doorslag dwars op de as.",q:[["Grootste foutbron op korte zijden",["ppm-deel","Centreerfout","Geoïde"],1],["Wat helpt de oriëntatie diep in de tunnel?",["Gyro-azimuts (A) als extra waarneming","Meer afstanden","Een andere projectie"],0],["Welke ellips beoordeel je voor de doorslag?",["Absolute ellips aan het eind, dwars op de as","Alleen de kleine halve as","Geen"],0],["Vóór het boren doe je…",["Een ontwerpberekening van het meetplan","Direct meten","Alleen een F-toets"],0]]}];
+V.pbuild=h=>{tipChip(h,"Kies per vraag een antwoord en klik Controleer.");let bi=0,ans={},res=null;const ro=h.readout();
+ const form=h.el("");const draw=()=>{const B=BRIEF[bi];form.innerHTML=`<div class="seg" style="margin-bottom:8px">${BRIEF.map((_,i)=>`<button type="button" data-b="${i}" class="${i===bi?"on":""}">${i+1}${(store.proj||{})["m3_"+i]?" ✓":""}</button>`).join("")}</div>${B.q.map((q,k)=>`<div style="margin:0 0 8px"><div class="hint" style="margin-bottom:3px">${esc(q[0])}</div><div class="seg">${q[1].map((o,j)=>`<button type="button" data-q="${k}" data-j="${j}" class="${ans[k]===j?"on":""}" style="text-align:left">${esc(o)}</button>`).join("")}</div></div>`).join("")}<button type="button" class="btn pri" id="pbgo">Controleer</button>`;
+  form.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{bi=+b.dataset.b;ans={};res=null;draw()});form.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{ans[b.dataset.q]=+b.dataset.j;res=null;draw()});
+  $("#pbgo",form).onclick=()=>{res=B.q.map((q,k)=>ans[k]===q[2]);if(res.every(Boolean)){store.proj=store.proj||{};if(!store.proj["m3_"+bi]){store.proj["m3_"+bi]=1;save();progress();confetti();toast("Aanpak klopt! +15 XP")}}draw()}};draw();
+ h.loop(t=>{const{ctx,C,W,H}=h;h.clear();const B=BRIEF[bi];ctx.font="600 17px Archivo,system-ui";const words=B.t.split(" ");let line="",y=40;const lines=[];words.forEach(w=>{if(ctx.measureText(line+w).width>W-60){lines.push(line);line=""}line+=w+" "});lines.push(line);
+  h.text("Opdracht "+(bi+1),30,18,{s:12,w:700,c:C.acc});lines.forEach((l,k)=>h.text(l,30,y+k*24,{s:17,w:600}));y+=lines.length*24+20;
+  B.q.forEach((q,k)=>{const ok=res?res[k]:null;RR(ctx,30,y,W-60,40,10);ctx.fillStyle=ok==null?"#f6f7f4":ok?"#e7f3ec":"#fbe9e7";ctx.fill();ctx.strokeStyle=ok==null?C.line:ok?OK_C:BAD_C;ctx.stroke();h.text(q[0],44,y+13,{s:11.5,c:C.mute,w:600});h.text(ans[k]!=null?q[1][ans[k]]:"— nog niet gekozen —",44,y+29,{s:13.5,w:600,c:ans[k]!=null?C.ink:C.mute});if(ok!=null)h.text(ok?"✓":"✗",W-50,y+20,{s:18,w:800,c:ok?OK_C:BAD_C,a:"center"});y+=50});
+  ro.innerHTML=res?(res.every(Boolean)?`<b style="color:${OK_C}">Alles goed.</b> Dit is de aanpak die je in de praktijk kiest.`:`<b style="color:${BAD_C}">${res.filter(x=>!x).length} keuze(s) nog niet goed.</b> Pas aan en controleer opnieuw.`):"Kies per vraag een antwoord rechts en klik op Controleer. Elke goed opgeloste opdracht: +15 XP."});
+};
+
 const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span>${d}</span></li>`).join("")}</ul>`;
 /* ---------- app ---------- */
 const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("move3-training")||"{}")}catch(e){}
@@ -1177,8 +1460,8 @@ const save=()=>{try{localStorage.setItem("move3-training",JSON.stringify(store))
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
 function done(id){const q=store.ans[id];return q&&Object.keys(q).length>=MODS.find(m=>m.id===id).quiz.length}
-function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30;x+=5*Object.values((store.ud||{})[m.id]||{}).filter(Boolean).length}x+=(store.case?40:0)+(store.des?25:0)+25*Object.keys(store.pr||{}).length+((store.eind||0)>=70?50:0);return x}
-const BADGES=[["Eerste net",1],["Instellingenkenner",2],["Vereffenaar",3],["Datumdenker",4],["Foutenjager",6],["Netwerkontwerper",8],["Hoogtekenner",10],["MOVE3-expert",12]];
+function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const[q,v]of Object.entries(a))if(m.quiz[q]&&m.quiz[q][2]===v)x+=20;if(store.tried[m.id])x+=10;if(done(m.id))x+=30;x+=5*Object.values((store.ud||{})[m.id]||{}).filter(Boolean).length}x+=(store.case?40:0)+(store.des?25:0)+15*Object.keys(store.proj||{}).length+25*Object.keys(store.pr||{}).length+((store.eind||0)>=70?50:0);return x}
+const BADGES=[["Eerste net",1],["Instellingenkenner",2],["Waarnemingskenner",3],["Vereffenaar",4],["Datumdenker",5],["Foutenjager",7],["Netwerkontwerper",9],["Hoogtekenner",11],["GNSS-kenner",12],["Projectkenner",15],["MOVE3-expert",16]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
 function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#eindtoets" class="${cur==="eindtoets"?"on":""}"><b>✓</b>Eindtoets</a><a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
@@ -1191,11 +1474,11 @@ function confetti(){if(RM)return;const c=document.createElement("canvas");c.id="
  const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p[0]+=p[2];p[1]+=p[3];p[3]+=.45;p[5]+=.2;x.save();x.translate(p[0],p[1]);x.rotate(p[5]);x.fillStyle=p[4];x.fillRect(-4,-2,8,4);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
 function routeV(){const next=MODS.findIndex(m=>!done(m.id)),pts=MODS.map((m,i)=>[i%2?250:90,50+i*86]);let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b+50} ${c} ${e-50} ${c} ${e}`}
  return`<svg viewBox="0 0 400 ${60+MODS.length*86}" role="img" aria-label="Routekaart"><path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next,lx=i%2?x-36:x+36;return`<a href="#${m.id}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="26" fill="${ok?"#2f7d4f":nx?"#e0685a":"#fff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${lx}" y="${y+7}" text-anchor="${i%2?"end":"start"}" font-size="21" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
-const SHORT=["Wat is MOVE3","Instellingen","Kleinste kwadraten","Datum","Precisie","F- & W-toets","Betrouwbaarheid","Ontwerp","Waterpassing","GNSS & NAP","Uitvoer","Praktijkcase"];
+const SHORT=["Wat is MOVE3","Instellingen","Waarnemingen","Kleinste kwadr.","Datum","Precisie","F- & W-toets","Betrouwbaarh.","Ontwerp","Waterpassing","3D & refractie","GNSS & NAP","Bestanden","Uitvoer","Projecten","Praktijkcase"];
 function routeSVG(){if(MOB)return routeV();const pts=MODS.map((m,i)=>{const row=Math.floor(i/5),col=i%5,x=row%2?900-col*180:100+col*180;return[x,80+row*120]});
  const next=MODS.findIndex(m=>!done(m.id));let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=a===c||b===e?` L${c} ${e}`:` C${a+(a<500?80:-80)} ${b} ${c+(a<500?80:-80)} ${e} ${c} ${e}`}
  const N=noise2(5);let cont="";for(let k=0;k<7;k++){let p="";for(let x=0;x<=1000;x+=20){const y=30+k*58+N(x/180,k*.7,3)*50;p+=(x?"L":"M")+x+" "+y.toFixed(1)}cont+=`<path d="${p}" stroke="rgba(255,255,255,.09)" fill="none" stroke-width="2"/>`}
- return`<svg viewBox="0 0 1000 400" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+ return`<svg viewBox="0 0 1000 ${80+Math.ceil(MODS.length/5)*120}" role="img" aria-label="Routekaart van de cursus">${cont}<path d="${d}" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
  ${MODS.map((m,i)=>{const[x,y]=pts[i],ok=done(m.id),nx=i===next;return`<a href="#${m.id}" aria-label="Module ${i+1}: ${esc(m.t)}">${nx?`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#e0685a" stroke-width="3"><animate attributeName="r" values="26;36;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`:""}<circle cx="${x}" cy="${y}" r="24" fill="${ok?"#2f7d4f":nx?"#e0685a":"#ffffff"}" stroke="#14213d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" fill="${ok||nx?"#fff":"#14213d"}">${ok?"✓":i+1}</text><text x="${x}" y="${y+48}" text-anchor="middle" font-size="18" fill="#fff">${SHORT[i]}</text></a>`}).join("")}</svg>`}
 function start(){teardown();nav(null);const nd=MODS.filter(m=>done(m.id)).length,nxt=MODS.find(m=>!done(m.id))||MODS[0],X=xp();
  $("#main").innerHTML=`<section class="hero"><div><p class="kicker">Interactieve cursus · ${MODS.length} modules · ${starter()?"startersroute":"gevorderdenroute"}</p><h1>${starter()?"Leer MOVE3 stap voor stap, met netwerken die je zelf bedient":"MOVE3: netwerken vereffenen, toetsen en ontwerpen"}</h1><p class="lead">${starter()?"Geen voorkennis nodig. Bij elke module legt Prisma, je gids, het idee in gewone taal uit. Daarna doe je het experiment en verdien je punten met een mini-quiz.":"Elke module rekent live: een echte kleinste-kwadratenvereffening met F- en W-toets, ellipsen, MDB en BNR. Zet een grove fout op een meting en zie hoe datasnooping hem terugvindt."}</p>
@@ -1217,7 +1500,7 @@ function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();tea
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${qOrder(id,k,q[1].length).map(j=>`<button type="button" data-j="${j}">${q[1][j]}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
- const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();const cv=st.querySelector("canvas");if(cv){cv.setAttribute("role","img");cv.setAttribute("aria-label",`Interactief experiment: ${m.tabs[k].n}. Bedien het met de knoppen en schuifjes ernaast; de uitkomst staat in tekst in het vak bij de bediening.`)}};
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();enhance(st,()=>mount(k));const cv=st.querySelector("canvas");if(cv){cv.setAttribute("role","img");cv.setAttribute("aria-label",`Interactief experiment: ${m.tabs[k].n}. Bedien het met de knoppen en schuifjes ernaast; de uitkomst staat in tekst in het vak bij de bediening.`)}};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
  mount(tab0);extraWire(m);probWire();practWire(m);
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};

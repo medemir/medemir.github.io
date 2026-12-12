@@ -220,6 +220,20 @@ code .gl,.gl code{border-bottom-style:dotted}
 .bronnen{margin-top:44px;border-top:2px solid var(--ink);padding-top:22px}
 .bronnen .cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
 .top .brand{font-stretch:112%}
+/* frame-upgrade v1 */
+.fig .tbar{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:6px;opacity:0;transition:opacity .2s}.fig:hover .tbar,.fig .tbar:focus-within{opacity:1}@media(hover:none){.fig .tbar{opacity:1}}
+.fig .tbar button{border:1px solid var(--line);background:rgba(255,255,255,.94);border-radius:8px;min-height:34px;min-width:34px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.1);cursor:pointer}
+.fig .tbar button:hover,.fig .tbar button:focus-visible{border-color:var(--water);color:var(--water)}
+.fig .tchip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,33,61,.9);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35;padding:8px 16px;border-radius:18px;pointer-events:none;max-width:calc(100% - 28px);text-align:center;box-shadow:0 4px 14px rgba(20,33,61,.25);transition:opacity .45s}
+.fig .tchip.off{opacity:0}
+.fig canvas.ptr{cursor:crosshair}
+.stage{animation:stIn .35s ease both}@keyframes stIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage:fullscreen{grid-template-columns:minmax(0,1fr) 340px;border-radius:0;height:100vh;width:100vw;background:var(--paper)}
+.stage:fullscreen .fig{min-height:0;height:100vh}.stage:fullscreen .ctl{overflow:auto;max-height:100vh}
+.ctl .readout{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+.ctl input[type=range]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.stage{animation:none}.fig .tchip{transition:none}}
+@media(max-width:700px){.fig .tbar button[data-a=f]{display:none}.fig .tchip{font-size:12.5px;bottom:8px}}
 </style>
 </head>
 <body>
@@ -505,6 +519,12 @@ function colors(){const o={};for(const k of["paper","bg","ink","mute","line","wa
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- viz host ---------- */
+/* frame-upgrade v1 */
+function enhance(st,remount){const fig=st.querySelector(".fig"),cv=fig&&fig.querySelector("canvas");if(!fig)return;
+ const tb=document.createElement("div");tb.className="tbar";tb.innerHTML='<button type="button" data-a="r" title="Opnieuw beginnen">↺ Opnieuw</button><button type="button" data-a="f" title="Volledig scherm" aria-label="Volledig scherm">⛶</button>';fig.appendChild(tb);
+ tb.querySelector('[data-a=r]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});remount()};
+ tb.querySelector('[data-a=f]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(st.requestFullscreen)st.requestFullscreen().catch(()=>{})};
+ if(host&&host.ptr&&cv&&cv.style.display!=="none"){cv.classList.add("ptr");const c=document.createElement("div");c.className="tchip";c.textContent=host.tip||"Klik of sleep in de figuur";fig.appendChild(c);const off=()=>{c.classList.add("off");setTimeout(()=>c.remove(),500)};cv.addEventListener("pointerdown",off,{once:true});setTimeout(off,8000)}}
 function makeHost(stage){
  const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
  const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
@@ -568,7 +588,7 @@ V.scales=h=>{
   L.forEach((l,i)=>{const y=i*rh,on=i===sel;ctx.fillStyle=on?C.bg:"transparent";ctx.fillRect(0,y,W,rh);
    h.text(l[0],16,y+rh/2,{s:on?20:16,w:600,c:on?C.acc:C.ink});const x0=Math.min(160,W*.3),w=W-x0-20,cy=y+rh/2;
    if(i===0){const cl=["#c0392b","#3b82b8","#9a6a3c","#2f7d4f","#8e6bbf"];cl.forEach((c,k)=>{const x=x0+k*w/5+w/10+Math.sin(t*2+k)*4*on;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,cy,rh*.22,0,7);ctx.fill()})}
-   if(i===1){["laag","middel","hoog"].forEach((s,k)=>{ctx.fillStyle=rgb(ramp(HEAT,k/2));const bw=w/3-8,bx=x0+k*w/3;ctx.fillRect(bx,cy-rh*.22,bw,rh*.44);h.text(s,bx+bw/2,cy,{a:"center",c:"#222",w:600})})}
+   if(i===1){["laag","middel","hoog"].forEach((s,k)=>{ctx.fillStyle=rgb(ramp(HEAT,k/2));const bw=w/3-8,bx=x0+k*w/3;ctx.fillRect(bx,cy-rh*.22,bw,rh*.44);h.text(s,bx+bw/2,cy,{a:"center",c:k===2?"#fff":"#222",w:600})})}
    if(i===2){const g=ctx.createLinearGradient(x0,0,x0+w,0);g.addColorStop(0,"#3b82b8");g.addColorStop(1,"#d9534f");ctx.fillStyle=g;ctx.fillRect(x0,cy-6,w,12);const v=Math.sin(t)*.5+.5;ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(x0+v*w,cy,9,0,7);ctx.fill();h.text(`${fmt(-10+v*40,0)} °C`,x0+v*w,cy-20,{a:"center",s:12})}
    if(i===3){const a=(Math.sin(t*.8)*.5+.5)*45,L2=Math.min(w*.6,rh*1.6);ctx.strokeStyle=C.contour;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x0,cy+rh*.3);ctx.lineTo(x0+L2,cy+rh*.3);ctx.lineTo(x0+L2,cy+rh*.3-Math.tan(a*Math.PI/180)*L2*.5);ctx.closePath();ctx.stroke();h.text(`helling ${fmt(a,0)}° (0 = echt nulpunt)`,x0+L2+14,cy,{s:13})}
    if(i===4){const r=rh*.36,cx=x0+r+10,ang=(t*60)%360;ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
@@ -603,6 +623,7 @@ V.proj=h=>{
   T.forEach(c=>{const q=c.map(p=>Q(...p));if(q.some(x=>!x))return;ctx.beginPath();q.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.closePath();ctx.fill();ctx.stroke()});
   ro.innerHTML=`<b>${names[cur]}</b><br>${info[cur]}`});
 };
+/* gis-fix v1 */const LAND=[[[-168,66],[-162,70],[-140,70],[-120,72],[-95,72],[-80,73],[-65,62],[-56,52],[-66,44],[-76,35],[-81,25],[-97,26],[-97,20],[-87,21],[-83,10],[-79,8],[-92,15],[-105,20],[-112,30],[-117,33],[-124,40],[-125,48],[-135,58],[-150,60],[-165,55]],[[-79,8],[-72,12],[-60,10],[-50,0],[-35,-6],[-39,-15],[-48,-26],[-58,-38],[-65,-42],[-68,-52],[-74,-50],[-72,-35],[-70,-18],[-76,-12],[-81,-5]],[[-55,60],[-45,60],[-22,70],[-18,80],[-40,83],[-65,80],[-58,70]],[[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,58],[5,62],[14,68],[25,71],[40,68],[60,70],[80,73],[110,77],[140,72],[170,70],[180,66],[160,60],[142,52],[135,43],[127,39],[122,31],[120,22],[108,21],[105,10],[100,13],[98,8],[92,22],[80,15],[77,8],[72,20],[67,25],[57,25],[52,27],[48,30],[44,13],[38,21],[33,30],[35,36],[27,37],[22,40],[19,40],[13,45],[12,38],[8,44],[3,43],[-1,37]],[[-17,21],[-10,30],[-6,36],[10,37],[20,32],[32,31],[34,28],[43,12],[51,12],[40,-2],[40,-15],[35,-24],[27,-34],[18,-34],[12,-17],[13,-5],[9,4],[-8,5],[-17,14]],[[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-28],[150,-37],[141,-38],[132,-32],[115,-35]],[[-6,50],[2,51],[0,53],[-2,57],[-5,58],[-6,56],[-5,52]],[[130,31],[141,36],[142,43],[140,41],[135,34]],[[167,-46],[174,-41],[178,-38],[173,-35],[172,-41]],[[95,5],[105,-6],[115,-8],[120,-5],[110,2],[100,3]],[[-180,-66],[180,-66],[180,-90],[-180,-90]]];
 V.utm=h=>{
  let sel=[4.9,52.37,"Amsterdam"],hov=null;const ro=h.readout();
  const places=[[4.9,52.37,"Amsterdam"],[-79.44,37.78,"Lexington (VA)"],[151.2,-33.87,"Sydney"],[-58.4,-34.6,"Buenos Aires"]];
@@ -612,6 +633,7 @@ V.utm=h=>{
  h.ptr=(x,y,ty)=>{const[ox,oy,w,hh]=box(),lon=(x-ox)/w*360-180,lat=90-(y-oy)/hh*180;const ok=lon>=-180&&lon<=180&&lat>=-90&&lat<=90;hov=ok&&ty!=="leave"?[lon,lat]:null;if(ty==="down"&&ok)sel=[lon,lat,"gekozen punt"]};
  h.loop(t=>{const{ctx,C}=h;h.clear();const[ox,oy,w,hh]=box(),z=Math.floor((sel[0]+180)/6)+1,X=lo=>ox+(lo+180)/360*w,Y=la=>oy+(90-la)/180*hh;
   for(let i=0;i<60;i++){ctx.fillStyle=i%2?C.bg:C.paper;ctx.fillRect(ox+i*w/60,oy,w/60+.5,hh);if(w>500&&i%3===0)h.text(String(i+1),ox+(i+.5)*w/60,oy+hh+10,{a:"center",s:10,c:C.mute})}
+  ctx.save();ctx.beginPath();ctx.rect(ox,oy,w,hh);ctx.clip();ctx.fillStyle="rgba(122,150,96,.55)";ctx.strokeStyle="rgba(70,90,60,.7)";ctx.lineWidth=1;LAND.forEach(pl=>{ctx.beginPath();pl.forEach(([lo,la],k)=>ctx[k?"lineTo":"moveTo"](X(lo),Y(la)));ctx.closePath();ctx.fill();ctx.stroke()});ctx.restore();
   const zx=ox+(z-1)*w/60,pulse=.25+.15*Math.sin(t*4);ctx.fillStyle=`rgba(200,23,93,${pulse})`;ctx.fillRect(zx,oy,w/60,hh);
   ctx.strokeStyle=C.acc;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(-183+6*z),oy);ctx.lineTo(X(-183+6*z),oy+hh);ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle=C.line;ctx.strokeRect(ox,oy,w,hh);ctx.strokeStyle=C.water;ctx.beginPath();ctx.moveTo(ox,Y(0));ctx.lineTo(ox+w,Y(0));ctx.stroke();
@@ -1125,7 +1147,7 @@ V.dgps=h=>{
  h.loop((t,dt)=>{const{ctx,W,H,C}=h;h.clear();x+=dt*.05;if(x>1){x=0;tr=[];tc=[]}
   const sc=Math.min(W,H)/24,e=[(N(t*.3,1,3)-.5)*9,(N2(t*.3,4,3)-.5)*9],dec=Math.min(1,dist/150),loc=[(N(t*.9+dist,9,2)-.5)*9*dec+(N(t*7,2)-.5)*1.2,(N2(t*.9+dist,3,2)-.5)*9*dec+(N2(t*7,5)-.5)*1.2];
   const truth=[W*.12+x*W*.76,H*.55+Math.sin(x*6)*H*.15],res=m===0?e:m===1?loc:loc.map(v=>v*.04);const meas=[truth[0]+res[0]*sc,truth[1]+res[1]*sc];tr.push(truth);tc.push(meas);
-  const base=[W*.15,H*.18];ctx.fillStyle=C.water;ctx.beginPath();ctx.moveTo(base[0],base[1]-14);ctx.lineTo(base[0]-10,base[1]+8);ctx.lineTo(base[0]+10,base[1]+8);ctx.fill();h.text(`basisstation (${dist} km)`,base[0]+14,base[1],{s:12,bg:C.paper});
+  ctx.strokeStyle="rgba(70,80,106,.25)";ctx.lineWidth=2;ctx.setLineDash([2,6]);ctx.beginPath();for(let q=0;q<=1;q+=.01)ctx.lineTo(W*.12+q*W*.76,H*.55+Math.sin(q*6)*H*.15);ctx.stroke();ctx.setLineDash([]);h.text("route van de rover",W*.88,H*.55+Math.sin(6)*H*.15+22,{s:11,c:C.mute,a:"right"});const base=[W*.15,H*.18];ctx.fillStyle=C.water;ctx.beginPath();ctx.moveTo(base[0],base[1]-14);ctx.lineTo(base[0]-10,base[1]+8);ctx.lineTo(base[0]+10,base[1]+8);ctx.fill();h.text(`basisstation (${dist} km)`,base[0]+14,base[1],{s:12,bg:C.paper});
   if(m){ctx.strokeStyle="rgba(14,77,110,.4)";ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(...base);ctx.lineTo(...truth);ctx.stroke();ctx.setLineDash([])}
   ctx.strokeStyle=C.mute;ctx.lineWidth=2;ctx.beginPath();tr.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.stroke();ctx.strokeStyle=C.acc;ctx.beginPath();tc.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...p));ctx.stroke();ctx.lineWidth=1;
   ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(...meas,6,0,7);ctx.fill();
@@ -1750,7 +1772,7 @@ function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();tea
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
- const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize()};
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();enhance(st,()=>mount(k))};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
  mount(tab0);extraWire(m);probWire();
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};

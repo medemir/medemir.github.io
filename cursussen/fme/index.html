@@ -232,6 +232,20 @@ code .gl,.gl code{border-bottom-style:dotted}
 .quiz.eind .q button.sel{outline:3px solid var(--water);outline-offset:-3px;background:color-mix(in srgb,var(--water) 10%,var(--paper))}
 .meta .xchip{font-size:13px;border:1px solid color-mix(in srgb,var(--water) 40%,var(--line));background:var(--paper);border-radius:20px;padding:3px 10px;color:var(--water);text-decoration:none;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* frame-upgrade v1 */
+.fig .tbar{position:absolute;top:8px;right:8px;z-index:4;display:flex;gap:6px;opacity:0;transition:opacity .2s}.fig:hover .tbar,.fig .tbar:focus-within{opacity:1}@media(hover:none){.fig .tbar{opacity:1}}
+.fig .tbar button{border:1px solid var(--line);background:rgba(255,255,255,.94);border-radius:8px;min-height:34px;min-width:34px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.1);cursor:pointer}
+.fig .tbar button:hover,.fig .tbar button:focus-visible{border-color:var(--water);color:var(--water)}
+.fig .tchip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(20,33,61,.9);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35;padding:8px 16px;border-radius:18px;pointer-events:none;max-width:calc(100% - 28px);text-align:center;box-shadow:0 4px 14px rgba(20,33,61,.25);transition:opacity .45s}
+.fig .tchip.off{opacity:0}
+.fig canvas.ptr{cursor:crosshair}
+.stage{animation:stIn .35s ease both}@keyframes stIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage:fullscreen{grid-template-columns:minmax(0,1fr) 340px;border-radius:0;height:100vh;width:100vw;background:var(--paper)}
+.stage:fullscreen .fig{min-height:0;height:100vh}.stage:fullscreen .ctl{overflow:auto;max-height:100vh}
+.ctl .readout{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+.ctl input[type=range]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.stage{animation:none}.fig .tchip{transition:none}}
+@media(max-width:700px){.fig .tbar button[data-a=f]{display:none}.fig .tchip{font-size:12.5px;bottom:8px}}
 </style>
 </head>
 <body>
@@ -843,6 +857,12 @@ function colors(){const o={};for(const k of["paper","bg","ink","mute","line","wa
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- viz host ---------- */
+/* frame-upgrade v1 */
+function enhance(st,remount){const fig=st.querySelector(".fig"),cv=fig&&fig.querySelector("canvas");if(!fig)return;
+ const tb=document.createElement("div");tb.className="tbar";tb.innerHTML='<button type="button" data-a="r" title="Opnieuw beginnen">↺ Opnieuw</button><button type="button" data-a="f" title="Volledig scherm" aria-label="Volledig scherm">⛶</button>';fig.appendChild(tb);
+ tb.querySelector('[data-a=r]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});remount()};
+ tb.querySelector('[data-a=f]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(st.requestFullscreen)st.requestFullscreen().catch(()=>{})};
+ if(host&&host.ptr&&cv&&cv.style.display!=="none"){cv.classList.add("ptr");const c=document.createElement("div");c.className="tchip";c.textContent=host.tip||"Klik of sleep in de figuur";fig.appendChild(c);const off=()=>{c.classList.add("off");setTimeout(()=>c.remove(),500)};cv.addEventListener("pointerdown",off,{once:true});setTimeout(off,8000)}}
 function makeHost(stage){
  const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
  const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
@@ -1341,7 +1361,7 @@ V.parallel=h=>{
  h.hint("Elke gemeente is een groep (Group By). Opstarten van een proces kost 2 s overhead. De grootste groep bepaalt vaak de eindtijd.");
  h.loop(()=>{const{ctx,W,H,C}=h;h.clear();const jobs=lpt?G.slice().sort((a,b)=>b[1]-a[1]):G,lanes=Array(P).fill(0),sch=[];
   jobs.forEach(([g,d])=>{let s=0;for(let k=1;k<P;k++)if(lanes[k]<lanes[s])s=k;const st=lanes[s]+(lanes[s]===0?OV:0);sch.push({g,s,st,en:st+d});lanes[s]=st+d});
-  const tot=Math.max(...lanes),ser=G.reduce((a,b)=>a+b[1],0)+OV,mx=ser,x0=80,cw=W-x0-20,rh=Math.min(36,(H-70)/P),now=(performance.now()-t0)/1000*mx/5;
+  const tot=Math.max(...lanes),ser=G.reduce((a,b)=>a+b[1],0)+OV,mx=ser,x0=80,cw=W-x0-20,rh=Math.min(58,(H-90)/P),now=(performance.now()-t0)/1000*mx/5;/* fme-fix v1 */
   for(let k=0;k<P;k++){h.text("proces "+(k+1),x0-8,30+k*rh+rh/2,{s:11,a:"right",c:C.mute});ctx.fillStyle="rgba(192,57,43,.25)";ctx.fillRect(x0,30+k*rh+4,OV/mx*cw,rh-8)}
   sch.forEach((q,i)=>{if(q.st>now)return;const x=x0+q.st/mx*cw,w=(Math.min(q.en,now)-q.st)/mx*cw,y=30+q.s*rh;ctx.fillStyle=["#2b6cb0","#2f7d4f","#b7791f","#6b4fa0"][i%4];ctx.fillRect(x,y+4,Math.max(1,w-1),rh-8);if(w>48&&rh>20)h.text(q.g,x+4,y+rh/2,{s:10.5,c:"#fff",w:600})});
   const xs=x0+ser/mx*cw;ctx.setLineDash([4,4]);ctx.strokeStyle=C.mute;ctx.beginPath();ctx.moveTo(xs,24);ctx.lineTo(xs,30+P*rh);ctx.stroke();ctx.setLineDash([]);h.text("serieel",xs-4,18,{s:10.5,a:"right",c:C.mute});
@@ -1378,9 +1398,9 @@ V.auto=h=>{
 };
 V.rest=h=>{
  let gem=0,sync=0,perm=true,run=null;const ro=h.readout();
- h.seg("Parameter GEMEENTE",["GM0344","GM0355","Beide"],gem,i=>{gem=i;h.draw()});
- h.seg("Resultaat ophalen",["Synchroon (longPoll)","Asynchroon (status pollen)"],sync,i=>{sync=i;h.draw()});
- h.check("Token heeft Jobs > Manage",perm,v=>{perm=v;h.draw()});
+ h.seg("Parameter GEMEENTE",["GM0344","GM0355","Beide"],gem,i=>{gem=i});
+ h.seg("Resultaat ophalen",["Synchroon (longPoll)","Asynchroon (status pollen)"],sync,i=>{sync=i});
+ h.check("Token heeft Jobs > Manage",perm,v=>{perm=v});
  h.btn("Verstuur",()=>{run={t0:performance.now(),id:1000+Math.floor(Math.random()*900)}},true);
  h.hint("Gesimuleerd verloop, met de endpoints en header uit de documentatie van FME Flow REST API V4.");
  const req=()=>{const g=gem===2?'["GM0344", "GM0355"]':`["${["GM0344","GM0355"][gem]}"]`;return["POST https://flow.example.nl/fmeapiv4/jobs","Authorization: fmetoken token=a1b2c3…","Content-Type: application/json","","{",'  "repository": "Cursus",','  "workspace": "m5_generiek.fmw",','  "publishedParameters": {',`    "GEMEENTE": ${g}`,"  }","}"]};
@@ -1562,7 +1582,7 @@ function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();tea
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${qOrder(id,k,q[1].length).map(j=>`<button type="button" data-j="${j}">${q[1][j]}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
- const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();const cv=st.querySelector("canvas");if(cv){cv.setAttribute("role","img");cv.setAttribute("aria-label",`Interactief experiment: ${m.tabs[k].n}. Bedien het met de knoppen en schuifjes ernaast; de uitkomst staat in tekst in het vak bij de bediening.`)}};
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();enhance(st,()=>mount(k));const cv=st.querySelector("canvas");if(cv){cv.setAttribute("role","img");cv.setAttribute("aria-label",`Interactief experiment: ${m.tabs[k].n}. Bedien het met de knoppen en schuifjes ernaast; de uitkomst staat in tekst in het vak bij de bediening.`)}};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
  mount(tab0);extraWire(m);probWire();practWire(m);
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};
