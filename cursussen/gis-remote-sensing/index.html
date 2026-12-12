@@ -234,6 +234,24 @@ code .gl,.gl code{border-bottom-style:dotted}
 .ctl input[type=range]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.stage{animation:none}.fig .tchip{transition:none}}
 @media(max-width:700px){.fig .tbar button[data-a=f]{display:none}.fig .tchip{font-size:12.5px;bottom:8px}}
+/* howto-demo v4 */
+.howto{margin:10px 0 12px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--water);border-radius:12px;padding:0 16px}
+.howto summary{cursor:pointer;font-weight:600;padding:10px 0;display:flex;gap:10px;align-items:center;list-style:none;min-height:44px;color:var(--water)}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}.howto[open] summary::after{content:"−"}
+.howto summary .hint{font-weight:400}
+.howto .hi{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--water);color:#fff;font-size:14px;font-weight:700}
+.howto .hb{padding:0 0 12px}.howto .hb ol{margin:0 0 10px;padding-left:22px;display:grid;gap:5px}.howto .hb li{font-size:15px;max-width:80ch}
+.howto dl.hgl{margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}.howto dl.hgl div{background:var(--bg);border-radius:8px;padding:6px 10px}.howto dl.hgl dt{font-weight:700;color:var(--water);font-size:14px}.howto dl.hgl dd{margin:0;font-size:14px}.howto dl.hgl a{font-size:13px}
+.howto .hb p{margin:0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ghost{position:fixed;z-index:90;left:0;top:0;width:26px;height:26px;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ghost svg{width:26px;height:26px;display:block}
+.ghost.tap::after{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #c0392b;animation:gtap .5s ease-out forwards}
+@keyframes gtap{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+.gcap{position:fixed;z-index:91;left:0;top:0;background:rgba(20,33,61,.95);color:#fff;font-weight:600;font-size:14px;line-height:1.4;padding:8px 14px;border-radius:12px;max-width:300px;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1);box-shadow:0 6px 18px rgba(20,33,61,.3)}
+.gcap small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.gstop{position:fixed;z-index:92;right:16px;bottom:16px;border:0;border-radius:22px;background:#c0392b;color:#fff;font-weight:700;padding:10px 18px;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ghost,.gcap{transition:none}}
 </style>
 </head>
 <body>
@@ -525,6 +543,51 @@ function enhance(st,remount){const fig=st.querySelector(".fig"),cv=fig&&fig.quer
  tb.querySelector('[data-a=r]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});remount()};
  tb.querySelector('[data-a=f]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(st.requestFullscreen)st.requestFullscreen().catch(()=>{})};
  if(host&&host.ptr&&cv&&cv.style.display!=="none"){cv.classList.add("ptr");const c=document.createElement("div");c.className="tchip";c.textContent=host.tip||"Klik of sleep in de figuur";fig.appendChild(c);const off=()=>{c.classList.add("off");setTimeout(()=>c.remove(),500)};cv.addEventListener("pointerdown",off,{once:true});setTimeout(off,8000)}}
+/* howto-demo v4 */
+let demoOn=false;
+function howto(st,remount){const ctl=st.querySelector(".ctl");if(!ctl)return;let d=document.getElementById("howto");
+ if(!d){d=document.createElement("details");d.id="howto";d.className="howto";st.parentNode.insertBefore(d,st);try{if(localStorage.getItem("howto-open")==="1")d.open=true}catch(e){}d.addEventListener("toggle",()=>{try{localStorage.setItem("howto-open",d.open?"1":"0")}catch(e){}})}
+ const tx=el=>(el&&el.textContent||"").replace(/\s+/g," ").trim(),q=s=>[...ctl.querySelectorAll(s)];
+ const segs=q(".seg").filter(s=>s.querySelectorAll("button").length>1),sl=q("input[type=range]"),ck=q("input[type=checkbox]"),sel=q("select"),bt=q("button.btn"),cv=st.querySelector(".fig canvas"),fig=cv&&cv.style.display!=="none";
+ const sname=s=>{const l=s.parentNode.querySelector(".hint");return l&&l.parentNode===s.parentNode?tx(l):""},slname=r=>{const sp=r.closest("label")&&r.closest("label").querySelector("span");return sp?tx(sp.firstChild):""};
+ const it=[];
+ if(host&&host.ptr&&fig)it.push(`<b>In de figuur</b>: ${esc(host.tip||"klik of sleep met de muis (of je vinger); de figuur reageert direct.")}`);
+ else it.push("<b>De figuur</b> links laat zien wat er gebeurt. Bekijk eerst rustig wat je ziet.");
+ if(segs.length)it.push(`<b>Keuzeknoppen</b>: ${segs.map(s=>sname(s)?`<i>${esc(sname(s))}</i>`:esc([...s.querySelectorAll("button")].slice(0,3).map(b=>b.textContent.trim()).join(" · "))).join(", ")}. Klik een andere knop en vergelijk wat er verandert.`);
+ if(sl.length)it.push(`<b>Schuifjes</b>: ${sl.map(r=>`<i>${esc(slname(r))}</i>`).join(", ")}. Sleep ze (of gebruik de pijltjestoetsen); de berekening loopt direct mee.`);
+ if(ck.length)it.push(`<b>Vinkjes</b>: ${ck.map(c=>`<i>${esc(tx(c.closest("label")))}</i>`).join(", ")}. Zet ze aan en uit om het verschil te zien.`);
+ if(sel.length)it.push("<b>Keuzelijst</b>: kies een ander item uit de lijst.");
+ if(bt.length)it.push(`<b>Knoppen</b>: ${bt.map(b=>`<i>${esc(tx(b))}</i>`).join(", ")}.`);
+ it.push("<b>Uitkomst</b>: de getallen en de conclusie staan in het grijze vak bij de bediening (op een telefoon onder de figuur).");
+ it.push("<b>↺ Opnieuw</b> zet alles terug, <b>⛶</b> maakt het experiment schermvullend. Beide verschijnen rechtsboven als je over de figuur beweegt.");
+ d.innerHTML=`<summary><span class="hi">?</span>Hoe werkt dit experiment? <span class="hint">uitleg en demo</span></summary><div class="hb"><ol>${it.map(x=>`<li>${x}</li>`).join("")}</ol><p><button type="button" class="btn pri" data-demo>▶ Speel de demo af</button><span class="hint">Een cursor laat in ±20 seconden zien wat je kunt doen. Daarna zet de demo alles terug.</span></p></div>`;
+ d.querySelector("[data-demo]").onclick=()=>playDemo(st,remount);
+ setTimeout(()=>{if(!d.isConnected||typeof GLOS==="undefined"||typeof GRE==="undefined")return;const txt=(st.innerText||"")+" "+(host&&host.tip||"");const seen=new Map();GRE.lastIndex=0;let mm;while((mm=GRE.exec(txt))){const gi=GIDX.get(NORM(mm[1]));if(gi!=null&&!seen.has(gi))seen.set(gi,mm[1])}
+  const SKIPG=/^(MOVE3|FME|GIS|Overtalligheid|Datumdefect|Onbekende|Waarneming|Standaardellips|Redundantiegetal|MDB|BNR|F-toets|W-toets|Standaardafwijking|Precisie)$/;  const SY=typeof SYMS!=="undefined"?SYMS.filter(([k,re])=>re.test(st.querySelector(".ctl").innerText)):[];if(!seen.size&&!SY.length)return;
+  const li=document.createElement("li");li.innerHTML=`<b>Begrippen in dit experiment</b><dl class="hgl">${SY.map(([k,,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}${[...seen.keys()].filter(i=>!SKIPG.test(GLOS[i][0])).slice(0,SY.length?4:8).map(i=>`<div><dt>${esc(GLOS[i][0])}</dt><dd>${esc(GLOS[i][2])} <a href="#woordenlijst:${encodeURIComponent(GLOS[i][0])}">meer</a></dd></div>`).join("")}</dl>`;const ol=d.querySelector("ol");ol&&ol.insertBefore(li,ol.lastElementChild)},700)}
+async function playDemo(st,remount){if(demoOn)return;demoOn=true;let stop=false;const sp=window.DEMO_SPEED||1,wait=ms=>new Promise(r=>setTimeout(r,ms/sp)),chk=()=>{if(stop||!st.isConnected)throw 0};
+ const g=document.createElement("div");g.className="ghost";g.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-2.8 1.3-3.3-6.6L5 20z" fill="#fff" stroke="#14213d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+ const cap=document.createElement("div");cap.className="gcap";const sb=document.createElement("button");sb.type="button";sb.className="gstop";sb.textContent="■ Stop demo";sb.onclick=()=>stop=true;document.body.append(g,cap,sb);
+ const place=(x,y,t,sub)=>{g.style.left=x+"px";g.style.top=y+"px";if(t!=null){cap.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"")}const cw=cap.offsetWidth||260,ch=cap.offsetHeight||40;cap.style.left=Math.max(8,Math.min(innerWidth-cw-8,x+24))+"px";cap.style.top=Math.max(8,Math.min(innerHeight-ch-8,y+26))+"px"};
+ const at=(el,fx=.5,fy=.5)=>{const r=el.getBoundingClientRect();return[r.left+r.width*fx,r.top+r.height*fy]};
+ const go=async(el,fx,fy,t,sub,ms=1000)=>{chk();el.scrollIntoView({block:"nearest"});const[x,y]=at(el,fx,fy);place(x,y,t,sub);await wait(ms);chk()};
+ const tap=async()=>{g.classList.remove("tap");void g.offsetWidth;g.classList.add("tap");await wait(300)};
+ const ctl=st.querySelector(".ctl"),cv=st.querySelector(".fig canvas"),q=s=>[...ctl.querySelectorAll(s)];
+ const pe=(type,fx,fy)=>{const r=cv.getBoundingClientRect();cv.dispatchEvent(new PointerEvent(type,{clientX:r.left+r.width*fx,clientY:r.top+r.height*fy,bubbles:true,pointerId:1,isPrimary:true,buttons:type==="pointerup"?0:1}))};
+ try{st.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});await wait(600);const r0=st.getBoundingClientRect();place(r0.left+r0.width*.3,r0.top+40,"Zo werkt dit experiment","Kijk mee: de cursor doet het voor.");await wait(1600);chk();
+  if(host&&host.ptr&&cv&&cv.style.display!=="none"){await go(cv,.5,.5,"Klik in de figuur",host.tip||"De figuur reageert op klikken.");await tap();pe("pointerdown",.5,.5);pe("pointerup",.5,.5);await wait(900);
+   await go(cv,.36,.4,"Of sleep met ingedrukte knop","Zo verplaats je iets of teken je iets.",900);g.style.transition="none";cap.style.transition="none";pe("pointerdown",.36,.4);
+   for(let i=1;i<=14;i++){chk();const fx=.36+.26*i/14,fy=.4+.2*i/14;pe("pointermove",fx,fy);place(...at(cv,fx,fy));await wait(60)}pe("pointerup",.62,.6);g.style.transition="";cap.style.transition="";await wait(900)}
+  const seg=q(".seg").find(s=>s.querySelectorAll("button").length>1);
+  if(seg){const bs=[...seg.querySelectorAll("button")],on=Math.max(0,bs.findIndex(b=>b.classList.contains("on"))),tg=bs[(on+1)%bs.length];await go(tg,.5,.5,"Kies een andere optie",`"${tg.textContent.trim()}": kijk wat er in de figuur verandert.`);await tap();tg.click();await wait(1500);await go(bs[on],.5,.5,"En weer terug",null,800);await tap();bs[on].click();await wait(700)}
+  for(const r of q("input[type=range]").slice(0,2)){const mn=+r.min,mx=+r.max,v0=+r.value,f0=(v0-mn)/(mx-mn||1),f1=f0>.5?.15:.85,lab=(r.closest("label")&&r.closest("label").querySelector("span"))?r.closest("label").querySelector("span").firstChild.textContent.trim():"";
+   await go(r,f0,.5,"Sleep het schuifje",lab);await tap();g.style.transition="none";cap.style.transition="none";
+   const anim=async(a,b)=>{for(let i=1;i<=16;i++){chk();const f=a+(b-a)*i/16;r.value=mn+f*(mx-mn);r.dispatchEvent(new Event("input"));place(...at(r,(+r.value-mn)/(mx-mn||1),.5));await wait(70)}};
+   await anim(f0,f1);await wait(1100);await anim(f1,f0);r.value=v0;r.dispatchEvent(new Event("input"));g.style.transition="";cap.style.transition="";await wait(500)}
+  const c=q("input[type=checkbox]")[0];if(c){await go(c,.5,.5,"Zet een vinkje aan of uit",(c.closest("label")||{}).textContent);await tap();c.click();await wait(1400);await tap();c.click();await wait(600)}
+  const ro=ctl.querySelector(".readout");if(ro){await go(ro,.35,.3,"Hier lees je de uitkomst af","Deze getallen veranderen mee met alles wat je doet.",1900)}
+  const tb=st.querySelector(".tbar");if(tb){tb.style.opacity=1;await go(tb,.3,.5,"Klaar? ↺ Opnieuw zet alles terug","⛶ maakt het experiment schermvullend.",1700);tb.style.opacity=""}
+ }catch(e){if(e!==0)console.error(e)}finally{g.remove();cap.remove();sb.remove();demoOn=false;if(st.isConnected)remount()}}
 function makeHost(stage){
  const fig=$(".fig",stage),ctl=$(".ctl",stage),cv=document.createElement("canvas");fig.appendChild(cv);const ctx=cv.getContext("2d");
  const h={fig,ctl,cv,ctx,W:0,H:0,C:colors(),alive:true,draw:null,onResize:null,ptr:null,
@@ -542,7 +605,7 @@ function makeHost(stage){
   text(t,x,y,o={}){ctx.font=`${o.w||500} ${o.s||13}px Archivo,system-ui,sans-serif`;ctx.fillStyle=o.c||h.C.ink;ctx.textAlign=o.a||"left";ctx.textBaseline=o.b||"middle";if(o.bg){const m=ctx.measureText(t).width,p=4,xx=o.a==="center"?x-m/2:o.a==="right"?x-m:x;ctx.save();ctx.fillStyle=o.bg;ctx.fillRect(xx-p,y-(o.s||13)/2-p,m+2*p,(o.s||13)+2*p);ctx.restore();ctx.fillStyle=o.c||h.C.ink}ctx.fillText(t,x,y)}
  };
  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);h.ptr&&h.ptr(...pos(e),"down")});
+ cv.addEventListener("pointerdown",e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}h.ptr&&h.ptr(...pos(e),"down")});
  cv.addEventListener("pointermove",e=>{h.ptr&&h.ptr(...pos(e),e.buttons?"drag":"move")});
  cv.addEventListener("pointerup",e=>{h.ptr&&h.ptr(...pos(e),"up")});
  cv.addEventListener("pointerleave",e=>{h.ptr&&h.ptr(-1,-1,"leave")});
@@ -1772,7 +1835,7 @@ function show(id){const i=MODS.findIndex(m=>m.id===id);if(i<0)return start();tea
  <div class="cols"><div class="prose">${starter()?`<details class="deep"><summary>Verdieping: lees meer over dit onderwerp</summary>${m.prose}</details>`:m.prose}</div><div><h3>Kernbegrippen</h3><dl class="terms">${m.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join("")}</dl>${RES[id]?`<h3 style="margin-top:22px">Bronnen en verder lezen</h3>${resList(RES[id])}`:""}</div></div>
  <section class="quiz"><h2>${starter()?"Mini-quiz":"Toets jezelf"}</h2><p class="hint" id="qs"></p>${m.quiz.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}</section>
  <div class="pager">${prev?`<a href="#${prev.id}"><span class="hint">← Vorige</span><b>${esc(prev.t)}</b></a>`:"<span></span>"}${next?`<a href="#${next.id}" style="text-align:right"><span class="hint">Volgende →</span><b>${esc(next.t)}</b></a>`:`<a href="#start" style="text-align:right"><span class="hint">Klaar!</span><b>Terug naar je route</b></a>`}</div>`;
- const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();enhance(st,()=>mount(k))};
+ const mount=k=>{if(host){host.alive=false;host.ro.disconnect()}const st=$("#stage");st.innerHTML='<div class="fig"></div><div class="ctl"></div>';host=makeHost(st);try{V[m.tabs[k].v](host)}catch(e){console.error(e);host.ctl.innerHTML="<p>Deze visualisatie kon niet laden.</p>"}host.resize();enhance(st,()=>mount(k));howto(st,()=>mount(k))};
  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");mount(+b.dataset.k)});
  mount(tab0);extraWire(m);probWire();
  const tb=$("#tried");if(tb)tb.onclick=()=>{if(store.tried[id])return;store.tried[id]=1;save();tb.textContent="✓ Gelukt (+10 XP)";tb.classList.add("okd");toast("+10 XP – goed bezig!");progress()};

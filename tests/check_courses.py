@@ -5,6 +5,7 @@ Gebruik:  python3 -m http.server 8765   (in de root van de site)
 
 Per module en tabblad: laadt het experiment, klikt alle knoppen, zet alle schuifjes op
 min/midden/max, zet vinkjes aan en uit, klikt en sleept over de figuur en drukt op 'Opnieuw'.
+Met DEMO=1 speelt het ook de demo-animatie van elk experiment af (ONLY_DEMO=1: alleen de demo's).
 Meldt JavaScript-fouten, experimenten die niet laden, lege figuren en 'NaN'/'undefined'
 in de uitkomsten. Vereist: pip install playwright && playwright install chromium
 """
@@ -42,6 +43,7 @@ async def fuzz(pg, where, problems):
             await s.select_option(v); await pg.wait_for_timeout(100); await check("keuzelijst")
     cv = await pg.query_selector("#stage canvas")
     if cv and await cv.is_visible():
+        await pg.evaluate("document.querySelector('#stage').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(150)
         bb = await cv.bounding_box()
         for fx, fy in [(.2,.2),(.5,.5),(.8,.3),(.3,.8),(.7,.7)]:
             await pg.mouse.click(bb["x"]+bb["width"]*fx, bb["y"]+bb["height"]*fy); await pg.wait_for_timeout(80)
@@ -58,6 +60,7 @@ async def main():
         b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
         for course in COURSES:
             pg = await b.new_page(viewport={"width": 1360, "height": 900}); problems = []; n = 0
+            pg.set_default_timeout(5000)
             pg.on("pageerror", lambda e: problems.append(f"{pg.url.split('#')[-1]}: JS-fout {str(e)[:160]}"))
             pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
             await pg.goto(BASE + course + "/index.html#start"); await pg.wait_for_timeout(1000)
@@ -67,12 +70,26 @@ async def main():
                 k_tabs = len(await pg.query_selector_all(".tabs button")) or 1
                 for k in range(k_tabs):
                     tabs = await pg.query_selector_all(".tabs button")
+                    if k_tabs > 1 and len(tabs) <= k: problems.append(f"{course}#{m}: tabbladen verdwenen"); break
                     if tabs: await tabs[k].click(); await pg.wait_for_timeout(700)
                     where = f"{course}#{m} tab {k+1}"; n += 1
                     if not await pg.query_selector("#stage"): problems.append(where+": geen experiment"); continue
                     if "kon niet laden" in await pg.inner_text("#stage .ctl"): problems.append(where+": laadt niet"); continue
                     if await blank(pg): problems.append(where+": figuur is leeg")
-                    await fuzz(pg, where, problems)
+                    if os.environ.get("DEMO"):
+                        if not await pg.query_selector("#howto [data-demo]"): problems.append(where+": geen uitleg/demo")
+                        else:
+                            await pg.evaluate("window.DEMO_SPEED=8;document.getElementById('howto').open=true;document.querySelector('#howto [data-demo]').click()")
+                            for _ in range(40):
+                                await pg.wait_for_timeout(250)
+                                if not await pg.query_selector(".ghost"): break
+                            else: problems.append(where+": demo stopt niet")
+                            await pg.evaluate("document.getElementById('howto').open=false")
+                    if not os.environ.get("ONLY_DEMO"):
+                        try: await fuzz(pg, where, problems)
+                        except Exception as e:
+                            problems.append(f"{where}: bediening verdween tijdens de test ({str(e).splitlines()[0][:90]}) url={pg.url.split('#')[-1]}")
+                            await pg.goto(BASE + course + "/index.html#" + m); await pg.wait_for_timeout(500)
             for extra in ("woordenlijst", "eindtoets"):
                 await pg.goto(BASE + course + "/index.html#" + extra); await pg.wait_for_timeout(400)
             print(f"{course}: {n} experimenten getest, {len(problems)} problemen")
