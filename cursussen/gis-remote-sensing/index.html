@@ -252,6 +252,8 @@ code .gl,.gl code{border-bottom-style:dotted}
 .gcap small{display:block;font-weight:400;opacity:.8;font-size:12px}
 .gstop{position:fixed;z-index:92;right:16px;bottom:16px;border:0;border-radius:22px;background:#c0392b;color:#fff;font-weight:700;padding:10px 18px;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ghost,.gcap{transition:none}}
+/* compact-stage v5 */
+@media(min-width:901px){.stage{height:clamp(420px,calc(100vh - 190px),600px)}.stage .fig{min-height:0}.stage .ctl{overflow-y:auto;overscroll-behavior:contain;gap:10px;padding:14px}}
 </style>
 </head>
 <body>
