@@ -34,6 +34,11 @@
     .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
     .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
     .course:hover h2 a { text-decoration: underline; }
+    .course.locked { cursor: default; }
+    .course .lockwrap { position: relative; }
+    .course.locked img { filter: grayscale(.9) brightness(.92); }
+    .course .lockbadge { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 6px 12px; }
+    .course.locked .more { color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -66,16 +71,6 @@
         </div>
       </article>
       <article class="course">
-        <img src="fme/thumb.png" alt="Startscherm van de cursus FME met een workspace waar features doorheen stromen" width="1200" height="630" loading="lazy" />
-        <div class="body">
-          <span class="tag">In voorbereiding · opent over een paar weken</span>
-          <h2><a href="fme/index.html">FME: van beginner tot expert</a></h2>
-          <p>Van je eerste workspace tot FME Flow: schema, transformers, joins, coördinaatsystemen, ruimtelijke analyse, Python, API's, change detection, performance en projecten. Elke module heeft een experiment, een oefenopdracht in echte FME met automatische controle, praktijkproblemen en een quiz. Met eindtoets en woordenlijst.</p>
-          <ul><li>Experimenten</li><li>Oefenen in FME</li><li>Eindtoets</li></ul>
-          <span class="more" aria-hidden="true">Binnenkort</span>
-        </div>
-      </article>
-      <article class="course">
         <img src="move3/thumb.png" alt="Startscherm van de cursus MOVE3 met een meetnet en foutellipsen" width="1200" height="630" loading="lazy" />
         <div class="body">
           <span class="tag">16 modules · woordenlijst met 91 begrippen · 12 praktijkprojecten · oefendata</span>
@@ -83,6 +78,16 @@
           <p>Van je eerste meetnet tot een complete vereffening: alle waarnemingstypen, excentrische metingen en schaalfactoren, kleinste kwadraten, vrij en aangesloten vereffenen, foutellipsen, F-, W- en T-toets, MDB en BNR, netwerkontwerp, waterpassing, 3D en refractie, GNSS met RD/NAP, bestanden en hulpprogramma's. Elke module rekent live, met oefenopdrachten in MOVE3 die automatisch worden nagekeken. Met twaalf praktijkprojecten, een praktijkcase, eindtoets en woordenlijst.</p>
           <ul><li>Live vereffening</li><li>Oefenen in MOVE3</li><li>Praktijkprojecten</li><li>Praktijkcase</li><li>Eindtoets</li></ul>
           <span class="more" aria-hidden="true">Start de cursus</span>
+        </div>
+      </article>
+      <article class="course locked" aria-label="FME: van beginner tot expert, binnenkort beschikbaar">
+        <div class="lockwrap"><img src="fme/thumb.png" alt="Startscherm van de cursus FME met een workspace waar features doorheen stromen" width="1200" height="630" loading="lazy" /><span class="lockbadge" aria-hidden="true">🔒 Binnenkort</span></div>
+        <div class="body">
+          <span class="tag">In voorbereiding · opent over een paar weken</span>
+          <h2>FME: van beginner tot expert</h2>
+          <p>Van je eerste workspace tot FME Flow: schema, transformers, joins, coördinaatsystemen, ruimtelijke analyse, Python, API's, change detection, performance en projecten. Elke module heeft een experiment, een oefenopdracht in echte FME met automatische controle, praktijkproblemen en een quiz. Met eindtoets en woordenlijst.</p>
+          <ul><li>Experimenten</li><li>Oefenen in FME</li><li>Eindtoets</li></ul>
+          <span class="more">🔒 Binnenkort beschikbaar · in voorbereiding</span>
         </div>
       </article>
     </div>
