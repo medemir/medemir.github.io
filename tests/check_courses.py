@@ -13,6 +13,7 @@ import asyncio, sys, os, re
 from playwright.async_api import async_playwright
 BASE = os.environ.get("BASE", "http://localhost:8765/cursussen/")
 COURSES = sys.argv[1:] or ["gis-remote-sensing", "fme", "move3"]
+PAGE = {"fme": "voorbeeld.html"}  # FME staat in voorbereiding; index.html is de binnenkort-pagina
 BAD = re.compile(r"\bNaN\b|undefined|\[object Object\]")
 
 async def blank(pg):
@@ -63,10 +64,10 @@ async def main():
             pg.set_default_timeout(5000)
             pg.on("pageerror", lambda e: problems.append(f"{pg.url.split('#')[-1]}: JS-fout {str(e)[:160]}"))
             pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
-            await pg.goto(BASE + course + "/index.html#start"); await pg.wait_for_timeout(1000)
+            await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#start"); await pg.wait_for_timeout(1000)
             ids = [i for i in await pg.eval_on_selector_all("#nav a", "e=>e.map(a=>a.getAttribute('href').slice(1))") if i not in ("eindtoets", "woordenlijst")]
             for m in ids:
-                await pg.goto(BASE + course + "/index.html#" + m); await pg.wait_for_timeout(500)
+                await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + m); await pg.wait_for_timeout(500)
                 k_tabs = len(await pg.query_selector_all(".tabs button")) or 1
                 for k in range(k_tabs):
                     tabs = await pg.query_selector_all(".tabs button")
@@ -89,9 +90,9 @@ async def main():
                         try: await fuzz(pg, where, problems)
                         except Exception as e:
                             problems.append(f"{where}: bediening verdween tijdens de test ({str(e).splitlines()[0][:90]}) url={pg.url.split('#')[-1]}")
-                            await pg.goto(BASE + course + "/index.html#" + m); await pg.wait_for_timeout(500)
+                            await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + m); await pg.wait_for_timeout(500)
             for extra in ("woordenlijst", "eindtoets"):
-                await pg.goto(BASE + course + "/index.html#" + extra); await pg.wait_for_timeout(400)
+                await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + extra); await pg.wait_for_timeout(400)
             print(f"{course}: {n} experimenten getest, {len(problems)} problemen")
             for x in problems: print("  -", x)
             total += problems; await pg.close()
