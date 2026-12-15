@@ -31,6 +31,12 @@
     .course.locked img { filter: grayscale(.9) brightness(.92); }
     .course .lockbadge { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 6px 12px; }
     .course.locked .more { color: var(--ink-soft); }
+    .portfolio-card { background: var(--ink); border-color: var(--ink); justify-content: center; }
+    .portfolio-card .tag { color: #9fd3b4; }
+    .portfolio-card h2 a { color: #fff; }
+    .portfolio-card p { color: #d6dbe6; }
+    .portfolio-card li { background: rgba(255,255,255,.12); color: #fff; }
+    .portfolio-card .more { color: #fff; }
   </style>
 </head>
 <body>
@@ -40,8 +46,9 @@
       <ul>
         <li><a href="../index.html#diensten">Diensten</a></li>
         <li><a href="../index.html#ervaring">Ervaring</a></li>
-        <li><a href="index.html" aria-current="page">Projecten</a></li>
-        <li><a href="../notities/index.html">Notities</a></li>
+        <li><a href="../index.html#over">Over mij</a></li>
+        <li><a href="../projecten/index.html" aria-current="page">Projecten</a></li>
+        <li><a href="../index.html#artikelen">Artikelen</a></li>
         <li><a href="../cursussen/index.html">Cursussen</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
@@ -50,7 +57,7 @@
   <main class="wrap">
     <header class="page-head">
       <h1>Projecten</h1>
-      <p>Projecten waar ik aan heb gewerkt, in het veld en achter het scherm. Per project staat erbij hoe het gemaakt is en met welke data.</p>
+      <p>Al mijn projecten op één plek, in het veld en achter het scherm: van een 3D-model van een hele gemeente tot de maatvoering van een glazen dak. Per project staat erbij hoe het gemaakt is en met welke data.</p>
     </header>
     <div class="courses">
       <article class="course">
@@ -64,13 +71,52 @@
         </div>
       </article>
       <article class="course">
-        <img src="../images/roof.jpg" alt="Glazen dakconstructie van Hilltown Mall" width="1200" height="800" loading="lazy" />
+        <img src="../images/elektriciteit-poster-2022.jpg" alt="Wereldkaart met de toegang tot elektriciteit per land in 2022" width="1280" height="720" loading="lazy" />
+        <div class="body">
+          <span class="tag">GIS-animatie · Wereldbank-data</span>
+          <h2><a href="../notities/portfolio.html#elektriciteit">Toegang tot elektriciteit, 1990 tot 2022</a></h2>
+          <p>Een geanimeerde wereldkaart die laat zien hoe de toegang tot stroom per land groeide. Dertig jaar trend in minder dan een minuut.</p>
+          <ul><li>GIS</li><li>Cartografie</li><li>Animatie</li></ul>
+          <span class="more" aria-hidden="true">Bekijk de animatie</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../images/ml-poster.jpg" alt="Python-notebook met geluidsclassificatie" width="1280" height="605" loading="lazy" />
+        <div class="body">
+          <span class="tag">Python · machine learning</span>
+          <h2><a href="../notities/portfolio.html#machine-learning">Geluidsopnames classificeren</a></h2>
+          <p>2000 geluidsopnames ingedeeld in vijf klassen met een Support Vector Machine en k-means, en vergeleken hoe instellingen en kenmerken het resultaat veranderen.</p>
+          <ul><li>Python</li><li>scikit-learn</li><li>librosa</li></ul>
+          <span class="more" aria-hidden="true">Bekijk het project</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../images/roof.jpg" alt="Glazen dakconstructie van Hilltown Mall" width="888" height="1150" loading="lazy" />
         <div class="body">
           <span class="tag">Landmeten · uitzetten · 2018–2020</span>
-          <h2><a href="../notities/portfolio.html">Glazen dak Hilltown Mall</a></h2>
+          <h2><a href="../notities/portfolio.html#hilltown">Glazen dak Hilltown Mall, Izmir</a></h2>
           <p>Als hoofdlandmeter en tekenaar zette ik zo'n 2000 glas- en aluminiumdelen uit voor het glazen dak van een van de grootste winkelcentra van Turkije, plus de maatvoering van 6 grote gevelconstructies.</p>
           <ul><li>Landmeten</li><li>AutoCAD</li><li>Maatvoering</li></ul>
-          <span class="more" aria-hidden="true">Meer in mijn portfolio</span>
+          <span class="more" aria-hidden="true">Bekijk het project</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../images/bentley.jpg" alt="Ontwerp van een wegknooppunt op een terreinmodel in OpenRoads" width="1795" height="581" loading="lazy" />
+        <div class="body">
+          <span class="tag">OpenRoads Designer · puntenwolk</span>
+          <h2><a href="../notities/portfolio.html#terreinmodel">Terreinmodel uit een puntenwolk</a></h2>
+          <p>Een terreinmodel gemaakt uit een puntenwolk (.pod) in OpenRoads Designer, als basis voor wegontwerp.</p>
+          <ul><li>OpenRoads</li><li>Puntenwolk</li><li>DTM</li></ul>
+          <span class="more" aria-hidden="true">Bekijk het project</span>
+        </div>
+      </article>
+      <article class="course portfolio-card">
+        <div class="body">
+          <span class="tag">Portfolio</span>
+          <h2><a href="../notities/portfolio.html">Mijn portfolio</a></h2>
+          <p>Alle projecten die ik mag delen op één pagina, met video's, foto's en uitleg over hoe ze gemaakt zijn. Werk voor gemeenten en bedrijven staat hier meestal niet bij.</p>
+          <ul><li>4 projecten</li><li>Video</li><li>Foto's</li></ul>
+          <span class="more" aria-hidden="true">Open het portfolio</span>
         </div>
       </article>
     </div>
