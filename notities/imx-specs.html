@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <title>Hoe werkt een INS? Specificaties en praktijk, simpel uitgelegd | Enes Demir</title>
+  <meta name="description" content="Wat betekenen gyro-bias, random walk, RTK en CEP, en hoe werkt een INS in de praktijk? Uitgelegd met bewegende voorbeelden, aan de hand van de Inertial Sense IMX-6." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="notes.css" />
+  <link rel="stylesheet" href="../assets/geo/geo-motion.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Vakgebied</a></li>
+        <li><a href="../index.html#ervaring">Ervaring</a></li>
+        <li><a href="../index.html#over">Over mij</a></li>
+        <li><a href="../projecten/index.html">Projecten</a></li>
+        <li><a href="../notities/index.html" aria-current="page">Artikelen</a></li>
+        <li><a href="../cursussen/index.html">Cursussen</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <article class="note">
+      <a class="back" href="index.html">Alle artikelen</a>
+      <h1>Hoe werkt een INS? Specificaties en praktijk, simpel uitgelegd</h1>
+      <p class="meta">18 februari 2026 · ongeveer 18 minuten lezen</p>
+
+      <p class="lead">Een productblad van een inertiële sensor staat vol met termen als °/√hr, µg en CEP. Wat zeggen die getallen eigenlijk? Ik neem de specs van de IMX-6 van Inertial Sense als voorbeeld en vertaal ze naar iets wat je je kunt voorstellen. Daarna laat ik zien hoe een INS in de praktijk werkt: van opstarten tot nabewerken.</p>
+      <p>Wat een IMU, AHRS en INS zijn, schreef ik al in <a href="imu-ahrs-ins.html">een eerdere notitie</a>. Kort gezegd: een gyroscoop meet draaiing, een versnellingsmeter meet versnelling, en GNSS geeft de positie. De IMX-6 heeft ze allemaal, plus een magnetometer en een luchtdruksensor.</p>
+
+      <h2>1. Hoe klein is het?</h2>
+      <p>De IMX-6 meet <span class="spec">15,6 × 12,5 × 2,9 mm</span> en weegt <span class="spec">0,9 g</span>. Hieronder op schaal naast een munt van 2 euro, die 25,75 mm groot is en 8,5 gram weegt.</p>
+      <div class="viz">
+        <svg viewBox="0 0 560 210" role="img" aria-label="De sensor naast een 2-euromunt op schaal: de sensor is ongeveer 60 procent van de breedte van de munt">
+          <g font-family="Archivo, sans-serif" font-size="13" fill="#14213d">
+            <circle cx="150" cy="96" r="77" fill="#e9d9b8" stroke="#14213d"/>
+            <circle cx="150" cy="96" r="52" fill="#d9dee2" stroke="#14213d"/>
+            <text x="150" y="101" text-anchor="middle" font-weight="700" font-size="22">2</text>
+            <text x="150" y="196" text-anchor="middle" fill="#46506a">2 euro: 25,75 mm, 8,5 g</text>
+            <rect x="330" y="59" width="94" height="75" rx="4" fill="#14213d"/>
+            <rect x="345" y="72" width="30" height="22" rx="2" fill="#2f6f4e"/>
+            <g fill="#c9a24a"><rect x="330" y="140" width="0" height="0"/></g>
+            <g stroke="#c9a24a" stroke-width="3"><path d="M336 134v6M346 134v6M356 134v6M366 134v6M376 134v6M386 134v6M396 134v6M406 134v6M416 134v6"/></g>
+            <text x="377" y="117" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">IMX-6</text>
+            <path d="M330 48h94M330 43v10M424 43v10" stroke="#14213d" fill="none"/>
+            <text x="377" y="38" text-anchor="middle">15,6 mm</text>
+            <path d="M436 59v75M431 59h10M431 134h10" stroke="#14213d" fill="none"/>
+            <text x="446" y="101">12,5 mm</text>
+            <text x="377" y="196" text-anchor="middle" fill="#46506a">sensor: 0,9 g</text>
+          </g>
+        </svg>
+      </div>
+      <p>Daardoor past hij in een kleine drone of handheld scanner zonder dat het gewicht uitmaakt.</p>
+
+      <h2>2. Gyro-bias: de draaiing die er niet is</h2>
+      <p>Een gyroscoop meet altijd een heel klein beetje draaiing, ook als hij stilligt. Dat heet de bias. Als je die metingen optelt om je richting te bepalen, loopt je richting langzaam weg. De IMX-6 heeft een bias-stabiliteit van <span class="spec">0,9 °/uur</span>. Na een uur zonder correctie kan je richting dus 0,9 graad afwijken.</p>
+      <div class="viz" id="v-bias">
+        <canvas width="680" height="300" aria-label="Animatie: een richtingslijn naar een punt op 100 meter loopt in een uur 0,9 graad weg, wat 1,57 meter afwijking geeft"></canvas>
+        <div class="viz-bar"><span>Tijd <b data-o="t">0 min</b> · hoekfout <b data-o="a">0,00°</b> · afwijking op 100 m <b data-o="d">0,00 m</b></span><button class="replay" type="button">Opnieuw afspelen</button></div>
+      </div>
+      <p>0,9 graad klinkt weinig, maar op 100 meter afstand is dat al 1,57 meter. Daarom krijgt de sensor steeds hulp van GNSS, zodat die fout telkens wordt rechtgezet. In de animatie is de hoek tien keer vergroot, anders zie je hem niet.</p>
+
+      <h2>3. Random walk: ruis die steeds verder dwaalt</h2>
+      <p>Naast de vaste bias heeft elke meting ook toevallige ruis. Opgeteld wordt die ruis een soort dronkemanswandeling: elke stap gaat een willekeurige kant op. Voor de gyroscoop is dat <span class="spec">0,10 °/√uur</span>.</p>
+      <p>Die wortel in de eenheid betekent dat de fout niet gelijk oploopt met de tijd, maar met de wortel van de tijd. Na 1 uur is de typische fout 0,10°, na 4 uur pas 0,20°, want √4 = 2. Hieronder dertig gesimuleerde metingen van vier uur.</p>
+      <div class="viz" id="v-rw">
+        <canvas width="680" height="300" aria-label="Animatie: dertig willekeurige paden die met de tijd uit elkaar waaieren, binnen een trechter die groeit met de wortel van de tijd"></canvas>
+        <div class="key"><span><i style="background:#2f6f4e"></i>gesimuleerde metingen</span><span><i style="background:#c0392b"></i>typische fout: 0,10° × √uren</span></div>
+        <div class="viz-bar"><span>Tijd <b data-o="t">0,0 uur</b> · typische fout <b data-o="s">0,000°</b></span><button class="replay" type="button">Opnieuw afspelen</button></div>
+      </div>
+      <p>Voor de versnellingsmeter heet hetzelfde de velocity random walk: <span class="spec">0,011 m/s/√uur</span>. Dat is ruis in de snelheid in plaats van in de hoek.</p>
+
+      <h2>4. Versnellingsmeter-bias en waarom GNSS nodig is</h2>
+      <p>Ook de versnellingsmeter heeft een bias: <span class="spec">4,0 µg</span>, dat is vier miljoenste van de zwaartekracht. Belachelijk weinig. Maar om je positie te berekenen tel je de versnelling twee keer op, en dan groeit de fout met de tijd in het kwadraat.</p>
+      <p>Stel, je rijdt een tunnel in en verliest GNSS. Hieronder wat alleen deze bias al met je positie doet: na 1 minuut 7 cm, na 5 minuten 1,8 meter, na 10 minuten 7 meter.</p>
+      <div class="viz" id="v-acc">
+        <canvas width="680" height="300" aria-label="Grafiek: de positiefout blijft een paar centimeter met GNSS, groeit in de tunnel van vijf minuten tot 1,8 meter en zakt daarna weer terug"></canvas>
+        <div class="key"><span><i style="background:#c0392b"></i>positiefout</span><span><i style="background:#cdd4d6;height:10px"></i>tunnel, geen GNSS</span></div>
+        <div class="viz-bar"><span>Tijd <b data-o="t">0:00</b> · fout <b data-o="e">3 cm</b></span><button class="replay" type="button">Opnieuw afspelen</button></div>
+      </div>
+      <p>In de praktijk gaat het nog sneller, want ook een kleine hoekfout zorgt ervoor dat een stukje van de zwaartekracht als versnelling wordt gezien. Dit is precies waarom een INS de sensoren combineert met GNSS: de sensoren vullen de gaten, GNSS houdt ze eerlijk.</p>
+
+      <h2>5. Hoe nauwkeurig is de stand?</h2>
+      <p>De stand van een sensor bestaat uit drie hoeken: roll (kantelen naar links of rechts), pitch (voorover of achterover) en heading (de kijkrichting). Het productblad geeft:</p>
+      <ul>
+        <li><span class="spec">0,03°</span> roll en pitch tijdens beweging, <span class="spec">0,1°</span> stilstaand</li>
+        <li><span class="spec">0,09°</span> heading tijdens beweging, met GNSS</li>
+        <li><span class="spec">0,4°</span> heading stilstaand met twee GNSS-antennes op 1 meter van elkaar</li>
+        <li><span class="spec">1,0°</span> heading stilstaand met alleen de magnetometer</li>
+      </ul>
+      <p>Wat betekent dat voor een meting? Stel dat een laserscanner op een drone een punt meet op 50 meter afstand. Een hoekfout schuift dat punt dan zo ver op:</p>
+      <div class="viz">
+        <svg viewBox="0 0 640 250" role="img" aria-label="Staafdiagram van de verschuiving op 50 meter: 2,6 cm bij 0,03 graad, 7,9 cm bij 0,09 graad, 8,7 cm bij 0,1 graad, 35 cm bij 0,4 graad en 87 cm bij 1,0 graad">
+          <g font-family="Archivo, sans-serif" font-size="13" fill="#14213d">
+            <g id="bars"></g>
+          </g>
+        </svg>
+      </div>
+      <p>Het verschil tussen een sensor die beweegt met GNSS en een stilstaande sensor met alleen een kompas is dus ruim een factor 30. Voor een puntenwolk is dat het verschil tussen een strak gebouw en een wazige muur.</p>
+
+      <h2>6. RTK en CEP: hoe nauwkeurig is de positie?</h2>
+      <p>Met RTK-correcties haalt de IMX een positie van <span class="spec">3 cm CEP</span>. CEP staat voor circular error probable: de helft van alle metingen valt binnen een cirkel van 3 cm rond de echte plek, de andere helft erbuiten.</p>
+      <p>Links zie je metingen met gewone GNSS, waarbij je volgens de fabrikant rond de 1 meter zit. In het midden RTK op dezelfde schaal: alles valt op één stip. Rechts is die stip uitvergroot.</p>
+      <div class="viz" id="v-cep">
+        <canvas width="680" height="300" aria-label="Animatie: links een grote wolk van GNSS-metingen van ongeveer een meter, in het midden een piepklein puntje bij RTK, rechts ingezoomd: de helft van de RTK-punten valt binnen een cirkel van 3 centimeter"></canvas>
+        <div class="viz-bar"><span>Metingen <b data-o="n">0</b> · binnen de CEP-cirkel <b data-o="p">0%</b></span><button class="replay" type="button">Opnieuw afspelen</button></div>
+      </div>
+
+      <h2>7. Duizend metingen per seconde</h2>
+      <p>De sensoren geven <span class="spec">1 kHz</span>, dus duizend metingen per seconde. Een auto die 100 km/u rijdt, komt tussen twee metingen maar 2,8 cm vooruit. GNSS geeft veel minder vaak een positie. De sensoren vullen die tussenliggende momenten in.</p>
+      <div class="viz" id="v-rate">
+        <canvas width="680" height="150" aria-label="Animatie: een auto rijdt langs een weg; GNSS geeft af en toe een positie, de sensor geeft er tientallen tussendoor"></canvas>
+        <div class="key"><span><i style="background:#2f6f4e"></i>sensormeting (vereenvoudigd, 1 op de 10 getekend)</span><span><i style="background:#14213d;height:10px;width:10px;border-radius:50%"></i>GNSS-positie</span></div>
+        <div class="viz-bar"><span>Vertraagd afgespeeld</span><button class="replay" type="button">Opnieuw afspelen</button></div>
+      </div>
+
+      <h2>Zo werkt een INS in de praktijk</h2>
+      <p>Tot nu toe ging het over losse getallen. Maar in een drone, een meetauto of een graafmachine werken al die sensoren samen. Hoe dat gaat, leg ik hieronder stap voor stap uit.</p>
+
+      <h3 class="sub">8. De rekenlus: voorspellen en bijsturen</h3>
+      <p>Een INS doet eigenlijk steeds twee dingen. Duizend keer per seconde <strong>voorspelt</strong> hij met de gyroscoop en versnellingsmeter waar hij nu is, hoe snel hij gaat en hoe hij staat. Dat heet dead reckoning: vanaf je laatste bekende plek doorrekenen met wat je voelt.</p>
+      <p>Telkens als er een GNSS-positie binnenkomt, <strong>stuurt</strong> het <a href="kalmanfilter.html">Kalmanfilter</a> bij. Het vergelijkt de voorspelling met de GNSS-positie en weegt af wie het meest te vertrouwen is. Het slimme deel: het filter leert daarbij ook de bias van de sensoren kennen en trekt die voortaan zelf af.</p>
+      <div class="viz">
+        <svg viewBox="0 0 660 270" role="img" aria-label="Schema: de IMU levert duizend keer per seconde metingen aan de stap voorspellen. Die geeft positie, snelheid en stand. GNSS levert een paar keer per seconde een positie aan het Kalmanfilter, dat de voorspelling bijstuurt en de sensorbias schat. Het resultaat gaat naar de gebruiker.">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14213d"/></marker></defs>
+          <g font-family="Archivo, sans-serif" font-size="13" fill="#14213d">
+            <rect x="6" y="30" width="184" height="62" rx="8" fill="#dfeae2" stroke="#2f6f4e"/>
+            <text x="98" y="56" text-anchor="middle" font-weight="700">IMU</text>
+            <text x="98" y="76" text-anchor="middle" fill="#46506a" font-size="12">1000 metingen per seconde</text>
+            <rect x="250" y="30" width="170" height="62" rx="8" fill="#ffffff" stroke="#14213d"/>
+            <text x="335" y="56" text-anchor="middle" font-weight="700">Voorspellen</text>
+            <text x="335" y="76" text-anchor="middle" fill="#46506a" font-size="12">positie, snelheid, stand</text>
+            <rect x="500" y="30" width="150" height="62" rx="8" fill="#14213d"/>
+            <text x="575" y="56" text-anchor="middle" font-weight="700" fill="#ffffff">Navigatie</text>
+            <text x="575" y="76" text-anchor="middle" fill="#c9d3e6" font-size="12">naar scanner of machine</text>
+            <rect x="6" y="176" width="184" height="62" rx="8" fill="#ffffff" stroke="#14213d" stroke-dasharray="5 4"/>
+            <text x="98" y="202" text-anchor="middle" font-weight="700">GNSS</text>
+            <text x="98" y="222" text-anchor="middle" fill="#46506a" font-size="12">een paar keer per seconde</text>
+            <rect x="250" y="176" width="170" height="62" rx="8" fill="#ffffff" stroke="#14213d"/>
+            <text x="335" y="202" text-anchor="middle" font-weight="700">Bijsturen</text>
+            <text x="335" y="222" text-anchor="middle" fill="#46506a" font-size="12">Kalmanfilter, schat ook bias</text>
+            <g stroke="#14213d" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+              <path d="M190 61H246"/>
+              <path d="M420 61H496"/>
+              <path d="M190 207H246"/>
+              <path d="M310 176V96"/>
+              <path d="M360 96V172"/>
+            </g>
+            <text x="368" y="140" fill="#46506a" font-size="12">voorspelling</text>
+            <text x="248" y="140" fill="#46506a" font-size="12">correctie</text>
+            <path d="M420 207C470 207 470 120 440 100" stroke="#2f6f4e" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+            <text x="452" y="166" fill="#2f6f4e" font-size="12">bias eraf</text>
+          </g>
+        </svg>
+      </div>
+      <p>In de simulatie hieronder rijdt een voertuig een bocht. De stippellijn is de echte route, de groene lijn is wat de INS denkt. Tussen twee GNSS-posities loopt de schatting een klein beetje weg, en de cirkel van onzekerheid groeit. Bij elke GNSS-positie trekt het filter de schatting terug. Zet de tunnel aan om te zien wat er gebeurt als GNSS een tijdje wegvalt.</p>
+      <div class="viz" id="v-loop">
+        <canvas width="680" height="300" aria-label="Simulatie: een voertuig rijdt een bocht. De geschatte route volgt de echte route en wordt bij elke GNSS-positie bijgestuurd. Met de tunnel aan loopt de schatting zonder GNSS weg en springt hij na de tunnel terug."></canvas>
+        <div class="key"><span><i style="background:#14213d;opacity:.5"></i>echte route</span><span><i style="background:#2f6f4e"></i>schatting van de INS</span><span><i style="background:#14213d;height:8px;width:8px;border-radius:50%"></i>GNSS-positie</span><span><i style="background:#c0392b;height:8px;width:8px;border-radius:50%;opacity:.4"></i>onzekerheid</span></div>
+        <div class="viz-bar"><span>GNSS <b data-o="g">aan</b> · afwijking <b data-o="e">0 cm</b></span><span style="display:flex;gap:8px"><button class="replay" type="button">Opnieuw afspelen</button><button class="replay" type="button" data-toggle aria-pressed="false">Tunnel aanzetten</button></span></div>
+      </div>
+      <p>De afstanden in deze simulatie zijn vereenvoudigd en uitvergroot. Het gaat om het patroon: met GNSS blijft de fout klein en stabiel, zonder GNSS groeit hij steeds sneller.</p>
+
+      <h3 class="sub">9. Opstarten: weten hoe je staat</h3>
+      <p>Voordat een INS kan navigeren, moet hij weten hoe hij staat. Dat heet de initialisatie of alignment.</p>
+      <ul>
+        <li><strong>Roll en pitch</strong> zijn makkelijk. Als de sensor stilstaat, voelt de versnellingsmeter alleen de zwaartekracht, en die wijst recht naar beneden. Daaruit volgt de kanteling. Dat is de 0,1° stilstaand uit het productblad.</li>
+        <li><strong>Heading</strong> is lastiger, want zwaartekracht zegt niets over het noorden. Er zijn drie manieren: de magnetometer (1,0°, maar gevoelig voor metaal), twee GNSS-antennes (0,4°) of gewoon gaan bewegen. Tijdens het rijden ziet het filter in welke richting je GNSS-positie verschuift, en dan haal je 0,09°.</li>
+      </ul>
+      <p>Daarom zie je meetauto's en drones vaak eerst een stukje rechtdoor gaan of een paar bochten maken voordat het echte meten begint. Dat is geen opwarmen, dat is de heading vinden.</p>
+
+      <h3 class="sub">10. De hefboomarm: waar zit wat?</h3>
+      <p>De IMU, de GNSS-antenne en de scanner zitten nooit op precies dezelfde plek. GNSS meet de positie van de antenne, maar jij wilt weten waar de scanner is. Het verschil daartussen heet de hefboomarm, in het Engels lever arm.</p>
+      <div class="viz">
+        <svg viewBox="0 0 660 230" role="img" aria-label="Zijaanzicht van een meetauto met een GNSS-antenne op het dak, de IMU in de auto en een laserscanner achterop. Stippellijnen tussen de IMU en de antenne en tussen de IMU en de scanner zijn de hefboomarmen.">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c0392b"/></marker></defs>
+          <g font-family="Archivo, sans-serif" font-size="13" fill="#14213d">
+            <path d="M150 170 L150 120 Q155 95 190 92 L300 92 Q330 92 350 70 L470 70 Q500 70 515 100 L560 110 Q580 114 580 135 L580 170 Z" fill="#ffffff" stroke="#14213d" stroke-width="1.5"/>
+            <circle cx="210" cy="172" r="24" fill="#14213d"/><circle cx="210" cy="172" r="9" fill="#cdd4d6"/>
+            <circle cx="500" cy="172" r="24" fill="#14213d"/><circle cx="500" cy="172" r="9" fill="#cdd4d6"/>
+            <path d="M0 196H660" stroke="#cdd4d6"/>
+            <rect x="380" y="56" width="40" height="8" rx="3" fill="#14213d"/><rect x="396" y="46" width="8" height="10" fill="#14213d"/>
+            <text x="400" y="36" text-anchor="middle" font-weight="700">GNSS-antenne</text>
+            <rect x="340" y="118" width="26" height="20" rx="3" fill="#2f6f4e"/>
+            <text x="353" y="160" text-anchor="middle" font-weight="700">IMU</text>
+            <path d="M150 96 L188 96" stroke="#14213d" stroke-width="4"/><rect x="118" y="62" width="34" height="40" rx="5" fill="#14213d"/><circle cx="135" cy="82" r="9" fill="#a9cbe0"/>
+            <text x="135" y="48" text-anchor="middle" font-weight="700">Laserscanner</text>
+            <g stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" fill="none">
+              <path d="M356 118 L397 68" marker-end="url(#ar2)"/>
+              <path d="M340 124 L156 86" marker-end="url(#ar2)"/>
+            </g>
+            <text x="420" y="104" fill="#c0392b" font-weight="600">hefboomarm</text>
+            <text x="190" y="128" fill="#c0392b" font-weight="600">hefboomarm</text>
+          </g>
+        </svg>
+      </div>
+      <p>Deze afstanden moet je nauwkeurig inmeten, in drie richtingen. Een fout van 2 cm in de hefboomarm wordt een fout van 2 cm in elk gemeten punt. En als het voertuig kantelt in een bocht, verandert de richting van die fout ook nog mee. Voor een landmeter is dit vertrouwd werk: het is gewoon nauwkeurig inmeten, alleen dan op een voertuig.</p>
+
+      <h3 class="sub">11. Tijd: alles moet op hetzelfde moment kloppen</h3>
+      <p>Een scanner maakt duizenden metingen per seconde, en van elke meting moet je weten waar en hoe de sensor op dat moment stond. Daarvoor krijgen alle metingen een tijdstempel in dezelfde klok, meestal de GNSS-tijd. Het productblad noemt daarom strobe-ingangen: een signaal waarmee bijvoorbeeld een camera laat weten "nu maak ik een foto".</p>
+      <p>Hoe belangrijk dat is? Rijd je 100 km/u en zit de tijd 10 milliseconden fout, dan staat elk punt 28 cm verkeerd.</p>
+
+      <h3 class="sub">12. Achteraf rekenen: beter dan live</h3>
+      <p>Tijdens het meten kan de INS alleen terugkijken. Achteraf heb je de hele rit, dus kun je ook vooruit en achteruit rekenen. Een stuk zonder GNSS wordt dan van twee kanten bijgestuurd: vanaf het begin én vanaf het eind van de tunnel. Daardoor wordt de grootste fout veel kleiner. Bij mobile mapping en drone-lidar wordt de route daarom vaak nabewerkt voordat er een puntenwolk van wordt gemaakt.</p>
+
+      <h3 class="sub">Voorbeelden uit de praktijk</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Toepassing</th><th scope="col">Waarom een INS</th><th scope="col">Lastigste moment</th></tr></thead>
+          <tbody>
+            <tr><td>Drone met laserscanner</td><td>Elke laserpuls heeft de exacte positie en stand nodig</td><td>Snelle bochten en trillingen</td></tr>
+            <tr><td>Meetauto (mobile mapping)</td><td>Rijdt door straten waar GNSS vaak even wegvalt</td><td>Tunnels, bruggen, hoge gebouwen en bomen</td></tr>
+            <tr><td>Machinebesturing</td><td>Een graafmachine moet weten hoe zijn bak staat, op centimeters</td><td>Trillingen en veel metaal rond de magnetometer</td></tr>
+            <tr><td>Robotmaaier of bezorgrobot</td><td>Moet zelf zijn weg vinden, ook onder bomen</td><td>Weinig open lucht en lage snelheid</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aside">
+        <h2>Waar ik op let bij data van een INS</h2>
+        <ul>
+          <li>Was er onderweg GNSS-uitval, bijvoorbeeld bij bomen, bruggen of hoge gebouwen? Daar is de data het zwakst.</li>
+          <li>Is de hefboomarm goed ingemeten en ingevoerd?</li>
+          <li>Is de initialisatie goed gedaan, met genoeg beweging voor de heading?</li>
+          <li>Is de route achteraf nabewerkt?</li>
+          <li>Zijn er controlepunten ingemeten? Een paar punten met een GNSS-rover of total station vertellen je meer dan elk productblad.</li>
+        </ul>
+      </div>
+
+      <h2>Het productblad regel voor regel</h2>
+      <p>Op het productblad staan twee tabellen: <em>Attitude Performance</em> (hoe goed de stand bepaald wordt) en <em>Sensor Suite</em> (wat elke losse sensor kan). Hieronder elke regel in gewone taal. Eerst de eenheden, want daar zit de meeste verwarring.</p>
+
+      <h3 class="sub">De eenheden</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Eenheid</th><th scope="col">Spreek uit als</th><th scope="col">Wat het is</th></tr></thead>
+          <tbody>
+            <tr><td>°</td><td>graad</td><td>Een hoek. Een rondje is 360°.</td></tr>
+            <tr><td>°/s, dps</td><td>graden per seconde</td><td>Hoe snel iets draait. 360 °/s is één rondje per seconde. Dps is hetzelfde (degrees per second).</td></tr>
+            <tr><td>°/hr</td><td>graden per uur</td><td>Een heel langzame draaiing. Gebruikt voor de bias: hoeveel graden je richting per uur wegloopt.</td></tr>
+            <tr><td>√hr, √Hz</td><td>wortel uur, wortel hertz</td><td>Hoort bij ruis. Ruis middelt deels weg, daardoor groeit hij met de wortel van de tijd, niet gewoon met de tijd.</td></tr>
+            <tr><td>g, mg, µg</td><td>g, milli-g, micro-g</td><td>Versnelling, uitgedrukt in de zwaartekracht. 1 g = 9,81 m/s². 1 mg is een duizendste g, 1 µg een miljoenste g.</td></tr>
+            <tr><td>m/s</td><td>meter per seconde</td><td>Snelheid. 1 m/s is 3,6 km/u.</td></tr>
+            <tr><td>µT</td><td>microtesla</td><td>Sterkte van een magneetveld. Het aardmagneetveld is in Nederland ongeveer 50 µT.</td></tr>
+            <tr><td>Pa, kPa</td><td>pascal, kilopascal</td><td>Luchtdruk. Op zeeniveau is dat ongeveer 101 kPa. Per meter hoger daalt de druk zo'n 12 Pa.</td></tr>
+            <tr><td>Hz, kHz</td><td>hertz, kilohertz</td><td>Keer per seconde. 1 kHz is 1000 keer per seconde.</td></tr>
+            <tr><td>% FSR</td><td>procent van het volle bereik</td><td>FSR is full scale range: een fout uitgedrukt als deel van het grootste meetbare getal.</td></tr>
+            <tr><td>RMS</td><td>root mean square</td><td>Een soort gemiddelde fout. Ongeveer twee op de drie metingen zitten binnen deze waarde.</td></tr>
+            <tr><td>CEP</td><td>circular error probable</td><td>De straal van een cirkel waar de helft van de posities binnen valt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Tabel 1: Attitude Performance</h3>
+      <p>Attitude betekent de stand: hoe de sensor gekanteld en gedraaid staat.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Op het productblad</th><th scope="col">Waarde</th><th scope="col">Simpel gezegd</th></tr></thead>
+          <tbody>
+            <tr><td>INS Dynamic Roll/Pitch (RMS)</td><td>0,03°</td><td>Kanteling naar links/rechts en voor/achter, tijdens beweging met GNSS</td></tr>
+            <tr><td>Static Roll/Pitch (RMS)</td><td>0,1°</td><td>Dezelfde kanteling, maar stilstaand. Dan helpt alleen de zwaartekracht</td></tr>
+            <tr><td>INS Dynamic Heading (RMS)</td><td>0,09°</td><td>De kijkrichting tijdens beweging, met een externe GNSS-ontvanger</td></tr>
+            <tr><td>Static Heading w/ Dual Compass (RMS)</td><td>0,4°</td><td>Kijkrichting stilstaand, met twee GNSS-antennes op 1 meter van elkaar. "Compass" is hier dus geen magnetisch kompas</td></tr>
+            <tr><td>Static Heading w/ Magnetometer (RMS)</td><td>1,0°</td><td>Kijkrichting stilstaand met alleen het elektronische kompas</td></tr>
+            <tr><td>Position w/ RTK-GNSS (CEP)</td><td>3 cm</td><td>Positie met RTK-correcties: de helft van de metingen valt binnen 3 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Tabel 2: Sensor Suite</h3>
+      <p>Hier staan de vier sensoren naast elkaar: gyroscoop (draaiing), versnellingsmeter (versnelling), magnetometer (kompas) en luchtdruk (hoogte). Per regel wat het betekent en de waarden.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Op het productblad</th><th scope="col">Simpel gezegd</th><th scope="col">Waarden</th></tr></thead>
+          <tbody>
+            <tr><td>Operating Range</td><td>Het grootste wat de sensor kan meten. Meer dan dit en de meting zit "vol".</td><td>Gyro ±4000 °/s (ruim 11 rondjes per seconde)<br>Versnelling ±16 g<br>Kompas ±2500 µT<br>Druk 30–125 kPa (van zeeniveau tot zo'n 9 km hoogte)</td></tr>
+            <tr><td>In-Run Bias Stability</td><td>Hoe stil de nulfout blijft staan tijdens gebruik. Hoe lager, hoe minder je meting wegloopt.</td><td>Gyro &lt; 0,95 °/uur<br>Versnelling &lt; 4,0 µg</td></tr>
+            <tr><td>Random Walk</td><td>Hoeveel de opgetelde ruis na verloop van tijd uitmaakt. Zie de animatie bij punt 3.</td><td>Gyro 0,10 °/√uur<br>Versnelling 0,011 m/s/√uur</td></tr>
+            <tr><td>Non-linearity</td><td>Hoe recht de meting blijft. Een sensor die bij kleine waarden klopt, kan bij grote waarden iets afwijken.</td><td>0,02 % van het bereik: bij de gyro maximaal zo'n 0,8 °/s, bij de versnellingsmeter zo'n 3 mg</td></tr>
+            <tr><td>Noise Density</td><td>Hoeveel ruis er op elke meting zit. Per √Hz, omdat de ruis groter wordt als je snellere metingen wilt.</td><td>Gyro 1,3 mdps/√Hz (milligraden per seconde)<br>Versnelling 27 µg/√Hz<br>Kompas 20 µT/√Hz<br>Druk 0,18 Pa/√Hz</td></tr>
+            <tr><td>Bias Error over −40 °C tot 85 °C</td><td>Hoeveel de nulfout verschuift als de temperatuur verandert, over het hele bereik van vrieskou tot hitte. Veel groter dan de in-run stabiliteit, dus de sensor moet hiervoor gecorrigeerd worden.</td><td>Gyro 0,3 °/s<br>Versnelling 3,7 mg</td></tr>
+            <tr><td>Max Output Rate</td><td>Hoe vaak per seconde je een meting krijgt.</td><td>Gyro en versnelling 1 kHz (1000×)<br>Kompas en druk 50 Hz (50×)</td></tr>
+            <tr><td>Bandwidth</td><td>Hoe snelle veranderingen de sensor nog kan volgen. Snellere trillingen worden weggefilterd.</td><td>Gyro 539 Hz<br>Versnelling 416 Hz<br>Kompas 50 Hz<br>Druk 5 Hz</td></tr>
+            <tr><td>Alignment Error</td><td>Hoe scheef de meetassen in de behuizing kunnen zitten.</td><td>Gyro en versnelling 0,03°<br>Kompas 0,05°</td></tr>
+            <tr><td>Sampling Rate</td><td>Hoe vaak de sensor intern meet. Dat is vaker dan wat eruit komt: de extra metingen worden gemiddeld, zodat er minder ruis overblijft. Dat heet oversampling.</td><td>Gyro 8 kHz<br>Versnelling 4 kHz<br>Kompas 300 Hz<br>Druk 200 Hz</td></tr>
+            <tr><td>Resolution</td><td>Het kleinste stapje dat de sensor kan laten zien. Bij gyro en versnelling geldt dat bij 1000 metingen per seconde, na oversampling.</td><td>Gyro 0,0076 °/s<br>Versnelling 122 µg<br>Kompas 0,3 µT<br>Druk 0,03 Pa (volgens de fabrikant 2 cm hoogte)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Overige specs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Spec</th><th scope="col">Waarde</th><th scope="col">Simpel gezegd</th></tr></thead>
+          <tbody>
+            <tr><td>Stroomverbruik</td><td>105–120 mW bij 3,3 V</td><td>Minder dan een tiende van een gemiddeld ledlampje</td></tr>
+            <tr><td>Aansluitingen</td><td>USB, 3× UART, SPI</td><td>Standaard manieren om de data naar een computer of controller te sturen</td></tr>
+            <tr><td>Uitvoer</td><td>Quaternionen, Euler-hoeken, DCM</td><td>Drie manieren om dezelfde stand op te schrijven; Euler-hoeken zijn roll, pitch en heading</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aside">
+        <h2>Mijn kanttekening</h2>
+        <p>Dit is een productblad, geen onafhankelijke test. Getallen als 0,03° gelden onder gunstige omstandigheden, in beweging en met goede GNSS-ontvangst. Er zit ook een kleine slordigheid in: de gyro-bias staat er één keer als 0,9 °/uur en één keer als minder dan 0,95 °/uur. En 0,03 Pa luchtdruk komt eigenlijk overeen met een paar millimeter hoogte, dus die 2 cm is waarschijnlijk wat in de praktijk haalbaar is.</p>
+        <p>Wat ik vooral meeneem: bij drone- en lidardata bepaalt de stand van de sensor net zo goed de kwaliteit als de positie. Een paar honderdste graad verschil zie je terug in centimeters op de grond.</p>
+      </div>
+
+      <p class="source">Bron: <a href="https://inertialsense.com/our-products-high-precision-sensors-inertialsense/">High-Precision Inertial Sensors Overview</a>, Inertial Sense, geraadpleegd op 18 februari 2026. De berekeningen en animaties zijn van mij en vereenvoudigd.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var INK = '#14213d', SOFT = '#46506a', LINE = '#cdd4d6', GREEN = '#2f6f4e', RED = '#c0392b', PAPER = '#f6f7f4';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function nl(v, d) { return v.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function setup(id, draw, duration) {
+      var box = document.getElementById(id); if (!box) return;
+      var cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+      var W = cv.width, H = cv.height, dpr = window.devicePixelRatio || 1;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+      var out = {}; box.querySelectorAll('[data-o]').forEach(function (el) { out[el.dataset.o] = el; });
+      var start = null, raf = null, state = draw.init ? draw.init() : {};
+      function frame(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        ctx.clearRect(0, 0, W, H); draw.render(ctx, W, H, p, out, state);
+        if (p < 1) raf = requestAnimationFrame(frame);
+      }
+      function play() {
+        cancelAnimationFrame(raf); start = null; state = draw.init ? draw.init() : {};
+        if (reduce) { ctx.clearRect(0, 0, W, H); draw.render(ctx, W, H, 1, out, state); return; }
+        raf = requestAnimationFrame(frame);
+      }
+      box.querySelector('.replay').addEventListener('click', play);
+      ctx.clearRect(0, 0, W, H); draw.render(ctx, W, H, reduce ? 1 : 0, out, state);
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.4 });
+        io.observe(box);
+      } else play();
+      return { play: play, box: box };
+    }
+    function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+    function gauss(r) { var u = r() || 1e-9, v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    function font(ctx, s, w) { ctx.font = (w || 400) + ' ' + s + 'px Archivo, sans-serif'; }
+
+    // 2. Gyro-bias
+    setup('v-bias', { render: function (ctx, W, H, p, o) {
+      var min = 60 * p, ang = 0.9 * p, off = 100 * Math.tan(ang * Math.PI / 180);
+      var x0 = 60, y0 = H - 60, L = W - 140;
+      ctx.strokeStyle = LINE; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + L, y0); ctx.stroke(); ctx.setLineDash([]);
+      var vis = ang * 10 * Math.PI / 180, ex = x0 + L * Math.cos(vis), ey = y0 - L * Math.sin(vis);
+      ctx.strokeStyle = RED; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ex, ey); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x0, y0, 7, 0, 7); ctx.fill();
+      ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x0 + L, y0, 9, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill();
+      if (p > 0.02) { ctx.strokeStyle = SOFT; ctx.beginPath(); ctx.moveTo(x0 + L + 22, y0); ctx.lineTo(x0 + L + 22, ey); ctx.stroke(); font(ctx, 12, 600); ctx.fillStyle = SOFT; ctx.fillText(nl(off, 2) + ' m', x0 + L + 28, (y0 + ey) / 2 + 4); }
+      font(ctx, 13, 600); ctx.fillStyle = INK; ctx.fillText('sensor', x0 - 22, y0 + 28); ctx.fillText('doel op 100 m', x0 + L - 46, y0 + 30);
+      font(ctx, 12); ctx.fillStyle = SOFT; ctx.fillText('hoek 10× vergroot', x0, 24);
+      // klok
+      var cx = W - 50, cy = 46; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.stroke();
+      var a = -Math.PI / 2 + 2 * Math.PI * p; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 18 * Math.cos(a), cy + 18 * Math.sin(a)); ctx.stroke(); ctx.lineWidth = 1;
+      o.t.textContent = Math.round(min) + ' min'; o.a.textContent = nl(ang, 2) + '°'; o.d.textContent = nl(off, 2) + ' m';
+    } }, 7000);
+
+    // 3. Random walk
+    setup('v-rw', {
+      init: function () { var r = rng(42), N = 30, S = 240, paths = []; for (var i = 0; i < N; i++) { var y = 0, pth = [0]; for (var k = 1; k <= S; k++) { y += 0.10 * Math.sqrt(4 / S) * gauss(r); pth.push(y); } paths.push(pth); } return { paths: paths, S: S }; },
+      render: function (ctx, W, H, p, o, st) {
+        var x0 = 56, x1 = W - 16, ym = H / 2 - 6, sc = (H / 2 - 30) / 0.45;
+        ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.stroke();
+        font(ctx, 11); ctx.fillStyle = SOFT;
+        [-0.4, -0.2, 0.2, 0.4].forEach(function (v) { var y = ym - v * sc; ctx.fillText((v > 0 ? '+' : '') + nl(v, 1) + '°', 8, y + 4); ctx.strokeStyle = '#eef0f1'; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); });
+        for (var h = 0; h <= 4; h++) { var xx = x0 + (x1 - x0) * h / 4; ctx.fillText(h + ' uur', xx - 14, H - 6); }
+        var n = Math.round(st.S * p);
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = GREEN;
+        st.paths.forEach(function (pth) { ctx.beginPath(); for (var k = 0; k <= n; k++) { var x = x0 + (x1 - x0) * k / st.S, y = ym - pth[k] * sc; if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); });
+        ctx.globalAlpha = 1; ctx.strokeStyle = RED; ctx.lineWidth = 2;
+        [1, -1].forEach(function (sg) { ctx.beginPath(); for (var k = 0; k <= n; k++) { var t = 4 * k / st.S, x = x0 + (x1 - x0) * k / st.S, y = ym - sg * 0.10 * Math.sqrt(t) * sc; if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); });
+        ctx.lineWidth = 1;
+        var t = 4 * p; o.t.textContent = nl(t, 1) + ' uur'; o.s.textContent = nl(0.10 * Math.sqrt(t), 3) + '°';
+      } }, 7000);
+
+    // 4. Versnellingsmeter-bias in tunnel
+    setup('v-acc', { render: function (ctx, W, H, p, o) {
+      var x0 = 60, x1 = W - 34, yb = H - 34, yt = 16, T = 600, Emax = 200;
+      var b = 4e-6 * 9.80665, tin = 120, tout = 420;
+      function err(t) { if (t < tin || t > tout) return 3; var d = t - tin; return 3 + 100 * 0.5 * b * d * d; }
+      function X(t) { return x0 + (x1 - x0) * t / T; } function Y(e) { return yb - (yb - yt) * e / Emax; }
+      ctx.fillStyle = '#eef0f1'; ctx.fillRect(X(tin), yt, X(tout) - X(tin), yb - yt);
+      font(ctx, 12, 600); ctx.fillStyle = SOFT; ctx.fillText('tunnel', (X(tin) + X(tout)) / 2 - 18, yt + 16);
+      font(ctx, 11); [0, 50, 100, 150, 200].forEach(function (e) { ctx.fillText(e + ' cm', 6, Y(e) + 4); ctx.strokeStyle = '#eef0f1'; ctx.beginPath(); ctx.moveTo(x0, Y(e)); ctx.lineTo(x1, Y(e)); ctx.stroke(); });
+      for (var m = 0; m <= 10; m += 2) ctx.fillText(m + ' min', X(m * 60) - 14, H - 10);
+      ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x1, yb); ctx.stroke();
+      var tn = T * p; ctx.strokeStyle = RED; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (var t = 0; t <= tn; t += 2) { var x = X(t), y = Y(err(t)); if (t) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.lineWidth = 1;
+      var e = err(tn); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(X(tn), Y(e), 4, 0, 7); ctx.fill();
+      var mm = Math.floor(tn / 60), ss = Math.floor(tn % 60);
+      o.t.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; o.e.textContent = e < 100 ? Math.round(e) + ' cm' : nl(e / 100, 2) + ' m';
+    } }, 8000);
+
+    // 6. CEP
+    setup('v-cep', {
+      init: function () { var r = rng(7), pts = []; for (var i = 0; i < 300; i++) pts.push([gauss(r), gauss(r)]); return { pts: pts }; },
+      render: function (ctx, W, H, p, o, st) {
+        var n = Math.round(st.pts.length * p), gap = 20, side = (W - 2 * gap) / 3, top = 30, inside = 0;
+        var boxes = [{ t: 'Gewone GNSS', sub: 'vak van 3 × 3 m', s: 0.85, m: 3, c: RED },
+                     { t: 'RTK', sub: 'zelfde vak, 3 × 3 m', s: 0.0255, m: 3, c: GREEN },
+                     { t: 'RTK ingezoomd', sub: 'vak van 20 × 20 cm', s: 0.0255, m: 0.2, c: GREEN, cep: true }];
+        boxes.forEach(function (bx, bi) {
+          var x = bi * (side + gap), cx = x + side / 2, cy = top + side / 2, sc = side / bx.m;
+          font(ctx, 13, 700); ctx.fillStyle = INK; ctx.fillText(bx.t, x, top - 10);
+          ctx.save(); ctx.beginPath(); ctx.rect(x, top, side, side); ctx.clip();
+          ctx.fillStyle = PAPER; ctx.fillRect(x, top, side, side);
+          ctx.strokeStyle = '#e3e7e9'; ctx.beginPath(); ctx.moveTo(x, cy); ctx.lineTo(x + side, cy); ctx.moveTo(cx, top); ctx.lineTo(cx, top + side); ctx.stroke();
+          ctx.fillStyle = bx.c; ctx.globalAlpha = 0.6;
+          for (var i = 0; i < n; i++) { var dx = st.pts[i][0] * bx.s, dy = st.pts[i][1] * bx.s; if (bx.cep && Math.hypot(dx, dy) <= 0.03) inside++; ctx.beginPath(); ctx.arc(cx + dx * sc, cy + dy * sc, 2, 0, 7); ctx.fill(); }
+          ctx.globalAlpha = 1;
+          if (bx.cep) { ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(cx, cy, 0.03 * sc, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; }
+          ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(cx - 5, cy); ctx.lineTo(cx + 5, cy); ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy + 5); ctx.stroke();
+          ctx.restore();
+          ctx.strokeStyle = LINE; ctx.strokeRect(x + 0.5, top + 0.5, side - 1, side - 1);
+          font(ctx, 12); ctx.fillStyle = SOFT; ctx.fillText(bx.sub, x, top + side + 18);
+          if (bx.cep) ctx.fillText('stippellijn: cirkel van 3 cm', x, top + side + 36);
+        });
+        o.n.textContent = n; o.p.textContent = n ? Math.round(100 * inside / n) + '%' : '0%';
+      } }, 6000);
+
+    // 7. 1 kHz
+    setup('v-rate', { render: function (ctx, W, H, p) {
+      var x0 = 30, x1 = W - 30, y = 80, xc = x0 + (x1 - x0) * p;
+      ctx.fillStyle = '#e9d9b8'; ctx.fillRect(0, y - 22, W, 44);
+      ctx.strokeStyle = '#ffffff'; ctx.setLineDash([16, 12]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
+      ctx.fillStyle = GREEN;
+      for (var x = x0; x <= xc; x += 6) { ctx.fillRect(x - 1, y + 26, 2, 12); }
+      ctx.fillStyle = INK;
+      for (var g = x0; g <= xc; g += 120) { ctx.beginPath(); ctx.arc(g, y - 34, 6, 0, 7); ctx.fill(); }
+      ctx.fillStyle = INK; ctx.fillRect(xc - 24, y - 12, 34, 20); ctx.fillStyle = '#a9cbe0'; ctx.fillRect(xc + 2, y - 9, 6, 14);
+      ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(xc - 16, y + 9, 4, 0, 7); ctx.arc(xc + 2, y + 9, 4, 0, 7); ctx.fill();
+      font(ctx, 12); ctx.fillStyle = SOFT; ctx.fillText('GNSS', 4, y - 46); ctx.fillText('sensor', 4, y + 54);
+    } }, 6000);
+
+
+    // 8. Voorspellen en bijsturen
+    var tunnel = false;
+    var loop = setup('v-loop', {
+      init: function () {
+        var r = rng(11), N = 600, tr = [], est = [], fix = [], sig = [];
+        var ex = 0, ey = 0, vx = 0, vy = 0, bx = 0.0016, by = 0.0022, since = 0;
+        for (var k = 0; k <= N; k++) {
+          var t = k / N, x = 40 + 600 * t, y = 150 + 80 * Math.sin(2 * Math.PI * t * 1.1);
+          var inT = tunnel && t > 0.42 && t < 0.68;
+          vx += bx + 0.02 * gauss(r); vy += by + 0.02 * gauss(r); ex += vx; ey += vy; since++;
+          var s = 3 + 0.12 * since + (inT ? 0.5 * 0.004 * since * since : 0);
+          if (!inT && since >= 20) { var gx = x + 2 * gauss(r), gy = y + 2 * gauss(r); fix.push([k, gx, gy]); ex *= 0.15; ey *= 0.15; vx *= 0.25; vy *= 0.25; since = 0; s = 3; }
+          tr.push([x, y]); est.push([x + ex, y + ey]); sig.push(s);
+        }
+        return { tr: tr, est: est, fix: fix, sig: sig, N: N };
+      },
+      render: function (ctx, W, H, p, o, st) {
+        var n = Math.round(st.N * p);
+        if (tunnel) { var tx0 = 40 + 600 * 0.42, tx1 = 40 + 600 * 0.68; ctx.fillStyle = '#eef0f1'; ctx.fillRect(tx0, 10, tx1 - tx0, H - 20); font(ctx, 12, 600); ctx.fillStyle = SOFT; ctx.fillText('tunnel, geen GNSS', tx0 + 8, 28); }
+        ctx.strokeStyle = INK; ctx.globalAlpha = 0.45; ctx.setLineDash([5, 5]); ctx.beginPath();
+        st.tr.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        ctx.strokeStyle = GREEN; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (var i = 0; i <= n; i++) { var q = st.est[i]; if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.stroke(); ctx.lineWidth = 1;
+        ctx.fillStyle = INK; st.fix.forEach(function (f) { if (f[0] <= n) { ctx.beginPath(); ctx.arc(f[1], f[2], 3.5, 0, 7); ctx.fill(); } });
+        var h = st.est[n]; ctx.fillStyle = RED; ctx.globalAlpha = 0.15; ctx.beginPath(); ctx.arc(h[0], h[1], st.sig[n], 0, 7); ctx.fill(); ctx.globalAlpha = 0.6; ctx.strokeStyle = RED; ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = GREEN; ctx.beginPath(); ctx.arc(h[0], h[1], 5, 0, 7); ctx.fill();
+        var t = n / st.N, inT = tunnel && t > 0.42 && t < 0.68, d = Math.hypot(h[0] - st.tr[n][0], h[1] - st.tr[n][1]);
+        o.g.textContent = inT ? 'weg' : 'aan'; o.e.textContent = Math.round(d * 2) + ' cm';
+      } }, 10000);
+    if (loop) {
+      var tg = loop.box.querySelector('[data-toggle]');
+      tg.addEventListener('click', function () { tunnel = !tunnel; tg.setAttribute('aria-pressed', tunnel); tg.textContent = tunnel ? 'Tunnel uitzetten' : 'Tunnel aanzetten'; loop.play(); });
+    }
+
+    // 5. staafdiagram (statisch)
+    var bars = [['0,03° roll/pitch, in beweging', 0.0262], ['0,09° heading, in beweging', 0.0785], ['0,1° roll/pitch, stilstaand', 0.0873], ['0,4° heading, twee antennes', 0.349], ['1,0° heading, magnetometer', 0.873]];
+    var g = document.getElementById('bars'), NS = 'http://www.w3.org/2000/svg', bx = 230, bw = 340;
+    bars.forEach(function (b, i) {
+      var y = 20 + i * 44, w = Math.max(3, bw * b[1] / 0.9);
+      var t = document.createElementNS(NS, 'text'); t.setAttribute('x', 0); t.setAttribute('y', y + 17); t.textContent = b[0]; g.appendChild(t);
+      var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', bx); r.setAttribute('y', y + 2); r.setAttribute('width', w); r.setAttribute('height', 22); r.setAttribute('rx', 3); r.setAttribute('fill', i < 3 ? GREEN : (i === 3 ? '#d39e00' : RED)); g.appendChild(r);
+      var v = document.createElementNS(NS, 'text'); v.setAttribute('x', bx + w + 8); v.setAttribute('y', y + 18); v.setAttribute('font-weight', '700');
+      v.textContent = b[1] < 1 ? (b[1] < 0.1 ? nl(b[1] * 100, 1) + ' cm' : Math.round(b[1] * 100) + ' cm') : nl(b[1], 2) + ' m'; g.appendChild(v);
+    });
+    var cap = document.createElementNS(NS, 'text'); cap.setAttribute('x', 0); cap.setAttribute('y', 244); cap.setAttribute('fill', SOFT); cap.setAttribute('font-size', '12'); cap.textContent = 'Verschuiving van een punt op 50 m afstand'; g.appendChild(cap);
+  })();
+  </script>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>

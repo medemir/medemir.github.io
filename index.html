@@ -2,10 +2,890 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8" />
-  <title>Enes Demir</title>
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7f4;color:#14213d;font-family:system-ui,sans-serif}p{color:#46506a}</style>
+  <title>Enes Demir, GIS-databeheerder, technisch tekenaar en landmeetkundig operator</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Enes Demir, GIS-databeheerder, technisch tekenaar en landmeetkundig operator. BAG, BGT, BOR (I-Asset), GIS-analyses, FME, Python en AutoCAD voor gemeenten, netbeheerders en ingenieursbureaus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f7f4;
+      --ink: #14213d;
+      --ink-soft: #46506a;
+      --line: #cdd4d6;
+      --polder: #2f6f4e;
+      --polder-soft: #dfeae2;
+      --water: #a9cbe0;
+      --road: #e9d9b8;
+      --build: #d9c6c2;
+      --white: #ffffff;
+      --wrap: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Archivo", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      font-variation-settings: "wdth" 100;
+    }
+    a { color: var(--polder); text-underline-offset: 3px; }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--polder); outline-offset: 3px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { line-height: 1.12; margin: 0; }
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      font-stretch: 112%;
+      font-variation-settings: "wdth" 112;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 1em; max-width: 68ch; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+    .brand { display: flex; align-items: center; }
+    .brand img { height: 56px; width: auto; display: block; }
+    .nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: 0.95rem; }
+    .nav ul a { color: var(--ink-soft); text-decoration: none; }
+    .nav ul a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero .wrap { padding-top: 64px; padding-bottom: 80px; }
+    .contours { position: absolute; top: -40px; right: -80px; width: min(760px, 70vw); height: auto; color: #c3ccc6; opacity: 0.7; pointer-events: none; }
+    .contours text { font-family: "Archivo", sans-serif; font-size: 11px; fill: #9aa5a0; }
+    .hero .wrap { position: relative; }
+    .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; margin-bottom: 48px; }
+    .globe { margin: 0; justify-self: center; width: min(400px, 100%); position: relative; }
+    .globe canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: none; border-radius: 50%; }
+    .globe canvas:active { cursor: grabbing; }
+    .globe figcaption { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      font-variation-settings: "wdth" 120;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero .role { font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 28px; max-width: 46ch; }
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--polder-soft); color: var(--polder);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--polder); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 600;
+      text-decoration: none; border: 2px solid var(--ink);
+    }
+    .btn-primary { background: var(--ink); color: var(--white); }
+    .btn-primary:hover { background: #22325a; border-color: #22325a; }
+    .btn-ghost { color: var(--ink); }
+    .btn-ghost:hover { background: var(--white); }
+
+    /* Viewer */
+    .viewer { margin: 0; background: var(--white); border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 12px 12px 0 var(--ink); }
+    .viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--ink); background: var(--ink); color: var(--white); }
+    .viewer-title { font-weight: 700; font-size: 0.92rem; font-variation-settings: "wdth" 115; }
+    .coords { font-size: 0.85rem; color: #b9c2d6; font-variant-numeric: tabular-nums; white-space: pre; }
+    .viewer-body { display: grid; grid-template-columns: 210px 1fr; }
+    .panel { border-right: 1px solid var(--line); padding: 14px 14px 16px; background: var(--paper); display: flex; flex-direction: column; gap: 14px; }
+    .panel h3 { font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+    .panel-group { display: flex; flex-direction: column; gap: 6px; }
+    .layer { font: inherit; font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--white); color: var(--ink-soft); cursor: pointer; text-align: left; }
+    .layer i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--ink); opacity: 0.3; flex: none; }
+    .layer.on { border-color: var(--ink); color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+    .layer.on i { opacity: 1; }
+    .ai-btn { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 10px; border-radius: 6px; border: 0; background: var(--polder); color: var(--white); cursor: pointer; }
+    .ai-btn:hover { background: #255b3f; }
+    .ai-btn[disabled] { opacity: 0.6; cursor: progress; }
+    .layer:focus-visible, .ai-btn:focus-visible { outline: 3px solid var(--polder); outline-offset: 2px; }
+    .legend { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.82rem; display: grid; gap: 3px; }
+    .legend[hidden] { display: none; }
+    .legend li { display: flex; align-items: center; gap: 6px; }
+    .legend i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .legend b { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .map-wrap { position: relative; }
+    .map { width: 100%; height: auto; display: block; cursor: crosshair; }
+    .map .parcel { fill: var(--polder-soft); stroke: var(--ink); stroke-width: 1; }
+    .map .bare { fill: #ece7dc; stroke: var(--ink); stroke-width: 1; }
+    .map .road { fill: var(--road); stroke: var(--ink); stroke-width: 1; }
+    .map .water { fill: var(--water); stroke: var(--ink); stroke-width: 1; }
+    .map .pand { fill: var(--build); stroke: var(--ink); stroke-width: 1.2; }
+    .map .pand.new { fill: #efe3df; stroke-dasharray: 5 3; }
+    .map .tree { fill: var(--polder); stroke: var(--white); stroke-width: 2; }
+    .map .lamp { fill: var(--ink); }
+    .map .bank { fill: #8a6a45; }
+    .map .obj:focus:not(:focus-visible) { outline: none; }
+    .map .pipe { fill: none; stroke-width: 2.5; }
+    .map .pipe-thin { stroke-width: 1.6; }
+    .map .pipe-elec { stroke: #c0392b; stroke-dasharray: 2 4; stroke-linecap: round; }
+    .map .pipe-gas { stroke: #d39e00; stroke-dasharray: 10 4; }
+    .map .pipe-water { stroke: #2b6cb0; }
+    .map .pipe-warmte { stroke: #8e44ad; stroke-dasharray: 14 3 3 3; }
+    .map .pipe:hover, .map .pipe.sel, .map .sewer:hover, .map .sewer.sel { stroke-width: 5; fill: none; }
+    .map .valve { fill: #2b6cb0; stroke: var(--white); stroke-width: 1.5; }
+    .map .sewer { fill: none; stroke-width: 3.5; }
+    .map .sewer-dwa { stroke: #7a4a2a; }
+    .map .sewer-hwa { stroke: #3a9cc4; }
+    .map .sewer-lead { stroke: #3a9cc4; stroke-width: 1.5; fill: none; pointer-events: none; }
+    .map .manhole { fill: var(--white); stroke-width: 2.5; }
+    .map .manhole-dwa { stroke: #7a4a2a; }
+    .map .manhole-hwa { stroke: #3a9cc4; }
+    .map .kolk { fill: #555; stroke: var(--white); stroke-width: 1; }
+    .map .outlet { fill: #3a9cc4; stroke: var(--ink); stroke-width: 1; }
+    .mini-legend { list-style: none; margin: -2px 0 4px; padding: 0 0 0 4px; font-size: 0.78rem; color: var(--ink-soft); display: grid; gap: 2px; width: 100%; }
+    .mini-legend li { display: flex; align-items: center; gap: 6px; }
+    .mini-legend i { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+    .mini-legend i.sq { width: 7px; height: 7px; border-radius: 1px; }
+    .layer:not(.on) + .mini-legend { display: none; }
+    .map .stake { stroke: #c0392b; stroke-width: 2; }
+    .map .stake-hit { fill: transparent; }
+    .map .stake-lbl { fill: #c0392b; font-weight: 700; font-size: 11px; }
+    .map .dim { stroke: var(--ink); stroke-width: 1; fill: none; }
+    .map text { font-family: "Archivo", sans-serif; font-size: 12px; fill: var(--ink); }
+    .map .sm { font-size: 10px; font-weight: 600; }
+    .map .hn { font-size: 13px; font-weight: 700; pointer-events: none; }
+    .map .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s ease-out 0.2s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .map [data-group] { transition: opacity 0.3s; }
+    .map [data-group].off { opacity: 0; pointer-events: none; }
+    .map .obj { cursor: pointer; transition: fill 0.15s; }
+    .map .obj:not(.pipe):hover, .map .obj.sel:not(.pipe) { fill: #f3e27a; }
+    .map #pc circle { pointer-events: none; transition: fill 0.5s; }
+    .map .hud { pointer-events: none; }
+    .identify { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 16px; border-top: 1px solid var(--ink); font-size: 0.9rem; min-height: 48px; }
+    .identify span { color: var(--ink-soft); }
+    .identify .src { font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: var(--polder-soft); color: var(--polder); }
+    @media (prefers-reduced-motion: reduce) {
+      .map .draw { animation: none; stroke-dashoffset: 0; }
+      .map [data-group], .map .obj, .map #pc circle { transition: none; }
+    }
+    @media (max-width: 860px) {
+      .hero .wrap { padding-top: 48px; padding-bottom: 56px; }
+      .intro { grid-template-columns: 1fr; gap: 20px; }
+      .globe { width: min(300px, 80%); }
+      .viewer { box-shadow: 6px 6px 0 var(--ink); margin-right: 6px; }
+      .viewer-body { grid-template-columns: 1fr; }
+      .panel { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
+      .panel-group { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .panel h3 { width: 100%; margin: 0; }
+      .coords { display: none; }
+    }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; margin-bottom: 48px; align-items: end; }
+    .section-head p { color: var(--ink-soft); margin: 0; }
+    @media (max-width: 860px) { .section-head { grid-template-columns: 1fr; gap: 12px; } section { padding: 64px 0; } }
+
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid var(--ink); }
+    .service { padding: 28px 32px 28px 0; border-bottom: 1px solid var(--line); }
+    .service:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--line); }
+    .service h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; font-variation-settings: "wdth" 108; }
+    .service p { color: var(--ink-soft); margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+    .tags li { font-size: 0.85rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+    @media (max-width: 760px) {
+      .services { grid-template-columns: 1fr; }
+      .service, .service:nth-child(even) { padding: 24px 0; border-left: 0; }
+    }
+
+    .service-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .group-title { font-size: 1.45rem; font-weight: 700; font-variation-settings: "wdth" 110; margin-bottom: 8px; }
+    .group-intro { color: var(--ink-soft); margin-bottom: 20px; }
+    .service-group .services { grid-template-columns: 1fr; }
+    .service-group .service, .service-group .service:nth-child(even) { padding: 22px 0; border-left: 0; }
+    .service h4 { font-size: 1.12rem; font-weight: 700; margin: 0 0 8px; }
+    @media (max-width: 860px) { .service-groups { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* Clients strip */
+    .clients { background: var(--ink); color: var(--white); padding: 40px 0; }
+    .clients .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 36px; }
+    .clients p { margin: 0; color: #b9c2d6; font-size: 0.95rem; }
+    .clients ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; font-weight: 600; font-variation-settings: "wdth" 110; font-size: 1.1rem; }
+
+    /* Timeline */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 150px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+    .job { display: grid; grid-template-columns: 150px 1fr; gap: 0 40px; padding-bottom: 44px; position: relative; }
+    .job::after { content: ""; position: absolute; left: 142px; top: 4px; width: 18px; height: 18px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2 16 15H2Z' fill='none' stroke='%232f6f4e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='10.5' r='1.7' fill='%232f6f4e'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .job .when { font-weight: 600; color: var(--ink-soft); font-size: 0.95rem; padding-top: 2px; }
+    .job .body { padding-left: 32px; }
+    .job h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .job .where { color: var(--ink-soft); margin-bottom: 12px; }
+    .job ul { margin: 0; padding-left: 1.1em; max-width: 68ch; }
+    .job li { margin-bottom: 6px; }
+    @media (max-width: 680px) {
+      .timeline::before { left: 5px; }
+      .job { grid-template-columns: 1fr; }
+      .job::after { left: -3px; }
+      .job .when, .job .body { padding-left: 28px; }
+    }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+    .about img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; border-radius: 8px; display: block; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-top: 32px; }
+    .facts h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .facts p, .facts ul { color: var(--ink-soft); font-size: 0.97rem; margin: 0; }
+    .facts ul { padding-left: 1.1em; }
+    @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about img { max-width: 280px; } .facts { grid-template-columns: 1fr; } }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; }
+    .project img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 14px; }
+    .project h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .project p { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 8px; }
+    @media (max-width: 860px) { .projects { grid-template-columns: 1fr; } }
+    .article-card { position: relative; display: flex; flex-direction: column; }
+    .article-card .date { font-size: 0.85rem; font-weight: 600; color: var(--polder); margin-bottom: 4px; }
+    .article-card h3 a { color: var(--ink); text-decoration: none; }
+    .article-card h3 a::after { content: ""; position: absolute; inset: 0; }
+    .article-card .more { margin-top: auto; font-weight: 700; color: var(--polder); }
+    .article-card:hover h3 a, .article-card:focus-within h3 a { text-decoration: underline; }
+    .article-card img { height: auto; transition: transform .2s ease; }
+    .article-card:hover img { transform: translateY(-2px); }
+    .article-card.locked { cursor: default; }
+    .article-card.locked:hover img { transform: none; }
+    .article-card .lockwrap { position: relative; }
+    .article-card.locked img { filter: grayscale(.9) brightness(.92); }
+    .article-card .lockbadge { position: absolute; top: 10px; right: 10px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 5px 11px; }
+    .article-card.locked .more { color: var(--ink-soft); }
+    .all-articles { margin-top: 28px; font-weight: 700; }
+
+    /* Contact */
+    .contact { background: var(--polder); color: var(--white); }
+    .contact .wrap { position: relative; }
+    .contact .tachy { position: absolute; right: 24px; bottom: -88px; width: 320px; height: auto; color: rgba(255,255,255,0.55); pointer-events: none; }
+    @media (max-width: 860px) { .contact .tachy { position: static; width: 220px; margin: 0 0 24px; } }
+    .contact { overflow: hidden; }
+    .contact h2 { color: var(--white); margin-bottom: 16px; }
+    .contact p { color: #dfeee5; }
+    .contact .btn-primary { background: var(--white); color: var(--polder); border-color: var(--white); }
+    .contact .btn-primary:hover { background: var(--polder-soft); }
+    .contact .btn-ghost { color: var(--white); border-color: var(--white); }
+    .contact .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .contact a:focus-visible { outline-color: var(--white); }
+    .contact-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; max-width: 46ch; }
+    .contact-list li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; color: #dfeee5; }
+    .contact-list span { font-weight: 700; color: var(--white); }
+    .contact-list a { color: var(--white); overflow-wrap: anywhere; }
+
+    footer { padding: 28px 0; font-size: 0.9rem; color: var(--ink-soft); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+  </style>
+  <link rel="stylesheet" href="assets/geo/geo-motion.css" />
 </head>
-<body><main><h1>Enes Demir</h1><p>Deze website is tijdelijk offline.</p></main></body>
+<body>
+
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Enes Demir, naar boven"><img src="logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="194" height="50" /></a>
+      <ul>
+        <li><a href="#diensten">Vakgebied</a></li>
+        <li><a href="#ervaring">Ervaring</a></li>
+        <li><a href="#over">Over mij</a></li>
+        <li><a href="projecten/index.html">Projecten</a></li>
+        <li><a href="notities/index.html">Artikelen</a></li>
+        <li><a href="cursussen/index.html">Cursussen</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+      <svg class="contours" viewBox="0 0 700 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M378.7 190.0 L380.4 193.5 L380.8 197.2 L380.0 200.7 L377.9 203.9 L374.9 206.7 L371.1 209.0 L367.1 210.8 L363.1 212.2 L359.2 213.4 L355.7 214.5 L352.4 215.6 L349.3 216.7 L346.2 217.8 L343.1 218.8 L339.9 219.7 L336.7 220.2 L333.3 220.4 L330.0 220.3 L326.7 220.0 L323.5 219.5 L320.2 219.1 L316.9 218.8 L313.3 218.6 L309.4 218.5 L305.2 218.4 L300.7 217.9 L296.2 217.0 L292.0 215.5 L288.4 213.3 L285.7 210.5 L284.1 207.1 L283.7 203.5 L284.4 199.8 L286.0 196.2 L288.1 192.9 L290.3 190.0 L292.4 187.4 L294.0 184.9 L295.0 182.5 L295.6 180.0 L295.8 177.3 L296.1 174.3 L296.5 171.3 L297.5 168.2 L299.1 165.3 L301.4 162.7 L304.3 160.6 L307.6 159.0 L311.2 157.8 L314.9 156.9 L318.7 156.3 L322.5 155.8 L326.2 155.4 L330.0 155.0 L333.8 154.9 L337.7 155.1 L341.5 155.7 L345.1 156.9 L348.3 158.6 L351.1 160.8 L353.3 163.4 L355.0 166.2 L356.3 168.9 L357.6 171.5 L359.0 173.8 L360.7 175.8 L363.1 177.7 L366.0 179.5 L369.3 181.6 L372.8 184.0 L376.1 186.8 L378.7 190.0Z"/><path d="M433.0 190.0 L433.4 197.2 L431.3 204.3 L426.9 210.8 L420.8 216.5 L413.8 221.3 L406.5 225.3 L399.3 228.8 L392.6 232.0 L386.3 235.1 L380.4 238.1 L374.7 241.1 L368.9 243.9 L362.8 246.3 L356.5 248.1 L349.9 249.3 L343.2 249.9 L336.5 249.9 L330.0 249.6 L323.5 249.4 L316.9 249.5 L309.9 249.9 L302.4 250.6 L294.2 251.4 L285.4 251.8 L276.3 251.4 L267.3 249.8 L259.1 246.7 L252.2 242.2 L247.3 236.3 L244.6 229.5 L244.0 222.1 L245.3 214.6 L247.9 207.6 L251.0 201.1 L254.0 195.3 L256.2 190.0 L257.4 184.9 L257.5 179.8 L257.0 174.3 L256.2 168.5 L255.8 162.3 L256.3 156.0 L258.2 149.8 L261.4 144.0 L266.1 138.9 L271.9 134.6 L278.5 131.2 L285.6 128.5 L292.8 126.2 L300.1 124.3 L307.4 122.5 L314.8 121.0 L322.3 119.7 L330.0 119.1 L337.7 119.3 L345.3 120.6 L352.4 123.1 L358.8 126.7 L364.2 131.3 L368.7 136.3 L372.5 141.5 L375.8 146.3 L379.3 150.6 L383.4 154.2 L388.5 157.2 L394.8 160.1 L402.1 163.1 L410.0 166.7 L417.8 171.2 L424.8 176.6 L430.0 183.0 L433.0 190.0Z"/><path d="M484.8 190.0 L481.2 200.6 L474.7 210.4 L466.3 219.2 L457.0 227.0 L447.5 233.8 L438.4 240.1 L429.9 246.0 L421.9 251.7 L414.2 257.3 L406.2 262.6 L397.8 267.4 L388.7 271.4 L379.2 274.4 L369.3 276.3 L359.3 277.5 L349.4 278.1 L339.7 278.8 L330.0 279.8 L320.0 281.4 L309.4 283.6 L297.8 286.1 L285.2 288.5 L271.8 289.9 L258.1 289.6 L244.9 287.2 L233.1 282.3 L223.6 275.1 L217.0 265.9 L213.4 255.3 L212.6 244.2 L213.8 233.3 L216.3 223.1 L218.8 213.8 L220.5 205.4 L220.8 197.6 L219.6 190.0 L217.2 182.1 L214.1 173.7 L211.5 164.6 L210.0 155.1 L210.4 145.4 L213.1 136.0 L218.2 127.4 L225.2 119.7 L233.8 113.1 L243.4 107.5 L253.5 102.6 L263.8 98.3 L274.2 94.2 L284.7 90.5 L295.6 87.3 L306.8 84.8 L318.4 83.5 L330.0 83.9 L341.4 86.1 L352.0 90.2 L361.5 95.9 L369.7 102.6 L376.8 109.7 L383.0 116.5 L389.2 122.4 L395.9 127.2 L403.9 130.8 L413.7 133.8 L425.1 136.7 L437.8 140.2 L450.9 144.9 L463.2 151.2 L473.6 159.2 L481.1 168.7 L484.9 179.2 L484.8 190.0Z"/><path d="M527.6 190.0 L519.8 203.3 L510.2 215.4 L499.9 226.4 L489.8 236.5 L480.2 246.0 L471.2 255.2 L462.3 264.1 L453.2 272.7 L443.2 280.6 L432.2 287.5 L420.3 293.1 L407.5 297.4 L394.4 300.5 L381.3 302.8 L368.5 304.9 L355.9 307.4 L343.2 310.8 L330.0 315.1 L315.8 320.1 L300.2 325.2 L283.3 329.5 L265.5 331.8 L247.5 331.5 L230.6 327.7 L215.8 320.4 L204.1 310.0 L195.9 297.2 L191.3 283.1 L189.7 268.6 L189.8 254.7 L190.6 242.0 L190.7 230.6 L189.1 220.2 L185.6 210.4 L180.4 200.5 L174.0 190.0 L167.8 178.6 L162.8 166.4 L160.1 153.6 L160.5 140.6 L164.2 128.1 L170.9 116.5 L180.0 106.0 L190.9 96.6 L202.8 88.2 L215.2 80.6 L227.9 73.4 L240.9 66.6 L254.4 60.3 L268.6 55.0 L283.5 51.3 L299.1 49.6 L314.7 50.5 L330.0 54.0 L344.2 59.8 L357.0 67.4 L368.2 75.8 L378.2 84.1 L387.5 91.3 L397.2 96.9 L408.2 100.7 L421.1 103.1 L436.4 104.9 L453.6 107.0 L472.0 110.5 L490.2 116.0 L506.7 124.1 L519.9 134.7 L528.9 147.4 L533.1 161.4 L532.4 175.8 L527.6 190.0Z"/><path d="M561.2 190.0 L552.0 205.5 L542.5 220.0 L533.3 233.6 L524.6 246.7 L516.0 259.4 L506.9 271.7 L496.7 283.4 L484.8 293.9 L471.3 303.1 L456.4 310.6 L440.7 316.5 L424.8 321.3 L409.1 325.7 L393.8 330.3 L378.9 335.9 L363.7 342.8 L347.6 350.8 L330.0 359.3 L310.6 367.2 L289.6 373.3 L267.6 376.2 L245.8 375.0 L225.6 369.2 L208.1 358.9 L194.3 345.0 L184.6 328.7 L178.4 311.3 L174.9 294.1 L172.6 278.2 L170.0 263.9 L165.8 251.3 L159.3 239.7 L150.4 228.5 L139.9 216.8 L129.1 204.1 L119.2 190.0 L111.9 174.7 L108.2 158.7 L108.6 142.5 L113.0 126.8 L120.9 112.0 L131.5 98.3 L143.8 85.7 L157.0 73.9 L170.8 62.6 L185.2 51.9 L200.3 41.8 L216.5 32.8 L234.1 25.4 L252.9 20.6 L272.7 18.9 L292.6 20.5 L312.0 25.4 L330.0 32.9 L346.2 41.9 L360.6 51.1 L373.8 59.2 L386.7 65.3 L400.6 68.9 L416.4 70.3 L434.8 70.3 L455.9 70.0 L479.0 70.8 L502.8 74.0 L525.5 80.5 L545.4 90.5 L560.8 103.9 L570.9 119.9 L575.2 137.4 L574.2 155.5 L569.1 173.3 L561.2 190.0Z"/><path d="M591.6 190.0 L584.5 207.8 L577.8 225.0 L571.1 241.7 L563.6 258.0 L554.5 273.8 L543.3 288.5 L529.6 301.8 L513.8 313.4 L496.4 323.1 L478.2 331.3 L460.2 338.7 L442.7 346.2 L426.0 354.6 L409.4 364.5 L392.3 375.9 L373.7 388.3 L353.0 400.5 L330.0 411.1 L305.0 418.3 L279.1 420.9 L253.7 417.9 L230.2 409.3 L210.2 395.6 L194.2 378.2 L182.3 358.7 L173.8 338.9 L167.3 320.2 L161.0 303.5 L153.4 288.9 L143.4 276.2 L130.6 264.4 L115.5 252.4 L99.4 239.4 L83.8 224.7 L70.6 208.2 L61.2 190.0 L56.5 170.9 L56.7 151.4 L61.4 132.4 L69.6 114.2 L80.4 96.9 L92.8 80.4 L106.2 64.6 L120.4 49.3 L135.7 34.6 L152.7 20.9 L171.7 9.1 L192.8 -0.0 L216.0 -5.6 L240.3 -7.2 L264.8 -4.5 L288.5 1.6 L310.3 10.1 L330.0 19.4 L347.7 27.9 L364.3 34.2 L381.1 37.5 L399.3 37.6 L420.2 35.3 L444.1 31.9 L470.9 29.1 L499.4 28.5 L527.9 31.7 L554.4 39.4 L576.9 51.7 L593.9 68.1 L604.7 87.5 L609.5 108.6 L609.1 130.2 L605.0 151.2 L598.7 171.2 L591.6 190.0Z"/><path d="M625.9 190.0 L622.7 210.5 L618.5 230.7 L612.5 250.5 L603.6 269.7 L591.5 287.5 L576.2 303.7 L558.4 317.9 L539.2 330.4 L519.7 341.8 L500.8 352.8 L482.9 364.6 L465.7 378.0 L448.4 393.1 L430.0 409.7 L409.3 426.7 L385.6 442.3 L359.0 454.8 L330.0 462.3 L300.1 463.6 L270.9 457.9 L244.3 445.9 L221.4 428.7 L202.8 408.3 L188.1 386.6 L176.2 365.7 L165.4 347.0 L153.8 331.0 L140.0 317.5 L123.2 305.8 L103.6 294.6 L82.1 282.5 L60.4 268.5 L40.5 252.1 L24.3 233.1 L12.9 212.2 L7.1 190.0 L6.6 167.4 L10.5 144.9 L17.8 123.1 L27.3 101.9 L38.3 81.2 L50.6 60.9 L64.3 41.2 L80.2 22.3 L99.0 5.2 L121.0 -9.3 L146.2 -19.9 L174.1 -26.0 L203.4 -27.2 L232.7 -23.9 L260.6 -17.2 L286.2 -8.8 L309.1 -0.7 L330.0 5.4 L349.9 8.0 L370.4 6.8 L392.9 2.1 L418.6 -4.8 L447.8 -12.0 L479.6 -17.4 L512.8 -18.8 L545.2 -15.1 L574.5 -5.6 L599.0 9.5 L617.3 29.1 L629.2 51.8 L635.2 76.2 L636.6 100.7 L635.2 124.6 L632.3 147.4 L629.0 169.1 L625.9 190.0Z"/><path d="M666.8 190.0 L665.5 213.5 L660.8 236.7 L652.1 259.0 L639.3 280.0 L622.9 299.3 L604.2 316.6 L584.5 332.6 L565.3 347.9 L547.2 363.7 L530.3 381.0 L513.9 400.1 L496.8 421.2 L477.5 443.1 L454.8 464.4 L428.1 482.8 L397.5 496.2 L364.2 502.8 L330.0 501.7 L296.9 492.9 L266.6 477.4 L240.5 457.3 L218.6 434.8 L200.3 412.4 L184.1 392.2 L168.0 375.1 L150.3 361.4 L129.6 350.3 L105.7 340.6 L79.2 330.5 L51.7 318.6 L25.1 303.8 L1.5 285.7 L-17.4 264.5 L-30.7 240.9 L-38.1 215.8 L-40.4 190.0 L-38.6 164.2 L-34.0 138.6 L-27.5 113.4 L-19.3 88.3 L-9.2 63.4 L3.5 39.2 L19.9 16.3 L40.7 -4.2 L66.3 -20.9 L96.2 -32.9 L129.2 -39.4 L163.6 -40.5 L197.6 -37.2 L229.4 -31.2 L258.2 -24.5 L283.8 -19.4 L307.3 -17.7 L330.0 -20.5 L353.8 -27.7 L380.3 -38.2 L410.4 -50.0 L444.1 -60.7 L480.3 -67.9 L517.3 -69.5 L552.7 -64.5 L584.3 -52.5 L610.4 -34.4 L630.2 -11.6 L643.9 14.2 L652.3 41.1 L657.2 67.9 L660.0 93.9 L662.1 118.8 L664.2 142.9 L666.0 166.5 L666.8 190.0Z"/></g><text x="476" y="118">+4,2</text><text x="392" y="196">+5,6</text></svg>
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Geodata die klopt.</h1>
+          <p class="role">Hoi, ik ben Enes, GIS-databeheerder, technisch tekenaar, landmeetkundig operator en landmeter. Ik houd BAG, BGT en BOR op orde, werk tekeningen uit in AutoCAD en weet hoe het er buiten bij ligt. Dat doe ik al bijna acht jaar, vooral voor gemeenten en netbeheerders.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a>
+          </div>
+        </div>
+        <figure class="globe" id="globe" data-src="assets/geo/vendor/countries-110m.json">
+          <canvas role="img" aria-label="Draaiende wereldbol met een gestippelde lijn van Izmir in Turkije naar Nederland, waar ik heb gewerkt in Groningen, Assen, Almere, Landsmeer, Rotterdam en Zevenaar."></canvas>
+          <figcaption>Van Izmir naar Nederland. Sleep om te draaien.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="viewer" aria-label="Interactieve kaartviewer">
+        <div class="viewer-bar">
+          <span class="viewer-title">Zo ziet mijn werk er ongeveer uit</span>
+          <span class="coords" id="coords" aria-live="off">RD X 233.000,0  Y 557.460,0</span>
+        </div>
+        <div class="viewer-body">
+          <aside class="panel" aria-label="Kaartlagen">
+            <div class="panel-group">
+              <h3>Basisregistraties</h3>
+              <button type="button" class="layer on" data-layer="bgt" aria-pressed="true"><i style="background:var(--polder-soft)"></i>BGT</button>
+              <button type="button" class="layer on" data-layer="bag" aria-pressed="true"><i style="background:var(--build)"></i>BAG</button>
+            </div>
+            <div class="panel-group">
+              <h3>Beheer</h3>
+              <button type="button" class="layer on" data-layer="bor" aria-pressed="true"><i style="background:var(--polder)"></i>BOR</button>
+              <button type="button" class="layer" data-layer="kl" aria-pressed="false"><i style="background:#2b6cb0"></i>Leidingen</button>
+              <ul class="mini-legend"><li><i style="background:#c0392b"></i>Elektriciteit</li><li><i style="background:#d39e00"></i>Gas</li><li><i style="background:#2b6cb0"></i>Drinkwater</li><li><i style="background:#8e44ad"></i>Warmte</li></ul>
+              <button type="button" class="layer" data-layer="riool" aria-pressed="false"><i style="background:#7a4a2a"></i>Riolering</button>
+              <ul class="mini-legend"><li><i style="background:#7a4a2a"></i>Afvalwater (DWA)</li><li><i style="background:#3a9cc4"></i>Hemelwater (HWA)</li><li><i class="sq" style="background:#555"></i>Kolk</li></ul>
+            </div>
+            <div class="panel-group">
+              <h3>Tekenen</h3>
+              <button type="button" class="layer on" data-layer="cad" aria-pressed="true"><i style="background:var(--ink)"></i>Maatvoering</button>
+              <button type="button" class="layer" data-layer="uitzet" aria-pressed="false"><i style="background:#c0392b"></i>Uitzetpunten</button>
+            </div>
+          </aside>
+
+          <div class="map-wrap">
+            <svg class="map" id="map" viewBox="0 0 800 560" role="img" aria-label="Kaartuitsnede met BGT-vlakken, BAG-panden, BOR-beheerobjecten, leidingen en uitzetpunten">
+              <rect x="0" y="0" width="800" height="560" fill="var(--white)" />
+              <path stroke="var(--line)" stroke-width="0.5" d="M0 100H800M0 200H800M0 300H800M0 400H800M0 500H800M100 0V560M200 0V560M300 0V560M400 0V560M500 0V560M600 0V560M700 0V560" />
+              <g data-group="bgt">
+                <path class="obj water" data-cls="water" data-info="Waterdeel|BGT|Type: watergang|Status: bestaand" d="M0 372 C 160 356, 320 392, 480 374 S 700 352, 800 364 L800 452 C 640 466, 400 444, 200 462 S 40 452, 0 458 Z" />
+                <path class="obj road" data-cls="maaiveld" data-info="Wegdeel|BGT|Functie: fietspad|Fysiek voorkomen: open verharding" d="M0 470 C 200 474, 400 456, 800 464 L800 490 C 400 482, 200 500, 0 496 Z" />
+                <path class="obj parcel" data-cls="vegetatie" data-info="Begroeid terreindeel|BGT|Fysiek voorkomen: grasland agrarisch|Status: bestaand" d="M0 506 C 200 510, 400 492, 800 500 L800 560 L0 560 Z" />
+                <path class="obj parcel" data-cls="vegetatie" data-info="Begroeid terreindeel|BGT|Fysiek voorkomen: grasland overig|Status: bestaand" d="M16 16 L404 16 L402 240 L16 256 Z" />
+                <path class="obj parcel" data-cls="vegetatie" data-info="Begroeid terreindeel|BGT|Fysiek voorkomen: groenvoorziening|Status: bestaand" d="M472 16 L784 16 L784 222 L470 236 Z" />
+                <path class="obj parcel" data-cls="vegetatie" data-info="Begroeid terreindeel|BGT|Fysiek voorkomen: struiken|Status: bestaand" d="M16 318 L380 304 L380 340 C 260 344, 120 336, 16 350 Z" />
+                <path class="obj bare" data-cls="maaiveld" data-info="Onbegroeid terreindeel|BGT|Fysiek voorkomen: erf|Status: bestaand" d="M400 302 L784 290 L784 330 C 600 348, 500 346, 400 342 Z" />
+                <path class="obj road" data-cls="maaiveld" data-info="Wegdeel|BGT|Functie: rijbaan lokale weg|Fysiek voorkomen: gesloten verharding" d="M0 262 L800 236 L800 276 L0 302 Z" />
+                <path class="obj road" data-cls="maaiveld" data-info="Wegdeel|BGT|Functie: fietspad|Fysiek voorkomen: open verharding" d="M420 0 L456 0 L454 240 L418 244 Z" />
+              </g>
+              <g data-group="bag">
+                <path class="obj pand" data-cls="gebouw" data-info="Pand|BAG|Bouwjaar: 1998|Status: pand in gebruik|Adres: Kanaalweg 12" d="M60 60 L210 60 L210 170 L60 170 Z" />
+                <path class="obj pand" data-cls="gebouw" data-info="Pand|BAG|Bouwjaar: 2004|Status: pand in gebruik|Adres: Kanaalweg 14" d="M240 80 L330 80 L330 190 L240 190 Z" />
+                <path class="obj pand" data-cls="gebouw" data-info="Pand|BAG|Bouwjaar: 2021|Status: pand in gebruik|Adres: Polderlaan 3" d="M520 50 L660 50 L660 150 L520 150 Z" />
+                <path class="obj pand" data-cls="gebouw" data-info="Pand|BAG|Bouwjaar: 2019|Status: pand in gebruik|Adres: Polderlaan 5" d="M690 70 L760 70 L760 160 L690 160 Z" />
+                <path class="obj pand new" data-cls="gebouw" data-info="Pand|BAG|Bouwjaar: 2026|Status: bouw gestart|Adres: Polderlaan 7" d="M520 296 L640 292 L640 330 L520 334 Z" />
+                <text class="hn" x="128" y="120">12</text>
+                <text class="hn" x="277" y="140">14</text>
+                <text class="hn" x="586" y="105">3</text>
+                <text class="hn" x="720" y="120">5</text>
+                <text class="hn" x="574" y="318">7</text>
+              </g>
+              <g data-group="bor">
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Tilia cordata|Conditie: goed|Snoeicyclus: 3 jaar" cx="50" cy="326" r="9" />
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Acer campestre|Conditie: redelijk|Snoeicyclus: 3 jaar" cx="125" cy="322" r="9" />
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Quercus robur|Conditie: goed|Snoeicyclus: 4 jaar" cx="200" cy="318" r="9" />
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Tilia cordata|Conditie: goed|Snoeicyclus: 3 jaar" cx="275" cy="315" r="9" />
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Betula pendula|Conditie: matig|Snoeicyclus: 2 jaar" cx="740" cy="196" r="9" />
+                <circle class="obj tree" data-info="Boom|BOR|Soort: Betula pendula|Conditie: goed|Snoeicyclus: 2 jaar" cx="500" cy="200" r="9" />
+                <rect class="obj lamp" data-info="Lichtmast|BOR|Hoogte: 6 m|Armatuur: LED|Beheerder: gemeente" x="96" y="250" width="9" height="9" />
+                <rect class="obj lamp" data-info="Lichtmast|BOR|Hoogte: 6 m|Armatuur: LED|Beheerder: gemeente" x="296" y="245" width="9" height="9" />
+                <rect class="obj lamp" data-info="Lichtmast|BOR|Hoogte: 8 m|Armatuur: LED|Beheerder: gemeente" x="516" y="239" width="9" height="9" />
+                <rect class="obj lamp" data-info="Lichtmast|BOR|Hoogte: 8 m|Armatuur: LED|Beheerder: gemeente" x="716" y="234" width="9" height="9" />
+                <rect class="obj bank" data-info="Zitbank|BOR|Materiaal: hardhout|Conditie: goed" x="150" y="350" width="22" height="7" />
+              </g>
+              <g data-group="kl" class="off">
+                <path class="obj pipe pipe-elec" data-info="Elektriciteitskabel|Leidingen|Soort: middenspanning 10 kV|Diepte: 0,8 m -mv|Beheerder: netbeheerder" d="M0 265.0 L800 239.0" />
+                <path class="obj pipe pipe-gas" data-info="Gasleiding|Leidingen|Materiaal: PE 110, 100 mbar|Diepte: 0,8 m -mv|Beheerder: netbeheerder" d="M0 270.0 L800 244.0" />
+                <path class="obj pipe pipe-water" data-info="Drinkwaterleiding|Leidingen|Materiaal: PVC 110|Diepte: 1,0 m -mv|Beheerder: waterbedrijf" d="M0 291.0 L800 265.0" />
+                <path class="obj pipe pipe-warmte" data-info="Warmteleiding|Leidingen|Soort: aanvoer en retour, DN 80|Diepte: 0,9 m -mv|Beheerder: warmtenet" d="M0 297.0 L800 271.0" />
+                <path class="obj pipe pipe-water pipe-thin" data-info="Huisaansluiting drinkwater|Leidingen|Materiaal: PE 32|Diepte: 0,8 m -mv|Adres: Kanaalweg 12" d="M135 286.6 L135 170" />
+                <path class="obj pipe pipe-water pipe-thin" data-info="Huisaansluiting drinkwater|Leidingen|Materiaal: PE 32|Diepte: 0,8 m -mv|Adres: Kanaalweg 14" d="M285 281.7 L285 190" />
+                <path class="obj pipe pipe-water pipe-thin" data-info="Huisaansluiting drinkwater|Leidingen|Materiaal: PE 32|Diepte: 0,8 m -mv|Adres: Polderlaan 3" d="M590 271.8 L590 150" />
+                <path class="obj pipe pipe-gas pipe-thin" data-info="Huisaansluiting gas|Leidingen|Materiaal: PE 32|Diepte: 0,6 m -mv|Adres: Kanaalweg 12" d="M110 266.4 L110 170" />
+                <path class="obj pipe pipe-gas pipe-thin" data-info="Huisaansluiting gas|Leidingen|Materiaal: PE 32|Diepte: 0,6 m -mv|Adres: Polderlaan 3" d="M560 251.8 L560 150" />
+                <rect class="obj valve" data-info="Afsluiter|Leidingen|Drinkwater, schuifafsluiter|Diameter: 110 mm" x="381" y="273.5" width="10" height="10" transform="rotate(45 386 278.5)" />
+              </g>
+              <g data-group="riool" class="off">
+                <path class="obj sewer sewer-dwa" data-info="Streng D01–D02|Riolering|Afvalwater (DWA), beton 300 mm|Lengte: 20,0 m|Verhang: 6,5 mm/m" d="M60 275.1 L260 268.6" />
+                <path class="obj sewer sewer-dwa" data-info="Streng D02–D03|Riolering|Afvalwater (DWA), beton 300 mm|Lengte: 20,0 m|Verhang: 6,5 mm/m" d="M260 268.6 L460 262.1" />
+                <path class="obj sewer sewer-dwa" data-info="Streng D03–D04|Riolering|Afvalwater (DWA), beton 300 mm|Lengte: 20,0 m|Verhang: 6,5 mm/m" d="M460 262.1 L660 255.6" />
+                <path class="obj sewer sewer-hwa" data-info="Streng H01–H02|Riolering|Hemelwater (HWA), PVC 400 mm|Lengte: 20,0 m|Verhang: 4,0 mm/m" d="M160 278.8 L360 272.3" />
+                <path class="obj sewer sewer-hwa" data-info="Streng H02–H03|Riolering|Hemelwater (HWA), PVC 400 mm|Lengte: 20,0 m|Verhang: 4,0 mm/m" d="M360 272.3 L560 265.8" />
+                <path class="obj sewer sewer-hwa" data-info="Streng H03–H04|Riolering|Hemelwater (HWA), PVC 400 mm|Lengte: 20,0 m|Verhang: 4,0 mm/m" d="M560 265.8 L760 259.3" />
+                <path class="obj sewer sewer-hwa" data-info="Uitlaatleiding|Riolering|Hemelwater naar oppervlaktewater|Materiaal: PVC 400 mm" d="M760 259.3 L760 352" />
+                <path class="obj outlet" data-info="Uitlaat|Riolering|Hemelwater loost op de watergang|BOB: -1,22 m NAP" d="M752 352 L768 352 L760 364 Z" />
+                <path class="sewer-lead" d="M210 293.2 L210 277.2" />
+                <rect class="obj kolk" data-info="Kolk|Riolering|Straatkolk, vangt regenwater op|Aangesloten op: hemelwaterriool" x="206" y="289.2" width="8" height="8" />
+                <path class="sewer-lead" d="M410 286.7 L410 270.7" />
+                <rect class="obj kolk" data-info="Kolk|Riolering|Straatkolk, vangt regenwater op|Aangesloten op: hemelwaterriool" x="406" y="282.7" width="8" height="8" />
+                <path class="sewer-lead" d="M610 280.2 L610 264.2" />
+                <rect class="obj kolk" data-info="Kolk|Riolering|Straatkolk, vangt regenwater op|Aangesloten op: hemelwaterriool" x="606" y="276.2" width="8" height="8" />
+                <circle class="obj manhole manhole-dwa" data-info="Put D01|Riolering|Afvalwater (DWA)|Maaiveld: +0,42 m NAP|BOB: -1,18 m NAP|Diepte: 1,60 m" cx="60" cy="275.1" r="5.5" />
+                <circle class="obj manhole manhole-dwa" data-info="Put D02|Riolering|Afvalwater (DWA)|Maaiveld: +0,38 m NAP|BOB: -1,31 m NAP|Diepte: 1,69 m" cx="260" cy="268.6" r="5.5" />
+                <circle class="obj manhole manhole-dwa" data-info="Put D03|Riolering|Afvalwater (DWA)|Maaiveld: +0,35 m NAP|BOB: -1,44 m NAP|Diepte: 1,79 m" cx="460" cy="262.1" r="5.5" />
+                <circle class="obj manhole manhole-dwa" data-info="Put D04|Riolering|Afvalwater (DWA)|Maaiveld: +0,31 m NAP|BOB: -1,57 m NAP|Diepte: 1,88 m" cx="660" cy="255.6" r="5.5" />
+                <circle class="obj manhole manhole-hwa" data-info="Put H01|Riolering|Hemelwater (HWA)|Maaiveld: +0,40 m NAP|BOB: -0,92 m NAP|Diepte: 1,32 m" cx="160" cy="278.8" r="5.5" />
+                <circle class="obj manhole manhole-hwa" data-info="Put H02|Riolering|Hemelwater (HWA)|Maaiveld: +0,36 m NAP|BOB: -1,00 m NAP|Diepte: 1,36 m" cx="360" cy="272.3" r="5.5" />
+                <circle class="obj manhole manhole-hwa" data-info="Put H03|Riolering|Hemelwater (HWA)|Maaiveld: +0,33 m NAP|BOB: -1,08 m NAP|Diepte: 1,41 m" cx="560" cy="265.8" r="5.5" />
+                <circle class="obj manhole manhole-hwa" data-info="Put H04|Riolering|Hemelwater (HWA)|Maaiveld: +0,30 m NAP|BOB: -1,16 m NAP|Diepte: 1,46 m" cx="760" cy="259.3" r="5.5" />
+              </g>
+              <g data-group="cad">
+                <g class="dim">
+                  <path class="draw" d="M60 186 L210 186" /><path d="M60 178 L60 194 M210 178 L210 194" />
+                  <path class="draw" d="M346 80 L346 190" /><path d="M338 80 L354 80 M338 190 L354 190" />
+                  <path class="draw" d="M520 36 L660 36" /><path d="M520 28 L520 44 M660 28 L660 44" />
+                </g>
+                <text x="117" y="204">15,00 m</text>
+                <text x="352" y="140">11,00 m</text>
+                <text x="568" y="26">14,00 m</text>
+              </g>
+              <g data-group="uitzet" class="off" id="uitzet"></g>
+              <g class="hud" aria-hidden="true">
+                <rect x="16" y="536" width="100" height="6" fill="var(--ink)" />
+                <rect x="66" y="536" width="50" height="6" fill="var(--white)" stroke="var(--ink)" />
+                <text x="16" y="530" class="sm">0</text><text x="104" y="530" class="sm">10 m</text>
+                <g transform="translate(770 540)"><path d="M0 -26 L8 0 L0 -6 L-8 0 Z" fill="var(--ink)" /><text x="-4" y="14" class="sm">N</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="identify" id="identify" aria-live="polite">
+          <strong>Probeer maar</strong>
+          <span>klik op een pand, boom, put of meetpunt, of zet een laag aan en uit</span>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="diensten">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Wat ik doe</h2>
+          <p>Mijn werk draait om goede geodata: beheren, controleren en tekenen. Hieronder zie je wat dat in de praktijk betekent.</p>
+        </div>
+        <div class="service-groups">
+          <div class="service-group">
+            <h3 class="group-title">GIS-databeheer</h3>
+            <p class="group-intro">Zorgen dat de basisregistraties en beheerdata kloppen, en dat collega's er makkelijk mee kunnen werken.</p>
+            <div class="services">
+              <article class="service">
+                <h4>BAG en BGT</h4>
+                <p>Ik controleer of panden, wegen en terreindelen goed liggen en kloppen met de bron. Zie ik iets geks, dan zoek ik het uit en stem ik het af met het team.</p>
+                <ul class="tags"><li>BAG</li><li>BGT</li><li>Mutaties</li></ul>
+              </article>
+              <article class="service">
+                <h4>BOR en beheerdata</h4>
+                <p>Beheerpaspoorten vullen voor grijs en groen, data omzetten en conversietabellen afstemmen. Zodat beheerders weten wat er buiten staat.</p>
+                <ul class="tags"><li>I-Asset</li><li>GeoVisia</li><li>Dataconversie</li></ul>
+              </article>
+              <article class="service">
+                <h4>Databeheer en datakwaliteit</h4>
+                <p>Geodata beheren in een geodatabase, delen via WMS en WFS, en controles automatiseren met FME of Python. Ik schrijf op wat ik doe, zodat je team zelf verder kan.</p>
+                <ul class="tags"><li>FME</li><li>Python</li><li>PostgreSQL</li><li>WMS/WFS</li></ul>
+              </article>
+              <article class="service">
+                <h4>Kaarten en analyses</h4>
+                <p>Een beheerder of beleidsmedewerker heeft een vraag, ik maak er een kaart of analyse van. Meestal in ArcGIS Online of ArcGIS Pro, soms een eigen webkaart.</p>
+                <ul class="tags"><li>ArcGIS Online</li><li>ArcGIS Pro</li><li>QGIS</li><li>Field Maps</li></ul>
+              </article>
+            </div>
+          </div>
+          <div class="service-group">
+            <h3 class="group-title">Technisch tekenen</h3>
+            <p class="group-intro">Tekeningen uitwerken in AutoCAD en Civil 3D. Door mijn ervaring als landmeter weet ik hoe ingemeten data in elkaar zit.</p>
+            <div class="services">
+              <article class="service">
+                <h4>Landmeetkundig operator</h4>
+                <p>Uitzettekeningen, matenplannen, bestek- en exploitatietekeningen. Strak getekend en klaar voor de uitvoering.</p>
+                <ul class="tags"><li>AutoCAD</li><li>Civil 3D</li><li>Matenplan</li><li>Bestek</li><li>Exploitatie</li></ul>
+              </article>
+              <article class="service">
+                <h4>Volumes en 3D</h4>
+                <p>Volumeberekeningen van graafwerk en terreinen, ook op basis van drone- en lidardata. Wegontwerp in OpenRoads.</p>
+                <ul class="tags"><li>Civil 3D</li><li>OpenRoads</li><li>Lidar</li></ul>
+              </article>
+              <article class="service">
+                <h4>Rioolmetingen</h4>
+                <p>BOB-metingen, putten en strengen inmeten en rioolinspecties verwerken. Zo klopt je rioolbestand met wat er echt in de grond ligt.</p>
+                <ul class="tags"><li>BOB-metingen</li><li>Rioolinspectie</li><li>Putten en strengen</li></ul>
+              </article>
+              <article class="service">
+                <h4>Van tekening naar GIS</h4>
+                <p>Ingemeten CAD-tekeningen omzetten naar bruikbare GIS-data, zoals ik doe voor de areaalgegevens van een waterbedrijf.</p>
+                <ul class="tags"><li>CAD naar GIS</li><li>Areaalgegevens</li><li>Shapefile</li></ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="clients" aria-label="Organisaties waar ik heb gewerkt">
+      <div class="wrap">
+        <p>Via mijn werkgever werkte ik onder andere voor</p>
+        <ul>
+          <li>Gemeente Landsmeer</li>
+          <li>Gemeente Almere</li>
+          <li>Gemeente Zevenaar</li>
+          <li>Gemeente Rotterdam</li>
+          <li>Utrechtse Heuvelrug</li>
+          <li>WMD</li>
+          <li>Gasunie</li>
+          <li>De Romein, Veendam</li>
+          <li>Renaissance Construction</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="ervaring">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ervaring</h2>
+          <p>Bijna acht jaar meten, tekenen en data beheren, in Nederland en daarvoor in Turkije.</p>
+        </div>
+        <ol class="timeline" reversed>
+          <li class="job">
+            <div class="when">2026 – heden</div>
+            <div class="body">
+              <h3>GIS-databeheerder</h3>
+              <p class="where">Gemeente Landsmeer</p>
+              <ul>
+                <li>Beheer en controle van de geodata van de gemeente, zoals BAG, BGT en BOR</li>
+                <li>Kaarten en analyses voor beheer en beleid</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2026 – heden</div>
+            <div class="body">
+              <h3>Geo/GIS-specialist</h3>
+              <p class="where">Gemeente Zevenaar, WMD, Gemeente Rotterdam, Utrechtse Heuvelrug</p>
+              <ul>
+                <li>Kaarten, analyses en beheerdata voor de openbare ruimte</li>
+                <li>Tekenwerk in AutoCAD en kwaliteitscontroles met Python</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2023 – 2026</div>
+            <div class="body">
+              <h3>Geo/GIS-specialist</h3>
+              <p class="where">Gemeente Almere</p>
+              <ul>
+                <li>Uitzet-, matenplan- en huisnummertekeningen</li>
+                <li>Controle van BAG- en BGT-gegevens</li>
+                <li>Automatische controles met FME</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2020 – 2023</div>
+            <div class="body">
+              <h3>Geo-specialist</h3>
+              <p class="where">Gasunie, De Romein (Veendam), WMD</p>
+              <ul>
+                <li>Volumeberekeningen in Civil 3D, ook op basis van drone- en lidardata</li>
+                <li>Landmeten en tekenwerk in AutoCAD</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <div class="when">2018 – 2020</div>
+            <div class="body">
+              <h3>Landmeter en technisch tekenaar</h3>
+              <p class="where">Onderaannemers van Renaissance Construction, Izmir en Marmaris</p>
+              <ul>
+                <li>Maatvoering en tekenwerk voor 2000+ aluminium kozijnen en 6 glazen gevelconstructies</li>
+                <li>Laatste 6 maanden als site manager</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="over">
+      <div class="wrap about">
+        <img src="images/enes-portret.jpg" alt="Portret van Enes Demir" width="400" height="400" />
+        <div>
+          <h2 style="margin-bottom:20px">Over mij</h2>
+          <p>Ik heb landmeetkunde gestudeerd in Izmir en daarna in Groningen een master gedaan in Smart Systems Engineering. In Turkije stond ik als landmeter op de bouw, in Nederland werk ik vooral voor gemeenten.</p>
+          <p>Wat ik mooi vind aan dit vak? Dat je iets buiten inmeet en het een paar dagen later terugziet op de kaart. Ik werk graag precies, stel liever één vraag te veel dan te weinig en schrijf dingen op, zodat anderen er ook mee verder kunnen.</p>
+          <div class="facts">
+            <div>
+              <h3>Opleiding</h3>
+              <ul>
+                <li>MSc Smart Systems Engineering, Hanze Groningen (2022)</li>
+                <li>BSc Geomatics Engineering, Izmir Katip Çelebi University (2019)</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Cursussen</h3>
+              <ul>
+                <li>Esri: Cartography, Data Management, GIS Basics (2025)</li>
+                <li>Spatial Databases met PostGIS en QGIS (2023)</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Talen</h3>
+              <p>Nederlands en Engels zeer goed, Turks moedertaal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projecten">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projecten</h2>
+          <p>Projecten waar ik aan heb gewerkt, in het veld en achter het scherm. Meer staat in mijn <a href="notities/portfolio.html">portfolio</a>.</p>
+        </div>
+        <div class="projects articles">
+          <article class="project article-card">
+            <img src="images/elektriciteit-poster-2022.jpg" alt="Wereldkaart met de toegang tot elektriciteit per land in 2022" loading="lazy" />
+            <p class="date">GIS-animatie · Wereldbank-data</p>
+            <h3><a href="notities/portfolio.html#elektriciteit">Toegang tot elektriciteit, 1990 tot 2022</a></h3>
+            <p>Een geanimeerde wereldkaart: dertig jaar groei in toegang tot stroom, in minder dan een minuut.</p>
+            <span class="more" aria-hidden="true">Bekijk de animatie</span>
+          </article>
+          <article class="project article-card">
+            <img src="images/ml-poster.jpg" alt="Python-notebook met geluidsclassificatie" loading="lazy" />
+            <p class="date">Python · machine learning</p>
+            <h3><a href="notities/portfolio.html#machine-learning">Geluidsopnames classificeren</a></h3>
+            <p>2000 geluidsopnames ingedeeld in vijf klassen met een Support Vector Machine en k-means.</p>
+            <span class="more" aria-hidden="true">Bekijk het project</span>
+          </article>
+          <article class="project article-card">
+            <img src="images/roof.jpg" alt="Glazen dakconstructie van Hilltown Mall" loading="lazy" />
+            <p class="date">Landmeten · 2018–2020</p>
+            <h3><a href="notities/portfolio.html#hilltown">Glazen dak Hilltown Mall</a></h3>
+            <p>Als hoofdlandmeter zette ik zo'n 2000 glas- en aluminiumdelen uit voor het dak van dit winkelcentrum.</p>
+            <span class="more" aria-hidden="true">Meer in mijn portfolio</span>
+          </article>
+        </div>
+        <p class="all-articles"><a href="projecten/index.html">Alle projecten</a></p>
+      </div>
+    </section>
+
+    <section id="artikelen">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Artikelen</h2>
+          <p>Wat ik de laatste tijd heb geschreven over geo-informatie, meettechniek en software.</p>
+        </div>
+        <div class="projects articles">
+          <article class="project article-card">
+            <img src="notities/media/thumb-geo-nl.jpg" alt="Schema van geo-informatie in Nederland: een gedeeld fundament met tien werkvelden eromheen" loading="lazy" width="900" height="600" />
+            <p class="date">19 november 2026</p>
+            <h3><a href="notities/geo-informatie-nederland.html">Geo-informatie in Nederland: een overzicht</a></h3>
+            <p>Van gemeenten en waterschappen tot het KNMI en de Dienst der Hydrografie: waar geo-informatie overal in zit, en welk fundament al die werkvelden delen.</p>
+            <span class="more" aria-hidden="true">Lees verder</span>
+          </article>
+          <article class="project article-card">
+            <img src="notities/media/thumb-bureaustad.gif" alt="Geanimeerde uitsnede van de kaart De Bureaustad: een bureau van bovenaf, verdeeld in zones" loading="lazy" width="600" height="400" />
+            <p class="date">10 november 2026</p>
+            <h3><a href="notities/bureaustad.html">De Bureaustad: een kaart van mijn bureau</a></h3>
+            <p>Ik besloot het gebied te karteren dat ik het beste ken: mijn eigen bureau. Een stad zonder reistijd, met één koffieknooppunt en een coördinatenstelsel dat altijd klopt.</p>
+            <span class="more" aria-hidden="true">Lees verder</span>
+          </article>
+          <article class="project article-card">
+            <img src="notities/media/thumb-processor.jpg" alt="Schema van een processor die opdrachten uit het geheugen haalt en uitvoert" loading="lazy" width="900" height="600" />
+            <p class="date">7 oktober 2026</p>
+            <h3><a href="notities/processor.html">Van schakelaar tot processor: hoe je laptop rekent</a></h3>
+            <p>Logische poorten om zelf aan te klikken, optellen in bits en wat de processor miljarden keren per seconde doet.</p>
+            <span class="more" aria-hidden="true">Lees verder</span>
+          </article>
+        </div>
+        <p class="all-articles"><a href="notities/index.html">Alle artikelen</a></p>
+      </div>
+    </section>
+
+    <section id="cursussen">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Cursussen</h2>
+          <p>Leer het vak zelf, met kaarten en visualisaties die je zelf bedient.</p>
+        </div>
+        <div class="projects articles">
+          <article class="project article-card">
+            <img src="cursussen/gis-remote-sensing/thumb.png" alt="Startscherm van de cursus GIS en Remote Sensing met gestapelde kaartlagen" loading="lazy" width="1200" height="630" />
+            <p class="date">Interactieve cursus · 15 modules</p>
+            <h3><a href="cursussen/gis-remote-sensing/index.html">GIS & Remote Sensing</a></h3>
+            <p>Van RD en Lambert tot terreinanalyse, satellietbeelden en GNSS. Met live visualisaties, een woordenlijst, praktijkproblemen en projecten.</p>
+            <span class="more" aria-hidden="true">Start de cursus</span>
+          </article>
+          <article class="project article-card">
+            <img src="cursussen/move3/thumb.png" alt="Startscherm van de cursus MOVE3 met een meetnet en foutellipsen" loading="lazy" width="1200" height="630" />
+            <p class="date">Interactieve cursus · 16 modules</p>
+            <h3><a href="cursussen/move3/index.html">MOVE3: netwerken vereffenen en toetsen</a></h3>
+            <p>Van je eerste meetnet tot datasnooping, MDB, BNR, 3D en GNSS. Met een live vereffening, oefendata voor MOVE3 die automatisch wordt nagekeken, twaalf praktijkprojecten en een eindtoets.</p>
+            <span class="more" aria-hidden="true">Start de cursus</span>
+          </article>
+          <article class="project article-card locked" aria-label="FME: van beginner tot expert, binnenkort beschikbaar">
+            <div class="lockwrap"><img src="cursussen/fme/thumb.png" alt="Startscherm van de cursus FME met een workspace waar features doorheen stromen" loading="lazy" width="1200" height="630" /><span class="lockbadge" aria-hidden="true">🔒 Binnenkort</span></div>
+            <p class="date">Interactieve cursus · binnenkort</p>
+            <h3>FME: van beginner tot expert</h3>
+            <p>Van je eerste workspace tot FME Flow. Met experimenten, oefenopdrachten in echte FME die automatisch worden nagekeken, en een eindtoets.</p>
+            <span class="more">🔒 Binnenkort beschikbaar</span>
+          </article>
+        </div>
+        <p class="all-articles"><a href="cursussen/index.html">Alle cursussen</a></p>
+      </div>
+    </section>
+
+    <section id="notities">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Notities</h2>
+          <p>Samenvattingen en aantekeningen over mijn vak. Meer staat bij <a href="notities/index.html">alle artikelen</a>.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <img src="notities/imu-ahrs-ins.svg" alt="Schema van IMU, AHRS en INS" loading="lazy" style="object-fit:contain;background:var(--white)" />
+            <h3>IMU, AHRS en INS</h3>
+            <p>Wat is het verschil, en waarom doet het ertoe bij drone- en lidardata? Mijn samenvatting.</p>
+            <a href="notities/imu-ahrs-ins.html">Lees de notitie</a>
+          </article>
+          <article class="project">
+            <img src="images/thisisengineering-raeng-mWc8xsxFCLc-unsplash.jpg" alt="Werkplek met kaarten" loading="lazy" />
+            <h3>GeoAI</h3>
+            <p>Mijn aantekeningen bij een paper over AI in de geomatica.</p>
+            <a href="notities/geoai.html">Lees de notitie</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <svg class="tachy" viewBox="0 0 340 270" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 150 L44 258 M100 150 L156 258 M100 150 L104 262" />
+            <path d="M60 228 L72 234 M140 228 L128 234" />
+            <rect x="70" y="140" width="60" height="10" rx="2" />
+            <rect x="84" y="128" width="32" height="12" rx="2" />
+            <path d="M78 128 V64 M122 128 V64 M78 112 H122" />
+            <rect x="90" y="115" width="20" height="9" rx="1.5" />
+            <circle cx="100" cy="78" r="15" />
+            <path d="M64 72 H86 M114 72 H138 M64 84 H86 M114 84 H138 M64 72 V84 M138 70 V86" />
+            <path d="M82 58 Q100 42 118 58" />
+            <path d="M100 150 V262" stroke-dasharray="3 5" stroke-width="1" />
+            <path d="M138 78 L292 92" stroke-dasharray="6 6" stroke-width="1" />
+            <path d="M296 92 V258 M290 258 H302" />
+            <circle cx="296" cy="92" r="9" />
+            <path d="M296 86 L301 95 H291 Z" />
+            <rect x="291" y="128" width="10" height="16" rx="2" />
+            <path d="M286 258 L280 262 M306 258 L312 262" />
+          </g>
+        </svg>
+        <h2>Contact</h2>
+        <p>Wil je praten over geo-informatie, een van mijn artikelen of een cursus? Stuur me een bericht.</p>
+        <ul class="contact-list">
+          <li><span>E-mail</span><a href="mailto:enesdemirpersonal@gmail.com">enesdemirpersonal@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/enesdemirln">linkedin.com/in/enesdemirln</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:enesdemirpersonal@gmail.com">enesdemirpersonal@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><img src="logo-mark.svg" alt="" width="22" height="22" style="vertical-align:-6px;margin-right:8px" />&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://medium.com/@enesdemirpersonal">Medium</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.getElementById('map');
+      var box = document.getElementById('identify');
+      var coords = document.getElementById('coords');
+      var X0 = 233000, Y0 = 557460, S = 0.1;
+      var current = null;
+      function fmt(n) { return n.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+      function rd(x, y) { return { x: X0 + x * S, y: Y0 - y * S }; }
+      function show(parts) {
+        box.innerHTML = '';
+        var t = document.createElement('strong'); t.textContent = parts[0]; box.appendChild(t);
+        var b = document.createElement('span'); b.className = 'src'; b.textContent = parts[1]; box.appendChild(b);
+        parts.slice(2).forEach(function (x) { var s = document.createElement('span'); s.textContent = x; box.appendChild(s); });
+      }
+      function makePickable(el) {
+        el.setAttribute('tabindex', '0');
+        function pick() {
+          if (current) current.classList.remove('sel');
+          current = el; el.classList.add('sel');
+          show(el.dataset.info.split('|'));
+        }
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      }
+
+      // Uitzetpunten op de hoeken van de panden
+      var uitzet = document.getElementById('uitzet');
+      var pts = [[60,60],[210,60],[210,170],[60,170],[520,50],[660,50],[660,150],[520,150]];
+      pts.forEach(function (p, i) {
+        var g = document.createElementNS(NS, 'g');
+        var c = rd(p[0], p[1]);
+        var hit = document.createElementNS(NS, 'circle');
+        hit.setAttribute('cx', p[0]); hit.setAttribute('cy', p[1]); hit.setAttribute('r', 9);
+        hit.setAttribute('class', 'obj stake-hit');
+        hit.dataset.info = 'Uitzetpunt P' + (i + 1) + '|Uitzetten|X ' + fmt(c.x) + '|Y ' + fmt(c.y) + '|Stelsel: RD New';
+        var cross = document.createElementNS(NS, 'path');
+        cross.setAttribute('d', 'M' + (p[0]-6) + ' ' + (p[1]-6) + 'L' + (p[0]+6) + ' ' + (p[1]+6) + 'M' + (p[0]+6) + ' ' + (p[1]-6) + 'L' + (p[0]-6) + ' ' + (p[1]+6));
+        cross.setAttribute('class', 'stake');
+        var lbl = document.createElementNS(NS, 'text');
+        lbl.setAttribute('x', p[0] + 7); lbl.setAttribute('y', p[1] - 6);
+        lbl.setAttribute('class', 'stake-lbl'); lbl.textContent = 'P' + (i + 1);
+        g.appendChild(cross); g.appendChild(lbl); g.appendChild(hit);
+        uitzet.appendChild(g);
+      });
+
+      svg.querySelectorAll('.obj').forEach(makePickable);
+
+      // Laagbediening
+      document.querySelectorAll('.layer').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var on = btn.classList.toggle('on');
+          btn.setAttribute('aria-pressed', on);
+          svg.querySelector('[data-group="' + btn.dataset.layer + '"]').classList.toggle('off', !on);
+        });
+      });
+      function setLayer(name, on) {
+        var btn = document.querySelector('.layer[data-layer="' + name + '"]');
+        if (btn.classList.contains('on') !== on) btn.click();
+      }
+
+      // Coördinaten onder de muis
+      svg.addEventListener('mousemove', function (e) {
+        var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        var m = pt.matrixTransform(svg.getScreenCTM().inverse());
+        var c = rd(m.x, m.y);
+        coords.textContent = 'RD X ' + fmt(c.x) + '  Y ' + fmt(c.y);
+      });
+
+    })();
+  </script>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="assets/geo/vendor/d3-array.min.js"></script>
+  <script src="assets/geo/vendor/d3-geo.min.js"></script>
+  <script src="assets/geo/vendor/topojson-client.min.js"></script>
+  <script src="assets/geo/globe.js" defer></script>
+  <script src="assets/geo/geo-motion.js" defer></script>
+</body>
 </html>
