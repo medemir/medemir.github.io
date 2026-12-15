@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <title>Mijn woordenschat, Enes Demir</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#14213d" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../notities/notes.css" />
+  <style>
+    :root { --red: #c0392b; --red-soft: #f6e1de; --amber: #b7791f; --amber-soft: #f7ecd6; }
+    [hidden] { display: none !important; }
+    button { font: inherit; }
+    .app { max-width: 920px; margin: 0 auto; padding: 32px 20px 96px; }
+
+    /* login */
+    .gate { max-width: 420px; margin: 10vh auto 96px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 32px; }
+    .gate h1 { font-size: 1.8rem; margin: 0 0 6px; }
+    .gate p { color: var(--ink-soft); margin: 0 0 20px; }
+    label.lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+    input.txt, textarea.txt, select.txt { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); }
+    textarea.txt { min-height: 96px; resize: vertical; }
+    input.txt:focus, textarea.txt:focus, select.txt:focus { outline: 2px solid var(--polder); border-color: var(--polder); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; text-decoration: none; line-height: 1.2; }
+    .btn:hover { filter: brightness(1.15); }
+    .btn.ghost { background: var(--white); color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { border-color: var(--ink); filter: none; }
+    .btn.green { background: var(--polder); border-color: var(--polder); }
+    .btn.red { background: var(--red); border-color: var(--red); }
+    .btn.amber { background: var(--amber); border-color: var(--amber); }
+    .btn.sm { padding: 6px 11px; font-size: .9rem; }
+    .btn[disabled] { opacity: .55; cursor: wait; }
+    .gate .btn { width: 100%; margin-top: 14px; padding: 12px; }
+    .err { color: var(--red); font-weight: 600; min-height: 1.4em; margin: 10px 0 0; }
+
+    /* header + tabs */
+    .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .top h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 115; }
+    .top p { margin: 4px 0 0; color: var(--ink-soft); }
+    .top .acts { display: flex; gap: 8px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 26px; position: sticky; top: 0; background: var(--paper); z-index: 5; }
+    .tabs button { flex: none; border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 20px; padding: 7px 15px; font-weight: 600; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .tabs .cnt { font-weight: 500; opacity: .7; margin-left: 4px; }
+
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    .card h2 { font-size: 1.3rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+    .muted { color: var(--ink-soft); }
+    .small { font-size: .9rem; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* dashboard */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .stat b { display: block; font-size: 1.7rem; line-height: 1.1; font-variation-settings: "wdth" 110; }
+    .stat span { color: var(--ink-soft); font-size: .88rem; }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
+    .hero-practice { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hero-practice h2 { color: #fff; }
+    .hero-practice p { color: #d6dbe6; margin: 0 0 16px; }
+    .hero-practice .btn { background: #fff; color: var(--ink); border-color: #fff; }
+    .hero-practice .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+    .week { display: flex; gap: 6px; margin-top: 6px; }
+    .week div { flex: 1; text-align: center; font-size: .78rem; color: var(--ink-soft); }
+    .week i { display: block; height: 34px; border-radius: 6px; background: var(--polder-soft); margin-bottom: 4px; position: relative; overflow: hidden; }
+    .week i em { position: absolute; left: 0; right: 0; bottom: 0; background: var(--polder); }
+
+    /* lookup */
+    .dir { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .dir button { border: 0; background: var(--white); padding: 7px 13px; cursor: pointer; font-weight: 600; color: var(--ink-soft); }
+    .dir button[aria-pressed="true"] { background: var(--polder); color: #fff; }
+    .searchrow { display: flex; gap: 8px; }
+    .searchrow .txt { font-size: 1.15rem; }
+    .result .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .result .word { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; }
+    .pill { display: inline-block; font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 20px; background: var(--polder-soft); color: var(--polder); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.ink { background: #e6e9f0; color: var(--ink); }
+    .tr { display: grid; grid-template-columns: 74px 1fr; gap: 6px 12px; align-items: center; margin: 14px 0; }
+    .tr .flag { font-weight: 700; font-size: .85rem; color: var(--ink-soft); }
+    .defs { margin: 6px 0 0; padding-left: 1.2em; }
+    .defs li { margin-bottom: 6px; }
+    .defs .ex { display: block; color: var(--ink-soft); font-style: italic; font-size: .93rem; }
+    .linkrow { font-size: .9rem; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .speak { border: 1px solid var(--line); background: var(--white); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; flex: none; }
+    .speak:hover { border-color: var(--polder); }
+    .note-box { background: var(--paper); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--polder); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* verbs */
+    table.conj { border-collapse: collapse; width: 100%; font-size: .95rem; margin-top: 6px; }
+    table.conj th, table.conj td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.conj th { font-weight: 600; color: var(--ink-soft); width: 34%; }
+    .vform { font-weight: 700; }
+    .expl { display: grid; gap: 8px; margin-top: 12px; }
+    .expl div { border-left: 3px solid var(--polder); padding: 4px 0 4px 12px; }
+    .expl b.lang { display: inline-block; min-width: 28px; font-size: .8rem; color: var(--ink-soft); }
+    .vtoggle { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; margin-top: 8px; }
+
+    /* lists */
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar .txt { flex: 1; min-width: 180px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chips button { border: 1px solid var(--line); background: var(--white); border-radius: 20px; padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: .88rem; color: var(--ink); }
+    .chips button[aria-pressed="true"] { background: var(--polder); border-color: var(--polder); color: #fff; }
+    .items { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .items > li { border-bottom: 1px solid var(--line); }
+    .items .it { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 14px 4px; background: none; border: 0; text-align: left; cursor: pointer; color: var(--ink); }
+    .items .it:hover .nl { color: var(--polder); }
+    .items .nl { font-weight: 700; font-size: 1.1rem; }
+    .items .nl small { font-weight: 500; color: var(--ink-soft); }
+    .items .sub { color: var(--ink-soft); font-size: .93rem; grid-column: 1; }
+    .dots { display: flex; gap: 3px; align-items: center; grid-row: 1 / span 2; grid-column: 2; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .dots i.on { background: var(--polder); }
+    .detail { padding: 4px 4px 20px; }
+    .empty { text-align: center; padding: 40px 10px; color: var(--ink-soft); }
+
+    /* practice */
+    .practice { max-width: 620px; margin: 0 auto; }
+    .pbar { height: 8px; background: var(--polder-soft); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+    .pbar i { display: block; height: 100%; background: var(--polder); transition: width .3s; }
+    .qcard { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 30px 26px; text-align: center; }
+    .qcard .kind { font-size: .82rem; font-weight: 700; color: var(--polder); text-transform: uppercase; letter-spacing: .06em; }
+    .qcard .q { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 800; margin: 12px 0 6px; line-height: 1.2; }
+    .qcard .q.sent { font-size: clamp(1.15rem, 3.5vw, 1.45rem); font-weight: 700; }
+    .qcard .hint { color: var(--ink-soft); }
+    .qcard .answer { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); }
+    .qcard .answer .a { font-size: 1.5rem; font-weight: 800; color: var(--polder); }
+    .qcard input.txt { text-align: center; font-size: 1.2rem; margin-top: 16px; }
+    .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .feedback { font-weight: 700; margin-top: 12px; }
+    .feedback.ok { color: var(--polder); }
+    .feedback.no { color: var(--red); }
+    .keys { font-size: .82rem; color: var(--ink-soft); text-align: center; margin-top: 12px; }
+
+    /* guide */
+    .guide h3 { margin-top: 22px; }
+    .guide .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .guide .tri div { background: var(--paper); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+    .guide .tri b { display: block; font-size: .8rem; color: var(--ink-soft); margin-bottom: 4px; }
+    @media (max-width: 720px) { .guide .tri { grid-template-columns: 1fr; } }
+    .kof { font-size: 1.4rem; font-weight: 800; letter-spacing: .08em; color: var(--polder); }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 600; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    dialog { border: 1px solid var(--line); border-radius: 14px; padding: 24px; max-width: 480px; width: calc(100% - 32px); }
+    dialog::backdrop { background: rgba(20,33,61,.45); }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Vakgebied</a></li>
+        <li><a href="../index.html#ervaring">Ervaring</a></li>
+        <li><a href="../index.html#over">Over mij</a></li>
+        <li><a href="../projecten/index.html">Projecten</a></li>
+        <li><a href="../notities/index.html">Artikelen</a></li>
+        <li><a href="../cursussen/index.html">Cursussen</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- login -->
+  <form class="gate" id="gate" hidden>
+    <h1>🔒 Mijn woordenschat</h1>
+    <p>Privé. Log in met je wachtwoord.</p>
+    <label class="lbl" for="pw">Wachtwoord</label>
+    <input class="txt" id="pw" type="password" autocomplete="current-password" required />
+    <button class="btn" id="login" type="submit">Inloggen</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+
+  <main class="app" id="app" hidden>
+    <div class="top">
+      <div>
+        <h1>Mijn woordenschat</h1>
+        <p>Nederlands leren via Turks en Engels · elke dag een beetje</p>
+      </div>
+      <div class="acts">
+        <button class="btn ghost sm" id="settingsBtn" type="button">⚙ Instellingen</button>
+        <button class="btn ghost sm" id="lockBtn" type="button">🔒 Uitloggen</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="vandaag" aria-selected="true">Vandaag</button>
+      <button role="tab" data-tab="zoeken">＋ Opzoeken</button>
+      <button role="tab" data-tab="zin">Zin vertalen</button>
+      <button role="tab" data-tab="woorden">Woorden<span class="cnt" id="cntW"></span></button>
+      <button role="tab" data-tab="zinnen">Zinnen<span class="cnt" id="cntS"></span></button>
+      <button role="tab" data-tab="uitleg">Uitleg werkwoorden</button>
+    </div>
+
+    <!-- VANDAAG -->
+    <section data-panel="vandaag">
+      <div class="stats" id="stats"></div>
+      <div class="card hero-practice" id="practiceStart"></div>
+      <div class="card" id="practiceBox" hidden></div>
+      <div class="card">
+        <h2>Deze week</h2>
+        <div class="week" id="week"></div>
+      </div>
+    </section>
+
+    <!-- ZOEKEN -->
+    <section data-panel="zoeken" hidden>
+      <div class="card">
+        <h2>Woord opzoeken en opslaan</h2>
+        <div class="dir" id="wDir" role="group" aria-label="Taal van het woord">
+          <button type="button" data-l="nl" aria-pressed="true">Nederlands</button>
+          <button type="button" data-l="tr" aria-pressed="false">Türkçe</button>
+          <button type="button" data-l="en" aria-pressed="false">English</button>
+        </div>
+        <form class="searchrow" id="wForm">
+          <input class="txt" id="wInput" placeholder="Typ een woord, bijv. lopen, huis, gezellig" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button class="btn green" type="submit">Zoeken</button>
+        </form>
+        <p class="muted small" style="margin:8px 0 0">Typ je in het Turks of Engels? Dan zoek ik het Nederlandse woord erbij.</p>
+      </div>
+      <div id="wResult"></div>
+    </section>
+
+    <!-- ZIN -->
+    <section data-panel="zin" hidden>
+      <div class="card">
+        <h2>Zin vertalen</h2>
+        <div class="dir" id="sDir" role="group" aria-label="Taal van de zin">
+          <button type="button" data-l="nl" aria-pressed="true">Nederlands</button>
+          <button type="button" data-l="tr" aria-pressed="false">Türkçe</button>
+          <button type="button" data-l="en" aria-pressed="false">English</button>
+        </div>
+        <form id="sForm">
+          <textarea class="txt" id="sInput" placeholder="Bijv.: Ik heb gisteren mijn collega gebeld over de BGT-mutaties."></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn green" type="submit">Vertalen</button></div>
+        </form>
+      </div>
+      <div id="sResult"></div>
+    </section>
+
+    <!-- WOORDEN -->
+    <section data-panel="woorden" hidden>
+      <div class="toolbar">
+        <input class="txt" id="wSearch" placeholder="Zoek in je woorden (NL, TR of EN)" />
+        <select class="txt" id="wSort" style="max-width:200px">
+          <option value="new">Nieuwste eerst</option>
+          <option value="az">A tot Z</option>
+          <option value="hard">Moeilijkste eerst</option>
+        </select>
+      </div>
+      <div class="chips" id="wChips">
+        <button type="button" data-f="" aria-pressed="true">Alles</button>
+        <button type="button" data-f="verb" aria-pressed="false">Werkwoorden</button>
+        <button type="button" data-f="noun" aria-pressed="false">Zelfstandige naamwoorden</button>
+        <button type="button" data-f="adj" aria-pressed="false">Bijvoeglijke naamwoorden</button>
+        <button type="button" data-f="other" aria-pressed="false">Overig</button>
+        <button type="button" data-f="hard" aria-pressed="false">Moeilijk voor mij</button>
+      </div>
+      <ul class="items" id="wList"></ul>
+    </section>
+
+    <!-- ZINNEN -->
+    <section data-panel="zinnen" hidden>
+      <div class="toolbar"><input class="txt" id="sSearch" placeholder="Zoek in je zinnen" /></div>
+      <ul class="items" id="sList"></ul>
+    </section>
+
+    <!-- UITLEG -->
+    <section data-panel="uitleg" hidden>
+      <div class="card guide" id="guide"></div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <h2 style="margin-bottom:12px">Instellingen</h2>
+    <label class="lbl" for="goal">Dagdoel (aantal oefeningen)</label>
+    <select class="txt" id="goal"><option>10</option><option>15</option><option>20</option><option>30</option><option>50</option></select>
+    <h3 style="margin:20px 0 6px">Back-up</h3>
+    <p class="muted small" style="margin:0 0 10px">Je woorden worden versleuteld bewaard in deze browser, op dit apparaat. Maak af en toe een back-up, of zet hem over naar je telefoon of een andere computer. De back-up is ook versleuteld met je wachtwoord.</p>
+    <div class="row">
+      <button class="btn ghost sm" type="button" id="exportBtn">⬇ Back-up downloaden</button>
+      <label class="btn ghost sm" style="cursor:pointer">⬆ Back-up terugzetten<input type="file" id="importFile" accept=".json,application/json" hidden /></label>
+      <button class="btn ghost sm" type="button" id="csvBtn">CSV voor Excel</button>
+    </div>
+    <p class="muted small" id="lastBackup" style="margin:8px 0 0"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:22px"><button class="btn" type="button" id="settingsClose">Klaar</button></div>
+  </dialog>
+
+  <script>
+  "use strict";
+  const LOCK = {"salt":"/M9BAc4NO4P2aFw3HKfP6A==","it":400000,"iv":"LSrXjkuEJOxdwj3A","ct":"dZGnTdzRt5X3l3woCG56hZVVmowHs6yexBSzyj6zqw=="};
+  const STORE = "woordenschat-v1", SKEY = "woordenschat-key";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const b64 = u => { let s = ""; u = new Uint8Array(u); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function toast(msg) { document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+  /* ---------- versleutelde opslag ---------- */
+  let KEY = null, DB = null;
+  const emptyDB = () => ({ v: 1, words: [], sentences: [], days: {}, goal: 20, lastBackup: null });
+  async function deriveKey(pw) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(LOCK.salt), iterations: LOCK.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+  }
+  async function checkKey(key) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(LOCK.iv) }, key, unb64(LOCK.ct));
+    return new TextDecoder().decode(pt) === "woordenschat-ok";
+  }
+  async function encryptObj(obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, KEY, new TextEncoder().encode(JSON.stringify(obj)));
+    return { app: "woordenschat", v: 1, iv: b64(iv), ct: b64(ct) };
+  }
+  async function decryptObj(box) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv) }, KEY, unb64(box.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  let saveTimer = null;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(async () => { try { localStorage.setItem(STORE, JSON.stringify(await encryptObj(DB))); } catch (e) { toast("Opslaan lukte niet: " + e.message); } }, 150); }
+  async function load() {
+    const raw = localStorage.getItem(STORE);
+    DB = raw ? Object.assign(emptyDB(), await decryptObj(JSON.parse(raw))) : emptyDB();
+  }
+
+  /* ---------- online diensten ---------- */
+  const LANGNAME = { nl: "Nederlands", tr: "Turks", en: "Engels" };
+  async function translate(text, from, to) {
+    const u = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + from + "|" + to;
+    const r = await fetch(u);
+    if (!r.ok) throw new Error("vertaaldienst gaf " + r.status);
+    const j = await r.json();
+    if (j.responseStatus && +j.responseStatus !== 200) throw new Error(j.responseDetails || "vertaaldienst niet beschikbaar");
+    let t = (j.responseData && j.responseData.translatedText || "").trim();
+    // korte woorden: neem de beste menselijke match als die er is
+    if (text.trim().split(/\s+/).length <= 2 && Array.isArray(j.matches)) {
+      const m = j.matches.filter(m => m.translation && +m.quality >= 70 && (m["created-by"] || "") !== "MT").sort((a, b) => (+b.match) - (+a.match))[0];
+      if (m && +m.match >= 0.9) t = m.translation.trim();
+    }
+    if (/^[A-ZÇĞİÖŞÜ\s]+$/.test(t) && t !== text.toUpperCase()) t = t.toLowerCase();
+    return t.replace(/\s+/g, " ");
+  }
+  const POSMAP = { Verb: "verb", Noun: "noun", Adjective: "adj", Adverb: "adv", Preposition: "prep", Pronoun: "pron", Conjunction: "conj", Interjection: "intj", Numeral: "num", Article: "art", Determiner: "det", "Proper noun": "noun", Phrase: "phrase", Particle: "other" };
+  const POSNL = { verb: "werkwoord", noun: "zelfstandig naamwoord", adj: "bijvoeglijk naamwoord", adv: "bijwoord", prep: "voorzetsel", pron: "voornaamwoord", conj: "voegwoord", intj: "tussenwerpsel", num: "telwoord", art: "lidwoord", det: "aanwijzend woord", phrase: "uitdrukking", other: "woord", sent: "zin" };
+  const strip = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
+  async function wiktionary(word) {
+    const r = await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/" + encodeURIComponent(word.replace(/ /g, "_")) + "?redirect=true");
+    if (!r.ok) return [];
+    const j = await r.json(), out = [];
+    for (const sec of j.nl || []) {
+      const pos = POSMAP[sec.partOfSpeech] || "other";
+      for (const d of sec.definitions || []) {
+        const def = strip(d.definition); if (!def) continue;
+        const ex = (d.parsedExamples || []).map(e => strip(e.example) + (e.translation ? " — " + strip(e.translation) : "")).slice(0, 1)[0] || (d.examples || []).map(strip)[0] || "";
+        out.push({ pos, def, ex });
+      }
+    }
+    return out.slice(0, 8);
+  }
+
+  /* ---------- werkwoorden ---------- */
+  // inf: [verleden tijd enkelvoud, meervoud, voltooid deelwoord, hulpwerkwoord h|z|hz]
+  const STRONG = {
+    bakken:["bakte","bakten","gebakken","h"], beginnen:["begon","begonnen","begonnen","z"], bevelen:["beval","bevalen","bevolen","h"], bewegen:["bewoog","bewogen","bewogen","h"], bieden:["bood","boden","geboden","h"], bijten:["beet","beten","gebeten","h"], binden:["bond","bonden","gebonden","h"], blijken:["bleek","bleken","gebleken","z"], blijven:["bleef","bleven","gebleven","z"], breken:["brak","braken","gebroken","hz"], brengen:["bracht","brachten","gebracht","h"], buigen:["boog","bogen","gebogen","h"],
+    denken:["dacht","dachten","gedacht","h"], doen:["deed","deden","gedaan","h"], dragen:["droeg","droegen","gedragen","h"], drijven:["dreef","dreven","gedreven","hz"], drinken:["dronk","dronken","gedronken","h"], dwingen:["dwong","dwongen","gedwongen","h"], eten:["at","aten","gegeten","h"],
+    gaan:["ging","gingen","gegaan","z"], gelden:["gold","golden","gegolden","h"], genieten:["genoot","genoten","genoten","h"], geven:["gaf","gaven","gegeven","h"], gieten:["goot","goten","gegoten","h"], glijden:["gleed","gleden","gegleden","hz"], graven:["groef","groeven","gegraven","h"], grijpen:["greep","grepen","gegrepen","h"],
+    hangen:["hing","hingen","gehangen","h"], hebben:["had","hadden","gehad","h"], heffen:["hief","hieven","geheven","h"], helpen:["hielp","hielpen","geholpen","h"], heten:["heette","heetten","geheten","h"], houden:["hield","hielden","gehouden","h"],
+    kiezen:["koos","kozen","gekozen","h"], kijken:["keek","keken","gekeken","h"], klimmen:["klom","klommen","geklommen","hz"], klinken:["klonk","klonken","geklonken","h"], komen:["kwam","kwamen","gekomen","z"], kopen:["kocht","kochten","gekocht","h"], krijgen:["kreeg","kregen","gekregen","h"], kruipen:["kroop","kropen","gekropen","hz"], kunnen:["kon","konden","gekund","h"],
+    lachen:["lachte","lachten","gelachen","h"], laden:["laadde","laadden","geladen","h"], laten:["liet","lieten","gelaten","h"], lezen:["las","lazen","gelezen","h"], liegen:["loog","logen","gelogen","h"], liggen:["lag","lagen","gelegen","h"], lijden:["leed","leden","geleden","h"], lijken:["leek","leken","geleken","h"], lopen:["liep","liepen","gelopen","hz"],
+    malen:["maalde","maalden","gemalen","h"], meten:["mat","maten","gemeten","h"], moeten:["moest","moesten","gemoeten","h"], mogen:["mocht","mochten","gemogen","h"], nemen:["nam","namen","genomen","h"], prijzen:["prees","prezen","geprezen","h"],
+    rijden:["reed","reden","gereden","hz"], rijzen:["rees","rezen","gerezen","z"], roepen:["riep","riepen","geroepen","h"], ruiken:["rook","roken","geroken","h"],
+    scheiden:["scheidde","scheidden","gescheiden","hz"], schenken:["schonk","schonken","geschonken","h"], schieten:["schoot","schoten","geschoten","h"], schijnen:["scheen","schenen","geschenen","h"], schrijven:["schreef","schreven","geschreven","h"], schrikken:["schrok","schrokken","geschrokken","z"], schuiven:["schoof","schoven","geschoven","hz"], slaan:["sloeg","sloegen","geslagen","h"], slapen:["sliep","sliepen","geslapen","h"], sluiten:["sloot","sloten","gesloten","h"], smelten:["smolt","smolten","gesmolten","z"], snijden:["sneed","sneden","gesneden","h"], spreken:["sprak","spraken","gesproken","h"], springen:["sprong","sprongen","gesprongen","hz"], staan:["stond","stonden","gestaan","h"], steken:["stak","staken","gestoken","h"], stelen:["stal","stalen","gestolen","h"], sterven:["stierf","stierven","gestorven","z"], stijgen:["steeg","stegen","gestegen","z"], stinken:["stonk","stonken","gestonken","h"], strijden:["streed","streden","gestreden","h"],
+    treden:["trad","traden","getreden","hz"], trekken:["trok","trokken","getrokken","hz"], vallen:["viel","vielen","gevallen","z"], vangen:["ving","vingen","gevangen","h"], varen:["voer","voeren","gevaren","hz"], vechten:["vocht","vochten","gevochten","h"], verdwijnen:["verdween","verdwenen","verdwenen","z"], vergeten:["vergat","vergaten","vergeten","hz"], verliezen:["verloor","verloren","verloren","h"], vinden:["vond","vonden","gevonden","h"], vliegen:["vloog","vlogen","gevlogen","hz"], vragen:["vroeg","vroegen","gevraagd","h"], vriezen:["vroor","vroren","gevroren","h"],
+    wassen:["waste","wasten","gewassen","h"], wegen:["woog","wogen","gewogen","h"], werpen:["wierp","wierpen","geworpen","h"], weten:["wist","wisten","geweten","h"], wijzen:["wees","wezen","gewezen","h"], willen:["wilde","wilden","gewild","h"], winnen:["won","wonnen","gewonnen","h"], worden:["werd","werden","geworden","z"],
+    zeggen:["zei","zeiden","gezegd","h"], zenden:["zond","zonden","gezonden","h"], zien:["zag","zagen","gezien","h"], zijn:["was","waren","geweest","z"], zingen:["zong","zongen","gezongen","h"], zinken:["zonk","zonken","gezonken","z"], zitten:["zat","zaten","gezeten","h"], zoeken:["zocht","zochten","gezocht","h"], zullen:["zou","zouden","—","h"], zwemmen:["zwom","zwommen","gezwommen","hz"], zwijgen:["zweeg","zwegen","gezwegen","h"],
+    verschijnen:["verscheen","verschenen","verschenen","z"], overlijden:["overleed","overleden","overleden","z"], vergelijken:["vergeleek","vergeleken","vergeleken","h"]
+  };
+  // werkwoorden met "zijn" (zwak of afgeleid)
+  const ZIJN = new Set(["gebeuren","groeien","verhuizen","slagen","zakken","landen","ontstaan","vertrekken","opstaan","aankomen","terugkomen","meegaan","uitgaan","weggaan","opgroeien","verdwijnen","overlijden","ontsnappen","verbeteren:hz","veranderen:hz","stoppen:hz","trouwen:hz","verdrinken","ontwaken","inslapen","afnemen:hz","toenemen"]);
+  const NOSTRONG = new Set(["ontmoeten"]);
+  const NOSEP = { overleggen:"over", ondernemen:"onder", onderzoeken:"onder", overwegen:"over", overleven:"over", onderhouden:"onder", omarmen:"om", voorkomen:"voor", overtuigen:"over", onderscheiden:"onder", overhandigen:"over" };
+  const PRES = { komen:["kom","komt","komt"], zijn:["ben","bent","is"], hebben:["heb","hebt","heeft"], kunnen:["kan","kunt / kan","kan"], willen:["wil","wilt / wil","wil"], zullen:["zal","zult / zal","zal"], mogen:["mag","mag","mag"], gaan:["ga","gaat","gaat"], staan:["sta","staat","staat"], slaan:["sla","slaat","slaat"], doen:["doe","doet","doet"], zien:["zie","ziet","ziet"] };
+  const SEP = ["terug","samen","binnen","buiten","voorbij","tegen","achter","langs","door","over","onder","voor","weg","mee","aan","af","bij","in","na","om","op","toe","uit","vast","los","neer","rond","thuis","open","dicht","schoon","klaar","kapot","mis"];
+  const INSEP = ["her","ver","ont","be","ge","er"];
+  const BASEWEAK = new Set(["bellen","maken","ruimen","stellen","zetten","wachten","leggen","halen","werken","kloppen","lossen","merken","pakken","passen","vullen","zoeken","ruilen","sturen","leren","tellen","horen","nemen","spelen","wassen","drukken","bouwen","bereiden","geven","vallen","letten","praten","kennen","noemen","raden","schatten","kijken","voeren","nodigen","sluiten","meten","werpen","leiden","delen","wijzen","stappen","vragen","hangen","staan","gaan","komen","lopen","zien","doen","brengen","denken","trekken","houden","schrijven","rijden","leven","dragen","proberen","printen","loggen","checken","scannen","plannen","plaatsen","schakelen","zuigen","treden","slaan","hebben","leveren","richten","lichten","rekenen","tekenen","melden","dienen","sporen","bieden","zenden","geven","schaffen","nemen","volgen","wijken","vragen","sluiten","lopen","zetten","passen","laden","drukken","printen","werpen","tellen","maken"]);
+  const VOW = "aeiouy";
+  function stemOf(inf) {
+    if (PRES[inf]) return PRES[inf][0];
+    if (/iëren$/.test(inf)) return inf.slice(0, -5) + "ieer";
+    if (/eren$/.test(inf) && inf.length > 7 && /(ol|ag|ud|is|ys|ent|ept|str|al|ll|ic|on|ig|ul|it|at|in|rm|ss|ec|ot|ut|uc|iv|im|pret|ar|ur|iz|ec|nd|ns|ps|ct)$/.test(inf.slice(0, -4)) && !/(vind|bewond|mind|hind|verand|herinn|bevord|wand)$/.test(inf.slice(0, -4))) return inf.slice(0, -4) + "eer";
+    let s = inf.endsWith("en") ? inf.slice(0, -2) : inf.slice(0, -1);
+    if (s.length > 1 && s.at(-1) === s.at(-2) && !VOW.includes(s.at(-1))) s = s.slice(0, -1);
+    else {
+      const m = s.match(/([^aeiouy]|^)([aeou])([^aeiouyj])$/);
+      const groups = (s.match(/[aeiouy]+/g) || []).length;
+      const schwa = /[^aeiouy]e[lnr]$/.test(s) && groups > 1;
+      if (m && !schwa && !/(ij|ie|oe|eu|ui|ou|au|ei)$/.test(s.slice(0, -1))) s = s.slice(0, -2) + m[2] + m[2] + m[3];
+    }
+    if (s.endsWith("v")) s = s.slice(0, -1) + "f";
+    if (s.endsWith("z")) s = s.slice(0, -1) + "s";
+    return s;
+  }
+  function splitVerb(inf, forceSep) {
+    if (STRONG[inf] || PRES[inf]) return { pre: "", base: inf, sep: false };
+    if (NOSEP[inf] && forceSep !== true) return { pre: NOSEP[inf], base: inf.slice(NOSEP[inf].length), sep: false, insep: true };
+    if (forceSep === false) { for (const p of SEP) if (inf.startsWith(p) && inf.length - p.length >= 4) return { pre: p, base: inf.slice(p.length), sep: false, insep: true }; return insep(inf); }
+    for (const p of SEP) {
+      if (inf.startsWith(p)) {
+        const rest = inf.slice(p.length);
+        if (rest.length >= 4 && (STRONG[rest] || BASEWEAK.has(rest) || PRES[rest] || forceSep === true || /^(be|ver|ont|ge|her)[a-z]{3,}en$/.test(rest))) return { pre: p, base: rest, sep: true };
+      }
+    }
+    return insep(inf);
+  }
+  function insep(inf) {
+    for (const p of INSEP) {
+      if (inf.startsWith(p)) {
+        const rest = inf.slice(p.length);
+        if (rest.length >= 4 && /[aeiouy]/.test(rest.slice(0, -2))) return { pre: p, base: rest, sep: false, insep: true };
+      }
+    }
+    return { pre: "", base: inf, sep: false };
+  }
+  function conjugate(infRaw, opts = {}) {
+    const inf = infRaw.trim().toLowerCase();
+    if (!/^[a-zë]+(en|n)$/.test(inf)) return null;
+    const sp = splitVerb(inf, opts.sep);
+    const { pre, base, sep } = sp;
+    const insepPre = sp.insep ? pre : "";
+    const out = { inf, pre, sep, insep: !!sp.insep, base };
+    const strong = STRONG[inf] || (!NOSTRONG.has(inf) && STRONG[base]);
+    let aux = "h";
+    const zk = [...ZIJN].find(z => z.split(":")[0] === inf);
+    if (strong) aux = strong[3];
+    if (zk) aux = zk.includes(":") ? zk.split(":")[1] : "z";
+    if (!strong && !zk && ZIJN.has(base)) aux = "z";
+    out.aux = aux;
+    // tegenwoordige tijd
+    const core = sep ? base : inf;
+    let p1, p2, p3;
+    if (PRES[core]) [p1, p2, p3] = PRES[core];
+    else if (sp.insep && PRES[base] && /aan|oen|ien$/.test(base)) [p1, p2, p3] = PRES[base].map(f => pre + f);
+    else { const st = stemOf(core); p1 = st; p2 = p3 = st.endsWith("t") ? st : st + "t"; }
+    const tail = sep ? " " + pre : "";
+    out.pres = { ik: p1 + tail, jij: p2 + tail, hij: p3 + tail, wij: core + tail };
+    out.stem = PRES[core] ? PRES[core][0] : p1.split(" ")[0];
+    // verleden tijd + voltooid deelwoord
+    if (STRONG[inf]) {
+      out.strong = true; [out.pastSg, out.pastPl, out.pp] = STRONG[inf];
+    } else if (!NOSTRONG.has(inf) && STRONG[base]) {
+      out.strong = true;
+      const [s1, s2, pp0] = STRONG[base];
+      const ppBare = pp0.startsWith("ge") ? pp0.slice(2) : pp0;
+      if (sep) { out.pastSg = s1 + tail; out.pastPl = s2 + tail; out.pp = pre + pp0; }
+      else { out.pastSg = insepPre + s1; out.pastPl = insepPre + s2; out.pp = insepPre + ppBare; }
+    } else {
+      out.strong = false;
+      const st = out.stem, orig = core.slice(0, -2).replace(/(.)\1$/, "$1");
+      const last = orig.slice(-2) === "ch" ? "ch" : orig.at(-1);
+      const kof = ["t","k","f","s","ch","p","x"].includes(last);
+      out.kof = kof; out.kofLetter = last;
+      const suf = kof ? "te" : "de";
+      out.pastSg = st + suf + tail; out.pastPl = st + suf + "n" + tail;
+      const end = kof ? "t" : "d";
+      const ppCore = st.endsWith(end) ? st : st + end;
+      const noGe = sp.insep || /^(be|ge|her|ver|ont|er)/.test(core) && insep(core).insep;
+      const ge = c0 => "ge" + ({ e: "ë", i: "ï", u: "ü" }[c0[0]] ? { e: "ë", i: "ï", u: "ü" }[c0[0]] + c0.slice(1) : c0);
+      out.pp = sep ? pre + ge(ppCore) : (noGe ? ppCore : ge(ppCore));
+    }
+    out.auxWord = aux === "z" ? "zijn" : aux === "hz" ? "hebben / zijn" : "hebben";
+    return out;
+  }
+  function verbExplain(c) {
+    const L = [];
+    const auxNL = c.aux === "z" ? "Voltooide tijd met <b>zijn</b>: dit werkwoord gaat over een beweging naar een doel of een verandering (ik ben ... " + c.pp + ")." : c.aux === "hz" ? "Voltooide tijd met <b>hebben</b> of <b>zijn</b>: <b>zijn</b> als er een richting of doel is (ik ben naar huis " + c.pp + "), anders <b>hebben</b> (ik heb " + c.pp + ")." : "Voltooide tijd met <b>hebben</b> (ik heb " + c.pp + ").";
+    const auxTR = c.aux === "z" ? "Geçmiş zaman (voltooide tijd) <b>zijn</b> ile kurulur; hareket veya değişim bildirir." : c.aux === "hz" ? "Bir yön veya hedef varsa <b>zijn</b>, yoksa <b>hebben</b> kullanılır." : "Geçmiş zaman (voltooide tijd) <b>hebben</b> ile kurulur.";
+    const auxEN = c.aux === "z" ? "Perfect tense with <b>zijn</b>: it expresses movement to a goal or a change of state." : c.aux === "hz" ? "Use <b>zijn</b> when there is a direction or destination, otherwise <b>hebben</b>." : "Perfect tense with <b>hebben</b>.";
+    if (c.strong) {
+      L.push(["NL", `<b>Sterk of onregelmatig werkwoord.</b> De klinker of de hele vorm verandert in de verleden tijd: ${esc(c.inf)} → ${esc(c.pastSg)} → ${esc(c.pp)}. Deze vormen kun je niet afleiden, leer ze als een rijtje uit je hoofd.`]);
+      L.push(["TR", `<b>Güçlü (düzensiz) fiil.</b> Geçmiş zamanda ünlü harf ya da kelimenin tamamı değişir: ${esc(c.inf)} → ${esc(c.pastSg)} → ${esc(c.pp)}. Bu biçimler kurala göre türetilemez; üçlü olarak ezberle.`]);
+      L.push(["EN", `<b>Strong (irregular) verb.</b> The vowel or whole form changes in the past: ${esc(c.inf)} → ${esc(c.pastSg)} → ${esc(c.pp)}. You can't derive these forms, so learn them by heart as a set of three.`]);
+    } else {
+      const k = esc(c.kofLetter || ""), st = esc(c.stem);
+      L.push(["NL", `<b>Zwak (regelmatig) werkwoord.</b> Stam: <b>${st}</b> (infinitief min -en${c.stem.length !== c.inf.length - 2 ? ", met spellingsaanpassing" : ""}). De letter vóór -en is <b>${k}</b>. ${c.kof ? "Die zit in <b>'t kofschip</b>, dus verleden tijd met <b>-te(n)</b> en voltooid deelwoord op <b>-t</b>." : "Die zit niet in <b>'t kofschip</b>, dus verleden tijd met <b>-de(n)</b> en voltooid deelwoord op <b>-d</b>."}`]);
+      L.push(["TR", `<b>Zayıf (düzenli) fiil.</b> Kök: <b>${st}</b> (mastardan -en atılır). -en'den önceki harf <b>${k}</b>. ${c.kof ? "Bu harf <b>'t kofschip</b> kelimesinde var: geçmiş zaman <b>-te(n)</b>, ortaç <b>-t</b> ile biter." : "Bu harf <b>'t kofschip</b> kelimesinde yok: geçmiş zaman <b>-de(n)</b>, ortaç <b>-d</b> ile biter."}`]);
+      L.push(["EN", `<b>Weak (regular) verb.</b> Stem: <b>${st}</b> (infinitive minus -en). The letter before -en is <b>${k}</b>. ${c.kof ? "It is in <b>'t kofschip</b>, so the past takes <b>-te(n)</b> and the participle ends in <b>-t</b>." : "It is not in <b>'t kofschip</b>, so the past takes <b>-de(n)</b> and the participle ends in <b>-d</b>."}`]);
+    }
+    if (c.sep) {
+      L.push(["NL", `<b>Scheidbaar werkwoord (${esc(c.pre)} + ${esc(c.base)}).</b> In een hoofdzin gaat <b>${esc(c.pre)}</b> naar het eind: <i>Ik ${esc(c.pres.ik.split(" ")[0])} het morgen ${esc(c.pre)}.</i> In het voltooid deelwoord komt <b>ge</b> in het midden: <i>${esc(c.pp)}</i>.`]);
+      L.push(["TR", `<b>Ayrılabilen fiil.</b> Ana cümlede <b>${esc(c.pre)}</b> ön eki cümlenin sonuna gider. Ortaçta <b>ge</b> ortaya girer: <i>${esc(c.pp)}</i>.`]);
+      L.push(["EN", `<b>Separable verb.</b> In a main clause <b>${esc(c.pre)}</b> moves to the end of the sentence. In the participle <b>ge</b> goes in the middle: <i>${esc(c.pp)}</i>.`]);
+    } else if (c.insep) {
+      L.push(["NL", `<b>Onscheidbaar voorvoegsel (${esc(c.pre)}-).</b> Het voorvoegsel blijft altijd vast en het voltooid deelwoord krijgt <b>geen ge-</b>: <i>${esc(c.pp)}</i>.`]);
+      L.push(["TR", `<b>Ayrılmayan ön ek (${esc(c.pre)}-).</b> Ön ek hep fiilde kalır ve ortaç <b>ge- almaz</b>: <i>${esc(c.pp)}</i>.`]);
+      L.push(["EN", `<b>Inseparable prefix (${esc(c.pre)}-).</b> The prefix always stays attached and the participle gets <b>no ge-</b>: <i>${esc(c.pp)}</i>.`]);
+    }
+    L.push(["NL", auxNL], ["TR", auxTR], ["EN", auxEN]);
+    return L;
+  }
+  function verbHTML(c) {
+    if (!c) return "";
+    const auxPres = c.aux === "z" ? "ben" : "heb";
+    const ex = `<p class="small muted" style="margin:10px 0 0"><b>Voorbeeld:</b> Vandaag ${esc(c.pres.hij.split(" ")[0])} hij${c.sep ? " " + esc(c.pre) : ""}. · Gisteren ${esc(c.pastSg.split(" ")[0])} hij${c.sep ? " " + esc(c.pre) : ""}. · Ik ${auxPres} ${esc(c.pp)}.</p>`;
+    return `<h3>Vervoeging</h3>
+      <table class="conj">
+        <tr><th>Tegenwoordige tijd</th><td>ik <span class="vform">${esc(c.pres.ik)}</span> · jij <span class="vform">${esc(c.pres.jij)}</span> · hij/zij <span class="vform">${esc(c.pres.hij)}</span> · wij/jullie/zij <span class="vform">${esc(c.pres.wij)}</span></td></tr>
+        <tr><th>Verleden tijd</th><td>ik/jij/hij <span class="vform">${esc(c.pastSg)}</span> · wij/jullie/zij <span class="vform">${esc(c.pastPl)}</span></td></tr>
+        <tr><th>Voltooid deelwoord</th><td><span class="vform">${esc(c.auxWord)} + ${esc(c.pp)}</span></td></tr>
+        <tr><th>Soort</th><td>${c.strong ? '<span class="pill red">sterk / onregelmatig</span>' : '<span class="pill">zwak / regelmatig</span>'} ${c.sep ? '<span class="pill amber">scheidbaar</span>' : ""} ${c.insep ? '<span class="pill ink">onscheidbaar voorvoegsel</span>' : ""}</td></tr>
+      </table>${ex}
+      <h3>Uitleg</h3><div class="expl">${verbExplain(c).map(([l, t]) => `<div><b class="lang">${l}</b> ${t}</div>`).join("")}</div>
+      <p class="small muted" style="margin:10px 0 0">De vervoeging wordt automatisch berekend. Klopt iets niet? Controleer het via de link naar Wiktionary hieronder.</p>`;
+  }
+
+  /* ---------- uitspraak ---------- */
+  let nlVoice = null;
+  function pickVoice() { const vs = speechSynthesis.getVoices(); nlVoice = vs.find(v => /^nl(-|_)NL/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null; }
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return toast("Uitspraak wordt niet ondersteund in deze browser");
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "nl-NL"; if (nlVoice) u.voice = nlVoice; u.rate = .9; speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-speak]"); if (b) { e.preventDefault(); speak(b.dataset.speak); } });
+  const speakBtn = t => `<button type="button" class="speak" data-speak="${esc(t)}" title="Uitspreken" aria-label="Uitspreken: ${esc(t)}">🔊</button>`;
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    document.querySelectorAll(".tabs [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+    document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== name);
+    if (name === "vandaag") renderToday();
+    if (name === "woorden") renderWords();
+    if (name === "zinnen") renderSentences();
+    if (name === "zoeken") setTimeout(() => $("wInput").focus(), 30);
+    if (name === "zin") setTimeout(() => $("sInput").focus(), 30);
+  }
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); });
+  function dirGroup(id) {
+    const g = $(id);
+    g.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    return () => g.querySelector('[aria-pressed="true"]').dataset.l;
+  }
+  const wLang = dirGroup("wDir"), sLang = dirGroup("sDir");
+  function counts() { $("cntW").textContent = DB.words.length ? DB.words.length : ""; $("cntS").textContent = DB.sentences.length ? DB.sentences.length : ""; }
+
+  /* ---------- woord opzoeken ---------- */
+  let draft = null;
+  $("wForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const q = $("wInput").value.trim(); if (!q) return;
+    const lang = wLang();
+    if (q.split(/\s+/).length > 4) { $("sInput").value = q; document.querySelector('#sDir [data-l="' + lang + '"]').click(); showTab("zin"); $("sForm").requestSubmit(); return; }
+    const box = $("wResult");
+    box.innerHTML = `<div class="card"><span class="spinner"></span> Opzoeken…</div>`;
+    let nl = q, tr = "", en = "", warn = [];
+    try {
+      if (lang !== "nl") {
+        nl = (await translate(q, lang, "nl")).replace(/^(de|het|een|te)\s+/i, "");
+        if (lang === "tr") tr = q; else en = q;
+      }
+      nl = nl.trim();
+      const existing = DB.words.find(w => w.nl.toLowerCase() === nl.toLowerCase());
+      const jobs = [
+        tr ? Promise.resolve(tr) : translate(nl, "nl", "tr").catch(err => (warn.push("Turks: " + err.message), "")),
+        en ? Promise.resolve(en) : translate(nl, "nl", "en").catch(err => (warn.push("Engels: " + err.message), "")),
+        wiktionary(nl.toLowerCase()).catch(() => [])
+      ];
+      const [t1, t2, defs] = await Promise.all(jobs);
+      let pos = (defs[0] && defs[0].pos) || "";
+      if (!pos && /^[a-z]+en$/.test(nl) && /^to /i.test(t2)) pos = "verb";
+      if (!pos && /^to /i.test(t2)) pos = "verb";
+      draft = existing ? JSON.parse(JSON.stringify(existing)) : { id: uid(), nl, tr: t1, en: (t2 || "").replace(/^to\s+/i, pos === "verb" ? "to " : ""), pos: pos || "other", article: "", note: "", defs, created: Date.now(), box: 0, due: today(), right: 0, wrong: 0 };
+      if (existing && defs.length && !(existing.defs || []).length) draft.defs = defs;
+      renderDraft(!!existing, warn);
+    } catch (err) {
+      draft = { id: uid(), nl, tr: lang === "tr" ? q : "", en: lang === "en" ? q : "", pos: "other", article: "", note: "", defs: [], created: Date.now(), box: 0, due: today(), right: 0, wrong: 0 };
+      renderDraft(false, ["Online opzoeken lukte niet (" + err.message + "). Je kunt de vertaling zelf invullen en toch opslaan."]);
+    }
+  });
+  function verbOf(w) { return w.pos === "verb" ? conjugate(w.nl, { sep: w.sep }) : null; }
+  function renderDraft(exists, warn = []) {
+    const w = draft, c = verbOf(w);
+    const posOpts = ["verb", "noun", "adj", "adv", "prep", "pron", "conj", "phrase", "other"].map(p => `<option value="${p}"${w.pos === p ? " selected" : ""}>${POSNL[p]}</option>`).join("");
+    $("wResult").innerHTML = `<div class="card result">
+      <div class="head">${w.pos === "noun" && w.article ? `<span class="muted" style="font-size:1.4rem;font-weight:700">${esc(w.article)}</span>` : ""}<span class="word">${esc(w.nl)}</span>${speakBtn((w.article ? w.article + " " : "") + w.nl)}<span class="pill">${POSNL[w.pos] || "woord"}</span>${exists ? '<span class="pill amber">staat al in je lijst</span>' : ""}</div>
+      ${warn.length ? `<p class="err small">${warn.map(esc).join("<br>")}</p>` : ""}
+      <div class="tr">
+        <span class="flag">🇹🇷 Turks</span><input class="txt" id="dTr" value="${esc(w.tr)}" placeholder="Turkse vertaling" />
+        <span class="flag">🇬🇧 Engels</span><input class="txt" id="dEn" value="${esc(w.en)}" placeholder="Engelse vertaling" />
+        <span class="flag">Soort</span><select class="txt" id="dPos">${posOpts}</select>
+        <span class="flag" ${w.pos === "noun" ? "" : "hidden"} id="dArtL">de / het</span><select class="txt" id="dArt" ${w.pos === "noun" ? "" : "hidden"}><option value="">weet ik niet</option><option${w.article === "de" ? " selected" : ""}>de</option><option${w.article === "het" ? " selected" : ""}>het</option></select>
+        <span class="flag">Notitie</span><input class="txt" id="dNote" value="${esc(w.note)}" placeholder="Eigen voorbeeldzin of ezelsbruggetje" />
+      </div>
+      <div class="row"><button class="btn green" id="dSave" type="button">${exists ? "Wijzigingen opslaan" : "＋ Opslaan in mijn woorden"}</button>${exists ? '<button class="btn ghost" id="dOpen" type="button">Bekijk in je lijst</button>' : ""}</div>
+      ${(w.defs || []).length ? `<h3>Betekenis (Wiktionary, Engels)</h3><ol class="defs">${w.defs.map(d => `<li><span class="muted small">${POSNL[d.pos] || ""}</span> ${esc(d.def)}${d.ex ? `<span class="ex">${esc(d.ex)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+      ${w.pos === "verb" ? `<div class="vtoggle"><label><input type="checkbox" id="dSep" ${c && c.sep ? "checked" : ""}/> scheidbaar werkwoord</label></div>` + verbHTML(c) : ""}
+      <div class="linkrow"><a href="https://en.wiktionary.org/wiki/${encodeURIComponent(w.nl)}#Dutch" target="_blank" rel="noopener">Wiktionary</a><a href="https://www.vandale.nl/gratis-woordenboek/nederlands/betekenis/${encodeURIComponent(w.nl)}" target="_blank" rel="noopener">Van Dale</a><a href="https://translate.google.com/?sl=nl&tl=tr&text=${encodeURIComponent(w.nl)}" target="_blank" rel="noopener">Google Translate</a><a href="https://woordenlijst.org/zoeken/?q=${encodeURIComponent(w.nl)}" target="_blank" rel="noopener">Woordenlijst (de/het)</a></div>
+    </div>`;
+    const sync = () => { w.tr = $("dTr").value.trim(); w.en = $("dEn").value.trim(); w.pos = $("dPos").value; w.article = $("dArt").value; w.note = $("dNote").value.trim(); };
+    $("dPos").onchange = () => { sync(); renderDraft(exists, warn); };
+    $("dArt").onchange = () => { sync(); renderDraft(exists, warn); };
+    if ($("dSep")) $("dSep").onchange = e => { sync(); w.sep = e.target.checked; renderDraft(exists, warn); };
+    $("dSave").onclick = () => {
+      sync();
+      const i = DB.words.findIndex(x => x.id === w.id || x.nl.toLowerCase() === w.nl.toLowerCase());
+      if (i >= 0) DB.words[i] = Object.assign(DB.words[i], w); else DB.words.unshift(w);
+      save(); counts(); toast(exists ? "Bijgewerkt" : "Opgeslagen: " + w.nl);
+      renderDraft(true);
+    };
+    if ($("dOpen")) $("dOpen").onclick = () => { showTab("woorden"); openItem("w", w.id); };
+  }
+
+  /* ---------- zin vertalen ---------- */
+  let sdraft = null;
+  $("sForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const q = $("sInput").value.trim(); if (!q) return;
+    const lang = sLang(), box = $("sResult");
+    box.innerHTML = `<div class="card"><span class="spinner"></span> Vertalen…</div>`;
+    const res = { nl: "", tr: "", en: "" }; res[lang] = q; const warn = [];
+    for (const to of ["nl", "tr", "en"]) if (to !== lang) {
+      try { res[to] = await translate(q, lang, to); } catch (err) { warn.push(LANGNAME[to] + ": " + err.message); }
+    }
+    sdraft = { id: uid(), nl: res.nl, tr: res.tr, en: res.en, src: lang, note: "", created: Date.now(), box: 0, due: today(), right: 0, wrong: 0 };
+    renderSDraft(warn);
+  });
+  function wordsIn(nl) {
+    const toks = (nl || "").toLowerCase().match(/[a-zàâäëéèïöüĳ'-]+/g) || [];
+    return DB.words.filter(w => toks.includes(w.nl.toLowerCase()) || (w.pos === "verb" && (() => { const c = conjugate(w.nl, { sep: w.sep }); if (!c) return false; return [c.pres.ik, c.pres.jij, c.pres.wij, c.pastSg, c.pastPl, c.pp].some(f => toks.includes(String(f).split(" ")[0])); })()));
+  }
+  function renderSDraft(warn = []) {
+    const s = sdraft, known = wordsIn(s.nl);
+    $("sResult").innerHTML = `<div class="card result">
+      ${warn.length ? `<p class="err small">${warn.map(esc).join("<br>")}</p>` : ""}
+      <div class="tr">
+        <span class="flag">🇳🇱 NL</span><div class="row" style="flex-wrap:nowrap"><textarea class="txt" id="sdNl" rows="2">${esc(s.nl)}</textarea>${speakBtn(s.nl)}</div>
+        <span class="flag">🇹🇷 TR</span><textarea class="txt" id="sdTr" rows="2">${esc(s.tr)}</textarea>
+        <span class="flag">🇬🇧 EN</span><textarea class="txt" id="sdEn" rows="2">${esc(s.en)}</textarea>
+        <span class="flag">Notitie</span><input class="txt" id="sdNote" value="${esc(s.note)}" placeholder="Waar heb je deze zin gehoord of gebruikt?" />
+      </div>
+      <div class="row"><button class="btn green" id="sdSave" type="button">＋ Zin opslaan</button><button class="btn ghost" id="sdWords" type="button">Woorden uit deze zin opzoeken</button></div>
+      ${known.length ? `<p class="small muted" style="margin:12px 0 0">Woorden die je al kent: ${known.map(w => `<b>${esc(w.nl)}</b>`).join(", ")}</p>` : ""}
+      <div id="sdPick"></div>
+      <p class="small muted" style="margin:12px 0 0">Automatische vertaling. Lees hem kritisch en pas aan waar nodig voordat je opslaat.</p>
+    </div>`;
+    const sync = () => { s.nl = $("sdNl").value.trim(); s.tr = $("sdTr").value.trim(); s.en = $("sdEn").value.trim(); s.note = $("sdNote").value.trim(); };
+    $("sdSave").onclick = () => { sync(); if (!s.nl) return toast("De Nederlandse zin is leeg"); const i = DB.sentences.findIndex(x => x.id === s.id); if (i >= 0) DB.sentences[i] = s; else DB.sentences.unshift(s); save(); counts(); toast("Zin opgeslagen"); $("sdSave").textContent = "✓ Opgeslagen (opnieuw opslaan)"; };
+    $("sdWords").onclick = () => {
+      sync();
+      const stop = new Set("de het een en of maar want dus ik jij je u hij zij ze wij we jullie mijn jouw zijn haar ons onze hun in op aan van voor met naar bij uit om te tot door over dat die dit deze er niet wel ook nog al dan als wat wie waar hoe is was ben bent heb hebt heeft had".split(" "));
+      const toks = [...new Set((s.nl.toLowerCase().match(/[a-zàâäëéèïöüĳ-]{3,}/g) || []).filter(t => !stop.has(t)))];
+      $("sdPick").innerHTML = toks.length ? `<p class="small" style="margin:12px 0 6px"><b>Klik op een woord om het op te zoeken:</b></p><div class="chips">${toks.map(t => `<button type="button" data-look="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>` : "";
+    };
+    $("sResult").onclick = e => { const b = e.target.closest("[data-look]"); if (!b) return; $("wInput").value = b.dataset.look; document.querySelector('#wDir [data-l="nl"]').click(); showTab("zoeken"); $("wForm").requestSubmit(); };
+  }
+
+  /* ---------- lijsten ---------- */
+  let wFilter = "", openId = null;
+  $("wChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; wFilter = b.dataset.f; $("wChips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderWords(); });
+  $("wSearch").addEventListener("input", () => renderWords());
+  $("wSort").addEventListener("change", () => renderWords());
+  $("sSearch").addEventListener("input", () => renderSentences());
+  const dots = b => `<span class="dots" title="Niveau ${b} van 7">${[1,2,3,4,5,6,7].map(i => `<i class="${i <= b ? "on" : ""}"></i>`).join("")}</span>`;
+  const hard = w => (w.wrong || 0) > (w.right || 0) || (w.wrong || 0) >= 3;
+  function renderWords() {
+    const q = $("wSearch").value.trim().toLowerCase();
+    let ws = DB.words.filter(w => !q || [w.nl, w.tr, w.en, w.note].some(x => (x || "").toLowerCase().includes(q)));
+    if (wFilter === "verb" || wFilter === "noun" || wFilter === "adj") ws = ws.filter(w => w.pos === wFilter);
+    else if (wFilter === "other") ws = ws.filter(w => !["verb", "noun", "adj"].includes(w.pos));
+    else if (wFilter === "hard") ws = ws.filter(hard);
+    const so = $("wSort").value;
+    ws.sort(so === "az" ? (a, b) => a.nl.localeCompare(b.nl, "nl") : so === "hard" ? (a, b) => ((b.wrong || 0) - (b.right || 0)) - ((a.wrong || 0) - (a.right || 0)) : (a, b) => b.created - a.created);
+    $("wList").innerHTML = ws.length ? ws.map(w => `<li data-id="${w.id}"><button class="it" type="button" aria-expanded="${openId === w.id}">
+        <span class="nl">${w.article ? `<small>${esc(w.article)}</small> ` : ""}${esc(w.nl)} <small>· ${POSNL[w.pos] || ""}</small></span>${dots(w.box || 0)}
+        <span class="sub">🇹🇷 ${esc(w.tr || "—")} · 🇬🇧 ${esc(w.en || "—")}</span></button>${openId === w.id ? wordDetail(w) : ""}</li>`).join("")
+      : `<li class="empty">${DB.words.length ? "Niets gevonden met dit filter." : "Nog geen woorden. Ga naar <b>＋ Opzoeken</b> om je eerste woord toe te voegen."}</li>`;
+  }
+  function wordDetail(w) {
+    const c = verbOf(w);
+    return `<div class="detail">
+      ${speakBtn((w.article ? w.article + " " : "") + w.nl)}
+      ${w.note ? `<div class="note-box">📝 ${esc(w.note)}</div>` : ""}
+      ${(w.defs || []).length ? `<ol class="defs">${w.defs.slice(0, 4).map(d => `<li>${esc(d.def)}${d.ex ? `<span class="ex">${esc(d.ex)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+      ${c ? verbHTML(c) : ""}
+      <p class="small muted">Goed ${w.right || 0}× · fout ${w.wrong || 0}× · volgende herhaling: ${esc(w.due || today())}</p>
+      <div class="row"><button class="btn ghost sm" data-act="edit" type="button">Bewerken</button><button class="btn ghost sm" data-act="reset" type="button">Opnieuw leren</button><button class="btn ghost sm" data-act="del" type="button" style="color:var(--red)">Verwijderen</button></div>
+    </div>`;
+  }
+  $("wList").addEventListener("click", e => {
+    const li = e.target.closest("li[data-id]"); if (!li) return;
+    const w = DB.words.find(x => x.id === li.dataset.id); if (!w) return;
+    const act = e.target.closest("[data-act]");
+    if (act) {
+      if (act.dataset.act === "del") { if (confirm(`"${w.nl}" verwijderen?`)) { DB.words = DB.words.filter(x => x !== w); save(); counts(); renderWords(); } }
+      if (act.dataset.act === "reset") { w.box = 0; w.due = today(); save(); toast("Staat weer bij vandaag"); renderWords(); }
+      if (act.dataset.act === "edit") { draft = JSON.parse(JSON.stringify(w)); showTab("zoeken"); $("wInput").value = w.nl; renderDraft(true); }
+      return;
+    }
+    if (e.target.closest(".it")) { openId = openId === w.id ? null : w.id; renderWords(); }
+  });
+  function openItem(kind, id) { if (kind === "w") { openId = id; renderWords(); const el = document.querySelector(`#wList li[data-id="${id}"]`); if (el) el.scrollIntoView({ block: "center" }); } }
+  let sOpen = null;
+  function renderSentences() {
+    const q = $("sSearch").value.trim().toLowerCase();
+    const ss = DB.sentences.filter(s => !q || [s.nl, s.tr, s.en, s.note].some(x => (x || "").toLowerCase().includes(q)));
+    $("sList").innerHTML = ss.length ? ss.map(s => `<li data-id="${s.id}"><button class="it" type="button"><span class="nl" style="font-size:1.02rem">${esc(s.nl)}</span>${dots(s.box || 0)}<span class="sub">🇹🇷 ${esc(s.tr || "—")}<br>🇬🇧 ${esc(s.en || "—")}</span></button>
+      ${sOpen === s.id ? `<div class="detail">${speakBtn(s.nl)}${s.note ? `<div class="note-box">📝 ${esc(s.note)}</div>` : ""}<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="edit" type="button">Bewerken</button><button class="btn ghost sm" data-act="del" type="button" style="color:var(--red)">Verwijderen</button></div></div>` : ""}</li>`).join("")
+      : `<li class="empty">${DB.sentences.length ? "Niets gevonden." : "Nog geen zinnen. Vertaal een zin bij <b>Zin vertalen</b> en sla hem op."}</li>`;
+  }
+  $("sList").addEventListener("click", e => {
+    const li = e.target.closest("li[data-id]"); if (!li) return;
+    const s = DB.sentences.find(x => x.id === li.dataset.id); if (!s) return;
+    const act = e.target.closest("[data-act]");
+    if (act) {
+      if (act.dataset.act === "del") { if (confirm("Deze zin verwijderen?")) { DB.sentences = DB.sentences.filter(x => x !== s); save(); counts(); renderSentences(); } }
+      if (act.dataset.act === "edit") { sdraft = s; showTab("zin"); $("sInput").value = s.nl; renderSDraft(); }
+      return;
+    }
+    if (e.target.closest(".it")) { sOpen = sOpen === s.id ? null : s.id; renderSentences(); }
+  });
+
+  /* ---------- oefenen (herhaling met tussenpozen) ---------- */
+  const GAP = [0, 1, 2, 4, 7, 15, 30, 60];
+  const dueItems = () => [...DB.words.map(w => ["w", w]), ...DB.sentences.map(s => ["s", s])].filter(([, x]) => (x.due || today()) <= today());
+  function streak() { let n = 0, d = today(); if (!DB.days[d]) d = addDays(d, -1); while (DB.days[d]) { n++; d = addDays(d, -1); } return n; }
+  function renderToday() {
+    const due = dueItems().length, done = DB.days[today()] || 0, total = DB.words.length + DB.sentences.length;
+    const learned = DB.words.filter(w => (w.box || 0) >= 4).length;
+    $("stats").innerHTML = `<div class="stat"><b>🔥 ${streak()}</b><span>dagen op rij</span></div><div class="stat"><b>${done}/${DB.goal}</b><span>vandaag geoefend</span></div><div class="stat"><b>${total}</b><span>woorden en zinnen</span></div><div class="stat"><b>${learned}</b><span>woorden goed bekend</span></div>`;
+    const ps = $("practiceStart");
+    if (!total) ps.innerHTML = `<h2>Welkom! 👋</h2><p>Begin met een paar woorden die je deze week hoorde, op je werk of in de supermarkt. Elk woord dat je opslaat komt hier terug om te oefenen.</p><button class="btn" type="button" data-go="zoeken">＋ Eerste woord toevoegen</button>`;
+    else if (due) ps.innerHTML = `<h2>${due} ${due === 1 ? "oefening staat" : "oefeningen staan"} klaar</h2><p>Woorden die je moeilijk vindt komen vaker terug, woorden die je kent steeds later. Zo leer je met zo min mogelijk tijd.</p><div class="row"><button class="btn" type="button" id="startBtn">▶ Start oefenen (${Math.min(due, DB.goal)})</button>${DB.words.some(w => w.pos === "verb") ? '<button class="btn ghost" type="button" id="verbBtn">Alleen werkwoorden</button>' : ""}</div>`;
+    else ps.innerHTML = `<h2>Alles gedaan voor vandaag 🎉</h2><p>Morgen staan er weer nieuwe herhalingen klaar. Wil je toch nog even? Oefen een extra rondje.</p><div class="row"><button class="btn" type="button" id="extraBtn">Extra rondje</button>${DB.words.some(w => w.pos === "verb") ? '<button class="btn ghost" type="button" id="verbBtn">Alleen werkwoorden</button>' : ""}</div>`;
+    ps.querySelector("[data-go]")?.addEventListener("click", () => showTab("zoeken"));
+    $("startBtn")?.addEventListener("click", () => startPractice(shuffle(dueItems()).sort((a, b) => (a[1].box || 0) - (b[1].box || 0)).slice(0, DB.goal)));
+    $("extraBtn")?.addEventListener("click", () => startPractice(shuffle([...DB.words.map(w => ["w", w]), ...DB.sentences.map(s => ["s", s])]).slice(0, 10), true));
+    $("verbBtn")?.addEventListener("click", () => startPractice(shuffle(DB.words.filter(w => w.pos === "verb").map(w => ["w", w])).slice(0, DB.goal), true, true));
+    // week
+    const names = ["zo", "ma", "di", "wo", "do", "vr", "za"], max = Math.max(DB.goal, ...Array.from({ length: 7 }, (_, i) => DB.days[addDays(today(), i - 6)] || 0));
+    $("week").innerHTML = Array.from({ length: 7 }, (_, i) => { const d = addDays(today(), i - 6), n = DB.days[d] || 0; return `<div><i title="${n} oefeningen"><em style="height:${Math.round(100 * n / max)}%"></em></i>${names[new Date(d + "T12:00").getDay()]}<br><b>${n || ""}</b></div>`; }).join("");
+    if (!session) $("practiceBox").hidden = true;
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  let session = null;
+  function startPractice(list, extra = false, verbsOnly = false) {
+    if (!list.length) return toast("Niets om te oefenen");
+    session = { list, i: 0, extra, verbsOnly, right: 0, wrongIds: new Set(), total: list.length };
+    $("practiceStart").hidden = true; $("practiceBox").hidden = false; nextQ();
+    $("practiceBox").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  function norm(s) { return (s || "").toLowerCase().normalize("NFC").replace(/[.,!?;:"'()]/g, "").replace(/^(ik|wij|we)\s+/, "").replace(/^(de|het|een|to)\s+/, "").replace(/\s+/g, " ").trim(); }
+  function lev(a, b) { const m = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return m[a.length][b.length]; }
+  function pickMode(kind, x) {
+    if (kind === "s") return "sentence";
+    const c = x.pos === "verb" ? conjugate(x.nl, { sep: x.sep }) : null;
+    if (c && (session.verbsOnly || ((x.box || 0) >= 2 && Math.random() < .5))) return Math.random() < .5 ? "verbPast" : "verbPP";
+    if ((x.box || 0) >= 2 && (x.tr || x.en)) return "type";
+    return "card";
+  }
+  function nextQ() {
+    const box = $("practiceBox");
+    if (session.i >= session.list.length) return endPractice();
+    const [kind, x] = session.list[session.i];
+    const mode = pickMode(kind, x), c = x.pos === "verb" ? conjugate(x.nl, { sep: x.sep }) : null;
+    const prog = `<div class="pbar"><i style="width:${Math.round(100 * session.i / session.list.length)}%"></i></div><p class="small muted" style="margin:-10px 0 12px;text-align:right">${session.i + 1} van ${session.list.length}</p>`;
+    const nlFull = (x.article ? x.article + " " : "") + x.nl;
+    const tl = `${x.tr ? "🇹🇷 " + esc(x.tr) : ""}${x.tr && x.en ? "<br>" : ""}${x.en ? "🇬🇧 " + esc(x.en) : ""}`;
+    let q = "", answer = "", typed = false, expected = [];
+    if (mode === "card") { q = `<div class="kind">Wat betekent dit?</div><div class="q">${esc(nlFull)}</div>${speakBtn(nlFull)}`; answer = `<div class="a">${tl || "—"}</div>`; }
+    if (mode === "sentence") { q = `<div class="kind">Zeg het in het Nederlands</div><div class="q sent">${x.tr ? "🇹🇷 " + esc(x.tr) : "🇬🇧 " + esc(x.en)}</div>${x.tr && x.en ? `<div class="hint small">🇬🇧 ${esc(x.en)}</div>` : ""}`; answer = `<div class="a" style="font-size:1.2rem">${esc(x.nl)}</div>${speakBtn(x.nl)}`; }
+    if (mode === "type") { typed = true; expected = [x.nl]; q = `<div class="kind">Typ het Nederlandse woord</div><div class="q" style="font-size:1.5rem">${tl}</div>${x.pos === "noun" ? '<div class="hint small">met de of het erbij is een bonus</div>' : ""}`; answer = `<div class="a">${esc(nlFull)}</div>${speakBtn(nlFull)}`; }
+    if (mode === "verbPast") { typed = true; expected = [c.pastSg]; q = `<div class="kind">Verleden tijd</div><div class="q">ik … <span class="muted">(${esc(x.nl)})</span></div><div class="hint small">${esc(x.tr || x.en || "")}</div>`; answer = `<div class="a">ik ${esc(c.pastSg)} · wij ${esc(c.pastPl)}</div>`; }
+    if (mode === "verbPP") { typed = true; expected = [c.pp, ...(c.aux !== "h" ? ["ben " + c.pp, "zijn " + c.pp] : []), ...(c.aux !== "z" ? ["heb " + c.pp, "hebben " + c.pp] : [])]; q = `<div class="kind">Voltooide tijd</div><div class="q">ik … … <span class="muted">(${esc(x.nl)})</span></div><div class="hint small">bijv. "heb gewerkt" of "ben gegaan"</div>`; answer = `<div class="a">ik ${c.aux === "z" ? "ben" : c.aux === "hz" ? "heb / ben" : "heb"} ${esc(c.pp)}</div>`; }
+    box.innerHTML = `<div class="practice">${prog}<div class="qcard">${q}
+      ${typed ? `<form id="tForm"><input class="txt" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Typ je antwoord" /><div class="row" style="justify-content:center;margin-top:12px"><button class="btn green" type="submit">Controleren</button><button class="btn ghost" type="button" id="dunno">Weet ik niet</button></div></form>` : `<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" type="button" id="reveal">Toon antwoord</button></div>`}
+      <div class="answer" id="ans" hidden>${answer}<div class="feedback" id="fb"></div>
+        <div class="grade"><button class="btn red" type="button" data-g="0">Wist ik niet</button><button class="btn amber" type="button" data-g="1">Lastig</button><button class="btn green" type="button" data-g="2">Wist ik</button></div></div>
+    </div><p class="keys">Sneltoetsen: spatie = toon antwoord · 1 / 2 / 3 = wist ik niet / lastig / wist ik</p>
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" type="button" id="stopBtn">Stoppen</button></div></div>`;
+    const reveal = () => { $("ans").hidden = false; if ($("reveal")) $("reveal").hidden = true; if (!typed) speak(kind === "s" ? x.nl : nlFull); };
+    if ($("reveal")) $("reveal").onclick = reveal;
+    if (typed) {
+      setTimeout(() => $("tIn").focus(), 20);
+      $("tForm").onsubmit = ev => {
+        ev.preventDefault(); const a = norm($("tIn").value); if (!a) return;
+        const exp = expected.map(norm), ok = exp.includes(a), close = !ok && exp.some(e => e.length > 4 && lev(a, e) <= 1);
+        const artBonus = mode === "type" && x.pos === "noun" && x.article && $("tIn").value.trim().toLowerCase().startsWith(x.article + " ");
+        $("tForm").querySelectorAll("button,input").forEach(b => b.disabled = true);
+        reveal(); speak(mode === "type" ? nlFull : x.nl);
+        const fb = $("fb");
+        fb.className = "feedback " + (ok ? "ok" : "no");
+        fb.textContent = ok ? (artBonus ? "Goed, ook met het juiste lidwoord! 👏" : "Goed! ✓") : close ? "Bijna goed, let op de spelling." : "Niet goed. Je typte: " + $("tIn").value;
+        const g = ok ? 2 : close ? 1 : 0;
+        $("ans").querySelectorAll("[data-g]").forEach(b => { if (+b.dataset.g !== g) b.classList.add("ghost"); });
+      };
+      $("dunno").onclick = () => { $("tForm").querySelectorAll("button,input").forEach(b => b.disabled = true); reveal(); $("ans").querySelectorAll('[data-g="1"],[data-g="2"]').forEach(b => b.classList.add("ghost")); };
+    }
+    $("ans").onclick = ev => { const b = ev.target.closest("[data-g]"); if (b) grade(kind, x, +b.dataset.g); };
+    $("stopBtn").onclick = endPractice;
+  }
+  function grade(kind, x, g) {
+    const d = today();
+    if (g === 0) { x.wrong = (x.wrong || 0) + 1; x.box = 0; x.due = d; if (!session.wrongIds.has(x.id)) { session.wrongIds.add(x.id); session.list.push([kind, x]); } }
+    else if (g === 1) { x.right = (x.right || 0) + 1; x.box = Math.max(1, x.box || 0); x.due = addDays(d, 1); }
+    else { x.right = (x.right || 0) + 1; x.box = Math.min(7, (x.box || 0) + 1); x.due = addDays(d, GAP[x.box]); session.right++; }
+    DB.days[d] = (DB.days[d] || 0) + 1;
+    save(); session.i++; nextQ();
+  }
+  function endPractice() {
+    const s = session; session = null;
+    const box = $("practiceBox");
+    box.innerHTML = `<div class="practice" style="text-align:center"><h2>Klaar! ${s && s.right >= s.total * .8 ? "🎉" : "💪"}</h2><p class="muted">${s ? `${s.right} van ${s.total} in één keer goed.` : ""} Vandaag ${DB.days[today()] || 0} oefeningen, 🔥 ${streak()} ${streak() === 1 ? "dag" : "dagen"} op rij.</p><button class="btn" type="button" id="backBtn">Terug naar overzicht</button></div>`;
+    $("backBtn").onclick = () => { box.hidden = true; $("practiceStart").hidden = false; renderToday(); };
+    $("practiceStart").hidden = true;
+  }
+  document.addEventListener("keydown", e => {
+    if (!session || $("practiceBox").hidden || e.target.matches("input,textarea,select")) return;
+    if (e.key === " " && $("reveal") && !$("reveal").hidden) { e.preventDefault(); $("reveal").click(); }
+    if (["1", "2", "3"].includes(e.key) && !$("ans").hidden) { const b = $("ans").querySelector(`[data-g="${+e.key - 1}"]`); if (b) b.click(); }
+  });
+
+  /* ---------- uitleg werkwoorden ---------- */
+  function renderGuide() {
+    const tri = (nl, tr, en) => `<div class="tri"><div><b>NEDERLANDS</b>${nl}</div><div><b>TÜRKÇE</b>${tr}</div><div><b>ENGLISH</b>${en}</div></div>`;
+    $("guide").innerHTML = `<h2>Nederlandse werkwoorden in 5 stappen</h2>
+      <p class="muted">Sla een werkwoord op en je ziet automatisch de vervoeging met uitleg. Hier staan de regels erachter.</p>
+      <h3>1. De stam</h3>
+      ${tri("Infinitief min <b>-en</b>: werken → <b>werk</b>. Dubbele medeklinker wordt enkel: zetten → <b>zet</b>. Lange klinker blijft lang: maken → <b>maak</b>. <b>v</b> wordt <b>f</b>, <b>z</b> wordt <b>s</b>: leven → <b>leef</b>, reizen → <b>reis</b>.",
+            "Mastardan <b>-en</b> atılır: werken → <b>werk</b>. Çift ünsüz teke düşer: zetten → <b>zet</b>. Uzun ünlü yazıda uzun kalır: maken → <b>maak</b>. Sondaki <b>v → f</b>, <b>z → s</b> olur: leven → <b>leef</b>.",
+            "Infinitive minus <b>-en</b>: werken → <b>werk</b>. Double consonant becomes single: zetten → <b>zet</b>. A long vowel stays long: maken → <b>maak</b>. <b>v → f</b> and <b>z → s</b>: leven → <b>leef</b>.")}
+      <h3>2. Tegenwoordige tijd</h3>
+      ${tri("ik <b>werk</b> · jij/u/hij <b>werkt</b> · wij/jullie/zij <b>werken</b>. Let op: bij een vraag valt de -t weg na jij: <i>Werk jij morgen?</i>",
+            "ik <b>werk</b> · jij/u/hij <b>werkt</b> · wij/jullie/zij <b>werken</b>. Dikkat: soru cümlesinde <i>jij</i> fiilden sonra gelirse -t düşer: <i>Werk jij morgen?</i>",
+            "ik <b>werk</b> · jij/u/hij <b>werkt</b> · wij/jullie/zij <b>werken</b>. Note: in a question the -t drops when jij follows the verb: <i>Werk jij morgen?</i>")}
+      <h3>3. Verleden tijd van zwakke werkwoorden: 't kofschip</h3>
+      <p class="kof">t · k · f · s · ch · p</p>
+      ${tri("Kijk naar de letter vóór -en in de infinitief. Zit die in <b>'t kofschip</b>? Dan <b>-te(n)</b> en <b>ge…t</b>: werken → werkte → gewerkt. Anders <b>-de(n)</b> en <b>ge…d</b>: bellen → belde → gebeld. Kijk naar de <i>infinitief</i>: leven → leefde (v zit er niet in).",
+            "Mastarda -en'den önceki harfe bak. Bu harf <b>'t kofschip</b> içinde mi? O zaman <b>-te(n)</b> ve <b>ge…t</b>: werken → werkte → gewerkt. Değilse <b>-de(n)</b> ve <b>ge…d</b>: bellen → belde → gebeld. Mastara bak: leven → leefde (v listede yok).",
+            "Look at the letter before -en in the infinitive. Is it in <b>'t kofschip</b>? Then <b>-te(n)</b> and <b>ge…t</b>: werken → werkte → gewerkt. Otherwise <b>-de(n)</b> and <b>ge…d</b>: bellen → belde → gebeld. Use the infinitive: leven → leefde (v is not in the list).")}
+      <h3>4. Sterke en onregelmatige werkwoorden</h3>
+      ${tri("De klinker verandert: lopen → <b>liep</b> → gelopen, schrijven → <b>schreef</b> → geschreven. Er is geen regel; leer ze als rijtje. Begin met de 30 die je het meest hoort: zijn, hebben, gaan, komen, doen, zien, krijgen, nemen, geven, kijken…",
+            "Ünlü harf değişir: lopen → <b>liep</b> → gelopen. Kuralı yoktur; üçlü olarak ezberle. En sık duyduğun 30 fiille başla: zijn, hebben, gaan, komen, doen, zien, krijgen…",
+            "The vowel changes: lopen → <b>liep</b> → gelopen. There is no rule; learn them as a set. Start with the 30 you hear most: zijn, hebben, gaan, komen, doen, zien, krijgen…")}
+      <h3>5. Hebben of zijn? Scheidbaar of niet?</h3>
+      ${tri("Meestal <b>hebben</b>. <b>Zijn</b> bij beweging naar een doel of een verandering: ik ben gegaan, het is gebeurd, hij is gegroeid.<br><br><b>Scheidbaar</b> (op-, af-, aan-, uit-, mee-, terug-…): ik <b>bel</b> je <b>op</b>, ik heb je op<b>ge</b>beld. <b>Onscheidbaar</b> (be-, ver-, ont-, ge-, her-, er-): <b>geen ge-</b>: betalen → betaald, vertellen → verteld.",
+            "Çoğunlukla <b>hebben</b>. Hedefe hareket veya değişim varsa <b>zijn</b>: ik ben gegaan, het is gebeurd.<br><br><b>Ayrılabilen</b> fiiller (op-, af-, aan-, uit-…): ön ek cümle sonuna gider: ik <b>bel</b> je <b>op</b>; ortaçta <b>ge</b> ortaya girer: opgebeld. <b>Ayrılmayan</b> ön ekler (be-, ver-, ont-, ge-, her-, er-) <b>ge- almaz</b>: betalen → betaald.",
+            "Usually <b>hebben</b>. <b>Zijn</b> for movement to a goal or a change: ik ben gegaan, het is gebeurd.<br><br><b>Separable</b> verbs (op-, af-, aan-, uit-…): the prefix goes to the end: ik <b>bel</b> je <b>op</b>; participle with <b>ge</b> inside: opgebeld. <b>Inseparable</b> prefixes (be-, ver-, ont-, ge-, her-, er-) take <b>no ge-</b>: betalen → betaald.")}
+      <h3>Snel een werkwoord checken</h3>
+      <form class="searchrow" id="gForm" style="margin-top:6px"><input class="txt" id="gIn" placeholder="bijv. opbellen, begrijpen, verhuizen" autocomplete="off" autocapitalize="off" /><button class="btn green" type="submit">Vervoegen</button></form>
+      <div id="gOut"></div>`;
+    $("gForm").onsubmit = e => { e.preventDefault(); const c = conjugate($("gIn").value); $("gOut").innerHTML = c ? verbHTML(c) : '<p class="err">Typ een werkwoord in de infinitief, bijvoorbeeld <i>werken</i> of <i>opbellen</i>.</p>'; };
+  }
+
+  /* ---------- instellingen en back-up ---------- */
+  $("settingsBtn").onclick = () => { $("goal").value = String(DB.goal); $("lastBackup").textContent = DB.lastBackup ? "Laatste back-up: " + new Date(DB.lastBackup).toLocaleDateString("nl-NL") : "Nog geen back-up gemaakt."; $("settings").showModal(); };
+  $("settingsClose").onclick = () => $("settings").close();
+  $("goal").onchange = () => { DB.goal = +$("goal").value; save(); renderToday(); };
+  function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  $("exportBtn").onclick = async () => { DB.lastBackup = Date.now(); save(); download("woordenschat-backup-" + today() + ".json", JSON.stringify(await encryptObj(DB)), "application/json"); $("lastBackup").textContent = "Back-up gemaakt."; };
+  $("csvBtn").onclick = () => {
+    const q = s => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+    const rows = [["soort", "nederlands", "lidwoord", "turks", "engels", "notitie"], ...DB.words.map(w => [POSNL[w.pos] || "", w.nl, w.article, w.tr, w.en, w.note]), ...DB.sentences.map(s => ["zin", s.nl, "", s.tr, s.en, s.note])];
+    download("woordenschat-" + today() + ".csv", "﻿" + rows.map(r => r.map(q).join(";")).join("\n"), "text/csv");
+  };
+  $("importFile").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const inc = await decryptObj(JSON.parse(await f.text()));
+      const before = DB.words.length + DB.sentences.length;
+      const merge = (a, b, key) => { for (const x of b) { const i = a.findIndex(y => y.id === x.id || y[key].toLowerCase() === x[key].toLowerCase()); if (i < 0) a.push(x); else if ((x.right || 0) + (x.wrong || 0) > (a[i].right || 0) + (a[i].wrong || 0)) a[i] = x; } };
+      merge(DB.words, inc.words || [], "nl"); merge(DB.sentences, inc.sentences || [], "nl");
+      for (const [d, n] of Object.entries(inc.days || {})) DB.days[d] = Math.max(DB.days[d] || 0, n);
+      save(); counts(); renderToday(); toast(`Back-up teruggezet: ${DB.words.length + DB.sentences.length - before} nieuw`);
+    } catch (_) { toast("Dit bestand kon niet worden geopend. Is het een back-up met hetzelfde wachtwoord?"); }
+    e.target.value = "";
+  };
+
+  /* ---------- inloggen ---------- */
+  async function enter(key) {
+    KEY = key; await load();
+    $("gate").hidden = true; $("app").hidden = false;
+    counts(); renderGuide(); showTab("vandaag");
+  }
+  $("gate").addEventListener("submit", async e => {
+    e.preventDefault(); $("loginErr").textContent = ""; $("login").disabled = true; $("login").textContent = "Bezig…";
+    try {
+      const key = await deriveKey($("pw").value);
+      if (!(await checkKey(key))) throw 0;
+      try { sessionStorage.setItem(SKEY, b64(await crypto.subtle.exportKey("raw", key))); } catch (_) {}
+      $("pw").value = "";
+      await enter(key);
+    } catch (_) { $("loginErr").textContent = "Wachtwoord klopt niet."; }
+    $("login").disabled = false; $("login").textContent = "Inloggen";
+  });
+  $("lockBtn").onclick = () => { try { sessionStorage.removeItem(SKEY); } catch (_) {} KEY = null; DB = null; location.reload(); };
+  (async () => {
+    let raw = null; try { raw = sessionStorage.getItem(SKEY); } catch (_) {}
+    if (raw) { try { const k = await crypto.subtle.importKey("raw", unb64(raw), "AES-GCM", true, ["encrypt", "decrypt"]); if (await checkKey(k)) return enter(k); } catch (_) {} }
+    $("gate").hidden = false; $("pw").focus();
+  })();
+  </script>
+</body>
+</html>
