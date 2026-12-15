@@ -313,12 +313,12 @@ aside { padding-top: 0 }
       </div>
       <div class="card">
         <div class="cardhead"><h3>Kadaster <small>BRK-percelen</small></h3><button type="button" class="selpick" data-st="perceel" aria-pressed="false" title="Op de kaart alleen deze laag selecteren">Selecteren</button><input type="checkbox" class="sw" id="show-parcels" checked aria-label="Perceelgrenzen tonen"></div>
-        <div class="checks"><label for="show-parcel-nrs"><input type="checkbox" id="show-parcel-nrs">Perceelnummers (dichtbij)</label></div>
+        <div class="checks"><label for="show-parcel-nrs"><input type="checkbox" id="show-parcel-nrs" checked>Perceelnummers</label></div>
         <p class="note">Klik op een roze perceelgrens om het perceel te selecteren. Je kunt ook zoeken op perceelnummer, bijvoorbeeld "A 4409".</p>
       </div>
       <div class="card">
         <div class="cardhead"><h3>Verkeersborden <small>NDW</small></h3><button type="button" class="selpick" data-st="sign" aria-pressed="false" title="Op de kaart alleen deze laag selecteren">Selecteren</button><input type="checkbox" class="sw" id="show-signs" checked aria-label="Verkeersborden tonen"></div>
-        <div class="checks"><label for="lbl-sign"><input type="checkbox" id="lbl-sign">Bordcodes als label</label></div>
+        <div class="checks"><label for="lbl-sign"><input type="checkbox" id="lbl-sign" checked>Bordcodes als label</label></div>
         <div class="legend" id="sign-legend" style="margin-top:10px"></div>
         <p class="note">Schematisch per RVV-code. Waarden op borden (zoals de snelheid) zijn weggelaten: die vallen niet onder de open data van NDW.</p>
       </div>
@@ -335,9 +335,9 @@ aside { padding-top: 0 }
         <div class="checks">
           <label for="lbl-street"><input type="checkbox" id="lbl-street" checked>Straatnamen</label>
           <label for="lbl-addr"><input type="checkbox" id="lbl-addr" checked>Adressen bij panden</label>
-          <label for="lbl-bgt"><input type="checkbox" id="lbl-bgt">Functie openbare ruimte</label>
+          <label for="lbl-bgt"><input type="checkbox" id="lbl-bgt" checked>Functie openbare ruimte</label>
         </div>
-        <p class="note">Labels verschijnen als je inzoomt: straatnamen binnen ±600 m, adressen binnen ±150 m, overige binnen ±100 m.</p>
+        <p class="note">Alle lagen zijn op elke zoomstand zichtbaar. Labels houden een leesbare grootte en worden zo geplaatst dat ze elkaar niet overlappen, zoals op een webkaart: eerst straatnamen, dan borden, adressen, perceelnummers en BGT-labels. Zoom in om meer labels te zien.</p>
       </div>
     </section>
 
@@ -1064,9 +1064,9 @@ function buildLabels() {
     const pos = new THREE.Vector3(st.rd[0] - model.centre[0], GROUND + 0.4, -(st.rd[1] - model.centre[1]));
     LAZY.push({ kind: "street", pos, parent: group, make: () => {
       const { tex, aspect } = labelCanvas(st.name, null, { bg: false, color: "#3b3f45" });
-      const h = 3.2, m = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+      const h = 3.2, m = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
       let a = ((st.hoek || 0) % 360 + 360) % 360; if (a > 90 && a < 270) a -= 180;
-      m.rotation.set(-Math.PI / 2, 0, a * Math.PI / 180); m.position.copy(pos); m.renderOrder = 3; return m;
+      m.rotation.set(-Math.PI / 2, 0, a * Math.PI / 180); m.position.copy(pos); m.renderOrder = 5; return m;
     } });
   }
   const tops = {};
@@ -1106,19 +1106,61 @@ function buildLabels() {
 }
 let lastCull = 0;
 function disposeObj(o) { o.traverse(c => { if (c.material) { if (c.material.map && c.material.map !== SIGN_ASSETS?.suppMat?.map && !Object.values(texCache).includes(c.material.map)) c.material.map.dispose(); if (c.material !== SIGN_ASSETS?.backMat && c.material !== SIGN_ASSETS?.suppMat) c.material.dispose(); } if (c.geometry && c.geometry.type === "PlaneGeometry" && c.parent && c.parent.type !== "Group") c.geometry.dispose(); }); }
+// all layers visible at every zoom level, like a web map: labels keep a readable size on screen and are
+// placed without overlapping (streets first, then signs, addresses, parcel numbers, BGT); signs stay visible far away
+const LBL_PX = { street: 13, sign: 12, addr: 12, parcel: 12, bgt: 11 }, LBL_ORDER = ["street", "sign", "addr", "parcel", "bgt"];
+const LBL_CAND = 2500;
+let cullPending = false;
 function cullLabels() {
   if (!camera) return;
-  const now = performance.now(); if (now - lastCull < 200) return; lastCull = now;
+  const now = performance.now(); if (now - lastCull < 200 && !cullPending) return; lastCull = now; cullPending = false;
   const on = { street: $("lbl-street").checked, addr: $("lbl-addr").checked, bgt: $("lbl-bgt").checked, sign: $("lbl-sign").checked && $("show-signs").checked, parcel: $("show-parcel-nrs").checked, signobj: $("show-signs").checked };
-  const cp = camera.position, tp = controls.target;
-  for (const r of LAZY) {
-    const lim = LBL_DIST[r.kind], ref = r.kind === "signobj" ? tp : cp;
-    const d2 = r.pos.distanceToSquared(ref);
-    const want = on[r.kind] && d2 < lim * lim;
-    if (want && !r.obj) { r.obj = r.make(); r.parent.add(r.obj); }
-    else if (!want && r.obj && (!on[r.kind] || d2 > (lim * 1.3) ** 2)) { r.parent.remove(r.obj); disposeObj(r.obj); r.obj = null; }
-    if (r.obj) r.obj.visible = want;
+  const cp = camera.position, tp = controls.target, cv = renderer.domElement, W = cv.clientWidth || 800, H = cv.clientHeight || 600;
+  const k2 = H / (2 * Math.tan(camera.fov * Math.PI / 360));
+  const byKind = {};
+  for (const r of LAZY) { r._cand = false; r._show = false; if (on[r.kind]) (byKind[r.kind] ||= []).push(r); }
+  for (const k in byKind) {
+    const L = byKind[k];
+    if (k === "signobj" || L.length <= LBL_CAND) { L.forEach(r => r._cand = true); continue; }
+    L.forEach(r => r._d = r.pos.distanceToSquared(tp)); L.sort((a, b) => a._d - b._d);
+    for (let i = 0; i < LBL_CAND; i++) L[i]._cand = true;
   }
+  let made = 0;
+  const ensure = r => { if (r.obj) return true; if (made >= 300) { cullPending = true; return false; } r.obj = r.make(); r.s0 = r.obj.scale.clone(); r.parent.add(r.obj); made++; return true; };
+  // 3D verkeersborden: altijd, en ver weg groter zodat ze zichtbaar blijven
+  for (const r of byKind.signobj || []) {
+    if (!ensure(r)) continue;
+    const ppu = k2 / Math.max(1, r.pos.distanceTo(cp));
+    r.obj.scale.setScalar(Math.min(40, Math.max(1, 18 / (3 * ppu)))); r.obj.visible = true;
+  }
+  // labels: grootte op het scherm vast houden en overlap voorkomen (raster van 40 px)
+  const v = new THREE.Vector3(), cell = 40, grid = new Map(), boxes = [];
+  const hits = (x0, y0, x1, y1) => { for (let gx = Math.floor(x0 / cell); gx <= Math.floor(x1 / cell); gx++) for (let gy = Math.floor(y0 / cell); gy <= Math.floor(y1 / cell); gy++) { const b = grid.get(gx + "," + gy); if (b) for (const q of b) if (x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]) return true; } return false; };
+  const put = bx => { for (let gx = Math.floor(bx[0] / cell); gx <= Math.floor(bx[2] / cell); gx++) for (let gy = Math.floor(bx[1] / cell); gy <= Math.floor(bx[3] / cell); gy++) { const key = gx + "," + gy; (grid.get(key) || grid.set(key, []).get(key)).push(bx); } };
+  for (const k of LBL_ORDER) {
+    const L = (byKind[k] || []).filter(r => r._cand);
+    if (k !== "street") L.sort((a, b) => (a._d ?? a.pos.distanceToSquared(tp)) - (b._d ?? b.pos.distanceToSquared(tp)));
+    for (const r of L) {
+      v.copy(r.pos).project(camera);
+      if (v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1) continue;
+      const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H, dist = Math.max(1, r.pos.distanceTo(cp)), ppu = k2 / dist;
+      const gp = r.obj?.geometry?.parameters, flat = r.kind === "street", h0 = flat ? 3.2 : (r.s0 ? r.s0.y : 1), asp = flat ? (gp ? gp.width / gp.height : 6) : (r.s0 ? r.s0.x / r.s0.y : 4), natural = h0 * ppu;
+      const hpx = Math.max(natural, LBL_PX[r.kind]), wpx = hpx * asp, pad = 2;
+      const bx = [sx - wpx / 2 - pad, sy - hpx / 2 - pad, sx + wpx / 2 + pad, sy + hpx / 2 + pad];
+      if (hits(...bx)) continue;
+      if (!ensure(r)) continue;
+      const g2 = r.obj.geometry?.parameters, a2 = flat ? (g2 ? g2.width / g2.height : 6) : r.s0.x / r.s0.y, bx2 = [sx - hpx * a2 / 2 - pad, bx[1], sx + hpx * a2 / 2 + pad, bx[3]];
+      if (hits(...bx2)) continue;
+      put(bx2); r._show = true;
+      r.obj.scale.copy(r.s0).multiplyScalar(hpx / natural); r.obj.visible = true;
+    }
+  }
+  for (const r of LAZY) {
+    if (r.kind === "signobj") { if (!on.signobj && r.obj) { r.parent.remove(r.obj); disposeObj(r.obj); r.obj = null; } continue; }
+    if (!r._cand && r.obj) { r.parent.remove(r.obj); disposeObj(r.obj); r.obj = null; }
+    else if (r.obj && !r._show) r.obj.visible = false;
+  }
+  if (cullPending) requestAnimationFrame(() => cullLabels());
 }
 
 // ---- cadastral parcels (BRK) ----
