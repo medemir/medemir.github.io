@@ -251,7 +251,7 @@
     @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about img { max-width: 280px; } .facts { grid-template-columns: 1fr; } }
 
     /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; }
     .project img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 14px; }
     .project h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
     .project p { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 8px; }
@@ -718,9 +718,15 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Projecten en notities</h2>
-          <p>Een paar dingen waar ik aan heb gewerkt of over heb geschreven. Meer staat in mijn <a href="notities/portfolio.html">portfolio</a> en bij <a href="notities/index.html">alle notities</a>.</p>
+          <p>Een paar dingen waar ik aan heb gewerkt of over heb geschreven. Meer staat in mijn <a href="notities/portfolio.html">portfolio</a> en bij <a href="notities/index.html">alle notities</a> en <a href="projecten-met-ai/index.html">projecten met AI</a>.</p>
         </div>
         <div class="projects">
+          <article class="project">
+            <img src="projecten-met-ai/img/landsmeer-hall.jpg" alt="3D-beeld van het gemeentehuis van Landsmeer met omliggende panden" loading="lazy" />
+            <h3>Landsmeer in 3D</h3>
+            <p>Met AI gebouwd: de hele gemeente Landsmeer in 3D uit open data, met BGT, verkeersborden, percelen en zonnestand.</p>
+            <a href="projecten-met-ai/index.html">Bekijk het project</a>
+          </article>
           <article class="project">
             <img src="images/roof.jpg" alt="Glazen dakconstructie van Hilltown Mall" loading="lazy" />
             <h3>Glazen dak Hilltown Mall</h3>
