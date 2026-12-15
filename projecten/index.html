@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <title>Projecten, Enes Demir</title>
+  <meta name="description" content="Projecten van Enes Demir in geo-informatie, landmeten en 3D, van een 3D-model van Landsmeer tot het glazen dak van Hilltown Mall." />
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../notities/notes.css" />
+  <link rel="stylesheet" href="../assets/geo/geo-motion.css" />
+  <style>
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin: 0 0 96px; }
+    .course { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .course img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .course .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course .tag { font-size: 0.85rem; font-weight: 600; color: var(--polder); }
+    .course h2 { font-size: 1.4rem; font-weight: 750; }
+    .course h2 a { color: var(--ink); text-decoration: none; }
+    .course h2 a::after { content: ""; position: absolute; inset: 0; }
+    .course p { margin: 0; color: var(--ink-soft); }
+    .course ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+    .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
+    .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
+    .course:hover h2 a { text-decoration: underline; }
+    .course.locked { cursor: default; }
+    .course .lockwrap { position: relative; }
+    .course.locked img { filter: grayscale(.9) brightness(.92); }
+    .course .lockbadge { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 6px 12px; }
+    .course.locked .more { color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Hoofdmenu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../logo.svg" alt="Enes Demir, geo-informatie en technisch tekenen" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Diensten</a></li>
+        <li><a href="../index.html#ervaring">Ervaring</a></li>
+        <li><a href="index.html" aria-current="page">Projecten</a></li>
+        <li><a href="../notities/index.html">Notities</a></li>
+        <li><a href="../cursussen/index.html">Cursussen</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Projecten</h1>
+      <p>Projecten waar ik aan heb gewerkt, in het veld en achter het scherm. Per project staat erbij hoe het gemaakt is en met welke data.</p>
+    </header>
+    <div class="courses">
+      <article class="course">
+        <img src="landsmeer-3d/img/landsmeer-hall.jpg" alt="3D-beeld van het gemeentehuis van Landsmeer met omliggende panden" width="1200" height="947" loading="lazy" />
+        <div class="body">
+          <span class="tag">3D-viewer · open geodata · gemaakt met AI · 2026</span>
+          <h2><a href="landsmeer-3d/index.html">Landsmeer in 3D</a></h2>
+          <p>De hele gemeente Landsmeer in 3D: 7.650 panden, 23.669 BGT-objecten, verkeersborden, kadastrale percelen, zon en schaduw, en kaarten van de leefomgeving. Je kunt zoeken, meten en per laag objecten selecteren.</p>
+          <ul><li>3D BAG</li><li>BGT</li><li>Kadaster</li><li>NDW</li><li>RIVM</li></ul>
+          <span class="more" aria-hidden="true">Bekijk het project</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../images/roof.jpg" alt="Glazen dakconstructie van Hilltown Mall" width="1200" height="800" loading="lazy" />
+        <div class="body">
+          <span class="tag">Landmeten · uitzetten · 2018–2020</span>
+          <h2><a href="../notities/portfolio.html">Glazen dak Hilltown Mall</a></h2>
+          <p>Als hoofdlandmeter en tekenaar zette ik zo'n 2000 glas- en aluminiumdelen uit voor het glazen dak van een van de grootste winkelcentra van Turkije, plus de maatvoering van 6 grote gevelconstructies.</p>
+          <ul><li>Landmeten</li><li>AutoCAD</li><li>Maatvoering</li></ul>
+          <span class="more" aria-hidden="true">Meer in mijn portfolio</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>
