@@ -4,6 +4,6 @@
 // alleen hun eigen resultaat opslaan. Zet hier NOOIT een secret/service_role key.
 // Leeg laten = de cursussen werken gewoon, alleen zonder database en certificaat.
 window.SB = {
-  url: "",
-  key: ""
+  url: "https://bxubvsjzmfolbbqmhlui.supabase.co",
+  key: "sb_publishable_PR059i8VbwsZON6z0-8q9A_kfhX0Dc9"
 };
