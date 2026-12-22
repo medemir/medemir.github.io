@@ -277,7 +277,7 @@ code .gl,.gl code{border-bottom-style:dotted}
 <nav class="nav" id="nav" aria-label="Modules"></nav>
 <main id="main"><p>Cursus wordt geladen…</p></main>
 <footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
-<script>{
+<script src="../supabase-config.js"></script><script src="../resultaten.js"></script><script>{
 const MODS=[
 {id:"intro",t:"Wat is MOVE3",s:"Netwerken in 1D, 2D en 3D: punten, waarnemingen en overtalligheid.",
 lead:"MOVE3 is software voor het ontwerpen, vereffenen en toetsen van geodetische netwerken in 3D, 2D en 1D. Je voert punten en metingen in (richtingen, afstanden, zenithoeken, hoogteverschillen, GNSS-basislijnen) en MOVE3 berekent de best passende coördinaten, met hun precisie en betrouwbaarheid.",
@@ -1669,7 +1669,7 @@ const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target=
 const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("move3-training")||"{}")}catch(e){}
 store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
 for(const k of Object.keys(store))if(MODS.some(m=>m.id===k)){store.ans[k]=store[k];delete store[k]}
-const save=()=>{try{localStorage.setItem("move3-training",JSON.stringify(store))}catch(e){}};
+const save=()=>{try{localStorage.setItem("move3-training",JSON.stringify(store))}catch(e){}window.CursusSync&&CursusSync.changed()};
 
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
@@ -1678,7 +1678,7 @@ function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const
 const BADGES=[["Eerste net",1],["Instellingenkenner",2],["Waarnemingskenner",3],["Vereffenaar",4],["Datumdenker",5],["Foutenjager",7],["Netwerkontwerper",9],["Hoogtekenner",11],["GNSS-kenner",12],["Projectkenner",15],["MOVE3-expert",16]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
-function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#eindtoets" class="${cur==="eindtoets"?"on":""}"><b>✓</b>Eindtoets</a><a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#eindtoets" class="${cur==="eindtoets"?"on":""}"><b>✓</b>Eindtoets</a><a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a><a href="#resultaten" class="${cur==="resultaten"?"on":""}"><b>★</b>Mijn resultaten</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
 function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
 /* gids: Prisma, een reflector op een stok (eigen ontwerp) */
 const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 64v30" stroke="#14213d" stroke-width="5" stroke-linecap="round"/><path d="M38 95h24" stroke="#14213d" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="36" r="30" fill="#f2a900" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="36" r="21" fill="#e4f3f8" stroke="#14213d" stroke-width="2"/><path d="M50 15v42M32 25.5l36 21M68 25.5l-36 21" stroke="#a9d3e2" stroke-width="1.5"/><circle cx="43" cy="33" r="4" fill="#10202b"/><circle cx="57" cy="33" r="4" fill="#10202b"/><circle cx="44.3" cy="31.7" r="1.3" fill="#fff"/><circle cx="58.3" cy="31.7" r="1.3" fill="#fff"/>${mood==="blij"?'<path d="M42 43q8 8 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M43 44q7 4 14 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="37" cy="42" r="3" fill="#f2b8b0" opacity=".8"/><circle cx="63" cy="42" r="3" fill="#f2b8b0" opacity=".8"/></svg>`;
@@ -1837,7 +1837,8 @@ function eindPage(){teardown();nav("eindtoets");const best=store.eind||0,ep=stor
 function qOrder(id,k,n){let h=7;for(const c of id+k)h=(h*31+c.charCodeAt(0))>>>0;const r=rng(h),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
  b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
-function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(id==="eindtoets"){eindPage();bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id==="resultaten"){teardown();nav("resultaten");if(window.CursusSync)CursusSync.page($("#main"));else start();bbar(null);return}if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(id==="eindtoets"){eindPage();bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+/* resultaten v1 */window.CURSUS={id:"move3",naam:"MOVE3",eind:1,store:()=>store,mods:()=>MODS,xp:()=>xp(),done:id=>done(id)};
 $("#home").onclick=()=>{location.hash="start";route()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
 addEventListener("hashchange",route);progress();route();

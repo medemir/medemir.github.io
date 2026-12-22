@@ -265,7 +265,7 @@ code .gl,.gl code{border-bottom-style:dotted}
 <nav class="nav" id="nav" aria-label="Modules"></nav>
 <main id="main"><p>Cursus wordt geladen…</p></main>
 <footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
-<script>{
+<script src="../supabase-config.js"></script><script src="../resultaten.js"></script><script>{
 const MODS=[
 {id:"intro",t:"Wat is GIS & datatypen",s:"Ruimtelijke data, attributen en metadata; vector of raster.",
 lead:"Een GIS verzamelt, beheert, analyseert en toont gegevens die aan een plek gekoppeld zijn. Alles begint bij de keuze hoe je de werkelijkheid opslaat: als vectoren (punten, lijnen, polygonen) of als raster (een matrix van cellen).",
@@ -1791,7 +1791,7 @@ V.rdlam=h=>{
 const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("gis-training")||"{}")}catch(e){}
 store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
 for(const k of Object.keys(store))if(MODS.some(m=>m.id===k)){store.ans[k]=store[k];delete store[k]}
-const save=()=>{try{localStorage.setItem("gis-training",JSON.stringify(store))}catch(e){}};
+const save=()=>{try{localStorage.setItem("gis-training",JSON.stringify(store))}catch(e){}window.CursusSync&&CursusSync.changed()};
 
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
@@ -1800,7 +1800,7 @@ function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const
 const BADGES=[["Kaartlezer",1],["Lagenstapelaar",3],["Terreinkenner",5],["Afstandsmeter",7],["Patroonzoeker",9],["Satellietspotter",11],["Kaartmaker",14],["GIS-held",15]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
-function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a><a href="#resultaten" class="${cur==="resultaten"?"on":""}"><b>★</b>Mijn resultaten</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
 function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
 /* gids: een klein satellietje (eigen ontwerp) */
 const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M8 38v24M14 38v24M20 38v24" stroke="#b9c2d6" stroke-width="1.5"/><rect x="74" y="38" width="24" height="24" rx="3" fill="#2b6cb0"/><path d="M80 38v24M86 38v24M92 38v24" stroke="#b9c2d6" stroke-width="1.5"/><path d="M26 50h8M66 50h8" stroke="#8aa" stroke-width="4"/><rect x="32" y="28" width="36" height="44" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M50 28V14" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="11" r="5" fill="#c0392b"/><circle cx="43" cy="47" r="4" fill="#10202b"/><circle cx="57" cy="47" r="4" fill="#10202b"/><circle cx="44.5" cy="45.5" r="1.3" fill="#fff"/><circle cx="58.5" cy="45.5" r="1.3" fill="#fff"/>${mood==="blij"?'<path d="M42 57q8 8 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M43 58q7 4 14 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="38" cy="56" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="62" cy="56" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
@@ -1922,7 +1922,8 @@ function extraWire(m){document.querySelectorAll(".ud button").forEach(b=>b.oncli
 
 function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
  b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
-function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id==="resultaten"){teardown();nav("resultaten");if(window.CursusSync)CursusSync.page($("#main"));else start();bbar(null);return}if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+/* resultaten v1 */window.CURSUS={id:"gis-remote-sensing",naam:"GIS & Remote Sensing",eind:0,store:()=>store,mods:()=>MODS,xp:()=>xp(),done:id=>done(id)};
 $("#home").onclick=()=>{location.hash="start";route()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
 addEventListener("hashchange",route);progress();route();

@@ -278,7 +278,7 @@ code .gl,.gl code{border-bottom-style:dotted}
 <nav class="nav" id="nav" aria-label="Modules"></nav>
 <main id="main"><p>Cursus wordt geladen…</p></main>
 <footer class="site-foot"><div class="in"><span>&copy; 2026 Enes Demir · bezoeken worden anoniem geteld, zonder cookies</span><ul><li><a href="https://github.com/medemir">GitHub</a></li><li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li></ul></div></footer>
-<script>{
+<script src="../supabase-config.js"></script><script src="../resultaten.js"></script><script>{
 const MODS=[
 {id:"intro",t:"Wat is FME",s:"Workspaces, features, readers, transformers en writers.",
 lead:"FME is een ETL-platform: het leest data (Extract), bewerkt die (Transform) en schrijft het resultaat weg (Load). Je bouwt een workspace (.fmw) in FME Form en draait die lokaal of automatisch op FME Flow. Alles wat door een workspace stroomt is een feature.",
@@ -1603,7 +1603,7 @@ const resList=a=>`<ul class="res">${a.map(([t,d,u])=>`<li><a href="${u}" target=
 const MOB=matchMedia("(max-width:700px)").matches;let store={};try{store=JSON.parse(localStorage.getItem("fme-training")||"{}")}catch(e){}
 store.ans=store.ans||{};store.tried=store.tried||{};store.mode=MOB?"s":(store.mode||"g");
 for(const k of Object.keys(store))if(MODS.some(m=>m.id===k)){store.ans[k]=store[k];delete store[k]}
-const save=()=>{try{localStorage.setItem("fme-training",JSON.stringify(store))}catch(e){}};
+const save=()=>{try{localStorage.setItem("fme-training",JSON.stringify(store))}catch(e){}window.CursusSync&&CursusSync.changed()};
 
 let host=null,stopHero=null;
 const starter=()=>store.mode==="s";
@@ -1612,7 +1612,7 @@ function xp(){let x=0;for(const m of MODS){const a=store.ans[m.id]||{};for(const
 const BADGES=[["Eerste workspace",1],["Schemakenner",3],["Joinmeester",4],["Ruimtedenker",7],["Scripter",9],["Integrator",11],["Projectbouwer",14],["FME-expert",15]];
 function progress(){const k=MODS.filter(m=>done(m.id)).length;$("#bar").style.width=k/MODS.length*100+"%";$("#pct").textContent=`${k} van ${MODS.length} modules`;$("#xp").textContent=xp()+" XP";
  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===store.mode))}
-function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#eindtoets" class="${cur==="eindtoets"?"on":""}"><b>✓</b>Eindtoets</a><a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
+function nav(cur){$("#nav").innerHTML=MODS.map((m,i)=>`<a href="#${m.id}" class="${m.id===cur?"on":""} ${done(m.id)?"done":""}"><b>${i+1}</b>${esc(m.t)}</a>`).join("")+`<a href="#eindtoets" class="${cur==="eindtoets"?"on":""}"><b>✓</b>Eindtoets</a><a href="#woordenlijst" class="${cur==="woordenlijst"?"on":""}"><b>A–Z</b>Woordenlijst</a><a href="#resultaten" class="${cur==="resultaten"?"on":""}"><b>★</b>Mijn resultaten</a>`;const a=$("#nav a.on");if(a)a.scrollIntoView({block:"nearest",inline:"center"})}
 function teardown(){if(host){host.alive=false;host.ro.disconnect();host=null}if(stopHero){stopHero();stopHero=null}}
 /* gids: Trafo, een kleine transformer (eigen ontwerp) */
 const SAT=(mood="")=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 50h14M82 36h14M82 64h14" stroke="#14213d" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="50" r="5" fill="#2b6cb0"/><circle cx="94" cy="36" r="5" fill="#2f7d4f"/><circle cx="94" cy="64" r="5" fill="#c0392b"/><rect x="18" y="22" width="64" height="58" rx="12" fill="#e9eef0" stroke="#14213d" stroke-width="3"/><path d="M18 34a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v4H18z" fill="#46506a"/><path d="M50 22V10" stroke="#14213d" stroke-width="3"/><circle cx="50" cy="8" r="5" fill="#c0392b"/><circle cx="40" cy="52" r="4.5" fill="#10202b"/><circle cx="60" cy="52" r="4.5" fill="#10202b"/><circle cx="41.5" cy="50.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.4" fill="#fff"/>${mood==="blij"?'<path d="M41 63q9 8 18 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M42 64q8 4 16 0" stroke="#10202b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="33" cy="62" r="3" fill="#f2b8b0" opacity=".7"/><circle cx="67" cy="62" r="3" fill="#f2b8b0" opacity=".7"/></svg>`;
@@ -1951,7 +1951,8 @@ function eindPage(){teardown();nav("eindtoets");const best=store.eind||0,ep=stor
 function qOrder(id,k,n){let h=7;for(const c of id+k)h=(h*31+c.charCodeAt(0))>>>0;const r=rng(h),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function bbar(i){let b=$("#bbar");if(!MOB){if(b)b.remove();return}if(!b){b=document.createElement("nav");b.id="bbar";document.body.appendChild(b)}const p=MODS[i-1],n=MODS[i+1];
  b.innerHTML=i==null?`<a href="#${(MODS.find(m=>!done(m.id))||MODS[0]).id}" class="go">Verder leren →</a>`:`<a href="#${p?p.id:"start"}">← ${p?"Vorige":"Route"}</a><a href="#start">Route</a><a href="#${n?n.id:"start"}" class="go">${n?"Volgende →":"Klaar ✓"}</a>`}
-function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(id==="eindtoets"){eindPage();bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),i=MODS.findIndex(m=>m.id===id);gHide(0);if(id==="resultaten"){teardown();nav("resultaten");if(window.CursusSync)CursusSync.page($("#main"));else start();bbar(null);return}if(id.startsWith("woordenlijst")){glosPage(id.split(":")[1]||"");bbar(null);return}if(id==="eindtoets"){eindPage();bbar(null);return}if(!id||id==="start"||i<0){start();bbar(null)}else{show(id);bbar(i)}}
+/* resultaten v1 */window.CURSUS={id:"fme",naam:"FME",eind:1,store:()=>store,mods:()=>MODS,xp:()=>xp(),done:id=>done(id)};
 $("#home").onclick=()=>{location.hash="start";route()};
 document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{store.mode=b.dataset.m;save();progress();route()});
 addEventListener("hashchange",route);progress();route();

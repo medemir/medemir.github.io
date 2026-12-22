@@ -65,7 +65,7 @@ async def main():
             pg.on("pageerror", lambda e: problems.append(f"{pg.url.split('#')[-1]}: JS-fout {str(e)[:160]}"))
             pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
             await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#start"); await pg.wait_for_timeout(1000)
-            ids = [i for i in await pg.eval_on_selector_all("#nav a", "e=>e.map(a=>a.getAttribute('href').slice(1))") if i not in ("eindtoets", "woordenlijst")]
+            ids = [i for i in await pg.eval_on_selector_all("#nav a", "e=>e.map(a=>a.getAttribute('href').slice(1))") if i not in ("eindtoets", "woordenlijst", "resultaten")]
             for m in ids:
                 await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + m); await pg.wait_for_timeout(500)
                 k_tabs = len(await pg.query_selector_all(".tabs button")) or 1
@@ -91,7 +91,7 @@ async def main():
                         except Exception as e:
                             problems.append(f"{where}: bediening verdween tijdens de test ({str(e).splitlines()[0][:90]}) url={pg.url.split('#')[-1]}")
                             await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + m); await pg.wait_for_timeout(500)
-            for extra in ("woordenlijst", "eindtoets"):
+            for extra in ("woordenlijst", "eindtoets", "resultaten"):
                 await pg.goto(BASE + course + "/" + PAGE.get(course, "index.html") + "#" + extra); await pg.wait_for_timeout(400)
             print(f"{course}: {n} experimenten getest, {len(problems)} problemen")
             for x in problems: print("  -", x)

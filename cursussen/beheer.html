@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Beheer cursusresultaten</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f7f4;--paper:#fff;--ink:#14213d;--mute:#46506a;--line:#cdd4d6;--water:#1d5b79;--acc:#c0392b;--ok:#2f7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}header a{color:#cfe3ef}
+main{max-width:1280px;margin:0 auto;padding:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#login{max-width:380px;margin:60px auto}#login h2{margin:0 0 6px}#login p{color:var(--mute);margin:0 0 14px;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+#login input{width:100%}
+.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.pri{background:var(--water);border-color:var(--water);color:#fff}.btn:disabled{opacity:.6;cursor:default}
+.btn.del{color:var(--acc);border-color:transparent;background:none;padding:4px 6px}
+.err{color:var(--acc);font-size:14px;min-height:1.2em;margin:10px 0 0}
+.warn{background:#fff4e5;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tile b{display:block;font-size:26px;line-height:1.15}.tile span{font-size:13px;color:var(--mute)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.bar .sp{flex:1}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:400;margin:0}
+.wrap{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:#eef1f2;font-size:12.5px;color:var(--mute);cursor:pointer;user-select:none}th[aria-sort]::after{content:" ▾"}th[aria-sort=ascending]::after{content:" ▴"}
+td.n{text-align:right}tr.r:hover td{background:#f4f8fa;cursor:pointer}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--mute)}.anon{color:var(--mute);font-style:italic}
+.code{font-family:ui-monospace,Consolas,monospace}
+tr.det td{background:#fafbfb;white-space:normal}.mods{display:flex;flex-wrap:wrap;gap:6px}.mods span{border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px;background:#fff}.mods span.af{border-color:var(--ok)}
+.muted{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Beheer cursusresultaten</h1><span id="who" class="muted" style="color:#cfe3ef"></span><button class="btn" id="logout" hidden>Uitloggen</button><a href="index.html">Naar de cursussen</a></header>
+<main>
+<form id="login" class="card" hidden>
+  <h2>Inloggen</h2>
+  <p>Alleen voor de beheerder. Log in met het e-mailadres en wachtwoord van je Supabase-beheerdersaccount.</p>
+  <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p style="margin-top:16px"><button class="btn pri" id="go">Inloggen</button></p>
+  <p class="err" id="lerr" aria-live="polite"></p>
+</form>
+<div id="nocfg" class="card" hidden><h2>Database nog niet gekoppeld</h2><p>Vul eerst de Project URL en de publishable key in <code>cursussen/supabase-config.js</code>. Zie <code>supabase/README.md</code>.</p></div>
+<section id="app" hidden>
+  <div id="warn"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar">
+    <select id="fc" aria-label="Cursus"><option value="">Alle cursussen</option></select>
+    <input id="q" type="search" placeholder="Zoek op naam, e-mail of code" aria-label="Zoeken" style="min-width:240px">
+    <label class="chk"><input type="checkbox" id="fa" checked> Anoniem tonen</label>
+    <span class="sp"></span>
+    <button class="btn" id="re">Vernieuwen</button><button class="btn" id="csv">Exporteer CSV</button>
+  </div>
+  <div class="wrap"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="muted" id="foot"></p>
+</section>
+</main>
+<script src="supabase-config.js"></script>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=window.SB||{},URL_=String(S.url||"").replace(/\/+$/,""),KEY=String(S.key||"");
+const NAMEN={"gis-remote-sensing":"GIS & Remote Sensing","fme":"FME","move3":"MOVE3"},cn=c=>NAMEN[c]||c;
+const TK="cursus-beheer-sessie";let ses=null;try{ses=JSON.parse(sessionStorage.getItem(TK))}catch(e){}
+const saveSes=()=>{try{ses?sessionStorage.setItem(TK,JSON.stringify(ses)):sessionStorage.removeItem(TK)}catch(e){}};
+let rows=[],sortK="bijgewerkt",sortDir=-1,open=null;
+
+async function auth(grant,body){const r=await fetch(URL_+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("http_"+r.status));return{token:j.access_token,refresh:j.refresh_token,until:Date.now()+(j.expires_in||3600)*1000-60000,email:(j.user&&j.user.email)||body.email}}
+async function token(){if(!ses)throw new Error("login");if(Date.now()>ses.until){try{const n=await auth("refresh_token",{refresh_token:ses.refresh});ses=Object.assign(ses,n);saveSes()}catch(e){ses=null;saveSes();throw new Error("login")}}return ses.token}
+async function api(path,opt={}){const t=await token();const r=await fetch(URL_+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},opt.headers||{})}));if(r.status===401){ses=null;saveSes();throw new Error("login")}const tx=await r.text();if(!r.ok){let m=tx;try{m=JSON.parse(tx).message}catch(e){}throw new Error(m)}return tx?JSON.parse(tx):null}
+
+function view(){const c=!!(URL_&&KEY);$("#nocfg").hidden=c;$("#login").hidden=!c||!!ses;$("#app").hidden=!c||!ses;$("#logout").hidden=!ses;$("#who").textContent=ses?"Ingelogd als "+ses.email:"";if(c&&ses)load();else if(c)setTimeout(()=>$("#em").focus(),0)}
+
+$("#login").onsubmit=async e=>{e.preventDefault();const b=$("#go");b.disabled=true;$("#lerr").textContent="";
+ try{ses=await auth("password",{email:$("#em").value.trim(),password:$("#pw").value});saveSes();$("#pw").value="";view()}
+ catch(x){$("#lerr").textContent=/invalid/i.test(x.message)?"E-mail of wachtwoord klopt niet.":"Inloggen mislukt: "+x.message}finally{b.disabled=false}};
+$("#logout").onclick=async()=>{try{await fetch(URL_+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+ses.token}})}catch(e){}ses=null;saveSes();rows=[];view()};
+
+async function load(){$("#foot").textContent="Laden…";
+ try{const [be,dn,vg,ce]=await Promise.all([api("beheerders?select=email"),api("deelnemers?select=id,naam,email,anoniem,aangemaakt"),api("voortgang?select=*"),api("certificaten?select=*")]);
+  $("#warn").innerHTML=be&&be.length?"":`<div class="warn"><b>Je bent ingelogd, maar je e-mailadres staat niet in de tabel <code>beheerders</code>.</b> Daarom zie je geen resultaten. Voer in Supabase (SQL Editor) uit: <code>insert into public.beheerders (email) values ('${esc(ses.email.toLowerCase())}');</code></div>`;
+  const D=new Map(dn.map(d=>[d.id,d])),C=new Map(ce.map(c=>[c.deelnemer+"|"+c.cursus,c]));
+  rows=vg.map(v=>{const d=D.get(v.deelnemer)||{},c=C.get(v.deelnemer+"|"+v.cursus);return{id:v.deelnemer,naam:d.naam||"",email:d.email||"",anoniem:d.anoniem!==false,cursus:v.cursus,af:v.modules_af,tot:v.modules_totaal,quiz:v.quiz_totaal?Math.round(100*v.quiz_goed/v.quiz_totaal):0,qg:v.quiz_goed,qt:v.quiz_totaal,eind:v.eindtoets,xp:v.xp,cert:c?c.code:"",score:c?c.score:null,bijgewerkt:v.bijgewerkt,aangemaakt:d.aangemaakt,details:v.details||{}}});
+  const zonder=dn.filter(d=>!vg.some(v=>v.deelnemer===d.id));for(const d of zonder)rows.push({id:d.id,naam:d.naam||"",email:d.email||"",anoniem:d.anoniem!==false,cursus:"",af:0,tot:0,quiz:0,qg:0,qt:0,eind:null,xp:0,cert:"",score:null,bijgewerkt:d.aangemaakt,aangemaakt:d.aangemaakt,details:{}});
+  const cs=[...new Set(vg.map(v=>v.cursus))].sort();const fc=$("#fc"),cur=fc.value;fc.innerHTML=`<option value="">Alle cursussen</option>`+cs.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join("");fc.value=cs.includes(cur)?cur:"";
+  tiles(dn,vg,ce);draw();$("#foot").textContent="Bijgewerkt om "+new Date().toLocaleTimeString("nl-NL")+". Klik op een rij voor de scores per module.";
+ }catch(x){if(x.message==="login"){view();return}$("#foot").textContent="Fout bij laden: "+x.message}}
+
+function tiles(dn,vg,ce){const named=dn.filter(d=>!d.anoniem).length;const per={};for(const v of vg){(per[v.cursus]=per[v.cursus]||[]).push(v)}
+ $("#tiles").innerHTML=[[dn.length,"deelnemers in totaal"],[named,"met naam"],[dn.length-named,"anoniem"],[ce.length,"certificaten uitgereikt"]].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")+
+ Object.entries(per).map(([c,a])=>{const af=a.filter(v=>v.modules_totaal&&v.modules_af>=v.modules_totaal).length;const q=a.reduce((s,v)=>s+(v.quiz_totaal?v.quiz_goed/v.quiz_totaal:0),0)/a.length;return`<div class="tile"><b>${a.length}</b><span>${esc(cn(c))}: ${af} helemaal af, gem. quiz ${Math.round(100*q)}%</span></div>`}).join("")}
+
+const COLS=[["naam","Deelnemer"],["email","E-mail"],["cursus","Cursus"],["af","Modules",1],["quiz","Quiz goed",1],["eind","Eindtoets",1],["xp","XP",1],["cert","Certificaat"],["bijgewerkt","Laatst actief"],["",""]];
+function filtered(){const f=$("#fc").value,q=$("#q").value.trim().toLowerCase(),a=$("#fa").checked;
+ return rows.filter(r=>(!f||r.cursus===f)&&(a||!r.anoniem)&&(!q||(r.naam+" "+r.email+" "+r.cert).toLowerCase().includes(q))).sort((x,y)=>{let A=x[sortK],B=y[sortK];if(A==null)A=-1;if(B==null)B=-1;return(A>B?1:A<B?-1:0)*sortDir})}
+function draw(){$("#th").innerHTML=COLS.map(([k,t])=>`<th data-k="${k}"${k===sortK?` aria-sort="${sortDir>0?"ascending":"descending"}"`:""}>${t}</th>`).join("");
+ document.querySelectorAll("#th th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k)return;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=k==="naam"||k==="email"||k==="cursus"?1:-1}draw()});
+ const L=filtered(),fmt=d=>d?new Date(d).toLocaleString("nl-NL",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+ $("#tb").innerHTML=L.map(r=>{const k=r.id+"|"+r.cursus;return`<tr class="r" data-k="${esc(k)}"><td>${r.anoniem?`<span class="anon">Anoniem ${esc(r.id.slice(0,6))}</span>`:esc(r.naam)}</td><td>${esc(r.email)}</td><td>${esc(r.cursus?cn(r.cursus):"(nog niets)")}</td><td class="n">${r.tot?`${r.af}/${r.tot}`:""}</td><td class="n">${r.qt?`${r.quiz}% <span class="muted">(${r.qg}/${r.qt})</span>`:""}</td><td class="n">${r.eind==null?'<span class="no">n.v.t.</span>':r.eind>=70?`<span class="ok">${r.eind}%</span>`:r.eind+"%"}</td><td class="n">${r.xp||""}</td><td>${r.cert?`<span class="code ok">${esc(r.cert)}</span> <span class="muted">${r.score}%</span>`:""}</td><td>${fmt(r.bijgewerkt)}</td><td><button class="btn del" data-del="${esc(r.id)}" title="Deelnemer verwijderen">Verwijderen</button></td></tr>`+
+ (open===k?`<tr class="det"><td colspan="${COLS.length}"><div class="mods">${((r.details&&r.details.modules)||[]).map((m,i)=>`<span class="${m[3]?"af":""}">${i+1}. ${esc(m[0])}: ${m[1]}/${m[2]}${m[3]?" ✓":""}</span>`).join("")||'<span class="muted">Geen details</span>'}</div><p class="muted">Deelnemer sinds ${fmt(r.aangemaakt)} · id ${esc(r.id)}</p></td></tr>`:"")}).join("")||`<tr><td colspan="${COLS.length}" class="muted">Nog geen resultaten.</td></tr>`;
+ document.querySelectorAll("#tb tr.r").forEach(tr=>tr.onclick=e=>{if(e.target.dataset.del)return;open=open===tr.dataset.k?null:tr.dataset.k;draw()});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.id===b.dataset.del);if(!confirm(`Deelnemer "${r.anoniem?"Anoniem "+r.id.slice(0,6):r.naam}" met alle resultaten en certificaten verwijderen? Dit kan niet ongedaan worden.`))return;
+  try{await api("deelnemers?id=eq."+encodeURIComponent(r.id),{method:"DELETE",headers:{Prefer:"return=minimal"}});load()}catch(x){alert("Verwijderen mislukt: "+x.message)}});
+ $("#foot").dataset.n=L.length}
+["#fc","#fa"].forEach(s=>$(s).onchange=draw);$("#q").oninput=draw;$("#re").onclick=load;
+$("#csv").onclick=()=>{const L=filtered(),q=v=>{v=v==null?"":String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const head=["naam","email","anoniem","cursus","modules_af","modules_totaal","quiz_goed","quiz_totaal","quiz_pct","eindtoets","xp","certificaat","cert_score","laatst_actief","deelnemer_id"];
+ const lines=[head.join(";")].concat(L.map(r=>[r.naam,r.email,r.anoniem?"ja":"nee",r.cursus,r.af,r.tot,r.qg,r.qt,r.quiz,r.eind,r.xp,r.cert,r.score,r.bijgewerkt,r.id].map(q).join(";")));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="cursusresultaten-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove()};
+view();
+})();
+</script>
+</body>
+</html>
