@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Courses, Enes Demir</title>
+  <link rel="alternate" hreflang="nl" href="https://medemir.github.io/cursussen/" />
+  <link rel="alternate" hreflang="en" href="https://medemir.github.io/en/courses/" />
+  <meta name="description" content="Free interactive courses by Enes Demir on GIS, remote sensing, FME, MOVE3 and geo-information (in Dutch)." />
+  <meta charset="utf-8" />
+  <meta property="og:url" content="https://medemir.github.io/cursussen/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free GIS & Remote Sensing course" />
+  <meta property="og:description" content="Interactive modules, from projections and terrain analysis to satellite imagery and GNSS. With live maps, quizzes and sources (in Dutch)." />
+  <meta property="og:image" content="https://medemir.github.io/cursussen/linkedin-gis-cursus.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../notities/notes.css" />
+  <link rel="stylesheet" href="../../assets/geo/geo-motion.css" />
+  <style>
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin: 0 0 96px; }
+    .course { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .course img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .course .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course .tag { font-size: 0.85rem; font-weight: 600; color: var(--polder); }
+    .course h2 { font-size: 1.4rem; font-weight: 750; }
+    .course h2 a { color: var(--ink); text-decoration: none; }
+    .course h2 a::after { content: ""; position: absolute; inset: 0; }
+    .course p { margin: 0; color: var(--ink-soft); }
+    .course ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+    .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
+    .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
+    .course:hover h2 a { text-decoration: underline; }
+    .course.locked { cursor: default; }
+    .course .lockwrap { position: relative; }
+    .course.locked img { filter: grayscale(.9) brightness(.92); }
+    .course .lockbadge { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 6px 12px; }
+    .course.locked .more { color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main menu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../../logo-en.svg" alt="Enes Demir, geo-information and technical drawing" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Expertise</a></li>
+        <li><a href="../index.html#ervaring">Experience</a></li>
+        <li><a href="../index.html#over">About</a></li>
+        <li><a href="../projects/index.html">Projects</a></li>
+        <li><a href="../articles/index.html">Articles</a></li>
+        <li><a href="index.html" aria-current="page">Courses</a></li>
+        <li><a href="../index.html#contact">Contact</a> <a class="lang-switch" href="../../cursussen/" hreflang="nl" lang="nl" style="margin-left:18px;padding:2px 8px;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem" title="Nederlandse versie">NL</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Courses</h1>
+      <p>Free courses to learn the trade yourself, with maps and visualisations you control. Your progress is stored only in your own browser. The courses are taught in Dutch, with examples from the Netherlands and Belgium.</p>
+    </header>
+    <div class="courses">
+      <article class="course">
+        <img src="../../cursussen/gis-remote-sensing/thumb.png" alt="Start screen of the GIS and Remote Sensing course with stacked map layers" width="1200" height="630" loading="lazy" />
+        <div class="body">
+          <span class="tag">15 modules · glossary of 188 terms · examples from NL and BE · in Dutch</span>
+          <h2><a href="../../cursussen/gis-remote-sensing/index.html">GIS & Remote Sensing</a></h2>
+          <p>From data types and projections to terrain analysis, interpolation, satellite imagery, classification and GNSS. Each module has a live visualisation, an example from the Netherlands or Belgium, practice problems, a quiz and sources. With an animation of the Dutch (RD) and Belgian (Lambert) coordinate systems, a glossary and a projects module.</p>
+          <ul><li>Interactive</li><li>Glossary</li><li>NL &amp; BE</li><li>Practice problems</li><li>Projects</li></ul>
+          <span class="more" aria-hidden="true">Start the course</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../../cursussen/move3/thumb.png" alt="Start screen of the MOVE3 course with a survey network and error ellipses" width="1200" height="630" loading="lazy" />
+        <div class="body">
+          <span class="tag">16 modules · glossary of 103 terms · 13 practical projects · practice simulator · practice data · in Dutch</span>
+          <h2><a href="../../cursussen/move3/index.html">MOVE3: adjusting and testing survey networks</a></h2>
+          <p>From your first survey network to a complete adjustment: all observation types, eccentric observations and scale factors, least squares, free and constrained adjustment, error ellipses, F, W and T tests, MDB and BNR, network design, levelling, 3D and refraction, GNSS with the Dutch RD/NAP datums, files and utilities. Every module calculates live, with MOVE3 exercises that are checked automatically. With twelve practical projects, a case study, a final test and a glossary.</p>
+          <ul><li>Live adjustment</li><li>Practise in MOVE3</li><li>Practical projects</li><li>Case study</li><li>Final test</li></ul>
+          <span class="more" aria-hidden="true">Start the course</span>
+        </div>
+      </article>
+      <article class="course locked" aria-label="FME: from beginner to expert, coming soon">
+        <div class="lockwrap"><img src="../../cursussen/fme/thumb.png" alt="Start screen of the FME course with a workspace that features flow through" width="1200" height="630" loading="lazy" /><span class="lockbadge" aria-hidden="true">🔒 Coming soon</span></div>
+        <div class="body">
+          <span class="tag">In preparation · opens in a few weeks</span>
+          <h2>FME: from beginner to expert</h2>
+          <p>From your first workspace to FME Flow: schemas, transformers, joins, coordinate systems, spatial analysis, Python, APIs, change detection, performance and projects. Each module has an experiment, an exercise in real FME with automatic checking, practice problems and a quiz. With a final test and a glossary.</p>
+          <ul><li>Experiments</li><li>Practise in FME</li><li>Final test</li></ul>
+          <span class="more">🔒 Coming soon · in preparation</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · visits are counted anonymously, without cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>

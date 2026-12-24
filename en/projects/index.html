@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Projects, Enes Demir</title>
+  <link rel="alternate" hreflang="nl" href="https://medemir.github.io/projecten/" />
+  <link rel="alternate" hreflang="en" href="https://medemir.github.io/en/projects/" />
+  <meta name="description" content="Projects by Enes Demir in geo-information, land surveying and machine learning, from an animated world map to the glass roof of Hilltown Mall." />
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../notities/notes.css" />
+  <link rel="stylesheet" href="../../assets/geo/geo-motion.css" />
+  <style>
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin: 0 0 96px; }
+    .course { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .course img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .course .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course .tag { font-size: 0.85rem; font-weight: 600; color: var(--polder); }
+    .course h2 { font-size: 1.4rem; font-weight: 750; }
+    .course h2 a { color: var(--ink); text-decoration: none; }
+    .course h2 a::after { content: ""; position: absolute; inset: 0; }
+    .course p { margin: 0; color: var(--ink-soft); }
+    .course ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+    .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
+    .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
+    .course:hover h2 a { text-decoration: underline; }
+    .course.locked { cursor: default; }
+    .course .lockwrap { position: relative; }
+    .course.locked img { filter: grayscale(.9) brightness(.92); }
+    .course .lockbadge { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(20,33,61,.88); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 20px; padding: 6px 12px; }
+    .course.locked .more { color: var(--ink-soft); }
+    .portfolio-card { background: var(--ink); border-color: var(--ink); justify-content: center; }
+    .portfolio-card .tag { color: #9fd3b4; }
+    .portfolio-card h2 a { color: #fff; }
+    .portfolio-card p { color: #d6dbe6; }
+    .portfolio-card li { background: rgba(255,255,255,.12); color: #fff; }
+    .portfolio-card .more { color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main menu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../../logo-en.svg" alt="Enes Demir, geo-information and technical drawing" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Expertise</a></li>
+        <li><a href="../index.html#ervaring">Experience</a></li>
+        <li><a href="../index.html#over">About</a></li>
+        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="../articles/index.html">Articles</a></li>
+        <li><a href="../courses/index.html">Courses</a></li>
+        <li><a href="../index.html#contact">Contact</a> <a class="lang-switch" href="../../projecten/" hreflang="nl" lang="nl" style="margin-left:18px;padding:2px 8px;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem" title="Nederlandse versie">NL</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>All my projects in one place, in the field and behind the screen: from an animated world map to setting out a glass roof. Each project explains how it was made and with which data.</p>
+    </header>
+    <div class="courses">
+      <article class="course portfolio-card locked-card">
+        <div class="body">
+          <span class="tag">3D viewer · open geodata · made with AI · 2026</span>
+          <h2><a href="../../projecten/landsmeer-3d/index.html">Landsmeer in 3D</a></h2>
+          <p>A 3D model of an entire municipality built from open geodata: buildings, public space, traffic signs, land parcels, sun and shadow. Search, measure and select objects by layer. The viewer is in Dutch.</p>
+          <ul><li>🔒 Password protected</li><li>3D BAG</li><li>BGT</li><li>Land registry</li></ul>
+          <span class="more" aria-hidden="true">Open with password</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../../images/elektriciteit-poster-2022.jpg" alt="World map showing access to electricity by country in 2022" width="1280" height="720" loading="lazy" />
+        <div class="body">
+          <span class="tag">GIS animation · World Bank data</span>
+          <h2><a href="portfolio.html#elektriciteit">Access to electricity, 1990 to 2022</a></h2>
+          <p>An animated world map showing how access to electricity grew in each country. A thirty-year trend in under a minute.</p>
+          <ul><li>GIS</li><li>Cartography</li><li>Animation</li></ul>
+          <span class="more" aria-hidden="true">Watch the animation</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../../images/ml-poster.jpg" alt="Python notebook with sound classification" width="1280" height="605" loading="lazy" />
+        <div class="body">
+          <span class="tag">Python · machine learning</span>
+          <h2><a href="portfolio.html#machine-learning">Classifying sound recordings</a></h2>
+          <p>2,000 sound recordings sorted into five classes with a Support Vector Machine and k-means, comparing how settings and features change the result.</p>
+          <ul><li>Python</li><li>scikit-learn</li><li>librosa</li></ul>
+          <span class="more" aria-hidden="true">View the project</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../../images/roof.jpg" alt="Glass roof structure of Hilltown Mall" width="888" height="1150" loading="lazy" />
+        <div class="body">
+          <span class="tag">Land surveying · setting out · 2018–2020</span>
+          <h2><a href="portfolio.html#hilltown">Glass roof of Hilltown Mall, Izmir</a></h2>
+          <p>As lead surveyor and draughtsman I set out some 2,000 glass and aluminium parts for the glass roof of one of Turkey's largest shopping centres, plus the dimensions of 6 large façade structures.</p>
+          <ul><li>Land surveying</li><li>AutoCAD</li><li>Setting out</li></ul>
+          <span class="more" aria-hidden="true">View the project</span>
+        </div>
+      </article>
+      <article class="course">
+        <img src="../../images/bentley.jpg" alt="Design of a road junction on a terrain model in OpenRoads" width="1795" height="581" loading="lazy" />
+        <div class="body">
+          <span class="tag">OpenRoads Designer · point cloud</span>
+          <h2><a href="portfolio.html#terreinmodel">Terrain model from a point cloud</a></h2>
+          <p>A terrain model built from a point cloud (.pod) in OpenRoads Designer, as the basis for road design.</p>
+          <ul><li>OpenRoads</li><li>Point cloud</li><li>DTM</li></ul>
+          <span class="more" aria-hidden="true">View the project</span>
+        </div>
+      </article>
+      <article class="course portfolio-card">
+        <div class="body">
+          <span class="tag">Portfolio</span>
+          <h2><a href="portfolio.html">My portfolio</a></h2>
+          <p>All the projects I can share on one page, with videos, photos and an explanation of how they were made. Work for municipalities and companies is usually not included.</p>
+          <ul><li>4 projects</li><li>Video</li><li>Photos</li></ul>
+          <span class="more" aria-hidden="true">Open the portfolio</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · visits are counted anonymously, without cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>

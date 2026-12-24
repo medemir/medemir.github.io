@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Portfolio | Enes Demir</title>
+  <link rel="alternate" hreflang="nl" href="https://medemir.github.io/notities/portfolio.html" />
+  <link rel="alternate" hreflang="en" href="https://medemir.github.io/en/projects/portfolio.html" />
+  <meta name="description" content="Projects by Enes Demir: a GIS animation of access to electricity, machine learning on sound data, setting out a glass roof and a terrain model from a point cloud." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../notities/notes.css" />
+  <link rel="stylesheet" href="../../assets/geo/geo-motion.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="Main menu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../../logo-en.svg" alt="Enes Demir, geo-information and technical drawing" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Expertise</a></li>
+        <li><a href="../index.html#ervaring">Experience</a></li>
+        <li><a href="../index.html#over">About</a></li>
+        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="../articles/index.html">Articles</a></li>
+        <li><a href="../courses/index.html">Courses</a></li>
+        <li><a href="../index.html#contact">Contact</a> <a class="lang-switch" href="../../notities/portfolio.html" hreflang="nl" lang="nl" style="margin-left:18px;padding:2px 8px;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem" title="Nederlandse versie">NL</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <article class="note">
+      <a class="back" href="index.html">All projects</a>
+      <h1>Portfolio</h1>
+      <p class="lead">A few projects I have worked on, from an animated world map to setting out a glass roof. I usually can't show work for municipalities and companies; these are projects I am free to share.</p>
+
+      <section class="project-block" id="elektriciteit">
+        <h2>Access to electricity, 1990 to 2022</h2>
+        <p class="facts-line">GIS animation · World Bank data</p>
+        <figure>
+          <video src="../../notities/media/elektriciteit-1990-2022.mp4" poster="../../images/elektriciteit-poster-2022.jpg" controls muted loop playsinline preload="none" width="1920" height="1080">Your browser can't play this video.</video>
+          <figcaption>Each frame is one year. The darker the country, the smaller the share of the population with electricity.</figcaption>
+        </figure>
+        <p>This map shows how access to electricity grew worldwide between 1990 and 2022. I used World Bank figures and coloured each country, year by year, by the percentage of its population with electricity.</p>
+        <p>Especially in sub-Saharan Africa and parts of Asia you can see access lagging behind for a long time and then improving sharply. An animation like this makes a thirty-year trend visible in under a minute.</p>
+      </section>
+
+      <section class="project-block" id="machine-learning">
+        <h2>Classifying sound recordings with machine learning</h2>
+        <p class="facts-line">Python · Support Vector Machine and k-means</p>
+        <figure>
+          <video src="../../Applied%20Machine%20Learning.webm" poster="../../images/ml-poster.jpg" controls preload="none" width="1280" height="604">Your browser can't play this video.</video>
+          <figcaption>A short tour of the notebook.</figcaption>
+        </figure>
+        <p>In this project I sorted 2,000 sound recordings into five classes. I extracted features from the audio and trained two models with them: a Support Vector Machine, which learns from labelled examples, and k-means, which finds groups on its own.</p>
+        <p>Then I looked at how the results change when you choose different algorithms, settings or features. The work is in a Python notebook using librosa and scikit-learn, among others.</p>
+      </section>
+
+      <section class="project-block" id="hilltown">
+        <h2>Glass roof of Hilltown Mall, Izmir</h2>
+        <p class="facts-line">Setting out · lead surveyor</p>
+        <figure>
+          <img class="photo" src="../../images/roof.jpg" alt="Glass roof structure of the Hilltown shopping centre in Izmir" loading="lazy" />
+        </figure>
+        <p>For this shopping centre I was lead surveyor during the installation of the glass roof. I set out some 2,000 glass and aluminium parts and did the drawings for the frames and six glass façade structures. A project where every millimetre counted.</p>
+      </section>
+
+      <section class="project-block" id="terreinmodel">
+        <h2>Terrain model from a point cloud</h2>
+        <p class="facts-line">OpenRoads Designer · point cloud (.pod)</p>
+        <p>In OpenRoads Designer I built a terrain model from a point cloud. How that works and what to watch out for is in <a href="../../notities/openroads.html">my note on OpenRoads</a> (in Dutch).</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · visits are counted anonymously, without cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../../assets/geo/geo-motion.js" defer></script>
+</body>
+</html>

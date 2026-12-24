@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Articles, Enes Demir</title>
+  <link rel="alternate" hreflang="nl" href="https://medemir.github.io/notities/" />
+  <link rel="alternate" hreflang="en" href="https://medemir.github.io/en/articles/" />
+  <meta name="description" content="Articles by Enes Demir about geo-information, measurement and software, with animations and interactive explanations." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../notities/notes.css" />
+  <link rel="stylesheet" href="../../assets/geo/geo-motion.css" />
+  <style>
+    .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; margin: 0 0 96px; }
+    .course { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .course img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .course .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course .tag { font-size: 0.85rem; font-weight: 600; color: var(--polder); }
+    .course h2 { font-size: 1.4rem; font-weight: 750; }
+    .course h2 a { color: var(--ink); text-decoration: none; }
+    .course h2 a::after { content: ""; position: absolute; inset: 0; }
+    .course p { margin: 0; color: var(--ink-soft); }
+    .course ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 6px 0 0; }
+    .course li { font-size: 0.82rem; background: var(--polder-soft); color: var(--polder); border-radius: 20px; padding: 3px 10px; }
+    .course .more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--polder); }
+    .course:hover h2 a { text-decoration: underline; }
+    .course[hidden] { display: none; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 28px; }
+    .filters .f { font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+    .filters .f:hover { border-color: var(--polder); }
+    .filters .f.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main menu">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../../logo-en.svg" alt="Enes Demir, geo-information and technical drawing" width="218" height="56" /></a>
+      <ul>
+        <li><a href="../index.html#diensten">Expertise</a></li>
+        <li><a href="../index.html#ervaring">Experience</a></li>
+        <li><a href="../index.html#over">About</a></li>
+        <li><a href="../projects/index.html">Projects</a></li>
+        <li><a href="index.html" aria-current="page">Articles</a></li>
+        <li><a href="../courses/index.html">Courses</a></li>
+        <li><a href="../index.html#contact">Contact</a> <a class="lang-switch" href="../../notities/" hreflang="nl" lang="nl" style="margin-left:18px;padding:2px 8px;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem" title="Nederlandse versie">NL</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Articles</h1>
+      <p>What I write about geo-information, measurement and software: explanations with animations and things to click yourself, paper summaries and work notes. The articles are written in Dutch; your browser can translate them for you. My projects are under <a href="../projects/index.html">Projects</a>.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter by topic"><button type="button" class="f on" data-f="">All</button><button type="button" class="f" data-f="geo">Geo-information</button><button type="button" class="f" data-f="measure">Measurement</button><button type="button" class="f" data-f="explained">Technology explained</button><button type="button" class="f" data-f="work">Work notes</button><button type="button" class="f" data-f="personal">Personal</button></div>
+    <div class="courses" id="arts">
+      <article class="course" data-cat="geo">
+        <img src="../../notities/media/thumb-geo-nl.jpg" alt="Diagram of geo-information in the Netherlands with ten fields" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Geo-information · 19 November 2026</span>
+          <h2><a href="../../notities/geo-informatie-nederland.html">Geo-information in the Netherlands: an overview</a></h2>
+          <p>The shared foundation and ten fields: municipalities, water, weather, subsurface, cables, mobility, agriculture, safety, statistics and real estate.</p>
+          <ul><li>BGT</li><li>BAG</li><li>PDOK</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="geo">
+        <img src="../../notities/media/thumb-bureaustad.gif" alt="Animated map of a desk, divided into zones" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Geo-information · 10 November 2026</span>
+          <h2><a href="../../notities/bureaustad.html">Desk City: a map of my desk</a></h2>
+          <p>A tongue-in-cheek map of a GIS worker's desk, with zones, core infrastructure and city statistics.</p>
+          <ul><li>Cartography</li><li>Animation</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="explained">
+        <img src="../../notities/media/thumb-processor.jpg" alt="Diagram of a processor" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Technology explained · 7 October 2026</span>
+          <h2><a href="../../notities/processor.html">From switch to processor: how your laptop computes</a></h2>
+          <p>Logic gates you can click yourself, adding in bits, and what the processor does billions of times a second.</p>
+          <ul><li>Logic gates</li><li>Bits</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="measure">
+        <img src="../../notities/media/thumb-numerieke-analyse.jpg" alt="Least squares chart" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Measurement · 19 August 2026</span>
+          <h2><a href="../../notities/numerieke-analyse.html">Numerical analysis in geomatics, simply explained</a></h2>
+          <p>Why coordinates lose centimetres, how measurement errors propagate, least squares, interpolation and volume calculation.</p>
+          <ul><li>Least squares</li><li>Interpolation</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="explained">
+        <img src="../../notities/media/thumb-fourier.jpg" alt="Animation of sine waves combining into a square wave" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Technology explained · 10 June 2026</span>
+          <h2><a href="../../notities/fourier.html">The Fourier transform, simply explained</a></h2>
+          <p>From signal to recipe: mixing waves, filtering out noise and extracting the rhythm of walking from real data.</p>
+          <ul><li>Signal processing</li><li>Interactive</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="measure">
+        <img src="../../notities/media/thumb-kalman.jpg" alt="Chart of a prediction and a measurement combining into an estimate" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Measurement · 15 April 2026</span>
+          <h2><a href="../../notities/kalmanfilter.html">The Kalman filter, simply explained</a></h2>
+          <p>Predict, measure and combine, with a GIF and a simulation where you turn the knobs yourself.</p>
+          <ul><li>Kalman filter</li><li>Simulation</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="measure">
+        <img src="../../notities/media/thumb-voetganger.jpg" alt="Measured walking route of a pedestrian" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Measurement · 11 March 2026</span>
+          <h2><a href="../../notities/voetgangersnavigatie.html">Pedestrian navigation with a single motion sensor</a></h2>
+          <p>My final assignment for Data Fusion Architectures: tracking a pedestrian with an IMU and a Kalman filter. With real measurement data and an honest look back.</p>
+          <ul><li>IMU</li><li>Data fusion</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="measure">
+        <img src="../../notities/media/thumb-imx.jpg" alt="Aerial photo of excavators in a quarry" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Measurement · 18 February 2026</span>
+          <h2><a href="../../notities/imx-specs.html">How does an INS work? Specifications and practice, simply explained</a></h2>
+          <p>What do gyro bias, random walk, RTK and CEP mean, and how does an INS work in a drone or survey vehicle? With animated examples.</p>
+          <ul><li>INS</li><li>RTK</li><li>Drones</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="measure">
+        <img src="../../notities/imu-ahrs-ins.svg" alt="Diagram of IMU, AHRS and INS" loading="lazy" width="900" height="600" style="object-fit:contain;background:var(--white)" />
+        <div class="body">
+          <span class="tag">Measurement · 14 January 2026</span>
+          <h2><a href="../../notities/imu-ahrs-ins.html">IMU, AHRS and INS: what is the difference?</a></h2>
+          <p>Three terms that often get mixed up in drones, mobile mapping and robotics. What is inside each system and what you get out of it.</p>
+          <ul><li>IMU</li><li>AHRS</li><li>INS</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="personal">
+        <img src="../../notities/media/thumb-doelen.jpg" alt="Sign with the text Love to learn" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Personal · 2023</span>
+          <h2><a href="../../notities/doelen-2023.html">My goals for 2023</a></h2>
+          <p>What I wanted to learn that year, from PostGIS to the Kalman filter, with a look back.</p>
+          <ul><li>Learning</li><li>PostGIS</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="geo">
+        <img src="../../notities/media/thumb-geoai.jpg" alt="Hands studying a map" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Geo-information · 29 December 2022</span>
+          <h2><a href="../../notities/geoai.html">GeoAI: artificial intelligence for geodata</a></h2>
+          <p>Summary of a review paper: which AI methods work for imagery and point clouds, and what doesn't work well yet.</p>
+          <ul><li>AI</li><li>Point clouds</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="work">
+        <img src="../../notities/media/thumb-openroads.jpg" alt="Road design on a terrain model in OpenRoads" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Work note</span>
+          <h2><a href="../../notities/openroads.html">OpenRoads Designer: a terrain model from a point cloud</a></h2>
+          <p>How to turn a .pod point cloud into a terrain model, and what to watch for when filtering.</p>
+          <ul><li>OpenRoads</li><li>Point cloud</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+      <article class="course" data-cat="work">
+        <img src="../../notities/media/thumb-mac.jpg" alt="Notebook and coffee on a desk" loading="lazy" width="900" height="600" />
+        <div class="body">
+          <span class="tag">Work note</span>
+          <h2><a href="../../notities/mac-sneltoetsen.html">Keyboard shortcuts for your Mac</a></h2>
+          <p>The shortcuts I use every day.</p>
+          <ul><li>Mac</li><li>Tips</li></ul>
+          <span class="more" aria-hidden="true">Read (in Dutch)</span>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Enes Demir · visits are counted anonymously, without cookies</span>
+      <ul>
+        <li><a href="https://github.com/medemir">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/enesdemirln">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script data-goatcounter="https://medemir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="../../assets/geo/geo-motion.js" defer></script>
+  <script>
+    document.querySelectorAll('.filters .f').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.filters .f').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('#arts .course').forEach(c => { c.hidden = !!b.dataset.f && c.dataset.cat !== b.dataset.f; });
+    }));
+  </script>
+</body>
+</html>
