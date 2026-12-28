@@ -17,5 +17,6 @@ const open = async bits => {
 $('#gate').addEventListener('submit', async e => { e.preventDefault(); const b = $('#gate button'), m = $('#msg'); b.disabled = true; m.textContent = 'Even geduld…';
   try { const d = await file(); await open(await derive($('#pin').value.trim(), d.slice(0, 16))) }
   catch (x) { if (!$('#gate')) throw x; m.textContent = x.message === 'net' ? 'Laden is niet gelukt. Controleer je internet.' : 'Deze pincode klopt niet.'; b.disabled = false; $('#pin').select() } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 const kept = store(); if (kept) open(un(kept)).catch(() => $('#gate') && store(null));
 }
