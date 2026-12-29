@@ -1,5 +1,5 @@
 // Offline use: newest page when online, saved copy when not. Recordings are kept once heard or saved.
-const SHELL = 'platform-shell', AUDIO = 'platform-audio', FILES = ['./', 'gate.js', 'platform.bin', 'manifest.webmanifest', 'icon-180.png'];
+const SHELL = 'platform-shell', AUDIO = 'platform-audio', FILES = ['./', 'gate.js', 'platform.bin', 'manifest.webmanifest', 'icon-180.png', 'three.min.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const keep = async (name, req, res) => { if (res.ok) await (await caches.open(name)).put(req, res.clone()); return res };
