@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How YOLOv3 finds a cat</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffd23f,#3a2d05);--bg:light-dark(#fff,#15130c);--ink:light-dark(#1b1a17,#f7f0dc);--soft:light-dark(#5a564c,#c3baa0);--hot:light-dark(#c8103e,#ff7d97);--blue:light-dark(#0b4fa8,#8cc0ff);--line:light-dark(#d9d4c5,#4a442f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.sun{background:var(--sun)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 20px}h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 10px}h3{font-size:20px;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+button{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.t{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 14px}.t b{color:var(--hot);font-weight:700;width:28px}
+.t .tr{color:var(--soft)}.big .t{font-size:19px;gap:10px 12px}
+.no-en .en,.no-nl .nl,.no-tr .tr{visibility:hidden}
+.note{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#photo{width:100%;max-width:520px;display:block;margin:auto;border:3px solid #1b1a17;border-radius:10px;background:#bfe6f7}
+#photo g{transition:opacity .6s}#photo text{font:700 15px Rubik,sans-serif}
+.weak{opacity:0;animation:bye 2s}@keyframes bye{0%,45%{opacity:1}100%{opacity:0}}
+#dots button{width:44px;padding:0}.gram{border-top:2px solid var(--ink);padding-top:12px;font-size:16px}
+</style>
+<section class="band sun"><div class="in">
+<p><a style="color:inherit;display:inline-block;padding:8px 0" href="../">All research papers</a></p>
+<h1>How YOLOv3 finds a cat</h1>
+<div class="two">
+<svg id="photo" viewBox="0 0 416 416" role="img" aria-label="Cartoon photo of a bus and a cat, with detection boxes drawn on top">
+<rect width="416" height="416" fill="#bfe6f7"/><circle cx="350" cy="62" r="30" fill="#fff3b0"/>
+<path d="M270 262V120h48v-30h50v50h48v122z" fill="#8fb9cc"/><rect y="250" width="416" height="166" fill="#6d7480"/><rect y="292" width="416" height="124" fill="#d8cfbd"/><rect y="288" width="416" height="8" fill="#f4eee0"/>
+<ellipse cx="144" cy="273" rx="126" ry="8" fill="#464c57"/>
+<path d="M19 95q0-18 18-18h214q18 0 18 18v155H19z" fill="#d93025"/><path d="M19 205h250v45H19z" fill="#a81f17"/>
+<g fill="#e8f7ff"><rect x="34" y="98" width="48" height="58" rx="5"/><rect x="90" y="98" width="48" height="58" rx="5"/><rect x="146" y="98" width="48" height="58" rx="5"/><rect x="204" y="98" width="56" height="118" rx="5"/></g>
+<path d="M232 98v118" stroke="#a81f17" stroke-width="4"/><rect x="34" y="178" width="150" height="8" fill="#ffd9d4"/>
+<g fill="#20232a"><circle cx="70" cy="248" r="27"/><circle cx="190" cy="248" r="27"/></g><g fill="#b9bec7"><circle cx="70" cy="248" r="11"/><circle cx="190" cy="248" r="11"/></g>
+<ellipse cx="306" cy="390" rx="60" ry="8" fill="#b3a88f"/>
+<path d="M338 380q26-4 18-40-3-14 4-20" fill="none" stroke="#e08a2c" stroke-width="13" stroke-linecap="round" transform="translate(-5 0)"/>
+<path d="M264 390q-10-60 18-100h42q30 44 20 100z" fill="#f0a040"/><path d="M288 390q-6-50 14-70 20 20 16 70z" fill="#fff0d8"/>
+<path d="M262 262l0-48 26 20h32l26-20v48q0 36-42 36t-42-36z" fill="#f0a040"/><path d="M269 230v18l13-10zM339 230v18l-13-10z" fill="#f7b9a0"/>
+<circle cx="287" cy="260" r="6" fill="#1b1a17"/><circle cx="321" cy="260" r="6" fill="#1b1a17"/><path d="M299 272h10l-5 6z" fill="#b8453a"/><path d="M304 278q-6 8-12 3M304 278q6 8 12 3M276 274l-22-4M276 279l-22 4M332 274l22-4M332 279l22 4" fill="none" stroke="#1b1a17" stroke-width="2"/>
+<g id="grid" stroke="#fff" stroke-width="1.5"></g>
+<g id="cell"><rect x="288" y="288" width="32" height="32" fill="#e5004c" fill-opacity=".55" stroke="#fff" stroke-width="2"/><circle cx="304" cy="304" r="5" fill="#fff"/></g>
+<g id="priors" fill="none" stroke="#0b4fa8" stroke-width="4" stroke-dasharray="8 5"><rect x="226" y="205" width="156" height="198"/><rect x="117.5" y="141" width="373" height="326"/></g>
+<g id="weak"></g>
+<g id="best"><rect id="bb" fill="none" stroke="#e5004c" stroke-width="5"/></g>
+<g id="names"><rect x="19" y="77" width="250" height="198" fill="none" stroke="#0b4fa8" stroke-width="5"/><rect x="17" y="52" width="92" height="26" fill="#0b4fa8"/><text x="25" y="70" fill="#fff">bus 0.86</text><rect x="244" y="189" width="88" height="26" fill="#e5004c"/><text x="252" y="207" fill="#fff">cat 0.81</text></g>
+</svg>
+<div class="big"><div id="say" aria-live="polite"></div>
+<div class="row" style="margin-bottom:12px"><button id="play">Pause</button><span id="dots" class="row"></span></div>
+<div class="row" style="margin-bottom:14px"><button data-s="en-GB">Listen in English</button><button data-s="nl-NL">Listen in Dutch</button></div>
+<p class="note" id="vmsg" hidden></p>
+<div class="gram" lang="tr"><b>Dil bilgisi</b><br><span id="gram"></span></div></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<div class="row" style="margin-bottom:26px"><span>Test yourself: hide a language</span><button data-h="en">Hide English</button><button data-h="nl">Hide Dutch</button><button data-h="tr">Hide Turkish</button></div>
+<style>input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}label{display:block;font-weight:500}output{font-weight:700;color:var(--hot)}
+.f{font-size:18px;border-top:1px solid var(--line);padding:9px 0}.f b{color:var(--hot)}#lab,#iou{width:100%;display:block;border:2px solid var(--ink);border-radius:8px}</style>
+<h2>The maths: move a box, stretch a box</h2>
+<div id="m1"></div>
+<div class="two"><div>
+<svg id="lab" viewBox="0 0 416 416" role="img" aria-label="Box that follows the sliders"><g id="lg" stroke="var(--line)"></g><rect x="288" y="288" width="32" height="32" fill="var(--sun)" stroke="var(--ink)"/><rect id="lp" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="8 5"/><rect id="lb" fill="none" stroke="var(--hot)" stroke-width="5"/><circle id="lc" r="5" fill="var(--hot)"/></svg>
+<p class="note" style="margin-top:8px">Blue dashes: the ready-made box, 116 × 90. Red: your box. Yellow: square number 9 across, 9 down.</p></div>
+<div><label for="tx">Left or right, tx = <output id="otx"></output></label><input type="range" id="tx" min="-5" max="5" step=".1" value="0">
+<label for="ty">Up or down, ty = <output id="oty"></output></label><input type="range" id="ty" min="-5" max="5" step=".1" value="0">
+<label for="tw">Width, tw = <output id="otw"></output></label><input type="range" id="tw" min="-1" max="1" step=".01" value="0">
+<label for="th">Height, th = <output id="oth"></output></label><input type="range" id="th" min="-1" max="1" step=".01" value="0.69">
+<div id="calc" style="margin:10px 0"></div><button id="reset">Fit the cat again</button></div></div>
+</div></section>
+
+<section class="band sun"><div class="in two">
+<div><h2>Is the box good? Measure the overlap</h2><div id="m2"></div></div>
+<div><svg id="iou" viewBox="0 0 300 160" style="background:var(--bg)" role="img" aria-label="Two overlapping squares"><rect x="50" y="30" width="100" height="100" fill="var(--blue)" fill-opacity=".3" stroke="var(--blue)" stroke-width="3"/><rect id="i2" y="30" width="100" height="100" fill="var(--hot)" fill-opacity=".3" stroke="var(--hot)" stroke-width="3"/></svg>
+<label for="sh" style="margin-top:10px">Move the red box</label><input type="range" id="sh" min="0" max="100" step="1" value="20"><div class="f" id="ic"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<style>.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0}.nums strong{display:block;font-size:clamp(26px,4.5vw,46px);line-height:1.1;color:var(--hot)}@media(max-width:640px){.nums{grid-template-columns:minmax(0,1fr)}}
+.bar{height:34px;background:var(--hot);border-radius:0 6px 6px 0}.bar.b{background:var(--blue)}.bars div{margin:4px 0}</style>
+<h2>It looks for big, medium and small things</h2>
+<div id="m3"></div>
+<div class="nums"><div><strong>13 × 13</strong>big squares for big things<br>169 × 3 boxes = 507</div><div><strong>26 × 26</strong>medium squares<br>676 × 3 boxes = 2,028</div><div><strong>52 × 52</strong>small squares for small things<br>2,704 × 3 boxes = 8,112</div></div>
+<p>Together: 507 + 2,028 + 8,112 = <b>10,647 boxes</b> for one 416 × 416 photo. Almost all get a low score and disappear.</p>
+<p>Each box holds 85 numbers: <b>4</b> for position and size, <b>1</b> for “is something here?”, and <b>80</b> for names such as cat or bus.</p>
+<h2 style="margin-top:40px">Why people liked it: it is fast</h2>
+<div id="m4"></div>
+<div class="bars"><div>YOLOv3-608: 51 ms per photo</div><div class="bar" style="width:25.8%"></div><div>RetinaNet-101-800: 198 ms per photo</div><div class="bar b" style="width:100%"></div></div>
+<p style="margin-top:14px">With the easy test (overlap 0.5), the scores are almost equal: 57.9 for YOLOv3 and 57.5 for RetinaNet. With stricter tests, RetinaNet wins: 37.8 against 33.0. So YOLOv3 finds the cat quickly, but its box is less exact.</p>
+</div></section>
+
+<section class="band sun"><div class="in">
+<style>table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--ink);vertical-align:top}@media(max-width:600px){table{font-size:15px}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}.opt{margin:12px 0}#q{font-size:22px;font-weight:500}</style>
+<h2>Words from this lesson</h2>
+<table><thead><tr><th>English</th><th>Nederlands</th><th>Türkçe</th></tr></thead><tbody id="words"></tbody></table>
+</div></section>
+<section class="band"><div class="in">
+<h2>Dutch grammar through Turkish</h2><div class="g3" lang="tr" id="gr"></div>
+</div></section>
+<section class="band sun"><div class="in"><h2>Quick quiz</h2><p id="q"></p><div class="row opt" id="opts"></div><p id="fb" aria-live="polite"></p><button id="next">Next question</button>
+<p class="note" style="margin-top:28px;color:var(--ink)">Source: Redmon and Farhadi, <a style="color:inherit" href="https://arxiv.org/abs/1804.02767">YOLOv3: An Incremental Improvement</a> (2018). The bus, the cat and their scores are made-up examples. The lesson sentences are simplified, not copied from the paper.</p></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=a=>`<div class="t"><b>EN</b><span class="en" lang="en">${a[0]}</span><b>NL</b><span class="nl" lang="nl">${a[1]}</span><b>TR</b><span class="tr" lang="tr">${a[2]}</span></div>`;
+const S=[
+["The computer looks at the whole photo only once.","De computer kijkt maar één keer naar de hele foto.","Bilgisayar fotoğrafın tamamına yalnızca bir kez bakar.","İngilizcede <b>it</b> ile fiile -s gelir: look → look<b>s</b>. Hollandacada <b>hij</b> ile fiil köküne -t gelir: kijk → kijk<b>t</b>."],
+["It divides the photo into 13 × 13 small squares.","Hij verdeelt de foto in 13 × 13 kleine vakjes.","Fotoğrafı 13 × 13 küçük kareye böler.","Hollandacada <b>-je</b> küçültme ekidir, Türkçedeki -cik gibi: vak (bölme) → vak<b>je</b> (küçük kare)."],
+["The square with the middle of the cat must find the cat.","Het vakje met het midden van de kat moet de kat vinden.","Kedinin ortasının bulunduğu kare, kediyi bulmalıdır.","Hollandacada ikinci fiil Türkçedeki gibi sona gider: moet de kat <b>vinden</b> = kediyi <b>bulmalı</b>. İngilizcede ise must’tan hemen sonra gelir."],
+["The square starts with three ready-made boxes.","Het vakje begint met drie kant-en-klare kaders.","Kare, üç hazır kutuyla başlar.","Türkçede “üç kutu” deriz, çoğul eki yoktur. İngilizce ve Hollandacada çoğul gerekir: three box<b>es</b>, drie kader<b>s</b>."],
+["It moves and stretches each box. One box fits best.","Het verschuift elk kader en rekt het uit. Eén kader past het best.","Her kutuyu kaydırır ve esnetir. Biri en iyi oturur.","<b>Uitrekken</b> (esnetmek) ayrılabilen bir fiildir. Cümlede ikiye bölünür: <b>rekt</b> het <b>uit</b>."],
+["It keeps the boxes with a high score and throws away the rest.","Hij bewaart de kaders met een hoge score en gooit de rest weg.","Yüksek puanlı kutuları tutar, gerisini atar.","<b>Weggooien</b> (atmak) da ayrılır: <b>gooit</b> de rest <b>weg</b>. İngilizcede benzer bir yapı var: <b>throw away</b>."]];
+let g='';for(let i=1;i<13;i++)g+=`<path d="M${i*32} 0V416M0 ${i*32}H416"/>`;$('grid').innerHTML=g;$('lg').innerHTML=g;
+let cur=0,timer=null,raf=0;
+const box=(e,cx,cy,w,h)=>{e.setAttribute('x',cx-w/2);e.setAttribute('y',cy-h/2);e.setAttribute('width',w);e.setAttribute('height',h)};
+const vis=(i,o)=>$(i).style.opacity=o;
+function show(n){cur=n;cancelAnimationFrame(raf);
+ $('say').innerHTML=T(S[n]);$('gram').innerHTML=S[n][3];
+ $('dots').innerHTML=S.map((_,i)=>`<button data-n="${i}" class="${i===n?'on':''}" aria-label="Step ${i+1}">${i+1}</button>`).join('');
+ vis('grid',n>0&&n<5?(n===1?.95:.45):0);vis('cell',n>1&&n<5?1:0);vis('priors',n===3?1:0);vis('best',n>2?1:0);vis('names',n===5?1:0);
+ $('weak').innerHTML=n===5?'<g class="weak" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"><rect x="300" y="20" width="90" height="90"/><rect x="10" y="300" width="120" height="90"/><rect x="150" y="150" width="140" height="150"/><rect x="330" y="150" width="70" height="120"/></g>':'';
+ if(n===4&&!calm){const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0-500)/1500)),e=k*k*(3-2*k);box($('bb'),304,304,116,90+90*e);if(k<1)raf=requestAnimationFrame(f)};box($('bb'),304,304,116,90);raf=requestAnimationFrame(f)}
+ else box($('bb'),304,304,116,n<4?90:180)}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function play(){clearInterval(timer);timer=setInterval(()=>cur<5?show(cur+1):stop(),6500);$('play').textContent='Pause'}
+$('play').onclick=()=>{if(timer)stop();else{show(cur===5?0:cur+1);play()}};
+$('dots').onclick=e=>{const b=e.target.closest('[data-n]');if(b){stop();show(+b.dataset.n);$('dots').children[cur].focus()}};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stop();const sy=window.speechSynthesis,m=$('vmsg'),l=b.dataset.s;const fail=()=>{m.hidden=false;m.textContent='This device has no voice for this language.'};
+ if(!sy)return fail();const vs=sy.getVoices(),v=vs.find(x=>x.lang.replace('_','-').startsWith(l.slice(0,2)));if(vs.length&&!v)return fail();m.hidden=true;
+ const u=new SpeechSynthesisUtterance(S[cur][l==='nl-NL'?1:0].replace(/×/g,l==='nl-NL'?'bij':'by'));u.lang=l;if(v)u.voice=v;u.rate=.8;sy.cancel();sy.speak(u)});
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const o=document.body.classList.toggle('no-'+b.dataset.h);b.classList.toggle('on',o);b.textContent=(o?'Show ':'Hide ')+{en:'English',nl:'Dutch',tr:'Turkish'}[b.dataset.h]});
+
+$('m1').innerHTML=T(["The program gives four small numbers. Two move the box and two change its size.","Het programma geeft vier kleine getallen. Twee verschuiven het kader en twee veranderen de grootte.","Program dört küçük sayı verir. İkisi kutuyu kaydırır, ikisi boyutunu değiştirir."])+T(["σ (sigma) squeezes any number between 0 and 1, so the middle stays inside its square. e to the power 0 is 1: no change. e to the power 0.69 is about 2: double.","σ (sigma) perst elk getal tussen 0 en 1, dus het midden blijft in zijn vakje. e tot de macht 0 is 1: geen verandering. e tot de macht 0,69 is ongeveer 2: dubbel.","σ (sigma) her sayıyı 0 ile 1 arasına sıkıştırır, böylece merkez kendi karesinde kalır. e üzeri 0 = 1: değişiklik yok. e üzeri 0,69 yaklaşık 2: iki katı."]);
+$('m2').innerHTML=T(["Divide the shared area by the total area. 1 is perfect. 0 means the boxes do not touch.","Deel het gedeelde oppervlak door het totale oppervlak. 1 is perfect. 0 betekent: geen overlap.","Ortak alanı toplam alana böl. 1 mükemmeldir. 0, hiç örtüşme yok demektir."])+T(["This number is called IoU: intersection over union.","Dit getal heet IoU: doorsnede gedeeld door vereniging.","Bu sayının adı IoU’dur: kesişim bölü birleşim."]);
+$('m3').innerHTML=T(["The program checks the photo with three grids.","Het programma controleert de foto met drie rasters.","Program fotoğrafı üç farklı ızgarayla inceler."]);
+$('m4').innerHTML=T(["YOLOv3 is almost four times faster than RetinaNet.","YOLOv3 is bijna vier keer zo snel als RetinaNet.","YOLOv3, RetinaNet’ten neredeyse dört kat hızlıdır."]);
+
+const sl=['tx','ty','tw','th'],F=(x,d=2)=>x.toFixed(d);
+function lab(){const [a,b,c,d]=sl.map(i=>{const v=+$(i).value;$('o'+i).textContent=F(v);return v}),s=x=>1/(1+Math.exp(-x)),X=9+s(a),Y=9+s(b),W=116*Math.exp(c),H=90*Math.exp(d);
+ box($('lb'),X*32,Y*32,W,H);box($('lp'),304,304,116,90);$('lc').setAttribute('cx',X*32);$('lc').setAttribute('cy',Y*32);
+ $('calc').innerHTML=[`Middle across: 9 + σ(tx) = 9 + ${F(s(a))} = <b>${F(X)}</b> squares`,`Middle down: 9 + σ(ty) = 9 + ${F(s(b))} = <b>${F(Y)}</b> squares`,`Width: 116 × e<sup>tw</sup> = 116 × ${F(Math.exp(c))} ≈ <b>${Math.round(W)}</b> pixels`,`Height: 90 × e<sup>th</sup> = 90 × ${F(Math.exp(d))} ≈ <b>${Math.round(H)}</b> pixels`].map(x=>`<div class="f">${x}</div>`).join('')}
+function iou(){const s=+$('sh').value,o=(100-s)*100,u=20000-o;$('i2').setAttribute('x',50+s);$('ic').innerHTML=`Shared ${o.toLocaleString('en')} ÷ total ${u.toLocaleString('en')} = <b>${F(o/u)}</b><br>${o/u>=.5?'0.5 or more: good enough for the easy test.':'Less than 0.5: this box does not pass.'}`}
+sl.forEach(i=>$(i).oninput=lab);$('sh').oninput=iou;
+$('reset').onclick=()=>{sl.forEach(i=>$(i).value=i==='th'?.69:0);lab()};
+
+const W=[["photo","de foto","fotoğraf"],["square, cell","het vakje","kare, hücre"],["box","het kader","kutu, çerçeve"],["middle, centre","het midden","orta, merkez"],["width","de breedte","genişlik"],["height","de hoogte","yükseklik"],["size","de grootte","boyut"],["number","het getal","sayı"],["score","de score","puan"],["overlap","de overlap","örtüşme"],["fast","snel","hızlı"],["accurate","nauwkeurig","isabetli, doğru"],["to look at","kijken naar","bakmak"],["to find","vinden","bulmak"],["to predict","voorspellen","tahmin etmek"],["to divide","verdelen","bölmek"]];
+$('words').innerHTML=W.map(w=>`<tr><td lang="en"><b>${w[0]}</b></td><td lang="nl">${w[1]}</td><td lang="tr">${w[2]}</td></tr>`).join('');
+$('gr').innerHTML=[["De mi, het mi?","Türkçede “the” yoktur. Hollandacada iki tane vardır: <b>de</b> kat, <b>het</b> kader. Kelimeyi hep de veya het ile ezberle. Kolay kural: -je ile biten tekil kelimeler het alır: <b>het</b> vakje."],["Fiil ikinci sırada","Türkçede fiil sondadır: Bilgisayar kediyi <b>bulur</b>. Hollandacada düz cümlede fiil ikinci sıradadır: De computer <b>vindt</b> de kat."],["İki fiil varsa","İlk fiil ikinci sırada kalır, ikincisi sona gider: De computer <b>kan</b> de kat <b>vinden</b>. = Bilgisayar kediyi bulabilir."],["Ekler yerine küçük kelimeler","Türkçedeki ekler ayrı kelime olur. Fotoğraf<b>ta</b> = <b>in</b> the photo = <b>op</b> de foto. Kutu<b>yla</b> = <b>with</b> a box = <b>met</b> een kader."]].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+
+const Q=[["The computer ___ at the photo.",["look","looks","looking"],1,"It ile fiile -s gelir."],["De computer kan de kat ___.",["vindt","gevonden","vinden"],2,"Kan’dan sonra ikinci fiil mastar olur ve sona gider."],["“Genişlik” in Dutch?",["de breedte","de hoogte","de grootte"],0,"Breed = geniş, breedte = genişlik."],["___ vakje is klein.",["De","Het"],1,"-je ile biten tekil kelimeler het alır."],["tw = 0. What happens to the width?",["It becomes 0","It stays the same","It doubles"],1,"e üzeri 0 = 1. Genişlik × 1 = aynı genişlik."],["Shared area 50, total area 100. IoU?",["0.5","2","50"],0,"50 ÷ 100 = 0.5."],["Hij gooit de rest ___.",["uit","weg","met"],1,"Weggooien fiili ayrılır: gooit … weg."]];
+let qi=0;function quiz(){const q=Q[qi];$('q').textContent=q[0];$('fb').textContent='';$('opts').innerHTML=q[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const ok=+b.dataset.o===Q[qi][2];[...$('opts').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');$('fb').textContent=(ok?'Correct! Goed! Doğru! ':'Not yet. Try again. ')+(ok?Q[qi][3]:'')};
+$('next').onclick=()=>{qi=(qi+1)%Q.length;quiz()};
+function start(d){if(d&&d.v){[...sl,'sh'].forEach((i,k)=>$(i).value=d.v[k]);qi=d.qi||0}lab();iou();quiz();show(d&&d.cur||0);if(calm||(d&&d.v))stop();else play()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:[...sl,'sh'].map(i=>$(i).value),qi,cur}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
